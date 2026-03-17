@@ -22,7 +22,6 @@ export default function Home() {
         const canvas = document.createElement("canvas");
         const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
         if (!gl) {
-          console.warn("WebGL not supported — skipping Vanta.js effect");
           return;
         }
 
@@ -44,8 +43,8 @@ export default function Home() {
             spacing: 18.00
           })
         );
-      } catch (e) {
-        console.warn("Vanta.js initialization failed:", e);
+      } catch {
+        // Vanta.js not available — graceful degradation
       }
     }
     return () => {
@@ -88,7 +87,7 @@ export default function Home() {
             <span className="inline-block py-1 px-4 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-sm font-bold tracking-widest uppercase mb-6 backdrop-blur-md">
               Everything You Need, Under One Provider
             </span>
-            <h1 className="text-4xl md:text-7xl font-bold mb-6 leading-tight tracking-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight">
               Building Maintenance & <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-white">
                 Facility Support Services

@@ -5,7 +5,7 @@ import { Facebook, Instagram, Twitter, Linkedin, Phone, Mail } from "lucide-reac
 export function Footer() {
   return (
     <footer className="bg-slate-900 text-white py-12 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-8 lg:gap-12">
+      <div className="max-w-7xl mx-auto px-6 grid sm:grid-cols-2 md:grid-cols-12 gap-8 lg:gap-12">
         
         {/* Brand & Logo (Span 4 cols) */}
         <div className="md:col-span-4 flex flex-col items-start">
@@ -26,10 +26,10 @@ export function Footer() {
           </p>
 
           <div className="flex gap-4">
-            <SocialLink href="https://facebook.com" icon={<Facebook className="w-4 h-4" />} />
-            <SocialLink href="https://instagram.com" icon={<Instagram className="w-4 h-4" />} />
-            <SocialLink href="https://twitter.com" icon={<Twitter className="w-4 h-4" />} />
-            <SocialLink href="https://linkedin.com" icon={<Linkedin className="w-4 h-4" />} />
+            <SocialLink href="https://facebook.com" icon={<Facebook className="w-4 h-4" />} label="Facebook" />
+            <SocialLink href="https://instagram.com" icon={<Instagram className="w-4 h-4" />} label="Instagram" />
+            <SocialLink href="https://twitter.com" icon={<Twitter className="w-4 h-4" />} label="Twitter" />
+            <SocialLink href="https://linkedin.com" icon={<Linkedin className="w-4 h-4" />} label="LinkedIn" />
           </div>
         </div>
         
@@ -78,20 +78,21 @@ export function Footer() {
         
       </div>
       
-      <div className="mt-10 pt-6 border-t border-slate-800 text-center text-gray-600 text-[10px]">
+      <div className="mt-10 pt-6 border-t border-slate-800 text-center text-gray-400 text-[10px]">
         <p>&copy; {new Date().getFullYear()} Raymond Gray. All rights reserved.</p>
       </div>
     </footer>
   );
 }
 
-function SocialLink({ href, icon }: { href: string, icon: React.ReactNode }) {
+function SocialLink({ href, icon, label }: { href: string, icon: React.ReactNode, label: string }) {
   return (
-    <a 
-      href={href} 
-      target="_blank" 
+    <a
+      href={href}
+      target="_blank"
       rel="noopener noreferrer"
-      className="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white transition-all"
+      aria-label={label}
+      className="w-11 h-11 bg-slate-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white transition-all"
     >
       {icon}
     </a>

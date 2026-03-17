@@ -13,6 +13,7 @@ export function CompleteJobForm({ jobId }: { jobId: number }) {
     setLoading(true);
     const res = await fetch("/api/technician/complete-job", {
       method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ jobId, code })
     });
 
@@ -27,9 +28,11 @@ export function CompleteJobForm({ jobId }: { jobId: number }) {
 
   return (
     <div className="flex flex-col gap-3 w-full">
-      <input 
-        type="text" 
-        maxLength={4} 
+      <label htmlFor="complete-code" className="sr-only">Enter 4-Digit Completion Code</label>
+      <input
+        id="complete-code"
+        type="text"
+        maxLength={4}
         placeholder="Client's Completion Code"
         className="w-full text-center text-xl font-mono tracking-widest text-slate-900 rounded-xl border-none focus:ring-4 focus:ring-red-500 py-3 bg-white"
         value={code}

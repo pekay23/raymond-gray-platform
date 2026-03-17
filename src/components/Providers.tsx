@@ -18,7 +18,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       {!isDashboard && <Navbar />}
       
       {/* If it's a dashboard, the sidebar layout handles the structure */}
-      <div className={isDashboard ? "" : "min-h-screen"}>
+      <div id="main-content" className={isDashboard ? "" : "min-h-screen"}>
         {children}
       </div>
 

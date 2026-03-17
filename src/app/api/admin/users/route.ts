@@ -1,62 +1,90 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth"; // Update path if needed
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { hash } from "bcryptjs";
+import { adminUserCreateSchema, adminUserUpdateSchema } from "@/lib/validations";
 
-// 1. GET: List all users
 export async function GET() {
-  const session = await getServerSession(authOptions);
-
-  if (session?.user?.role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  const users = await prisma.user.findMany({
-    orderBy: { role: 'asc' }, // Admins first
-    select: { id: true, name: true, email: true, role: true, emailVerified: true } // Don't send passwords!
-  });
-
-  return NextResponse.json(users);
-}
-
-// 2. POST: Create a new user (with specific Role)
-export async function POST(req: Request) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   if (session?.user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
-    const { name, email, password, role } = await req.json();
+    const users = await prisma.user.findMany({
+      orderBy: { role: 'asc' },
+      select: { id: true, name: true, email: true, role: true, emailVerified: true }
+    });
+
+    return NextResponse.json(users);
+  } catch (error) {
+    console.error("[Admin Users GET]", error);
+    return NextResponse.json({ error: "Failed to fetch users" }, { status: 500 });
+  }
+}
+
+export async function POST(req: Request) {
+  const session = await auth();
+
+  if (session?.user?.role !== "ADMIN") {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const body = await req.json();
+    const result = adminUserCreateSchema.safeParse(body);
+
+    if (!result.success) {
+      return NextResponse.json({ error: "Validation failed", details: result.error.format() }, { status: 400 });
+    }
+
+    const { name, email, password, role } = result.data;
+
+    // Check if user already exists
+    const existing = await prisma.user.findUnique({ where: { email } });
+    if (existing) {
+      return NextResponse.json({ error: "A user with this email already exists" }, { status: 409 });
+    }
+
     const hashedPassword = await hash(password, 12);
 
     const newUser = await prisma.user.create({
-      data: { name, email, password: hashedPassword, role },
+      data: { name, email, password: hashedPassword, role, emailVerified: new Date() },
       select: { id: true, name: true, email: true, role: true, emailVerified: true },
     });
 
     return NextResponse.json(newUser);
   } catch (error) {
-    return NextResponse.json({ error: "User already exists or invalid data" }, { status: 400 });
+    console.error("[Admin Users POST]", error);
+    return NextResponse.json({ error: "Failed to create user" }, { status: 500 });
   }
 }
 
-// 3. PATCH: Update a user
 export async function PATCH(req: Request) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   if (session?.user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
-    const { id, name, email, password, role, image } = await req.json();
+    const body = await req.json();
+    const result = adminUserUpdateSchema.safeParse(body);
 
-    if (!id) return NextResponse.json({ error: "ID required" }, { status: 400 });
+    if (!result.success) {
+      return NextResponse.json({ error: "Validation failed", details: result.error.format() }, { status: 400 });
+    }
 
-    const updateData: any = {};
+    const { id, name, email, password, role, image } = result.data;
+
+    // Verify user exists
+    const existingUser = await prisma.user.findUnique({ where: { id } });
+    if (!existingUser) {
+      return NextResponse.json({ error: "User not found" }, { status: 404 });
+    }
+
+    const updateData: Record<string, string | null | undefined> = {};
     if (name) updateData.name = name;
     if (email) updateData.email = email;
     if (role) updateData.role = role;
@@ -72,14 +100,14 @@ export async function PATCH(req: Request) {
     });
 
     return NextResponse.json(updatedUser);
-  } catch {
+  } catch (error) {
+    console.error("[Admin Users PATCH]", error);
     return NextResponse.json({ error: "Failed to update user" }, { status: 500 });
   }
 }
 
-// 4. DELETE: Remove a user
 export async function DELETE(req: Request) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   if (session?.user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -90,8 +118,23 @@ export async function DELETE(req: Request) {
 
   if (!id) return NextResponse.json({ error: "ID required" }, { status: 400 });
 
-  await prisma.user.delete({ where: { id } });
+  // Prevent self-deletion
+  if (id === session.user.id) {
+    return NextResponse.json({ error: "You cannot delete your own account" }, { status: 400 });
+  }
 
-  return NextResponse.json({ success: true });
+  try {
+    // Verify user exists
+    const user = await prisma.user.findUnique({ where: { id } });
+    if (!user) {
+      return NextResponse.json({ error: "User not found" }, { status: 404 });
+    }
+
+    await prisma.user.delete({ where: { id } });
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("[Admin Users DELETE]", error);
+    return NextResponse.json({ error: "Failed to delete user" }, { status: 500 });
+  }
 }
-

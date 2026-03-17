@@ -13,6 +13,7 @@ export function StartJobForm({ jobId }: { jobId: number }) {
     setLoading(true);
     const res = await fetch("/api/technician/start-job", {
       method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ jobId, code })
     });
 
@@ -27,9 +28,11 @@ export function StartJobForm({ jobId }: { jobId: number }) {
 
   return (
     <div className="flex flex-col gap-3 w-full">
-      <input 
-        type="text" 
-        maxLength={4} 
+      <label htmlFor="start-code" className="sr-only">Enter 4-Digit Start Code</label>
+      <input
+        id="start-code"
+        type="text"
+        maxLength={4}
         placeholder="Enter 4-Digit Code"
         className="w-full text-center text-2xl font-mono tracking-[0.5em] text-slate-900 rounded-xl border-none focus:ring-4 focus:ring-green-500 py-4"
         value={code}

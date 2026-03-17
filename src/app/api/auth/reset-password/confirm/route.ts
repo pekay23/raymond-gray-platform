@@ -1,52 +1,60 @@
 import { NextResponse } from "next/server";
 import { hash } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { resetPasswordSchema } from "@/lib/validations";
+import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim()
+    ?? req.headers.get("x-real-ip")
+    ?? "unknown";
+  const { success } = rateLimit(`reset-confirm:${ip}`, { max: 5, windowMs: 15 * 60 * 1000 });
+  if (!success) {
+    return NextResponse.json({ error: "Too many attempts. Please try again later." }, { status: 429 });
+  }
+
   try {
-    const { token, password } = await req.json();
+    const body = await req.json();
+    const result = resetPasswordSchema.safeParse(body);
 
-    // 1. Find the token (Assuming you reused the VerificationToken model or created a new PasswordResetToken model)
-    // Ideally, you should have a separate PasswordResetToken model, but for simplicity, some reuse VerificationToken.
-    // Let's assume you added a PasswordResetToken model to your schema:
-    /*
-      model PasswordResetToken {
-        id         String   @id @default(cuid())
-        identifier String   // User Email
-        token      String   @unique
-        expires    DateTime
-        @@unique([identifier, token])
+    if (!result.success) {
+      return NextResponse.json({ error: "Validation failed", details: result.error.format() }, { status: 400 });
+    }
+
+    const { token, password } = result.data;
+
+    // Use a transaction for atomicity
+    const reset = await prisma.$transaction(async (tx) => {
+      const record = await tx.passwordResetToken.findUnique({
+        where: { token },
+      });
+
+      if (!record) return null;
+
+      if (new Date() > record.expires) {
+        await tx.passwordResetToken.delete({ where: { token } });
+        return null;
       }
-    */
 
-    // For this example, let's assume you check your "PasswordResetToken" table
-    // If you haven't created it yet, go to Step 3 below.
-    const record = await prisma.passwordResetToken.findUnique({
-      where: { token },
+      const hashedPassword = await hash(password, 12);
+
+      await tx.user.update({
+        where: { email: record.identifier },
+        data: { password: hashedPassword },
+      });
+
+      await tx.passwordResetToken.delete({ where: { token } });
+
+      return true;
     });
 
-    if (!record) {
+    if (!reset) {
       return NextResponse.json({ error: "Invalid or expired token" }, { status: 400 });
     }
 
-    if (new Date() > record.expires) {
-      return NextResponse.json({ error: "Token expired" }, { status: 400 });
-    }
-
-    // 2. Hash the new password
-    const hashedPassword = await hash(password, 12);
-
-    // 3. Update the User's password
-    await prisma.user.update({
-      where: { email: record.identifier },
-      data: { password: hashedPassword },
-    });
-
-    // 4. Delete the token so it can't be used again
-    await prisma.passwordResetToken.delete({ where: { token } });
-
     return NextResponse.json({ message: "Password reset successfully" });
-  } catch {
+  } catch (error) {
+    console.error("[Reset Password Confirm]", error);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }

@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import "@/lib/env"; // Validate env vars on startup
 
 const globalForPrisma = global as unknown as {
   prisma: PrismaClient | undefined;

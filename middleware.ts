@@ -1,32 +1,58 @@
-import { withAuth } from "next-auth/middleware";
-import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
+import { NextResponse, type NextRequest } from "next/server";
+import type { Session } from "next-auth";
+import type { Role } from "@prisma/client";
 
-export default withAuth(
-  function middleware(req) {
-    const token = req.nextauth.token;
-    const path = req.nextUrl.pathname;
+/**
+ * Route access rules keyed by path prefix.
+ * Each entry lists which roles may access that section.
+ */
+const ROUTE_ROLES: Record<string, Role[]> = {
+  "/admin": ["ADMIN"],
+  "/technician": ["TECHNICIAN"],
+  "/client": ["CLIENT", "ADMIN"],
+};
 
-    // 1. Protect Admin Routes
-    if (path.startsWith("/admin") && token?.role !== "ADMIN") {
-      return NextResponse.redirect(new URL("/signin", req.url));
-    }
+export default auth((req: NextRequest & { auth: Session | null }) => {
+  const { pathname } = req.nextUrl;
+  const session = req.auth;
 
-    // 2. Protect Technician Routes
-    if (path.startsWith("/technician") && token?.role !== "TECHNICIAN") {
-      return NextResponse.redirect(new URL("/signin", req.url));
-    }
-
-    // 3. Protect Client Routes (Clients & Admins allowed)
-    if (path.startsWith("/client") && token?.role !== "CLIENT" && token?.role !== "ADMIN") {
-      return NextResponse.redirect(new URL("/signin", req.url));
-    }
-  },
-  {
-    callbacks: {
-      authorized: ({ token }) => !!token, // User must be logged in
-    },
+  // Unauthenticated — redirect to signin with callback
+  if (!session) {
+    const signInUrl = new URL("/signin", req.url);
+    signInUrl.searchParams.set("callbackUrl", pathname);
+    return NextResponse.redirect(signInUrl);
   }
-);
+
+  const role = session.user?.role;
+
+  // Check each route prefix against session role
+  for (const [prefix, allowedRoles] of Object.entries(ROUTE_ROLES)) {
+    if (pathname.startsWith(prefix) && (!role || !allowedRoles.includes(role))) {
+      // Redirect to appropriate dashboard if authenticated but wrong role
+      const redirectPath = getRoleDashboard(role);
+      return NextResponse.redirect(new URL(redirectPath, req.url));
+    }
+  }
+
+  return NextResponse.next();
+});
+
+/**
+ * Returns the dashboard path for a given role.
+ */
+function getRoleDashboard(role?: Role): string {
+  switch (role) {
+    case "ADMIN":
+      return "/admin/dashboard";
+    case "TECHNICIAN":
+      return "/technician/dashboard";
+    case "CLIENT":
+      return "/client/dashboard";
+    default:
+      return "/signin";
+  }
+}
 
 export const config = {
   matcher: [

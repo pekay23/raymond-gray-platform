@@ -5,60 +5,73 @@ import crypto from "crypto";
 import { rateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
-  // Rate limit: 5 password reset requests per IP per 15 minutes
-  const ip = req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "unknown";
-  const { success } = rateLimit(`password-reset:${ip}`);
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim()
+    ?? req.headers.get("x-real-ip")
+    ?? "unknown";
+  const { success } = rateLimit(`password-reset:${ip}`, { max: 5 });
   if (!success) {
     return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
   }
 
-  const resend = new Resend(process.env.RESEND_API_KEY);
-
   try {
     const { email } = await req.json();
 
-    // 1. Verify user exists
-    const user = await prisma.user.findUnique({ where: { email } });
-    if (!user) {
-      // Security: Don't reveal if user exists. Fake success.
-      return NextResponse.json({ message: "Email sent" });
+    if (!email || typeof email !== "string") {
+      return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
 
-    // 2. Generate a Secure Token
-    const resetToken = crypto.randomBytes(32).toString("hex");
-    const expires = new Date(new Date().getTime() + 1 * 60 * 60 * 1000); // 1 Hour Expiry
+    // Per-email rate limit (3 per hour)
+    const { success: emailAllowed } = rateLimit(`password-reset-email:${email}`, { max: 3, windowMs: 60 * 60 * 1000 });
+    if (!emailAllowed) {
+      // Return generic success to prevent enumeration
+      return NextResponse.json({ message: "If an account exists, a reset link has been sent." });
+    }
 
-    // 3. Save Token to Database — Delete old tokens first, then create new one
+    // Verify user exists
+    const user = await prisma.user.findUnique({ where: { email } });
+    if (!user) {
+      // Don't reveal if user exists
+      return NextResponse.json({ message: "If an account exists, a reset link has been sent." });
+    }
+
+    // Generate a secure token
+    const resetToken = crypto.randomBytes(32).toString("hex");
+    const expires = new Date(new Date().getTime() + 30 * 60 * 1000); // 30 min expiry
+
+    // Save token — delete old tokens first
     await prisma.passwordResetToken.deleteMany({ where: { identifier: email } });
     await prisma.passwordResetToken.create({
       data: {
         identifier: email,
         token: resetToken,
-        expires
+        expires,
       }
     });
 
-    // 4. Send the email with the REAL token
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const senderEmail = process.env.EMAIL_FROM || "Raymond Gray Support <noreply@raymond-gray.org>";
+    const baseUrl = process.env.AUTH_URL || process.env.NEXTAUTH_URL || "http://localhost:3000";
+
     await resend.emails.send({
-      from: 'Raymond Gray Support <onboarding@resend.dev>', // Update this once you verify your domain
+      from: senderEmail,
       to: email,
       subject: 'Reset Your Password',
       html: `
         <h2>Password Reset Request</h2>
         <p>Someone requested a password reset for your Raymond Gray account.</p>
-        <p>Click the link below to reset it (valid for 1 hour):</p>
+        <p>Click the link below to reset it (valid for 30 minutes):</p>
         <p>
-          <a href="${process.env.NEXTAUTH_URL}/auth/reset-password?token=${resetToken}" style="padding: 10px 20px; background-color: #000; color: #fff; text-decoration: none; border-radius: 5px;">
+          <a href="${baseUrl}/auth/reset-password?token=${resetToken}" style="padding: 10px 20px; background-color: #000; color: #fff; text-decoration: none; border-radius: 5px;">
             Reset Password
           </a>
         </p>
-        <p>Or copy this link: ${process.env.NEXTAUTH_URL}/auth/reset-password?token=${resetToken}</p>
         <p>If this wasn't you, please ignore this email.</p>
       `,
     });
 
-    return NextResponse.json({ message: "Email sent" });
-  } catch {
-    return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
+    return NextResponse.json({ message: "If an account exists, a reset link has been sent." });
+  } catch (error) {
+    console.error("[Password Reset]", error);
+    return NextResponse.json({ error: 'Failed to process request' }, { status: 500 });
   }
 }

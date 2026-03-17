@@ -1,41 +1,61 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { rateLimit } from "@/lib/rate-limit";
+import { verifyTokenSchema } from "@/lib/validations";
 
 export async function POST(req: Request) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim()
+    ?? req.headers.get("x-real-ip")
+    ?? "unknown";
+  const { success } = rateLimit(`verify:${ip}`, { max: 10 });
+  if (!success) {
+    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+  }
+
   try {
-    const { token } = await req.json();
+    const body = await req.json();
+    const result = verifyTokenSchema.safeParse(body);
 
-    // 1. Find token
-    const record = await prisma.verificationToken.findUnique({
-      where: { token },
+    if (!result.success) {
+      return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+    }
+
+    const { token } = result.data;
+
+    // Use a transaction for atomicity — prevents race conditions
+    const verified = await prisma.$transaction(async (tx) => {
+      const record = await tx.verificationToken.findUnique({
+        where: { token },
+      });
+
+      if (!record) return null;
+
+      if (new Date() > record.expires) {
+        // Clean up expired token
+        await tx.verificationToken.delete({ where: { token } });
+        return null;
+      }
+
+      const user = await tx.user.findUnique({ where: { email: record.identifier } });
+      if (!user) return null;
+
+      await tx.user.update({
+        where: { email: record.identifier },
+        data: { emailVerified: new Date() },
+      });
+
+      await tx.verificationToken.delete({ where: { token } });
+
+      return true;
     });
 
-    if (!record) {
-      return NextResponse.json({ message: "Invalid token" }, { status: 400 });
+    if (!verified) {
+      return NextResponse.json({ error: "Invalid or expired verification link." }, { status: 400 });
     }
-
-    // 2. Check expiration
-    if (new Date() > record.expires) {
-      return NextResponse.json({ message: "Token expired" }, { status: 400 });
-    }
-
-    // 3. Mark User as Verified
-    const user = await prisma.user.findUnique({ where: { email: record.identifier } });
-    
-    if (!user) {
-        return NextResponse.json({ message: "User not found" }, { status: 400 });
-    }
-
-    await prisma.user.update({
-      where: { email: record.identifier },
-      data: { emailVerified: new Date() },
-    });
-
-    // 4. Delete the used token
-    await prisma.verificationToken.delete({ where: { token } });
 
     return NextResponse.json({ message: "Email verified successfully" });
   } catch (error) {
-    return NextResponse.json({ message: "Verification failed" }, { status: 500 });
+    console.error("[Verify]", error);
+    return NextResponse.json({ error: "Verification failed" }, { status: 500 });
   }
 }

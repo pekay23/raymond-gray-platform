@@ -1,18 +1,22 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { auth } from "@/lib/auth";
 
 export async function GET() {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   if (session?.user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const techs = await prisma.user.findMany({
-    where: { role: "TECHNICIAN" },
-    select: { id: true, name: true }
-  });
-  return NextResponse.json(techs);
+  try {
+    const techs = await prisma.user.findMany({
+      where: { role: "TECHNICIAN" },
+      select: { id: true, name: true }
+    });
+    return NextResponse.json(techs);
+  } catch (error) {
+    console.error("[Admin Technicians GET]", error);
+    return NextResponse.json({ error: "Failed to fetch technicians" }, { status: 500 });
+  }
 }

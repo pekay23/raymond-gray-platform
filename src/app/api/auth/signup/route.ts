@@ -4,31 +4,45 @@ import { prisma } from "@/lib/prisma";
 import { Resend } from 'resend';
 import crypto from "crypto";
 import { rateLimit } from "@/lib/rate-limit";
+import { signupSchema } from "@/lib/validations";
 
 export async function POST(req: Request) {
-  // Rate limit: 5 signups per IP per 15 minutes
-  const ip = req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "unknown";
-  const { success } = rateLimit(`signup:${ip}`);
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim()
+    ?? req.headers.get("x-real-ip")
+    ?? "unknown";
+
+  const { success } = rateLimit(`signup:${ip}`, { max: 5 });
   if (!success) {
     return NextResponse.json({ message: "Too many requests. Please try again later." }, { status: 429 });
   }
 
-  const resend = new Resend(process.env.RESEND_API_KEY);
-
+  // Rate limit emails per address (3 per hour)
   try {
-    const { name, email, password } = await req.json();
+    const body = await req.json();
+    const result = signupSchema.safeParse(body);
 
-    // 1. Check if user exists
-    const existingUser = await prisma.user.findUnique({ where: { email } });
-    if (existingUser) {
-      return NextResponse.json({ message: "User already exists" }, { status: 400 });
+    if (!result.success) {
+      return NextResponse.json({ message: "Validation failed", details: result.error.format() }, { status: 400 });
     }
 
-    // 2. Hash Password
+    const { name, email, password } = result.data;
+
+    // Email-specific rate limit to prevent email spam
+    const { success: emailAllowed } = rateLimit(`signup-email:${email}`, { max: 3, windowMs: 60 * 60 * 1000 });
+    if (!emailAllowed) {
+      // Return generic success to prevent enumeration
+      return NextResponse.json({ message: "If this email is available, a verification link has been sent." }, { status: 200 });
+    }
+
+    const existingUser = await prisma.user.findUnique({ where: { email } });
+    if (existingUser) {
+      // Generic response to prevent email enumeration
+      return NextResponse.json({ message: "If this email is available, a verification link has been sent." }, { status: 200 });
+    }
+
     const hashedPassword = await hash(password, 12);
 
-    // 3. Create User (Unverified by default)
-    const newUser = await prisma.user.create({
+    await prisma.user.create({
       data: {
         name,
         email,
@@ -37,9 +51,8 @@ export async function POST(req: Request) {
       },
     });
 
-    // 4. Generate Verification Token
     const verifyToken = crypto.randomBytes(32).toString("hex");
-    const expires = new Date(new Date().getTime() + 24 * 60 * 60 * 1000); // 24 hours
+    const expires = new Date(new Date().getTime() + 24 * 60 * 60 * 1000);
 
     await prisma.verificationToken.create({
       data: {
@@ -49,20 +62,24 @@ export async function POST(req: Request) {
       },
     });
 
-    // 5. Send Verification Email via Resend
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const senderEmail = process.env.EMAIL_FROM || "Raymond Gray <noreply@raymond-gray.org>";
+    const baseUrl = process.env.AUTH_URL || process.env.NEXTAUTH_URL || "http://localhost:3000";
+
     await resend.emails.send({
-      from: 'Raymond Gray <onboarding@resend.dev>', // Update to your domain once verified
+      from: senderEmail,
       to: email,
       subject: 'Verify your email address',
       html: `
         <h2>Welcome to Raymond Gray, ${name}!</h2>
         <p>Please verify your email to enable booking features.</p>
-        <p><a href="${process.env.NEXTAUTH_URL}/auth/verify?token=${verifyToken}">Click here to verify your email</a></p>
+        <p><a href="${baseUrl}/auth/verify?token=${verifyToken}">Click here to verify your email</a></p>
       `,
     });
 
-    return NextResponse.json({ message: "User created" }, { status: 201 });
-  } catch {
-    return NextResponse.json({ message: "Error creating user" }, { status: 500 });
+    return NextResponse.json({ message: "If this email is available, a verification link has been sent." }, { status: 201 });
+  } catch (error) {
+    console.error("[Signup]", error);
+    return NextResponse.json({ message: "Something went wrong. Please try again." }, { status: 500 });
   }
 }

@@ -1,13 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-// Mock next-auth's getServerSession to return null (unauthenticated)
-vi.mock('next-auth', () => ({
-    getServerSession: vi.fn(() => Promise.resolve(null)),
-}));
-
-// Mock the auth options
+// Mock Auth.js v5 — auth() returns null (unauthenticated)
 vi.mock('@/lib/auth', () => ({
-    authOptions: {},
+    auth: vi.fn(() => Promise.resolve(null)),
 }));
 
 // Mock Prisma to avoid real DB calls

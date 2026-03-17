@@ -39,10 +39,10 @@ export function ActiveJobsCarousel({ jobs }: { jobs: any[] }) {
           {/* Navigation Controls (Only if > 1 job) */}
           {jobs.length > 1 && (
             <div className="flex gap-2">
-              <button onClick={prevJob} className="p-1 bg-white/10 rounded-full hover:bg-white/20 transition">
+              <button onClick={prevJob} className="p-2.5 bg-white/10 rounded-full hover:bg-white/20 transition" aria-label="Previous job">
                 <ChevronLeft className="w-5 h-5" />
               </button>
-              <button onClick={nextJob} className="p-1 bg-white/10 rounded-full hover:bg-white/20 transition">
+              <button onClick={nextJob} className="p-2.5 bg-white/10 rounded-full hover:bg-white/20 transition" aria-label="Next job">
                 <ChevronRight className="w-5 h-5" />
               </button>
             </div>

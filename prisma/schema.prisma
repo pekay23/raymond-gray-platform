@@ -1,12 +1,13 @@
 generator client {
   provider = "prisma-client-js"
-  engineType = "binary"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+
 
 model Inquiry {
   id        Int      @id @default(autoincrement())
@@ -16,21 +17,26 @@ model Inquiry {
   message   String
   address   String?
   createdAt DateTime @default(now())
-  
+
   // JOB TRACKING FIELDS
   status       String    @default("PENDING") // PENDING, ASSIGNED, IN_PROGRESS, RESOLVED
-  
+
   // Assignment Relation
-  technicianId String?   
+  technicianId String?
   technician   User?     @relation("TechJobs", fields: [technicianId], references: [id])
-  
+
   // Workflow Fields
   latitude     Float?
   longitude    Float?
-  startCode    String?   // Secure 4-digit code to START
-  endCode      String?   // Secure 4-digit code to FINISH (New)
+  startCode    String?   // Secure code to START
+  endCode      String?   // Secure code to FINISH
   startedAt    DateTime?
   completedAt  DateTime?
+
+  @@index([technicianId])
+  @@index([status])
+  @@index([email])
+  @@index([createdAt])
 }
 
 model ArrivalConfirmation {

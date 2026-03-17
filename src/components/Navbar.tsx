@@ -63,9 +63,11 @@ export function Navbar() {
         </div>
 
         {/* Mobile Hamburger */}
-        <button 
-          onClick={() => setIsOpen(!isOpen)} 
-          className="md:hidden text-white focus:outline-none p-2"
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden text-white p-2"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
         >
           {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
         </button>

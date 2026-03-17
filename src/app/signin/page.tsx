@@ -1,6 +1,6 @@
 "use client";
 
-import { signIn, getSession } from "next-auth/react";
+import { authenticate } from "./actions";
 import { useState, Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -32,30 +32,21 @@ function SignInForm() {
     setIsLoading(true);
     setError("");
 
-    // 1. Sign In
-    const result = await signIn("credentials", { 
-      email, 
-      password, 
-      redirect: false, 
-    });
+    const result = await authenticate(email, password);
 
-    if (result?.ok) {
+    if (result.error) {
+      setError(result.error);
+      setIsLoading(false);
+    } else {
       toast.success("Signed in successfully");
-      
-      // --- CRITICAL FIX START ---
-      // Force a router refresh to ensure Middleware sees the new cookie
-      router.refresh(); 
 
-      // 2. Redirect Logic
       if (callbackUrl) {
         router.push(callbackUrl);
+        router.refresh();
         return;
       }
 
-      // Fetch session to determine role
-      const session = await getSession();
-      const role = session?.user?.role;
-
+      const role = result.role;
       if (role === "ADMIN") {
         router.push("/admin/dashboard");
       } else if (role === "TECHNICIAN") {
@@ -63,11 +54,7 @@ function SignInForm() {
       } else {
         router.push("/client/dashboard");
       }
-      // --- CRITICAL FIX END ---
-      
-    } else {
-      setError("Invalid credentials. Please try again.");
-      setIsLoading(false);
+      router.refresh();
     }
   };
 

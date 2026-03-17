@@ -1,23 +1,22 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { z } from 'zod';
+import { contactSchema } from '@/lib/validations';
+import { rateLimit } from '@/lib/rate-limit';
 
-// Define Validation Schema
-const contactSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().optional(),
-  address: z.string().optional(),
-  serviceType: z.string().optional(),
-  message: z.string().min(1, "Message is required"),
-  status: z.string().optional(),
-});
+const MIN_SUBMIT_TIME_MS = 3000;
 
 export async function POST(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim()
+    ?? request.headers.get("x-real-ip")
+    ?? "unknown";
+  const { success } = rateLimit(`contact:${ip}`, { max: 3 });
+  if (!success) {
+    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+  }
+
   try {
     const body = await request.json();
 
-    // Validate Input
     const result = contactSchema.safeParse(body);
 
     if (!result.success) {
@@ -27,9 +26,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const { name, email, phone, address, serviceType, message } = result.data;
+    const { name, email, phone, address, serviceType, message, honeypot, formLoadedAt } = result.data;
 
-    // Save to Neon Database
+    // Honeypot check: if bot filled the hidden field, silently reject
+    if (honeypot) {
+      return NextResponse.json({ success: true, data: { id: 0 } }, { status: 200 });
+    }
+
+    // Timing check: if submitted too fast, likely a bot
+    if (formLoadedAt && Date.now() - formLoadedAt < MIN_SUBMIT_TIME_MS) {
+      return NextResponse.json({ success: true, data: { id: 0 } }, { status: 200 });
+    }
+
     const newInquiry = await prisma.inquiry.create({
       data: {
         name,
@@ -41,7 +49,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ success: true, data: newInquiry }, { status: 200 });
-  } catch {
+  } catch (error) {
+    console.error("[Contact]", error);
     return NextResponse.json(
       { error: 'Failed to submit inquiry' },
       { status: 500 }
