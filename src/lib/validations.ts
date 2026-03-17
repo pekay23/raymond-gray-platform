@@ -104,3 +104,8 @@ export const discoveryReportSchema = z.object({
   preparedBy: z.string().optional(),
   signature: z.string().optional(),
 });
+
+export const themeDataSchema = z.record(
+  z.string().startsWith("--color-"),
+  z.string().regex(/^#[0-9a-fA-F]{6}$/, "Must be a valid 6-digit hex color")
+);

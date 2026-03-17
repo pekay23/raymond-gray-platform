@@ -184,3 +184,9 @@ model DiscoveryReport {
   preparedBy String?
   signature  String?
 }
+
+model ThemeConfig {
+  id        String   @id @default("singleton")
+  themeData Json
+  updatedAt DateTime @updatedAt
+}
