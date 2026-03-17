@@ -5,7 +5,7 @@ import { useState, Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Loader2, AlertCircle, ArrowLeft, Lock, Mail, CheckCircle } from "lucide-react";
+import { Loader2, AlertCircle, ArrowLeft, Lock, Mail, Eye, EyeOff } from "lucide-react";
 import { motion } from "framer-motion";
 import { toast } from "sonner"; // Import toast
 
@@ -14,6 +14,7 @@ function SignInForm() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -97,15 +98,23 @@ function SignInForm() {
           <label className="block text-sm font-bold text-slate-700 mb-2">Password</label>
           <div className="relative">
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-all bg-slate-50 focus:bg-white text-slate-900"
+              className="w-full pl-11 pr-11 py-3 rounded-lg border border-slate-200 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-all bg-slate-50 focus:bg-white text-slate-900"
               placeholder="••••••••"
               required
               disabled={isLoading}
             />
             <Lock className="absolute left-3 top-3.5 w-5 h-5 text-slate-400" />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-3.5 text-slate-400 hover:text-slate-600 transition-colors"
+              tabIndex={-1}
+            >
+              {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+            </button>
           </div>
         </div>
 
@@ -129,7 +138,7 @@ function SignInForm() {
 
       <div className="mt-6 text-center">
         <p className="text-slate-600 text-sm">
-          Don't have an account?{' '}
+          Don&apos;t have an account?{' '}
           <Link href="/auth/signup" className="text-blue-600 font-bold hover:underline">
             Create one now
           </Link>
@@ -158,7 +167,7 @@ export default function SignIn() {
           className="object-cover opacity-60" 
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-tr from-slate-900 via-slate-900/80 to-blue-900/40" />
+        <div className="absolute inset-0 bg-linear-to-tr from-slate-900 via-slate-900/80 to-blue-900/40" />
         
         <div className="relative z-10 text-white p-12 max-w-lg">
           <div className="w-16 h-1 bg-blue-500 mb-6" />

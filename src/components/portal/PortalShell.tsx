@@ -32,18 +32,24 @@ export function PortalShell({ config, children }: PortalShellProps) {
     localStorage.setItem(`portal-collapsed-${config.portalSlug}`, String(next));
   };
 
-  // Auth guard
-  if (status === "loading") {
+  const isAuthorized =
+    status !== "loading" &&
+    session &&
+    (config.allowedRoles.length === 0 || config.allowedRoles.includes(session.user?.role as string));
+
+  // Auth guard — redirect in an effect to avoid setState during render
+  useEffect(() => {
+    if (status !== "loading" && !isAuthorized) {
+      router.push("/signin");
+    }
+  }, [status, isAuthorized, router]);
+
+  if (status === "loading" || !isAuthorized) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[--color-content]">
         <div className="w-7 h-7 border-2 border-zinc-200 border-t-zinc-600 rounded-full animate-spin" />
       </div>
     );
-  }
-
-  if (!session || (config.allowedRoles.length > 0 && !config.allowedRoles.includes(session.user?.role as string))) {
-    router.push("/signin");
-    return null;
   }
 
   const userName = session.user?.name || "User";
