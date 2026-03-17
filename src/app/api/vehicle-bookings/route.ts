@@ -1,0 +1,151 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
+import { vehicleBookingCreateSchema } from "@/lib/validations";
+import { generateJobId } from "@/lib/job-id";
+import { rateLimit } from "@/lib/rate-limit";
+import { appendBookingToSheet } from "@/lib/google-sheets";
+import { sendAdminBookingNotification, sendCustomerConfirmation } from "@/lib/email";
+
+const MIN_SUBMIT_TIME_MS = 3000;
+
+// PUBLIC: Create a new vehicle booking
+export async function POST(request: Request) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+    request.headers.get("x-real-ip") ??
+    "unknown";
+  const { success } = rateLimit(`vehicle-booking:${ip}`, { max: 5 });
+  if (!success) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again later." },
+      { status: 429 }
+    );
+  }
+
+  try {
+    const body = await request.json();
+    const result = vehicleBookingCreateSchema.safeParse(body);
+
+    if (!result.success) {
+      return NextResponse.json(
+        { error: "Validation Failed", details: result.error.format() },
+        { status: 400 }
+      );
+    }
+
+    const data = result.data;
+
+    // Honeypot: silently reject bot submissions
+    if (data.honeypot) {
+      return NextResponse.json({ success: true, jobId: "RGV-00000" });
+    }
+
+    // Timing check: reject fast submissions
+    if (data.formLoadedAt && Date.now() - data.formLoadedAt < MIN_SUBMIT_TIME_MS) {
+      return NextResponse.json({ success: true, jobId: "RGV-00000" });
+    }
+
+    const jobId = await generateJobId();
+
+    const booking = await prisma.vehicleBooking.create({
+      data: {
+        jobId,
+        fullName: data.fullName,
+        whatsappNumber: data.whatsappNumber,
+        email: data.email || null,
+        location: data.location,
+        vehicleMake: data.vehicleMake,
+        vehicleModel: data.vehicleModel,
+        regNumber: data.regNumber.toUpperCase(),
+        odometer: data.odometer || null,
+        serviceType: data.serviceType,
+        description: data.description,
+        preferredDate: data.preferredDate || null,
+        photoUrls: data.photoUrls || [],
+      },
+    });
+
+    // Phase 3: Sync to Google Sheets (non-blocking)
+    appendBookingToSheet({
+      jobId: booking.jobId,
+      createdAt: booking.createdAt.toISOString(),
+      fullName: booking.fullName,
+      whatsappNumber: booking.whatsappNumber,
+      email: booking.email || "",
+      location: booking.location,
+      vehicleMake: booking.vehicleMake,
+      vehicleModel: booking.vehicleModel,
+      regNumber: booking.regNumber,
+      odometer: booking.odometer || "",
+      serviceType: booking.serviceType,
+      description: booking.description,
+      preferredDate: booking.preferredDate || "",
+      status: booking.status,
+      technician: "",
+      quotedAmount: "",
+      approvedAmount: "",
+      invoiceNo: "",
+      paymentStatus: "",
+      notes: "",
+    }).catch(() => {});
+
+    // Phase 4: Send email notifications (non-blocking)
+    const notificationData = {
+      jobId: booking.jobId,
+      fullName: booking.fullName,
+      whatsappNumber: booking.whatsappNumber,
+      email: booking.email,
+      location: booking.location,
+      vehicleMake: booking.vehicleMake,
+      vehicleModel: booking.vehicleModel,
+      regNumber: booking.regNumber,
+      odometer: booking.odometer,
+      serviceType: booking.serviceType,
+      description: booking.description,
+      preferredDate: booking.preferredDate,
+    };
+    sendAdminBookingNotification(notificationData).catch(() => {});
+    sendCustomerConfirmation(notificationData).catch(() => {});
+
+    return NextResponse.json({
+      success: true,
+      jobId: booking.jobId,
+      message: `Booking received! Your Job ID is ${booking.jobId}. We'll confirm via WhatsApp.`,
+    });
+  } catch (error) {
+    console.error("[Vehicle Booking POST]", error);
+    return NextResponse.json(
+      { error: "Failed to create booking" },
+      { status: 500 }
+    );
+  }
+}
+
+// ADMIN: List all vehicle bookings
+export async function GET() {
+  const session = await auth();
+
+  if (session?.user?.role !== "ADMIN") {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const bookings = await prisma.vehicleBooking.findMany({
+      orderBy: { createdAt: "desc" },
+      include: {
+        technician: {
+          select: { id: true, name: true, email: true },
+        },
+      },
+    });
+
+    return NextResponse.json(bookings);
+  } catch (error) {
+    console.error("[Vehicle Bookings GET]", error);
+    return NextResponse.json(
+      { error: "Failed to fetch bookings" },
+      { status: 500 }
+    );
+  }
+}

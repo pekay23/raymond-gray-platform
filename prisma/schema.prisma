@@ -70,6 +70,9 @@ model User {
   // Relation to jobs assigned to this user (if they are a technician)
   assignedJobs  Inquiry[] @relation("TechJobs")
   
+  // Vehicle repair jobs assigned to this technician
+  vehicleJobs   VehicleBooking[] @relation("VehicleTechJobs")
+  
   // Discovery Reports
   authoredReports DiscoveryReport[] @relation("ReportAuthor")
   clientReports   DiscoveryReport[] @relation("ReportClient")
@@ -189,4 +192,48 @@ model ThemeConfig {
   id        String   @id @default("singleton")
   themeData Json
   updatedAt DateTime @updatedAt
+}
+
+model VehicleBooking {
+  id            String   @id @default(cuid())
+  jobId         String   @unique  // Auto-generated: "RGV-00001"
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Customer
+  fullName      String
+  whatsappNumber String
+  email         String?
+  location      String
+
+  // Vehicle
+  vehicleMake   String
+  vehicleModel  String
+  regNumber     String
+  odometer      String?
+
+  // Job
+  serviceType   String   // A1, A2, B1, B2, Repairs, Diagnostics
+  description   String
+  preferredDate String?
+  photoUrls     String[] // Optional uploaded photos
+
+  // Workflow
+  status        String   @default("NEW")
+  // NEW → BOOKED → QUOTED → APPROVED → IN_PROGRESS → COMPLETED → INVOICED → PAID
+
+  technicianId  String?
+  technician    User?    @relation("VehicleTechJobs", fields: [technicianId], references: [id])
+
+  quotedAmount  Float?
+  approvedAmount Float?
+  invoiceNo     String?
+  paymentStatus String?  // UNPAID, PARTIAL, PAID
+  notes         String?
+
+  @@index([regNumber])
+  @@index([status])
+  @@index([technicianId])
+  @@index([jobId])
+  @@index([createdAt])
 }
