@@ -13,17 +13,40 @@ export default async function ClientDashboard() {
   const myInquiries = await prisma.inquiry.findMany({
     where: { email: session.user.email || "" },
     orderBy: { createdAt: 'desc' },
-    take: 10
   });
 
+  const myVehicleBookings = await prisma.vehicleBooking.findMany({
+    where: { email: session.user.email || "" },
+    orderBy: { createdAt: 'desc' },
+  });
+
+  const allRequests = [
+    ...myInquiries.map(i => ({
+      id: i.id,
+      createdAt: i.createdAt,
+      startedAt: i.startedAt,
+      status: i.status,
+      message: i.message,
+      type: 'INQUIRY'
+    })),
+    ...myVehicleBookings.map(v => ({
+      id: v.id,
+      createdAt: v.createdAt,
+      startedAt: v.updatedAt,
+      status: v.status,
+      message: `[Vehicle Repair] ${v.vehicleMake} ${v.vehicleModel} - ${v.serviceType}`,
+      type: 'VEHICLE'
+    }))
+  ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
   const stats = {
-    total: myInquiries.length,
-    pending: myInquiries.filter(i => i.status !== "RESOLVED").length,
-    resolved: myInquiries.filter(i => i.status === "RESOLVED").length,
+    total: allRequests.length,
+    pending: allRequests.filter(i => i.status !== "RESOLVED" && i.status !== "COMPLETED").length,
+    resolved: allRequests.filter(i => i.status === "RESOLVED" || i.status === "COMPLETED").length,
   };
 
   // Find ALL active jobs (Assigned OR In Progress) to show in the carousel
-  const activeJobs = myInquiries.filter(job => job.status === "IN_PROGRESS" || job.status === "ASSIGNED");
+  const activeJobs = allRequests.filter(job => job.status === "IN_PROGRESS" || job.status === "ASSIGNED");
 
   return (
     <div className="p-4 md:p-8 space-y-8">
@@ -58,14 +81,14 @@ export default async function ClientDashboard() {
           <Link href="/client/requests" className="text-sm text-blue-600 hover:underline">View All</Link>
         </div>
         
-        {myInquiries.length === 0 ? (
+        {allRequests.length === 0 ? (
           <div className="p-12 text-center text-slate-500">
             <p className="mb-4">You haven't submitted any requests yet.</p>
             <Link href="/services" className="text-blue-600 font-bold hover:underline">Make your first request</Link>
           </div>
         ) : (
           <div className="divide-y divide-slate-100 max-h-[500px] overflow-y-auto">
-            {myInquiries.map((req) => (
+            {allRequests.slice(0, 10).map((req) => (
               <div key={req.id} className="p-4 hover:bg-slate-50 transition group">
                 <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
                   

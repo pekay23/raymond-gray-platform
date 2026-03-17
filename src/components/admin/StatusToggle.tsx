@@ -5,7 +5,7 @@ import { CheckCircle, XCircle, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner"; // Using toast instead of alert
 
-export function StatusToggle({ id, initialStatus }: { id: number, initialStatus: string }) {
+export function StatusToggle({ id, initialStatus, apiUrl = `/api/admin/inquiries/${id}` }: { id: number | string, initialStatus: string, apiUrl?: string }) {
   const [status, setStatus] = useState(initialStatus || "PENDING");
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -15,7 +15,7 @@ export function StatusToggle({ id, initialStatus }: { id: number, initialStatus:
     const newStatus = status === "PENDING" ? "RESOLVED" : "PENDING";
 
     try {
-      const res = await fetch(`/api/admin/inquiries/${id}`, {
+      const res = await fetch(apiUrl, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: newStatus }),

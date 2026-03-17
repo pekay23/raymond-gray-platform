@@ -7,8 +7,37 @@ import { Toaster } from "sonner"; // Import Toaster
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Raymond Gray | Integrated Facilities Management Solutions in Ghana",
-  description: "Seamless soft and hard facility services for corporate, residential, and institutional clients.",
+  metadataBase: new URL('https://raymond-gray.netlify.app'),
+  title: {
+    default: "Raymond Gray | Integrated Facilities Management Solutions in Ghana",
+    template: "%s | Raymond Gray"
+  },
+  description: "Seamless soft and hard facility services for corporate, residential, and institutional clients. Engineering, construction finishing, and IFM solutions.",
+  keywords: ["facility management", "IFM", "Ghana", "building maintenance", "engineering services", "construction finishing", "vehicle repairs", "soft services", "hard services"],
+  authors: [{ name: "Raymond Gray" }],
+  creator: "Raymond Gray",
+  openGraph: {
+    type: "website",
+    locale: "en_GH",
+    url: "https://raymond-gray.netlify.app",
+    title: "Raymond Gray | Integrated Facilities Management",
+    description: "Seamless soft and hard facility services for corporate, residential, and institutional clients across Ghana.",
+    siteName: "Raymond Gray",
+    images: [
+      {
+        url: "/hero-home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Raymond Gray Facilities Management",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Raymond Gray | Integrated Facilities Management",
+    description: "Seamless soft and hard facility services for corporate, residential, and institutional clients across Ghana.",
+    images: ["/hero-home.jpg"],
+  },
   icons: {
     icon: [
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },

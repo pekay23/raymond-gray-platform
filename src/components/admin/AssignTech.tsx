@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { ConfirmModal } from "@/components/ConfirmModal";
 
-export function AssignTech({ inquiryId, currentTechId, status }: { inquiryId: number, currentTechId: string | null, status: string }) {
+export function AssignTech({ inquiryId, currentTechId, status, apiUrl = `/api/admin/inquiries/${inquiryId}/assign` }: { inquiryId: number | string, currentTechId: string | null, status: string, apiUrl?: string }) {
   const [techs, setTechs] = useState<any[]>([]);
   const [selectedTech, setSelectedTech] = useState(currentTechId || "");
   const [loading, setLoading] = useState(false);
@@ -24,7 +24,7 @@ export function AssignTech({ inquiryId, currentTechId, status }: { inquiryId: nu
     setShowConfirm(false);
     setLoading(true);
     try {
-      const res = await fetch(`/api/admin/inquiries/${inquiryId}/assign`, {
+      const res = await fetch(apiUrl, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ technicianId: selectedTech })

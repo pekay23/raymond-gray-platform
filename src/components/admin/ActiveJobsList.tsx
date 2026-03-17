@@ -54,7 +54,7 @@ export function ActiveJobsList({ jobs }: { jobs: any[] }) {
             
             <div className="flex justify-between items-center mt-3 pl-11">
               <p className="text-xs text-slate-500 truncate max-w-[150px]">{job.message}</p>
-              <Link href={`/admin/inquiries/${job.id}`} className="text-xs text-blue-600 font-bold hover:underline flex items-center gap-1">
+              <Link href={job.detailLink || `/admin/inquiries/${job.id}`} className="text-xs text-blue-600 font-bold hover:underline flex items-center gap-1">
                 Monitor <ArrowRight className="w-3 h-3" />
               </Link>
             </div>

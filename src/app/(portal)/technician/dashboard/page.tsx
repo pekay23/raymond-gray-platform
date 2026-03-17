@@ -11,8 +11,8 @@ export default async function TechDashboard() {
   if (!session || session.user.role !== "TECHNICIAN") {
     return <div className="p-8 text-center text-red-600 font-bold">Access Denied: Technicians Only</div>;
   }
-  // 1. Fetch jobs assigned to THIS technician
-  const assignedJobs = await prisma.inquiry.findMany({
+  // 1. Fetch Inquiries assigned to THIS technician
+  const assignedInquiries = await prisma.inquiry.findMany({
     where: { 
       technicianId: session.user.id,
       status: { in: ["ASSIGNED", "IN_PROGRESS"] } // Only show active jobs
@@ -20,12 +20,52 @@ export default async function TechDashboard() {
     orderBy: { createdAt: "desc" }
   });
 
-  const completedCount = await prisma.inquiry.count({ 
+  const completedInquiries = await prisma.inquiry.count({ 
     where: { 
       technicianId: session.user.id,
       status: "RESOLVED" 
     } 
   });
+
+  // 2. Fetch Vehicle Bookings assigned to THIS technician
+  const assignedVehicleBookings = await prisma.vehicleBooking.findMany({
+    where: {
+      technicianId: session.user.id,
+      status: { in: ["ASSIGNED", "IN_PROGRESS"] }
+    },
+    orderBy: { createdAt: "desc" }
+  });
+
+  const completedVehicleBookings = await prisma.vehicleBooking.count({
+    where: {
+      technicianId: session.user.id,
+      status: "COMPLETED"
+    }
+  });
+
+  // Combine and format
+  const allAssignedJobs = [
+    ...assignedInquiries.map(i => ({
+      id: i.id,
+      createdAt: i.createdAt,
+      status: i.status,
+      name: i.name,
+      message: i.message,
+      latitude: i.latitude,
+      detailLink: `/technician/jobs/${i.id}`,
+    })),
+    ...assignedVehicleBookings.map(v => ({
+      id: v.id,
+      createdAt: v.createdAt,
+      status: v.status,
+      name: v.fullName,
+      message: `[Vehicle Repair] ${v.vehicleMake} ${v.vehicleModel} - ${v.serviceType}`,
+      latitude: null,
+      detailLink: `/technician/vehicle-jobs/${v.id}`,
+    }))
+  ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
+  const totalCompleted = completedInquiries + completedVehicleBookings;
 
   return (
     <div className="p-4 md:p-8 space-y-8">
@@ -36,8 +76,8 @@ export default async function TechDashboard() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        <TechStatCard title="Active Jobs" value={assignedJobs.length} icon={<Clock className="text-blue-600" />} />
-        <TechStatCard title="Completed" value={completedCount} icon={<CheckCircle className="text-green-600" />} />
+        <TechStatCard title="Active Jobs" value={allAssignedJobs.length} icon={<Clock className="text-blue-600" />} />
+        <TechStatCard title="Completed" value={totalCompleted} icon={<CheckCircle className="text-green-600" />} />
       </div>
 
       {/* Assigned Jobs List */}
@@ -47,12 +87,12 @@ export default async function TechDashboard() {
         </div>
         
         <div className="divide-y divide-slate-100">
-          {assignedJobs.length === 0 ? (
+          {allAssignedJobs.length === 0 ? (
             <div className="p-12 text-center text-slate-500">
               <p>No active jobs assigned to you.</p>
             </div>
           ) : (
-            assignedJobs.map((job) => (
+            allAssignedJobs.map((job) => (
               <div key={job.id} className="p-4 hover:bg-slate-50 transition flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
                 
                 <div className="flex-1">
@@ -75,7 +115,7 @@ export default async function TechDashboard() {
 
                 {/* Action Button */}
                 <Link 
-                  href={`/technician/jobs/${job.id}`}
+                  href={job.detailLink}
                   className={`flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-sm transition shadow-sm w-full md:w-auto justify-center ${
                     job.status === 'IN_PROGRESS' 
                       ? "bg-green-600 text-white hover:bg-green-700" 

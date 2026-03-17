@@ -19,6 +19,41 @@ export default async function AdminDashboard() {
     include: { technician: true },
   });
 
+  // Fetch ALL Vehicle Bookings
+  const vehicleBookings = await prisma.vehicleBooking.findMany({
+    orderBy: { createdAt: 'desc' },
+    include: { technician: true },
+  });
+
+  // Map to a unified format for generic handling in the dashboard
+  const allJobs = [
+    ...inquiries.map(i => ({
+      id: i.id,
+      createdAt: i.createdAt,
+      startedAt: i.startedAt,
+      name: i.name,
+      phone: i.phone,
+      message: i.message,
+      status: i.status,
+      type: 'INQUIRY',
+      detailLink: `/admin/inquiries/${i.id}`,
+      technician: i.technician,
+    })),
+    ...vehicleBookings.map(v => ({
+      id: v.id,
+      createdAt: v.createdAt,
+      startedAt: v.updatedAt, // Using updatedAt as proxy for startedAt for now
+      name: v.fullName,
+      phone: v.whatsappNumber,
+      message: `[Service: Vehicle Repair] ${v.vehicleMake} ${v.vehicleModel} - ${v.serviceType}`,
+      status: v.status,
+      type: 'VEHICLE',
+      detailLink: `/admin/vehicle-bookings/${v.id}`,
+      technician: v.technician,
+    }))
+  ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
+
   // Fetch Technician Counts
   const totalTechs = await prisma.user.count({ where: { role: 'TECHNICIAN' } });
   const activeTechsCount = await prisma.user.count({
@@ -29,14 +64,14 @@ export default async function AdminDashboard() {
   });
 
   // Filter ACTIVE jobs
-  const activeJobs = inquiries.filter(i => i.status === "IN_PROGRESS");
+  const activeJobs = allJobs.filter(i => i.status === "IN_PROGRESS");
 
   // --- GROWTH CALCULATIONS ---
   const sevenDaysAgo = subDays(new Date(), 7);
   const fourteenDaysAgo = subDays(new Date(), 14);
 
-  const thisWeekCount = inquiries.filter(i => i.createdAt >= sevenDaysAgo).length;
-  const lastWeekCount = inquiries.filter(i => i.createdAt >= fourteenDaysAgo && i.createdAt < sevenDaysAgo).length;
+  const thisWeekCount = allJobs.filter(i => i.createdAt >= sevenDaysAgo).length;
+  const lastWeekCount = allJobs.filter(i => i.createdAt >= fourteenDaysAgo && i.createdAt < sevenDaysAgo).length;
 
   const growthRate = lastWeekCount === 0
     ? (thisWeekCount > 0 ? 100 : 0)
@@ -44,10 +79,9 @@ export default async function AdminDashboard() {
 
   const growthText = growthRate >= 0 ? `+${growthRate}% from last week` : `${growthRate}% from last week`;
 
-  // ... (Keep existing stats/charts logic) ...
   // --- 1. CALCULATE SERVICE DISTRIBUTION ---
   const serviceCounts: Record<string, number> = {};
-  inquiries.forEach(inq => {
+  allJobs.forEach(inq => {
     const match = inq.message.match(/\[Service: (.*?)\]/);
     const type = match ? match[1] : "General";
     serviceCounts[type] = (serviceCounts[type] || 0) + 1;
@@ -59,15 +93,15 @@ export default async function AdminDashboard() {
   for (let i = 6; i >= 0; i--) {
     const date = subDays(new Date(), i);
     const dateStr = format(date, 'MMM dd');
-    const count = inquiries.filter(inq => format(new Date(inq.createdAt), 'MMM dd') === dateStr).length;
+    const count = allJobs.filter(inq => format(new Date(inq.createdAt), 'MMM dd') === dateStr).length;
     timelineData.push({ date: dateStr, count });
   }
 
   const stats = {
-    total: inquiries.length,
-    emergency: inquiries.filter(i => i.message.includes("Emergency")).length,
-    audit: inquiries.filter(i => i.message.includes("Audit")).length,
-    servicing: inquiries.filter(i => i.message.includes("Servicing")).length,
+    total: allJobs.length,
+    emergency: allJobs.filter(i => i.message.includes("Emergency")).length,
+    audit: allJobs.filter(i => i.message.includes("Audit")).length,
+    servicing: allJobs.filter(i => i.message.includes("Servicing") || i.type === 'VEHICLE').length,
   };
 
   return (
@@ -116,7 +150,7 @@ export default async function AdminDashboard() {
         <StatCard
           title="Servicing"
           value={stats.servicing}
-          trend={`${inquiries.filter(i => i.message.includes("Servicing") && i.status === 'PENDING').length} pending action`}
+          trend={`${allJobs.filter(i => (i.message.includes("Servicing") || i.type === 'VEHICLE') && (i.status === 'PENDING' || i.status === 'NEW')).length} pending action`}
           icon={<Clock className="text-white" />}
           variant="amber"
         />
@@ -158,7 +192,7 @@ export default async function AdminDashboard() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100/50">
-                  {inquiries.slice(0, 10).map((job) => (
+                  {allJobs.slice(0, 10).map((job) => (
                     <tr key={job.id} className="group hover:bg-blue-50/30 transition-colors">
                       <td className="p-6 text-slate-500 whitespace-nowrap align-middle">
                         <span className="font-medium text-slate-400">{format(new Date(job.createdAt), 'MMM dd, yyyy')}</span>
@@ -166,7 +200,7 @@ export default async function AdminDashboard() {
                       <td className="p-6 align-middle">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold border border-slate-200 group-hover:bg-white group-hover:scale-110 transition-all">
-                            {job.name.charAt(0)}
+                            {job.name.charAt(0).toUpperCase()}
                           </div>
                           <div>
                             <p className="font-bold text-slate-900 leading-tight">{job.name}</p>
@@ -175,7 +209,11 @@ export default async function AdminDashboard() {
                         </div>
                       </td>
                       <td className="p-6 align-middle">
-                        <ServiceBadge message={job.message} />
+                        {job.type === 'VEHICLE' ? (
+                          <span className="text-purple-700 bg-purple-50 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border border-purple-100">Vehicle</span>
+                        ) : (
+                          <ServiceBadge message={job.message} />
+                        )}
                       </td>
                       <td className="p-6 text-slate-600 align-middle">
                         <div className="line-clamp-1 max-w-sm text-slate-500 italic" title={job.message}>
@@ -183,7 +221,7 @@ export default async function AdminDashboard() {
                         </div>
                       </td>
                       <td className="p-6 text-right align-middle">
-                        <Link href={`/admin/inquiries/${job.id}`} className="inline-flex items-center justify-center h-11 w-11 bg-slate-100 text-slate-600 rounded-xl hover:bg-blue-600 hover:text-white transition-all shadow-sm" aria-label={`View inquiry from ${job.name}`}>
+                        <Link href={job.detailLink} className="inline-flex items-center justify-center h-11 w-11 bg-slate-100 text-slate-600 rounded-xl hover:bg-blue-600 hover:text-white transition-all shadow-sm" aria-label={`View request from ${job.name}`}>
                           <TrendingUp className="w-4 h-4" />
                         </Link>
                       </td>
