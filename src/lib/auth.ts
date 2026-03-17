@@ -64,9 +64,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
-        if (!user.emailVerified) {
-          throw new EmailNotVerifiedError();
-        }
+        // Email verification check disabled — re-enable when mailboxes are active
+        // if (!user.emailVerified) {
+        //   throw new EmailNotVerifiedError();
+        // }
 
         return {
           id: user.id + "",

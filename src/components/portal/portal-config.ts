@@ -9,6 +9,7 @@ import {
   CheckSquare,
   PlusCircle,
   Home,
+  Car,
 } from "lucide-react";
 
 export interface NavItem {
@@ -52,6 +53,7 @@ export const adminConfig: PortalConfig = {
         { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
         { href: "/admin/users", label: "Users", icon: Users },
         { href: "/admin/inquiries", label: "Inquiries", icon: MessageSquare },
+        { href: "/admin/vehicle-bookings", label: "Vehicle Bookings", icon: Car },
         { href: "/discovery", label: "Reports", icon: FileText },
       ],
     },

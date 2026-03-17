@@ -7,6 +7,7 @@ import type { PortalConfig } from "./portal-config";
 import { PortalSidebar } from "./PortalSidebar";
 import { PortalHeader } from "./PortalHeader";
 import { MobileSheet } from "./MobileSheet";
+import { ThemeProvider } from "./ThemeProvider";
 
 interface PortalShellProps {
   config: PortalConfig;
@@ -49,6 +50,7 @@ export function PortalShell({ config, children }: PortalShellProps) {
   const userRole = (session.user?.role as string) || "";
 
   return (
+    <ThemeProvider>
     <div className="min-h-screen flex bg-[--color-content]">
       {/* Desktop Sidebar */}
       <aside
@@ -89,5 +91,6 @@ export function PortalShell({ config, children }: PortalShellProps) {
         </main>
       </div>
     </div>
+    </ThemeProvider>
   );
 }
