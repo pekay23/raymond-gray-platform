@@ -202,12 +202,12 @@ export default function ServicesPage() {
             />
 
             <TiltServiceCard 
-              title="Vehicle Fleet Maintenance"
-              desc="Professional auto-mechanic services for corporate fleets."
-              linkHref="mailto:automechanic@raymond-gray.org"
-              linkText="Email Auto-Mechanic"
+              title="Vehicle Repairs & Servicing"
+              desc="Full-service vehicle maintenance: A1–B2 packages, diagnostics, and repairs."
+              linkHref="/services/vehicle-repairs"
+              linkText="Book Vehicle Service"
               img="/fleetmaint.jpg"
-              color="blue"
+              color="red"
             />
 
             <TiltServiceCard 
