@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import type { VehicleBooking } from "@/generated/prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 
 /**
  * Vehicle Booking Repository
@@ -92,7 +93,7 @@ export class VehicleBookingRepository {
    */
   async update(
     id: string, 
-    data: Partial<VehicleBooking>
+    data: Prisma.VehicleBookingUncheckedUpdateInput
   ): Promise<VehicleBooking> {
     return prisma.vehicleBooking.update({
       where: { id },

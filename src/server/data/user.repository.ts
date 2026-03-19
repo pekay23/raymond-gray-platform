@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import type { User, Role } from "@/generated/prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 
 /**
  * User Repository
@@ -100,7 +101,7 @@ export class UserRepository {
   /**
    * Update a user
    */
-  async update(id: string, data: Partial<User>): Promise<User> {
+  async update(id: string, data: Prisma.UserUncheckedUpdateInput): Promise<User> {
     return prisma.user.update({
       where: { id },
       data,

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import type { DiscoveryReport, Prisma } from "@/generated/prisma/client";
+import type { DiscoveryReport } from "@/generated/prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 
 /**
  * Discovery Report Repository
@@ -121,7 +122,7 @@ export class DiscoveryRepository {
   /**
    * Update a discovery report
    */
-  async update(id: string, data: Partial<DiscoveryReport>): Promise<DiscoveryReport> {
+  async update(id: string, data: Prisma.DiscoveryReportUncheckedUpdateInput): Promise<DiscoveryReport> {
     return prisma.discoveryReport.update({
       where: { id },
       data,

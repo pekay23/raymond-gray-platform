@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import type { Inquiry, User } from "@/generated/prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 
 /**
  * Inquiry Repository
@@ -69,7 +70,7 @@ export class InquiryRepository {
   /**
    * Update an inquiry
    */
-  async update(id: number, data: Partial<Inquiry>): Promise<Inquiry> {
+  async update(id: number, data: Prisma.InquiryUncheckedUpdateInput): Promise<Inquiry> {
     return prisma.inquiry.update({
       where: { id },
       data,
