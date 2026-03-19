@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { User, Role } from "@prisma/client";
+import type { User, Role } from "@/generated/prisma/client";
 
 /**
  * User Repository

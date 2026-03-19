@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { DiscoveryReport, Prisma } from "@prisma/client";
+import type { DiscoveryReport, Prisma } from "@/generated/prisma/client";
 
 /**
  * Discovery Report Repository

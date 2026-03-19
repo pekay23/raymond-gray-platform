@@ -1,11 +1,11 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../src/generated/prisma';
 import { hash } from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
 async function main() {
     const adminEmail = 'admin@raymondgray.com';
-    const adminPassword = 'secureAdminPassword123!'; // Change this in production!
+    const adminPassword = '123'; // Change this in production!
 
     const existingAdmin = await prisma.user.findUnique({
         where: { email: adminEmail },

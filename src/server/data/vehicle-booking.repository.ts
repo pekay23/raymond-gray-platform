@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { VehicleBooking } from "@prisma/client";
+import type { VehicleBooking } from "@/generated/prisma/client";
 
 /**
  * Vehicle Booking Repository
