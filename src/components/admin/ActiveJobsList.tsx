@@ -1,10 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { Clock, ArrowRight, User, Shield } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
 import { JobTimer } from "@/components/client/JobTimer";
 
-export function ActiveJobsList({ jobs }: { jobs: any[] }) {
+interface Job {
+  id: number | string;
+  message: string;
+  name?: string | null;
+  startedAt?: Date | null;
+  technician?: { name: string | null } | null;
+  detailLink?: string | null;
+}
+
+export function ActiveJobsList({ jobs }: { jobs: Job[] }) {
   if (jobs.length === 0) {
     return (
       <div className="bg-card p-10 rounded-2xl border border-border/50 shadow-sm h-full flex flex-col items-center justify-center text-center">
@@ -48,7 +57,7 @@ export function ActiveJobsList({ jobs }: { jobs: any[] }) {
               <div className="text-right">
                 <div className="text-[11px] font-black tabular-nums text-primary bg-primary/10 px-2 py-1 rounded-lg border border-primary/20 shadow-sm">
                    <Clock className="w-3 h-3 inline-block mr-1 opacity-70 -mt-0.5" />
-                   <JobTimer startTime={job.startedAt} />
+                   <JobTimer startTime={job.startedAt || new Date()} />
                 </div>
               </div>
             </div>
