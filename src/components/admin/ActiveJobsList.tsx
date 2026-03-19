@@ -59,7 +59,7 @@ export function ActiveJobsList({ jobs }: { jobs: any[] }) {
 
             <div className="flex justify-end border-t border-border/10 pt-3">
               <Link 
-                href={`/admin/inquiries/${job.id}`} 
+                href={job.detailLink || `/admin/inquiries/${job.id}`} 
                 className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline flex items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity"
               >
                 Access Command Center <ArrowRight className="w-3 h-3" />

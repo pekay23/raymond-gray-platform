@@ -20,7 +20,7 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
     );
   }
 
-  const requests = await prisma.inquiry.findMany({
+  const inquiries = await prisma.inquiry.findMany({
     where: {
       email: session.user.email || "",
       OR: search
@@ -33,6 +33,27 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
     orderBy: { createdAt: "desc" },
   });
 
+  const vehicleBookings = await prisma.vehicleBooking.findMany({
+    where: { email: session.user.email || "" },
+    orderBy: { createdAt: 'desc' }
+  });
+
+  // Combine and format
+  const allRequests = [
+    ...inquiries.map(i => ({
+      id: i.id,
+      createdAt: i.createdAt,
+      status: i.status,
+      message: i.message,
+    })),
+    ...vehicleBookings.map((v: any) => ({
+      id: v.id,
+      createdAt: v.createdAt,
+      status: v.status,
+      message: `[Vehicle Repair] ${v.vehicleMake} ${v.vehicleModel} - ${v.serviceType}`,
+    }))
+  ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-5xl mx-auto pb-20">
 
@@ -41,7 +62,7 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
         <div>
           <h1 className="text-2xl font-bold text-foreground tracking-tight">My Requests</h1>
           <p className="text-muted-foreground text-sm mt-1">
-            {requests.length} request{requests.length !== 1 ? "s" : ""}. Click any row to view full details.
+            {allRequests.length} request{allRequests.length !== 1 ? "s" : ""}. Click any row to view full details.
           </p>
         </div>
         <Button asChild size="sm">
@@ -52,7 +73,7 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
         </Button>
       </div>
 
-      {requests.length === 0 ? (
+      {allRequests.length === 0 ? (
         <div className="border border-dashed border-border rounded-xl p-16 text-center">
           <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
             <FileText className="w-6 h-6 text-muted-foreground/50" />
@@ -66,7 +87,17 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
           </Button>
         </div>
       ) : (
-        <RequestsTable requests={requests} />
+        <RequestsTable requests={allRequests.map(req => ({
+          id: req.id,
+          name: null,
+          email: session.user.email || null,
+          phone: null,
+          message: req.message,
+          status: req.status,
+          createdAt: req.createdAt,
+          latitude: null,
+          longitude: null
+        }))} />
       )}
     </div>
   );

@@ -21,6 +21,41 @@ export default async function AdminDashboard() {
     include: { technician: true },
   });
 
+  // Fetch ALL Vehicle Bookings
+  const vehicleBookings = await prisma.vehicleBooking.findMany({
+    orderBy: { createdAt: 'desc' },
+    include: { technician: true },
+  });
+
+  // Map to a unified format for generic handling in the dashboard
+  const allJobs = [
+    ...inquiries.map(i => ({
+      id: i.id,
+      createdAt: i.createdAt,
+      startedAt: i.startedAt,
+      name: i.name,
+      phone: i.phone,
+      message: i.message,
+      status: i.status,
+      type: 'INQUIRY',
+      detailLink: `/admin/inquiries/${i.id}`,
+      technician: i.technician,
+    })),
+    ...vehicleBookings.map(v => ({
+      id: v.id,
+      createdAt: v.createdAt,
+      startedAt: v.updatedAt, // Using updatedAt as proxy for startedAt for now
+      name: v.fullName,
+      phone: v.whatsappNumber,
+      message: `[Service: Vehicle Repair] ${v.vehicleMake} ${v.vehicleModel} - ${v.serviceType}`,
+      status: v.status,
+      type: 'VEHICLE',
+      detailLink: `/admin/vehicle-bookings/${v.id}`,
+      technician: v.technician,
+    }))
+  ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
+
   // Fetch Technician Counts
   const totalTechs = await prisma.user.count({ where: { role: 'TECHNICIAN' } });
   const activeTechsCount = await prisma.user.count({
@@ -31,14 +66,14 @@ export default async function AdminDashboard() {
   });
 
   // Filter ACTIVE jobs
-  const activeJobs = inquiries.filter(i => i.status === "IN_PROGRESS");
+  const activeJobs = allJobs.filter(i => i.status === "IN_PROGRESS");
 
   // --- GROWTH CALCULATIONS ---
   const sevenDaysAgo = subDays(new Date(), 7);
   const fourteenDaysAgo = subDays(new Date(), 14);
 
-  const thisWeekCount = inquiries.filter(i => i.createdAt >= sevenDaysAgo).length;
-  const lastWeekCount = inquiries.filter(i => i.createdAt >= fourteenDaysAgo && i.createdAt < sevenDaysAgo).length;
+  const thisWeekCount = allJobs.filter(i => i.createdAt >= sevenDaysAgo).length;
+  const lastWeekCount = allJobs.filter(i => i.createdAt >= fourteenDaysAgo && i.createdAt < sevenDaysAgo).length;
 
   const growthRate = lastWeekCount === 0
     ? (thisWeekCount > 0 ? 100 : 0)
@@ -48,7 +83,7 @@ export default async function AdminDashboard() {
 
   // --- 1. CALCULATE SERVICE DISTRIBUTION ---
   const serviceCounts: Record<string, number> = {};
-  inquiries.forEach(inq => {
+  allJobs.forEach(inq => {
     const match = inq.message.match(/\[Service: (.*?)\]/);
     const type = match ? match[1] : "General";
     serviceCounts[type] = (serviceCounts[type] || 0) + 1;
@@ -60,15 +95,15 @@ export default async function AdminDashboard() {
   for (let i = 6; i >= 0; i--) {
     const date = subDays(new Date(), i);
     const dateStr = format(date, 'MMM dd');
-    const count = inquiries.filter(inq => format(new Date(inq.createdAt), 'MMM dd') === dateStr).length;
+    const count = allJobs.filter(inq => format(new Date(inq.createdAt), 'MMM dd') === dateStr).length;
     timelineData.push({ date: dateStr, count });
   }
 
   const stats = {
-    total: inquiries.length,
-    emergency: inquiries.filter(i => i.message.includes("Emergency")).length,
-    audit: inquiries.filter(i => i.message.includes("Audit")).length,
-    servicing: inquiries.filter(i => i.message.includes("Servicing")).length,
+    total: allJobs.length,
+    emergency: allJobs.filter(i => i.message.includes("Emergency")).length,
+    audit: allJobs.filter(i => i.message.includes("Audit")).length,
+    servicing: allJobs.filter(i => i.message.includes("Servicing") || i.type === 'VEHICLE').length,
   };
 
   return (
@@ -110,7 +145,7 @@ export default async function AdminDashboard() {
         <StatCard
           title="Active Servicing"
           value={stats.servicing}
-          trend={`${inquiries.filter(i => i.message.includes("Servicing") && i.status === 'PENDING').length} awaiting tech`}
+          trend={`${allJobs.filter(i => (i.message.includes("Servicing") || i.type === 'VEHICLE') && (i.status === 'PENDING' || i.status === 'NEW')).length} pending action`}
           icon={<Clock className="w-5 h-5" />}
           variant="amber"
         />
@@ -148,7 +183,7 @@ export default async function AdminDashboard() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {inquiries.slice(0, 10).map((job) => (
+                {allJobs.slice(0, 10).map((job) => (
                   <TableRow key={job.id}>
                     <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
                       {format(new Date(job.createdAt), 'MMM dd, HH:mm')}
@@ -165,14 +200,18 @@ export default async function AdminDashboard() {
                       </div>
                     </TableCell>
                     <TableCell>
-                      <ServiceBadge message={job.message} />
+                      {job.type === 'VEHICLE' ? (
+                        <Badge variant="secondary">Vehicle</Badge>
+                      ) : (
+                        <ServiceBadge message={job.message} />
+                      )}
                     </TableCell>
                     <TableCell className="text-muted-foreground text-xs italic max-w-xs">
                       <span className="line-clamp-1" title={job.message}>&quot;{job.message}&quot;</span>
                     </TableCell>
                     <TableCell className="text-right">
                       <Link
-                        href={`/admin/inquiries/${job.id}`}
+                        href={job.detailLink}
                         className="inline-flex items-center justify-center h-8 w-8 bg-muted text-muted-foreground rounded-lg hover:bg-primary hover:text-primary-foreground transition-all shadow-sm"
                         aria-label={`View inquiry ${job.id}`}
                       >

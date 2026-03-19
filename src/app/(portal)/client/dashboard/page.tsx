@@ -24,16 +24,39 @@ export default async function ClientDashboard() {
   const myInquiries = await prisma.inquiry.findMany({
     where: { email: session.user.email || "" },
     orderBy: { createdAt: 'desc' },
-    take: 10
   });
 
+  const myVehicleBookings = await prisma.vehicleBooking.findMany({
+    where: { email: session.user.email || "" },
+    orderBy: { createdAt: 'desc' },
+  });
+
+  const allRequests = [
+    ...myInquiries.map(i => ({
+      id: i.id,
+      createdAt: i.createdAt,
+      startedAt: i.startedAt,
+      status: i.status,
+      message: i.message,
+      type: 'INQUIRY'
+    })),
+    ...myVehicleBookings.map(v => ({
+      id: v.id,
+      createdAt: v.createdAt,
+      startedAt: v.updatedAt,
+      status: v.status,
+      message: `[Vehicle Repair] ${v.vehicleMake} ${v.vehicleModel} - ${v.serviceType}`,
+      type: 'VEHICLE'
+    }))
+  ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
   const stats = {
-    total: myInquiries.length,
-    pending: myInquiries.filter(i => i.status !== "RESOLVED").length,
-    resolved: myInquiries.filter(i => i.status === "RESOLVED").length,
+    total: allRequests.length,
+    pending: allRequests.filter(i => i.status !== "RESOLVED" && i.status !== "COMPLETED").length,
+    resolved: allRequests.filter(i => i.status === "RESOLVED" || i.status === "COMPLETED").length,
   };
 
-  const activeJobs = myInquiries.filter(job => job.status === "IN_PROGRESS" || job.status === "ASSIGNED");
+  const activeJobs = allRequests.filter(job => job.status === "IN_PROGRESS" || job.status === "ASSIGNED");
 
   return (
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-5xl mx-auto pb-20">
@@ -92,8 +115,7 @@ export default async function ClientDashboard() {
             <Link href="/client/requests">View All</Link>
           </Button>
         </div>
-
-        {myInquiries.length === 0 ? (
+        {allRequests.length === 0 ? (
           <div className="p-16 text-center">
             <MessageSquare className="w-10 h-10 text-muted-foreground/20 mx-auto mb-4" />
             <p className="text-muted-foreground text-sm italic mb-4">You have no requests yet.</p>
@@ -114,7 +136,7 @@ export default async function ClientDashboard() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {myInquiries.map((req) => (
+              {allRequests.slice(0, 10).map((req) => (
                 <TableRow key={req.id} className="cursor-pointer">
                   <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
                     <span className="flex items-center gap-1.5">
