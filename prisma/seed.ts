@@ -1,38 +1,77 @@
-import { PrismaClient } from '../src/generated/prisma';
+import { prisma } from '../src/lib/prisma';
 import { hash } from 'bcryptjs';
 
-const prisma = new PrismaClient();
-
 async function main() {
-    const adminEmail = 'admin@raymondgray.com';
-    const adminPassword = '123'; // Change this in production!
+  const password = await hash('123', 12);
 
-    const existingAdmin = await prisma.user.findUnique({
-        where: { email: adminEmail },
+  const testUsers = [
+    {
+      email: 'admin@raymondgray.com',
+      name: 'Admin User',
+      role: 'ADMIN',
+      password: password,
+      emailVerified: new Date(),
+    },
+    {
+      email: 'admin1@raymondgray.com',
+      name: 'Admin',
+      role: 'ADMIN',
+      password: password,
+      emailVerified: new Date(),
+    },
+    {
+      email: 'tech@raymondgray.com',
+      name: 'Tech Test',
+      role: 'TECHNICIAN',
+      password: password,
+      emailVerified: new Date(),
+    },
+    {
+      email: 'tech1@raymondgray.com',
+      name: 'Tech Test 2',
+      role: 'TECHNICIAN',
+      password: password,
+      emailVerified: new Date(),
+    },
+    {
+      email: 'client@raymondgray.com',
+      name: 'Client Test',
+      role: 'CLIENT',
+      password: password,
+      emailVerified: new Date(),
+    },
+  ];
+
+  console.log('Seeding test users...');
+
+  for (const user of testUsers) {
+    const existing = await prisma.user.findUnique({
+      where: { email: user.email },
     });
 
-    if (!existingAdmin) {
-        const hashedPassword = await hash(adminPassword, 12);
-        await prisma.user.create({
-            data: {
-                email: adminEmail,
-                name: 'Admin User',
-                password: hashedPassword,
-                role: 'ADMIN',
-                emailVerified: new Date(),
-            },
-        });
-        console.log(`Creation successful. Admin user created with email: ${adminEmail}`);
+    if (!existing) {
+      await prisma.user.create({
+        data: user,
+      });
+      console.log(`Created user: ${user.email}`);
     } else {
-        console.log('Admin user already exists.');
+      // Update password to "123" for existing test users to ensure login works
+      await prisma.user.update({
+        where: { email: user.email },
+        data: { password: user.password },
+      });
+      console.log(`Updated user: ${user.email}`);
     }
+  }
+
+  console.log('Seeding successful.');
 }
 
 main()
-    .catch((e) => {
-        console.error(e);
-        process.exit(1);
-    })
-    .finally(async () => {
-        await prisma.$disconnect();
-    });
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

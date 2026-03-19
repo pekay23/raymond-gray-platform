@@ -1,6 +1,4 @@
-import { PrismaClient } from './src/generated/prisma';
-
-const prisma = new PrismaClient();
+import { prisma } from './src/lib/prisma';
 async function test() {
   await prisma.$connect();
   console.log('Prisma connected successfully!');
