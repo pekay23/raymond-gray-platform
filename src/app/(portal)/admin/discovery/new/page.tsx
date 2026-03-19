@@ -58,23 +58,7 @@ type FormValues = {
     signature: string;
 };
 
-const SERVICE_OPTIONS = [
-    "Hard FM / Technical O&M (MEP systems)",
-    "Preventive Planned Maintenance (PPM) program setup & execution",
-    "Corrective maintenance / reactive response",
-    "Helpdesk & work order management (tickets, escalation, closure)",
-    "Vendor/contractor management & supervision",
-    "Soft services coordination (cleaning, waste, landscaping)",
-    "Security coordination / liaison (client-appointed or RG-managed)",
-    "Utilities monitoring & basic energy management (power, water)",
-    "Asset register creation/verification & lifecycle planning",
-    "Warranty/DLP coordination and snag closure tracking",
-    "Routine inspections, audits, and condition reporting",
-    "Service charge administration support / budget tracking",
-    "Tenant/user engagement & complaint handling",
-    "24/7 emergency response coordination (AOG-style incident readiness)",
-    "Compliance support (HSE, incident logs, basic fire safety routines)",
-];
+
 
 export default function DiscoveryFormPage() {
     const router = useRouter();
@@ -157,7 +141,7 @@ export default function DiscoveryFormPage() {
     };
 
     return (
-        <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-5xl mx-auto pb-32">
+        <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-[1440px] px-6 lg:px-12 mx-auto pb-32">
             
             {/* HEADER */}
             <div className="flex flex-col md:flex-row justify-between items-end gap-6">
@@ -168,11 +152,15 @@ export default function DiscoveryFormPage() {
                 <div>
                   <div className="flex items-center gap-3 mb-2">
                     <span className="bg-primary text-primary-foreground text-[10px] font-black px-2.5 py-1 rounded-lg uppercase tracking-widest shadow-xl shadow-primary/10">
-                      New Entry
+                      Standard Template
                     </span>
-                    <span className="text-muted-foreground font-bold text-xs uppercase tracking-tighter opacity-50">New Report Setup</span>
+                    <span className="text-muted-foreground font-bold text-xs uppercase tracking-tighter opacity-50">Property & Facilities Management</span>
                   </div>
-                  <h1 className="text-3xl font-extrabold text-foreground tracking-tight leading-none">New Discovery Report</h1>
+                  <h1 className="text-3xl font-extrabold text-foreground tracking-tight leading-none mb-4">Initial Meeting Checklist & Discovery Form</h1>
+                  <p className="text-muted-foreground text-xs leading-relaxed max-w-3xl border-l-2 border-primary/20 pl-4 py-1">
+                    <span className="font-black text-foreground uppercase tracking-widest text-[9px] mr-2">Purpose:</span>
+                    This form is used at every initial meeting to capture consistent, complete information and client feedback. Complete all sections where applicable. Use the 'Additional Notes' box at the end for anything not covered.
+                  </p>
                 </div>
               </div>
             </div>
@@ -187,12 +175,22 @@ export default function DiscoveryFormPage() {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-12">
                 
                 {/* 1. Meeting Details */}
-                <FormSection icon={<Calendar className="text-primary" />} title="Logistics & Team">
+                <FormSection icon={<Calendar className="text-primary" />} title="1) Meeting Details">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <InputGroup label="Meeting Date" type="date" {...register("meetingDate", { required: true })} />
-                        <InputGroup label="Client Name" placeholder="Enter Full Legal Entity Name" {...register("contactPerson", { required: true })} />
-                        <InputGroup label="Email Address" type="email" placeholder="client.identity@domain.com" {...register("clientEmail")} />
+                        <InputGroup label="Meeting Time" type="time" {...register("platform")} /> 
+                        <InputGroup label="Client / Organization" placeholder="Enter Client / Organization Name" {...register("contactPerson", { required: true })} />
+                        <InputGroup label="Contact Person" placeholder="Primary Contact Name" {...register("preparedBy")} />
                         <InputGroup label="Meeting Location / Platform" placeholder="e.g. On-Site Physical / Microsoft Teams" {...register("meetingLocation")} />
+                        <div className="space-y-2.5">
+                            <label className="block text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1 opacity-60">RG Attendees</label>
+                            <div className="bg-card/50 border border-border rounded-2xl p-4 min-h-[54px] flex flex-wrap gap-2">
+                                {rgAttendees.map(name => (
+                                    <span key={name} className="bg-primary/10 text-primary text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-widest border border-primary/20">{name}</span>
+                                ))}
+                                {rgAttendees.length === 0 && <span className="text-muted-foreground/40 text-[10px] font-bold uppercase italic">Select from team list below...</span>}
+                            </div>
+                        </div>
 
                         <div className="col-span-full space-y-4">
                             <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">RG Team Members</label>
@@ -219,7 +217,7 @@ export default function DiscoveryFormPage() {
                         </div>
 
                         <div className="col-span-full space-y-4 pt-4">
-                            <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Client Type</label>
+                            <label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Opportunity Type</label>
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 {["New Client", "Referral", "Existing Client", "Expansion"].map((type) => (
                                     <label key={type} className="relative group cursor-pointer">
@@ -232,20 +230,20 @@ export default function DiscoveryFormPage() {
                                 ))}
                             </div>
                         </div>
-                        <InputGroup label="Number of Sites Discussed" type="number" {...register("sitesDiscussed")} />
+                        <InputGroup label="Sites Discussed (#)" placeholder="e.g. 5" {...register("sitesDiscussed")} />
                     </div>
                 </FormSection>
 
                 {/* 2. Objectives */}
-                <FormSection icon={<Users className="text-primary" />} title="Objectives">
+                <FormSection icon={<Users className="text-primary" />} title="2) Client Objective & Summary of Request">
                     <div className="space-y-8">
-                        <TextAreaGroup label="Client Objectives" placeholder="Outline the primary goals and requirements..." {...register("clientObjectives")} />
-                        <TextAreaGroup label="Pain Points" placeholder="Identify current challenges or frustrations..." {...register("painPoints")} />
+                        <TextAreaGroup label="What does the client want to achieve?" placeholder="Outline the primary goals and requirements..." {...register("clientObjectives")} />
+                        <TextAreaGroup label="Key challenges / pain points mentioned" placeholder="Identify current challenges or frustrations..." {...register("painPoints")} />
                     </div>
                 </FormSection>
 
                 {/* 3. Portfolio */}
-                <FormSection icon={<Building className="text-primary" />} title="Portfolio Snapshot">
+                <FormSection icon={<Building className="text-primary" />} title="3) Portfolio Snapshot (complete one row per facility/site)">
                     <div className="space-y-8">
                         {portfolioFields.map((field, index) => (
                             <div key={field.id} className="relative bg-card p-10 rounded-[2.5rem] border border-border/50 shadow-xl group/asset animate-in slide-in-from-bottom-6 duration-500">
@@ -265,14 +263,15 @@ export default function DiscoveryFormPage() {
                                   </div>
                                   <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em]">Site {index + 1}</h4>
                                 </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                                    <InputGroup label="Site Name" placeholder="e.g. Osu Office Block" {...register(`portfolioSnapshot.${index}.siteName`)} />
-                                    <InputGroup label="Category (Res/Com)" placeholder="e.g. Commercial Office" {...register(`portfolioSnapshot.${index}.locationType`)} />
-                                    <InputGroup label="Number of Units" placeholder="e.g. 150 Units" {...register(`portfolioSnapshot.${index}.units`)} />
-                                    <InputGroup label="Occupancy Status" placeholder="e.g. 95% Occupied" {...register(`portfolioSnapshot.${index}.occupancy`)} />
+ 
+                                <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-7 gap-6">
+                                    <InputGroup label="Site Name" placeholder="e.g. Osu Office" {...register(`portfolioSnapshot.${index}.siteName`)} />
+                                    <InputGroup label="Location" placeholder="e.g. Accra" {...register(`portfolioSnapshot.${index}.locationType`)} />
+                                    <InputGroup label="Type (Res/Com/Mixed)" placeholder="e.g. Com" {...register(`portfolioSnapshot.${index}.units`)} />
+                                    <InputGroup label="Units/Size" placeholder="e.g. 150/10k sqm" {...register(`portfolioSnapshot.${index}.units`)} />
+                                    <InputGroup label="Occupancy (Y/N)" placeholder="Y" {...register(`portfolioSnapshot.${index}.occupancy`)} />
                                     <InputGroup label="Handover Date" type="date" {...register(`portfolioSnapshot.${index}.handoverDate`)} />
-                                    <InputGroup label="Additional Notes" placeholder="Enter any extra details..." {...register(`portfolioSnapshot.${index}.notes`)} />
+                                    <InputGroup label="Notes" placeholder="Extra info" {...register(`portfolioSnapshot.${index}.notes`)} />
                                 </div>
                             </div>
                         ))}
@@ -290,29 +289,50 @@ export default function DiscoveryFormPage() {
                 </FormSection>
 
                 {/* 4. Handover */}
-                <FormSection icon={<ShieldCheck className="text-primary" />} title="Compliance & Handover">
+                <FormSection icon={<ShieldCheck className="text-primary" />} title="4) Handover, Warranties & Defects Liability (for newly completed facilities)">
                     <div className="grid md:grid-cols-2 gap-10 bg-card p-12 rounded-[2.5rem] border border-border/50 shadow-sm relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-10 opacity-5 pointer-events-none">
                           <CheckCircle className="w-48 h-48" />
                         </div>
                         <div className="space-y-8 relative z-10">
-                          <CheckboxSwitch label="Handover Documents Available" {...register("handoverDocsAvailable")} />
-                          <CheckboxSwitch label="Snag List Known" {...register("snagListKnown")} />
-                          <CheckboxSwitch label="As-Built Drawings Available" {...register("asBuiltDrawings")} />
+                          <CheckboxSwitch label="Practical completion / handover documents available? (Y/N)" {...register("handoverDocsAvailable")} />
+                          <InputGroup label="Defects Liability Period (DLP) start/end dates (if applicable)" placeholder="Enter dates..." {...register("dlpPeriod")} />
+                          <TextAreaGroup label="Key OEM warranties & service providers (elevators, generators, HVAC, fire systems, pumps, etc.)" placeholder="List mission-critical vendors..." {...register("keyOEMWarranties")} />
                         </div>
                         <div className="space-y-8 relative z-10">
-                          <InputGroup label="DLP Period" placeholder="e.g. Jan 2025 - Jan 2026" {...register("dlpPeriod")} />
-                          <TextAreaGroup label="Key OEM Warranties" placeholder="List critical equipment warranties..." {...register("keyOEMWarranties")} />
-                          <TextAreaGroup label="Compliance Requirements" placeholder="Identify any legal or technical requirements..." {...register("complianceReqs")} />
+                          <CheckboxSwitch label="Snag list / outstanding defects currently known? (Y/N)" {...register("snagListKnown")} />
+                          <CheckboxSwitch label="As-built drawings, O&M manuals, asset lists available? (Y/N)" {...register("asBuiltDrawings")} />
+                          <TextAreaGroup label="Any government client requirements for reporting/compliance?" placeholder="Identify HSE / Regulatory overlays..." {...register("complianceReqs")} />
                         </div>
                     </div>
                 </FormSection>
 
                 {/* 5. Services */}
-                <FormSection icon={<Zap className="text-primary" />} title="Services Required">
+                <FormSection icon={<Zap className="text-primary" />} title="5) Services Required (tick all that apply)">
                     <div className="bg-card p-10 rounded-[2.5rem] border border-border/50 shadow-sm">
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-6 ml-2 italic opacity-60">
+                        Tip: If unsure, tick &quot;To be confirmed&quot; and capture details in Section 2 or Additional Notes.
+                      </p>
                       <div className="grid md:grid-cols-2 gap-4">
-                          {SERVICE_OPTIONS.map((service) => (
+                          {[
+                            "Hard FM / Technical O&M (MEP systems)",
+                            "Preventive Planned Maintenance (PPM) program setup & execution",
+                            "Corrective maintenance / reactive response",
+                            "Helpdesk & work order management (tickets, escalation, closure)",
+                            "Vendor/contractor management & supervision",
+                            "Soft services coordination (cleaning, waste, landscaping)",
+                            "Security coordination / liaison (client-appointed or RG-managed)",
+                            "Utilities monitoring & basic energy management (power, water)",
+                            "Asset register creation/verification & lifecycle planning",
+                            "Warranty/DLP coordination and snag closure tracking",
+                            "Routine inspections, audits, and condition reporting",
+                            "Service charge administration support / budget tracking (if applicable)",
+                            "Tenant/user engagement & complaint handling (if applicable)",
+                            "24/7 emergency response coordination (AOG-style incident readiness)",
+                            "Compliance support (HSE, incident logs, basic fire safety routines)",
+                            "Other (specify in Additional Notes)",
+                            "To be confirmed after facility assessment"
+                          ].map((service) => (
                               <label key={service} className="flex items-start gap-4 p-4 hover:bg-muted/30 rounded-3xl cursor-pointer transition-all border border-transparent hover:border-border group">
                                   <div className="relative flex items-center justify-center mt-1">
                                     <input
@@ -330,37 +350,34 @@ export default function DiscoveryFormPage() {
                               </label>
                           ))}
                       </div>
-                      <div className="mt-10 pt-10 border-t border-border/30">
-                          <InputGroup label="Other Services" placeholder="Specify any additional requirements..." {...register("otherServices")} />
-                      </div>
                     </div>
                 </FormSection>
 
                 {/* 6 & 7. KPIs & Commercials */}
                 <div className="grid lg:grid-cols-2 gap-10">
-                   <FormSection icon={<Activity className="text-primary" />} title="KPIs & Reporting">
+                   <FormSection icon={<Activity className="text-primary" />} title="6) Service Levels, KPIs & Reporting Expectations">
                      <div className="bg-card p-10 rounded-[2.5rem] border border-border/50 shadow-sm space-y-8 h-full">
-                        <InputGroup label="Response Times" placeholder="e.g. Critical: 2h | Normal: 24h" {...register("responseTimes")} />
-                        <InputGroup label="Reporting Frequency" placeholder="e.g. Monthly Reports" {...register("reportingFrequency")} />
-                        <TextAreaGroup label="Required KPIs" {...register("requiredKPIs")} />
-                        <TextAreaGroup label="Approval Thresholds" {...register("approvalThresholds")} />
-                        <InputGroup label="Communication Channels" placeholder="e.g. Portal & WhatsApp" {...register("communicationChannels")} />
+                        <InputGroup label="Target response times (urgent / normal)" placeholder="e.g. Critical: 2h | Normal: 24h" {...register("responseTimes")} />
+                        <InputGroup label="Reporting frequency (weekly / monthly / quarterly)" placeholder="e.g. Monthly" {...register("reportingFrequency")} />
+                        <TextAreaGroup label="Required KPIs (uptime, closure rate, tenant satisfaction, etc.)" {...register("requiredKPIs")} />
+                        <TextAreaGroup label="Approval thresholds (spend limits, emergency spend rules)" {...register("approvalThresholds")} />
+                        <InputGroup label="Preferred communication channels (email/WhatsApp/portal/helpdesk)" placeholder="e.g. Portal & WhatsApp" {...register("communicationChannels")} />
                       </div>
                    </FormSection>
  
-                   <FormSection icon={<Building className="text-primary" />} title="Commercials & Contract">
+                   <FormSection icon={<Building className="text-primary" />} title="7) Commercial & Contract Notes (initial view)">
                      <div className="bg-card p-10 rounded-[2.5rem] border border-border/50 shadow-sm space-y-8 h-full">
-                        <InputGroup label="Preferred Model" placeholder="e.g. Fixed Fee" {...register("preferredModel")} />
-                        <InputGroup label="Budget Constraints" placeholder="Enter budget details..." {...register("budgetConstraints")} />
-                        <InputGroup label="Contract Term" placeholder="e.g. 24 Months" {...register("contractTerm")} />
-                        <InputGroup label="Start Date" type="date" {...register("startDate")} />
-                        <InputGroup label="Decision Timeline" placeholder="e.g. 2 weeks" {...register("decisionTimeline")} />
+                        <InputGroup label="Preferred commercial model" placeholder="e.g. Fixed Fee" {...register("preferredModel")} />
+                        <InputGroup label="Budget constraints / pricing expectations (if shared)" placeholder="Enter budget details..." {...register("budgetConstraints")} />
+                        <InputGroup label="Contract term desired (e.g., 12 months, 24 months)" placeholder="e.g. 24 Months" {...register("contractTerm")} />
+                        <InputGroup label="Start date / mobilization window" type="date" {...register("startDate")} />
+                        <InputGroup label="Decision timeline and next approval gate" placeholder="e.g. 2 weeks" {...register("decisionTimeline")} />
                       </div>
                    </FormSection>
                 </div>
 
                 {/* 8. Next Steps */}
-                <FormSection icon={<Clock className="text-primary" />} title="Next Steps">
+                <FormSection icon={<Clock className="text-primary" />} title="8) Agreed Next Steps (at end of the meeting)">
                     <div className="space-y-6">
                         {stepFields.map((field, index) => (
                             <div key={field.id} className="relative bg-card p-10 rounded-4xl border border-border/50 shadow-lg group overflow-hidden animate-in slide-in-from-right-8 duration-500">
@@ -374,10 +391,10 @@ export default function DiscoveryFormPage() {
                                     </button>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pr-12">
-                                    <InputGroup label="Action Item" placeholder="e.g. Submit Formal Proposal" {...register(`nextSteps.${index}.action`)} />
+                                    <InputGroup label="Action" placeholder="e.g. Submit Formal Proposal" {...register(`nextSteps.${index}.action`)} />
                                     <InputGroup label="Owner" placeholder="e.g. Project Manager" {...register(`nextSteps.${index}.owner`)} />
-                                    <InputGroup label="Target Date" type="date" {...register(`nextSteps.${index}.dueDate`)} />
-                                    <InputGroup label="Status" placeholder="Pending / Active" {...register(`nextSteps.${index}.status`)} />
+                                    <InputGroup label="Due Date" type="date" {...register(`nextSteps.${index}.dueDate`)} />
+                                    <InputGroup label="Status/Notes" placeholder="Pending / Active" {...register(`nextSteps.${index}.status`)} />
                                 </div>
                             </div>
                         ))}
@@ -392,13 +409,29 @@ export default function DiscoveryFormPage() {
                 </FormSection>
 
                 {/* SIGN-OFF */}
+                {/* 9. Additional Notes */}
+                <FormSection icon={<Plus className="text-primary" />} title="9) Additional Notes / Extra Relevant Information">
+                    <TextAreaGroup label="Additional Notes" placeholder="Enter any extra relevant information..." {...register("additionalNotes")} />
+                </FormSection>
+ 
+                {/* SIGN-OFF */}
                 <FormSection icon={<PenTool className="text-primary" />} title="Sign-off">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10 bg-card p-12 rounded-[2.5rem] border border-border/50 shadow-xl relative overflow-hidden">
+                    <div className="bg-card p-12 rounded-[2.5rem] border border-border/50 shadow-xl relative overflow-hidden space-y-10">
                         <div className="absolute top-0 right-0 p-12 opacity-[0.03] rotate-12">
                           <Zap className="w-64 h-64" />
                         </div>
-                        <InputGroup label="Prepared By" placeholder="Your Name" {...register("preparedBy")} />
-                        <InputGroup label="Signature" placeholder="Sign with Designation" {...register("signature")} />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <InputGroup label="Prepared by (RG Team Member)" placeholder="Operator Name" {...register("preparedBy")} />
+                            <InputGroup label="Role/Dept" placeholder="Enter Role / Department" />
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <InputGroup label="Signature" placeholder="Electronic Signature" {...register("signature")} />
+                            <InputGroup label="Date" type="date" {...register("meetingDate")} />
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-border/30 pt-10">
+                            <InputGroup label="Line Manager (Counter-sign)" placeholder="Manager Name" />
+                            <InputGroup label="Signature/Date" placeholder="Manager Signature / Date" />
+                        </div>
                     </div>
                 </FormSection>
 
@@ -427,8 +460,9 @@ export default function DiscoveryFormPage() {
                 </div>
             </form>
             
-            <p className="text-center text-[10px] font-black text-muted-foreground uppercase tracking-[0.5em] opacity-30 pt-10">
-              Raymond Gray Discovery Report &bull; Secure Transmission
+            <p className="text-center text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-40 pt-10 max-w-2xl mx-auto leading-relaxed">
+              Document Control: This form should be saved to the client folder with meeting date and client name 
+              (e.g., {new Date().toISOString().split('T')[0].replace(/-/g, '-')}_CompanyLtd_InitialMeetingForm).
             </p>
         </div>
     );
@@ -456,7 +490,7 @@ function InputGroup({ label, ...props }: React.InputHTMLAttributes<HTMLInputElem
             <label className="block text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1 opacity-60">{label}</label>
             <input
                 {...props}
-                className="block w-full rounded-2xl border-border bg-card/50 shadow-inner focus:ring-4 focus:ring-primary/10 focus:border-primary focus:bg-card text-foreground p-4 border transition-all text-sm font-bold tracking-tight"
+                className="block w-full h-14 rounded-2xl border-border bg-card/50 shadow-inner focus:ring-4 focus:ring-primary/10 focus:border-primary focus:bg-card text-foreground px-5 border transition-all text-sm font-bold tracking-tight"
             />
         </div>
     );
