@@ -1,42 +1,43 @@
 import { prisma } from '../src/lib/prisma';
 import { hash } from 'bcryptjs';
+import { Role, Prisma } from '../src/generated/prisma';
 
 async function main() {
   const password = await hash('123', 12);
 
-  const testUsers = [
+  const testUsers: Prisma.UserCreateInput[] = [
     {
       email: 'admin@raymondgray.com',
       name: 'Admin User',
-      role: 'ADMIN',
+      role: Role.ADMIN,
       password: password,
       emailVerified: new Date(),
     },
     {
       email: 'admin1@raymondgray.com',
       name: 'Admin',
-      role: 'ADMIN',
+      role: Role.ADMIN,
       password: password,
       emailVerified: new Date(),
     },
     {
       email: 'tech@raymondgray.com',
       name: 'Tech Test',
-      role: 'TECHNICIAN',
+      role: Role.TECHNICIAN,
       password: password,
       emailVerified: new Date(),
     },
     {
       email: 'tech1@raymondgray.com',
       name: 'Tech Test 2',
-      role: 'TECHNICIAN',
+      role: Role.TECHNICIAN,
       password: password,
       emailVerified: new Date(),
     },
     {
       email: 'client@raymondgray.com',
       name: 'Client Test',
-      role: 'CLIENT',
+      role: Role.CLIENT,
       password: password,
       emailVerified: new Date(),
     },
