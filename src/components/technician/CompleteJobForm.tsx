@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { Loader2, CheckCircle } from "lucide-react";
+import { Loader2, ShieldCheck } from "lucide-react";
 
 export function CompleteJobForm({ jobId }: { jobId: number }) {
   const [code, setCode] = useState("");
@@ -27,24 +27,25 @@ export function CompleteJobForm({ jobId }: { jobId: number }) {
   };
 
   return (
-    <div className="flex flex-col gap-3 w-full">
-      <label htmlFor="complete-code" className="sr-only">Enter 4-Digit Completion Code</label>
+    <div className="flex flex-col gap-4 w-full animate-in fade-in duration-500">
+      <label htmlFor="complete-code" className="sr-only">Enter Completion Authorization Code</label>
       <input
         id="complete-code"
         type="text"
         maxLength={4}
-        placeholder="Client's Completion Code"
-        className="w-full text-center text-xl font-mono tracking-widest text-slate-900 rounded-xl border-none focus:ring-4 focus:ring-red-500 py-3 bg-white"
+        placeholder="----"
+        className="w-full text-center text-4xl font-black font-mono tracking-[0.5em] text-foreground bg-background rounded-2xl border border-border focus:ring-4 focus:ring-primary/20 focus:border-primary py-6 transition-all shadow-inner"
         value={code}
         onChange={(e) => setCode(e.target.value)}
       />
       <button 
         onClick={handleComplete}
         disabled={loading || code.length < 4}
-        className="w-full bg-red-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-red-700 disabled:opacity-50 flex justify-center items-center gap-2 shadow-lg"
+        className="w-full bg-primary text-primary-foreground py-5 rounded-2xl font-black text-lg hover:opacity-90 disabled:opacity-30 disabled:grayscale transition-all flex justify-center items-center gap-3 shadow-xl shadow-primary/20 active:scale-[0.98]"
       >
-        {loading ? <Loader2 className="w-6 h-6 animate-spin"/> : <><CheckCircle className="w-6 h-6"/> COMPLETE JOB</>}
+        {loading ? <Loader2 className="w-6 h-6 animate-spin"/> : <><ShieldCheck className="w-6 h-6"/> FINALIZE REPORT</>}
       </button>
+      <p className="text-[10px] text-center font-bold text-muted-foreground uppercase tracking-widest opacity-50">Completion Verification Required</p>
     </div>
   );
 }

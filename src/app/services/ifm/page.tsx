@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
 import * as THREE from "three";
-// @ts-ignore
+// @ts-expect-error - Vanta Fog missing type definitions
 import FOG from "vanta/dist/vanta.fog.min"; // Using Fog for a classy, subtle depth
 
 import { 
@@ -24,7 +24,7 @@ import {
 
 export default function IFMPage() {
   const advantageRef = useRef<HTMLDivElement>(null);
-  const [vantaEffect, setVantaEffect] = useState<any>(null);
+  const [vantaEffect, setVantaEffect] = useState<unknown>(null);
 
   // Vanta.js Effect Hook for Advantage Section
   useEffect(() => {
@@ -49,7 +49,7 @@ export default function IFMPage() {
       );
     }
     return () => {
-      if (vantaEffect) vantaEffect.destroy();
+      if (vantaEffect) (vantaEffect as { destroy: () => void }).destroy();
     };
   }, [vantaEffect]);
 
@@ -73,7 +73,7 @@ export default function IFMPage() {
             priority
             quality={100}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/40 to-transparent" />
         </motion.div>
         
         <div className="relative z-10 text-center max-w-5xl px-6">
@@ -89,7 +89,7 @@ export default function IFMPage() {
             
             <h1 className="text-4xl md:text-7xl font-bold mb-6 leading-tight tracking-tight text-white">
               Integrated Facilities <br/> 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-white">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-white">
                 Management
               </span>
             </h1>
@@ -314,7 +314,7 @@ export default function IFMPage() {
 
 // --- HELPER COMPONENTS ---
 
-function AdvantageCard({ icon, title, desc }: { icon: any, title: string, desc: string }) {
+function AdvantageCard({ icon, title, desc }: { icon: React.ReactNode, title: string, desc: string }) {
   return (
     // Glassmorphism effect added to stand out against Vanta background
     <div className="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/10 hover:bg-white/15 transition-all group">
@@ -325,7 +325,7 @@ function AdvantageCard({ icon, title, desc }: { icon: any, title: string, desc: 
   );
 }
 
-function ScopeCard({ children, title, icon, iconColor, iconBg, borderColor }: any) {
+function ScopeCard({ children, title, icon, iconColor, iconBg, borderColor }: { children: React.ReactNode, title: string, icon: React.ReactNode, iconColor: string, iconBg: string, borderColor: string }) {
   return (
     <div className={`bg-white p-8 rounded-2xl border ${borderColor} shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1`}>
       <div className={`w-14 h-14 ${iconBg} rounded-2xl flex items-center justify-center ${iconColor} mb-6 shadow-sm`}>
@@ -348,7 +348,7 @@ function ScopeItem({ text }: { text: string }) {
   );
 }
 
-function ServiceImageCard({ title, desc, img, icon }: { title: string, desc: string, img: string, icon: any }) {
+function ServiceImageCard({ title, desc, img, icon }: { title: string, desc: string, img: string, icon: React.ReactNode }) {
   return (
     <div className="group relative h-[500px] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all border border-slate-700/50">
       <Image 
@@ -357,7 +357,7 @@ function ServiceImageCard({ title, desc, img, icon }: { title: string, desc: str
         fill 
         className="object-cover transition-transform duration-700 group-hover:scale-110" 
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/90 to-transparent opacity-100 transition-opacity" />
+      <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/90 to-transparent opacity-100 transition-opacity" />
       
       <div className="absolute inset-0 p-8 flex flex-col justify-end">
         <div className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center mb-4 text-white border border-white/20 group-hover:bg-blue-600 group-hover:border-blue-600 transition-colors">

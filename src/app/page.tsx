@@ -4,15 +4,15 @@ import { motion, useScroll, useTransform, useSpring, useMotionValue } from "fram
 import Link from "next/link";
 import Image from "next/image";
 import { useRef, useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, Wrench, Building2, Zap, ShieldCheck, Heart, Award, Users, Clock, Handshake } from "lucide-react";
+import { ArrowRight, ChevronDown, Heart, Award, Handshake } from "lucide-react";
 import * as THREE from "three";
-// @ts-ignore
+// @ts-expect-error // Vanta requires window context which isn't available during SSR
 import NET from "vanta/dist/vanta.net.min";
 
 export default function Home() {
   const heroRef = useRef(null);
   const vantaRef = useRef<HTMLDivElement>(null);
-  const [vantaEffect, setVantaEffect] = useState<any>(null);
+  const [vantaEffect, setVantaEffect] = useState<unknown>(null);
 
   // Vanta.js Effect Hook — guarded against WebGL unavailability
   useEffect(() => {
@@ -48,7 +48,7 @@ export default function Home() {
       }
     }
     return () => {
-      if (vantaEffect) vantaEffect.destroy();
+      if (vantaEffect) (vantaEffect as { destroy: () => void }).destroy();
     };
   }, [vantaEffect]);
 
@@ -75,7 +75,7 @@ export default function Home() {
             priority
             quality={100}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/60 to-slate-900" />
+          <div className="absolute inset-0 bg-linear-to-b from-slate-900/80 via-slate-900/60 to-slate-900" />
         </motion.div>
 
         <div className="relative z-10 text-center text-white max-w-5xl px-6 pt-20">
@@ -89,7 +89,7 @@ export default function Home() {
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight">
               Building Maintenance & <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-white">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-white">
                 Facility Support Services
               </span>
             </h1>
@@ -124,7 +124,6 @@ export default function Home() {
               desc="Seamless Soft and Hard Facility Services."
               linkText="Explore IFM"
               linkHref="/services/ifm"
-              icon={<Building2 />}
               color="blue"
               img="/exploreifm.jpg"
             />
@@ -133,7 +132,6 @@ export default function Home() {
               desc="Efficient Reliable Building Operations."
               linkText="Explore Engineering"
               linkHref="/services/engineering"
-              icon={<Zap />}
               color="blue"
               img="/engineeringservices.jpg"
             />
@@ -142,7 +140,6 @@ export default function Home() {
               desc="Classy Quality Finishes."
               linkText="Explore Finishing"
               linkHref="/services/construction"
-              icon={<Wrench />}
               color="red"
               img="/construfin.jpg"
             />
@@ -203,13 +200,13 @@ export default function Home() {
       </section>
 
       {/* 5. FINAL CTA */}
-      <section className="py-24 bg-gradient-to-br from-[#1E3059] to-blue-900 text-white relative overflow-hidden">
+      <section className="py-24 bg-linear-to-br from-[#1E3059] to-blue-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
 
         <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
           <h2 className="text-3xl md:text-5xl font-bold mb-8 leading-tight drop-shadow-lg">
             One partner. One contract. One SLA. <br />
-            <span className="text-blue-300">It's just who we are!</span>
+            <span className="text-blue-300">It&apos;s just who we are!</span>
           </h2>
           <Link
             href="/contact"
@@ -226,7 +223,7 @@ export default function Home() {
 
 // --- COMPONENTS ---
 
-function FeatureCard({ title, desc, icon, img }: { title: string, desc: string, icon: any, img: string }) {
+function FeatureCard({ title, desc, icon, img }: { title: string, desc: string, icon: React.ReactNode, img: string }) {
   return (
     <motion.div
       whileHover={{ y: -10 }}
@@ -246,7 +243,7 @@ function FeatureCard({ title, desc, icon, img }: { title: string, desc: string, 
   );
 }
 
-function TiltServiceCard({ title, desc, linkText, linkHref, icon, color, img }: { title: string, desc: string, linkText: string, linkHref: string, icon: any, color: "blue" | "red", img: string }) {
+function TiltServiceCard({ title, desc, linkText, linkHref, color, img }: { title: string, desc: string, linkText: string, linkHref: string, color: "blue" | "red", img: string }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const mouseX = useSpring(x, { stiffness: 500, damping: 100 });
@@ -276,7 +273,7 @@ function TiltServiceCard({ title, desc, linkText, linkHref, icon, color, img }: 
       className={`relative h-full p-10 rounded-3xl border cursor-pointer transition-colors group flex flex-col justify-between overflow-hidden border-slate-700`}
     >
       <Image src={img} alt={title} fill className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-50 group-hover:opacity-60" />
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent z-0" />
+      <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/60 to-transparent z-0" />
 
       <div style={{ transform: "translateZ(30px)" }} className="relative z-10 pt-8">
         <h3 className="text-3xl font-bold mb-4 text-white leading-tight">{title}</h3>

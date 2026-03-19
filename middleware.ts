@@ -1,7 +1,8 @@
-import { auth } from "@/lib/auth";
+import NextAuth from "next-auth";
+import { authConfig } from "@/lib/auth.config";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Session } from "next-auth";
-import type { Role } from "@prisma/client";
+import { Role } from "@/lib/types";
 
 /**
  * Route access rules keyed by path prefix.
@@ -12,6 +13,8 @@ const ROUTE_ROLES: Record<string, Role[]> = {
   "/technician": ["TECHNICIAN"],
   "/client": ["CLIENT", "ADMIN"],
 };
+
+const { auth } = NextAuth(authConfig);
 
 export default auth((req: NextRequest & { auth: Session | null }) => {
   const { pathname } = req.nextUrl;
@@ -28,9 +31,9 @@ export default auth((req: NextRequest & { auth: Session | null }) => {
 
   // Check each route prefix against session role
   for (const [prefix, allowedRoles] of Object.entries(ROUTE_ROLES)) {
-    if (pathname.startsWith(prefix) && (!role || !allowedRoles.includes(role))) {
+    if (pathname.startsWith(prefix) && (!role || !allowedRoles.includes(role as Role))) {
       // Redirect to appropriate dashboard if authenticated but wrong role
-      const redirectPath = getRoleDashboard(role);
+      const redirectPath = getRoleDashboard(role as Role);
       return NextResponse.redirect(new URL(redirectPath, req.url));
     }
   }

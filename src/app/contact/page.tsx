@@ -15,7 +15,11 @@ export default function Contact() {
     message: "",
   });
   const [honeypot, setHoneypot] = useState("");
-  const formLoadedAt = useRef(Date.now());
+  const formLoadedAt = useRef(0);
+
+  useEffect(() => {
+    formLoadedAt.current = Date.now();
+  }, []);
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -43,7 +47,7 @@ export default function Contact() {
       } else {
         setStatus("error");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
@@ -64,7 +68,7 @@ export default function Contact() {
           className="object-cover opacity-40"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/60 to-transparent" />
         
         <div className="relative z-10 text-center text-white px-6 mt-16"> 
           <motion.h1 
@@ -81,7 +85,7 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl text-slate-300 font-light max-w-2xl mx-auto"
           >
-            Start the conversation. We're ready to help you optimize your facility.
+            Start the conversation. We&apos;re ready to help you optimize your facility.
           </motion.p>
         </div>
       </section>
@@ -95,7 +99,7 @@ export default function Contact() {
             <div>
               <h3 className="text-3xl font-bold text-slate-900 mb-6">Get in Touch</h3>
               <p className="text-lg text-slate-600 leading-relaxed border-l-4 border-red-600 pl-6">
-                Contact us for tailored facilities management solutions that enhance your property and operational efficiency. We're here to assist you.
+                Contact us for tailored facilities management solutions that enhance your property and operational efficiency. We&apos;re here to assist you.
               </p>
             </div>
 
@@ -261,7 +265,7 @@ function ContactItem({ icon, title, text, sub }: { icon: React.ReactNode, title:
   );
 }
 
-function InputGroup({ label, ...props }: any) {
+function InputGroup({ label, ...props }: { label: string; [key: string]: unknown }) {
   return (
     <div>
       <label className="block text-sm font-bold text-slate-800 mb-2">{label}</label>

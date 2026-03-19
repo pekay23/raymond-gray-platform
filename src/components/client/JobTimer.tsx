@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 
 export function JobTimer({ startTime }: { startTime: Date }) {
-  const [elapsed, setElapsed] = useState("");
+  const [elapsed, setElapsed] = useState("00:00:00");
 
   useEffect(() => {
     const updateTime = () => {
@@ -20,5 +20,9 @@ export function JobTimer({ startTime }: { startTime: Date }) {
     return () => clearInterval(interval);
   }, [startTime]);
 
-  return <span className="font-mono font-bold text-blue-600">{elapsed}</span>;
+  return (
+    <span className="font-mono font-bold tracking-widest text-[inherit] tabular-nums transition-all duration-300">
+      {elapsed}
+    </span>
+  );
 }

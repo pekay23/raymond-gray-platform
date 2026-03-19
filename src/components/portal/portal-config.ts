@@ -3,9 +3,7 @@ import {
   LayoutDashboard,
   Users,
   MessageSquare,
-  Settings,
   FileText,
-  User,
   CheckSquare,
   PlusCircle,
   Home,
@@ -39,6 +37,7 @@ export interface PortalConfig {
   navSections: NavSection[];
   quickAction?: QuickAction;
   websiteLink: NavItem;
+  settingsPath: string;
 }
 
 export const adminConfig: PortalConfig = {
@@ -54,17 +53,12 @@ export const adminConfig: PortalConfig = {
         { href: "/admin/users", label: "Users", icon: Users },
         { href: "/admin/inquiries", label: "Inquiries", icon: MessageSquare },
         { href: "/admin/vehicle-bookings", label: "Vehicle Bookings", icon: Car },
-        { href: "/discovery", label: "Reports", icon: FileText },
-      ],
-    },
-    {
-      label: "Settings",
-      items: [
-        { href: "/admin/settings", label: "Config", icon: Settings, exact: true },
+        { href: "/admin/discovery", label: "Reports", icon: FileText },
       ],
     },
   ],
   websiteLink: { href: "/", label: "Website", icon: Home, exact: true },
+  settingsPath: "/admin/settings",
 };
 
 export const clientConfig: PortalConfig = {
@@ -83,11 +77,11 @@ export const clientConfig: PortalConfig = {
       items: [
         { href: "/client/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
         { href: "/client/requests", label: "Requests", icon: FileText },
-        { href: "/client/profile", label: "Profile", icon: User, exact: true },
       ],
     },
   ],
   websiteLink: { href: "/", label: "Website", icon: Home, exact: true },
+  settingsPath: "/client/profile",
 };
 
 export const technicianConfig: PortalConfig = {
@@ -100,10 +94,11 @@ export const technicianConfig: PortalConfig = {
     {
       items: [
         { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
-        { href: "/discovery", label: "History", icon: FileText },
+        { href: "/technician/discovery", label: "History", icon: FileText },
         { href: "/technician/jobs", label: "Jobs", icon: CheckSquare },
       ],
     },
   ],
   websiteLink: { href: "/", label: "Website", icon: Home, exact: true },
+  settingsPath: "/technician/profile",
 };

@@ -2,47 +2,69 @@
 
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
-import { Search, Loader2, RefreshCcw, Trash2, Eye, User, Calendar } from "lucide-react";
+import { Search, Loader2, RefreshCcw, Trash2, Eye, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { ConfirmModal } from "@/components/ConfirmModal";
 
+interface Inquiry {
+  id: number;
+  name: string;
+  email: string;
+  message: string;
+  createdAt: string;
+}
+
 export default function InquiriesPage() {
-  const [inquiries, setInquiries] = useState<any[]>([]);
+  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [deleteTarget, setDeleteTarget] = useState<number | null>(null);
 
-  const fetchInquiries = async () => {
+  useEffect(() => {
+    const fetchInitialInquiries = async () => {
+      setIsLoading(true);
+      try {
+        const res = await fetch("/api/admin/inquiries");
+        if (res.ok) {
+          const data = await res.json();
+          setInquiries(Array.isArray(data) ? data : []);
+        } else {
+          setInquiries([]);
+        }
+      } catch {
+        // silently handle fetch errors
+      }
+      setIsLoading(false);
+    };
+
+    fetchInitialInquiries();
+  }, []);
+
+  const fetchInquiriesManually = async () => {
     setIsLoading(true);
     try {
       const res = await fetch("/api/admin/inquiries");
       if (res.ok) {
         const data = await res.json();
         setInquiries(Array.isArray(data) ? data : []);
-      } else {
-        setInquiries([]);
       }
     } catch {
-      // silently handle fetch errors
+      // silently handle
     }
     setIsLoading(false);
   };
-
-  useEffect(() => {
-    fetchInquiries();
-  }, []);
 
   const handleDelete = async (id: number) => {
     try {
       const res = await fetch(`/api/admin/inquiries/${id}`, { method: "DELETE" });
       if (res.ok) {
         toast.success("Inquiry deleted");
-        fetchInquiries();
+        fetchInquiriesManually();
       } else {
         toast.error("Failed to delete");
       }
-    } catch (e) {
+    } catch {
       toast.error("Network error");
     }
     setDeleteTarget(null);
@@ -55,29 +77,30 @@ export default function InquiriesPage() {
   );
 
   return (
-    <div className="p-4 md:p-8 min-h-screen">
-
-      {/* HEADER & SEARCH */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+    <div className="space-y-8 animate-in fade-in duration-500">
+      {/* HEADER SECTION */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-slate-900">Inquiries</h1>
-          <p className="text-slate-500 text-sm">Manage client messages.</p>
+          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Inquiries</h1>
+          <p className="text-muted-foreground font-medium mt-1">View and manage client inquiries.</p>
         </div>
 
-        <div className="flex gap-2 w-full md:w-auto">
-          <div className="relative flex-1 md:w-64">
-            <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+        <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="relative flex-1 md:w-72">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
             <input
               type="text"
-              placeholder="Search..."
-              className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+              placeholder="Filter by name, email or content..."
+              className="w-full pl-10 pr-4 py-2.5 bg-card border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-medium"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <button
-            onClick={fetchInquiries}
-            className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-600 transition bg-white min-w-[44px] min-h-[44px] flex items-center justify-center"
+            onClick={fetchInquiriesManually}
+            className={`p-2.5 bg-card border border-border rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all shadow-sm
+              ${isLoading ? 'opacity-50 pointer-events-none' : ''}
+            `}
             aria-label="Refresh inquiries list"
           >
             <RefreshCcw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
@@ -86,48 +109,66 @@ export default function InquiriesPage() {
       </div>
 
       {isLoading ? (
-        <div className="p-12 text-center text-slate-400 flex flex-col items-center">
-          <Loader2 className="w-8 h-8 animate-spin mb-2" />
-          Loading messages...
+        <div className="p-24 text-center">
+          <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-50 mb-4" />
+          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading inquiries...</p>
         </div>
       ) : filteredInquiries.length === 0 ? (
-        <div className="p-12 text-center text-slate-500 bg-white rounded-xl border border-slate-200">
-          No inquiries found.
+        <div className="bg-card rounded-3xl border border-border/50 p-20 text-center shadow-sm">
+          <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <MessageSquare className="w-8 h-8 text-muted-foreground/30" />
+          </div>
+          <h3 className="text-xl font-bold text-foreground">No Inquiries</h3>
+          <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">Either the database is empty or no records match your search.</p>
         </div>
       ) : (
-        <>
-          {/* --- DESKTOP VIEW (Table) --- */}
-          <div className="hidden md:block bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-            <table className="w-full text-left border-collapse">
-              <thead className="bg-slate-50 border-b border-slate-200">
-                <tr>
-                  <th className="p-4 text-sm font-bold text-slate-500 w-32">Date</th>
-                  <th className="p-4 text-sm font-bold text-slate-500 w-48">From</th>
-                  <th className="p-4 text-sm font-bold text-slate-500">Message</th>
-                  <th className="p-4 text-sm font-bold text-slate-500 text-right w-32">Actions</th>
+        <div className="bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden">
+          <div className="w-full overflow-x-auto no-scrollbar">
+            <table className="w-full text-left border-collapse min-w-[900px]">
+              <thead>
+                <tr className="border-b border-border/50 bg-muted/20">
+                  <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Date</th>
+                  <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Client</th>
+                  <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Message</th>
+                  <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border/30">
                 {filteredInquiries.map((inq) => (
-                  <tr key={inq.id} className="hover:bg-slate-50 transition group">
-                    <td className="p-4 text-sm text-slate-500 whitespace-nowrap align-top">
-                      {format(new Date(inq.createdAt), 'MMM d, yyyy')}
+                  <tr key={inq.id} className="group hover:bg-muted/30 transition-colors">
+                    <td className="p-5 text-xs font-bold text-muted-foreground tabular-nums opacity-60">
+                      {format(new Date(inq.createdAt), 'MMM d, yyyy • HH:mm')}
                     </td>
-                    <td className="p-4 align-top">
-                      <div className="font-bold text-slate-900 truncate max-w-[150px]">{inq.name}</div>
-                      <div className="text-xs text-slate-500 truncate max-w-[150px]">{inq.email}</div>
-                    </td>
-                    <td className="p-4 text-sm text-slate-600 align-top">
-                      <div className="line-clamp-2 max-w-lg">
-                        {inq.message}
+                    <td className="p-5">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20 group-hover:scale-105 transition-transform">
+                          {inq.name ? inq.name[0].toUpperCase() : "U"}
+                        </div>
+                        <div>
+                          <div className="font-bold text-foreground text-sm tracking-tight">{inq.name}</div>
+                          <div className="text-[11px] font-medium text-muted-foreground opacity-70 break-all">{inq.email}</div>
+                        </div>
                       </div>
                     </td>
-                    <td className="p-4 text-right align-top">
+                    <td className="p-5">
+                      <div className="text-sm text-muted-foreground font-medium italic line-clamp-2 max-w-xl opacity-80 group-hover:opacity-100 transition-opacity">
+                        &quot;{inq.message}&quot;
+                      </div>
+                    </td>
+                    <td className="p-5">
                       <div className="flex justify-end gap-2">
-                        <Link href={`/admin/inquiries/${inq.id}`} className="p-2 bg-blue-50 text-blue-600 rounded-full hover:bg-blue-100 transition min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label={`View inquiry from ${inq.name}`}>
+                        <Link 
+                          href={`/admin/inquiries/${inq.id}`} 
+                          className="p-2.5 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all" 
+                          aria-label={`View inquiry from ${inq.name}`}
+                        >
                           <Eye className="w-4 h-4" />
                         </Link>
-                        <button onClick={() => setDeleteTarget(inq.id)} className="p-2 bg-red-50 text-red-600 rounded-full hover:bg-red-100 transition min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label={`Delete inquiry from ${inq.name}`}>
+                        <button 
+                          onClick={() => setDeleteTarget(inq.id)} 
+                          className="p-2.5 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all" 
+                          aria-label={`Delete inquiry from ${inq.name}`}
+                        >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -137,67 +178,22 @@ export default function InquiriesPage() {
               </tbody>
             </table>
           </div>
-
-          {/* --- MOBILE VIEW (Cards) --- */}
-          <div className="md:hidden space-y-4">
-            {filteredInquiries.map((inq) => (
-              <div key={inq.id} className="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-
-                {/* Card Header: Name & Date */}
-                <div className="flex justify-between items-start mb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-slate-500">
-                      <User className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-sm">{inq.name}</h3>
-                      <p className="text-xs text-slate-500">{inq.email}</p>
-                    </div>
-                  </div>
-                  <div className="text-xs text-slate-400 flex items-center gap-1 bg-slate-50 px-2 py-1 rounded">
-                    <Calendar className="w-3 h-3" />
-                    {format(new Date(inq.createdAt), 'MMM d')}
-                  </div>
-                </div>
-
-                {/* Message Body */}
-                <div className="mb-4">
-                  <p className="text-sm text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100 line-clamp-3">
-                    {inq.message}
-                  </p>
-                </div>
-
-                {/* Action Buttons (Full Width on Mobile) */}
-                <div className="grid grid-cols-2 gap-3">
-                  <Link
-                    href={`/admin/inquiries/${inq.id}`}
-                    className="flex items-center justify-center gap-2 bg-blue-50 text-blue-700 py-2.5 rounded-lg font-bold text-sm border border-blue-100 active:scale-95 transition"
-                  >
-                    <Eye className="w-4 h-4" /> View
-                  </Link>
-
-                  <button
-                    onClick={() => setDeleteTarget(inq.id)}
-                    className="flex items-center justify-center gap-2 bg-white text-red-600 py-2.5 rounded-lg font-bold text-sm border border-slate-200 hover:bg-red-50 active:scale-95 transition"
-                  >
-                    <Trash2 className="w-4 h-4" /> Delete
-                  </button>
-                </div>
-
-              </div>
-            ))}
-          </div>
-        </>
+        </div>
       )}
+
       <ConfirmModal
         isOpen={deleteTarget !== null}
         title="Delete Inquiry"
-        message="Are you sure you want to delete this inquiry? This action cannot be undone."
+        message="This will permanently delete the inquiry. This operation is irreversible."
         variant="danger"
-        confirmText="Delete"
+        confirmText="Confirm Delete"
         onConfirm={() => deleteTarget !== null && handleDelete(deleteTarget)}
         onCancel={() => setDeleteTarget(null)}
       />
+      
+      <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">
+        Raymond Gray Inquiries
+      </p>
     </div>
   );
 }

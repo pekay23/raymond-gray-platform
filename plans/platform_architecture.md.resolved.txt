@@ -1,0 +1,73 @@
+# Raymond Gray Platform Architecture & Workflow
+
+This document provides a comprehensive overview of the Raymond Gray Platform, its specific portals, and the end-to-end lifecycle of a service request.
+
+## System Architecture Overview
+
+The platform is a modern, full-stack web application built to manage facility support, building maintenance, and vehicle repair services. 
+
+- **Framework**: Next.js 16 (App Router) with React Server Components.
+- **Database**: PostgreSQL (via Neon) managed natively through Prisma ORM.
+- **Authentication**: Auth.js / NextAuth v5 (using custom credentials and Role-based Access Control via middleware).
+- **Styling & UI**: Tailwind CSS paired with Framer Motion for animations and `shadcn/ui` for modular, accessible, and premium UI components.
+
+---
+
+## 🏛️ The Three Portals
+
+The platform uses a role-based structure enforced by Next.js Middleware. Depending on a user's role (`ADMIN`, `TECHNICIAN`, or `CLIENT`), they are routed into a heavily customized, isolated portal.
+
+### 1. Admin Portal (`/admin`)
+The command center for business operations. Admins have omnipotent visibility over the platform's data.
+- **Dashboard Pipeline**: Views all active, pending, and resolved `Inquiries` in real-time.
+- **User Management**: Can view and manage all Clients, Technicians, and other Admins.
+- **Assignment & Dispatch**: Responsible for reviewing new requests and assigning them to specific technicians.
+- **Vehicle Bookings**: Dedicated tracking for complex automotive repair/maintenance jobs.
+- **Discovery Archive**: Reads and archives all site-assessment Discovery Reports.
+
+### 2. Technician Portal (`/technician`)
+The field-ops interface designed for on-the-ground staff executing the maintenance and repair work.
+- **Job Board**: Shows specifically what `Inquiries` or `VehicleBookings` have been assigned to them.
+- **Job Execution**: Allows the technician to verify their location, start the job (utilizing security codes), and mark it as completed.
+- **Discovery History**: Allows the technician to author and review "Discovery Reports"—formal site assessments regarding building conditions, warranties, and required services.
+
+### 3. Client Portal (`/client`)
+The self-service interface for business clients or residential customers.
+- **Service Requests**: Allows the client to track the real-time status of their maintenance requests (Pending, Assigned, In-Progress, Resolved).
+- **New Requests**: Quickly spin up new service requests directly bypassing the public page.
+- **Profile Management**: Manage their contact details, identity, and active services.
+
+---
+
+## 🔄 End-to-End Service Flow
+
+This is the standard operational lifecycle of a job, tracking data from a public visitor all the way to a resolved invoice.
+
+### Stage 1: The Request (Public or Client Portal)
+1. A customer visits the public website (e.g., the landing page or `/services` page).
+2. They select a category (e.g., General Maintenance, IFM, or Vehicle Servicing) and submit a detailed form with their name, email, phone, location, and the issue description.
+3. **System Action**: The backend creates an [Inquiry](file:///d:/Projects/raymond-gray-platform/src/lib/types.ts#23-24) database record with the status `PENDING`. If the customer is logged in, it automatically ties the request to their account.
+4. **Notifications**: An internal notification is generated for Admins.
+
+### Stage 2: Triage & Assignment (Admin Portal)
+1. An Admin logs into `/admin/dashboard` and spots the new `PENDING` inquiry.
+2. The Admin evaluates the location, requirement, and urgency. 
+3. The Admin assigns a `technicianId` to the Inquiry and optionally generates secure verification codes (`startCode` and `endCode`).
+4. **System Action**: The Inquiry status shifts from `PENDING` to `ASSIGNED`.
+5. **Notifications**: The Client dashboard updates to show a technician has been assigned, and the Technician receives a task notification.
+
+### Stage 3: Dispatch & Arrival (Technician Portal)
+1. The assigned Technician logs into `/technician/dashboard` and sees the new job under their "Jobs" tab.
+2. Upon physically arriving at the client's location, the technician opens the platform on their mobile device. 
+3. They may be required to log a GPS check-in (creating an `ArrivalConfirmation` record) or input the secure `startCode` provided by the admin/client to confirm they have begun work.
+4. **System Action**: The Inquiry status moves to `IN_PROGRESS` and logs the `startedAt` timestamp.
+
+### Stage 4: Execution & Discovery
+1. The technician performs the required maintenance.
+2. If this is an initial site visit or a complex IFM (Integrated Facility Management) onboarding, the technician will navigate to their **History** tab (`/technician/discovery/new`) and author a formal **Discovery Report**.
+3. This report captures comprehensive data (pain points, warrantees, required KPIs, building conditions) and attaches it to the Client's profile.
+
+### Stage 5: Completion & Resolution
+1. Once the maintenance is complete, the technician enters the final `endCode` via their portal to close out the specific task.
+2. **System Action**: The Inquiry status shifts to `RESOLVED` and the `completedAt` timestamp is recorded.
+3. **Closing Loop**: The Admin pipeline reflects the completed job, and the Client's dashboard updates the request to finished. The process is now ready for offline/external invoicing integration.

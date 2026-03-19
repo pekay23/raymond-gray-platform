@@ -5,6 +5,13 @@ import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
+/**
+ * Root-level providers for the application.
+ * 
+ * Note: ThemeProvider is NOT included here to ensure themes only apply to
+ * portal pages (/admin, /client, /technician). ThemeProvider is instead
+ * included in PortalShell which wraps authenticated portal routes.
+ */
 export function Providers({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 

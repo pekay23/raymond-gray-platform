@@ -4,14 +4,30 @@ import { prisma } from "@/lib/prisma";
 import { themeDataSchema } from "@/lib/validations";
 import { DEFAULT_THEME } from "@/lib/theme-defaults";
 
+const INITIAL_THEME = {
+  light: DEFAULT_THEME,
+  dark: DEFAULT_THEME, // Fallback to light if no dark defined yet
+};
+
 export async function GET() {
   try {
     const config = await prisma.themeConfig.findUnique({
       where: { id: "singleton" },
     });
-    return NextResponse.json(config?.themeData ?? DEFAULT_THEME);
+    
+    const data = config?.themeData as { light?: Record<string, string>, dark?: Record<string, string> } | null;
+    if (data && data.light && data.dark) {
+      return NextResponse.json(data);
+    }
+    
+    // Migration: If old flat data exists, put it in light
+    if (data && !data.light) {
+      return NextResponse.json({ light: data, dark: DEFAULT_THEME });
+    }
+
+    return NextResponse.json(INITIAL_THEME);
   } catch {
-    return NextResponse.json(DEFAULT_THEME);
+    return NextResponse.json(INITIAL_THEME);
   }
 }
 

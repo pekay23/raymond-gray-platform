@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-// @ts-ignore
+// @ts-expect-error - Vanta NET missing type declarations
 import NET from "vanta/dist/vanta.net.min";
 
 export default function VantaBackground({ children }: { children: React.ReactNode }) {

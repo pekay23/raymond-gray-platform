@@ -1,12 +1,12 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-import { ArrowRight, ShieldCheck, Phone, Wrench, Zap, Building2 } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import * as THREE from "three";
-// @ts-ignore
+// @ts-expect-error - Vanta requires window context which isn't present in generic types
 import NET from "vanta/dist/vanta.net.min";
 
 // Soft Services Data with Images
@@ -75,7 +75,7 @@ const softServices = [
 
 export default function ServicesPage() {
   const vantaRef = useRef<HTMLDivElement>(null);
-  const [vantaEffect, setVantaEffect] = useState<any>(null);
+  const [vantaEffect, setVantaEffect] = useState<unknown>(null);
 
   // Vanta.js Effect Hook
   useEffect(() => {
@@ -100,7 +100,7 @@ export default function ServicesPage() {
       );
     }
     return () => {
-      if (vantaEffect) vantaEffect.destroy();
+      if (vantaEffect) (vantaEffect as { destroy: () => void }).destroy();
     };
   }, [vantaEffect]);
 
@@ -123,7 +123,7 @@ export default function ServicesPage() {
             priority
             quality={100}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/50 to-slate-900" />
+          <div className="absolute inset-0 bg-linear-to-b from-slate-900/80 via-slate-900/50 to-slate-900" />
         </motion.div>
         
         <motion.div 
@@ -136,7 +136,7 @@ export default function ServicesPage() {
             What We Deliver
           </span>
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-            Support You Can <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-500">Count On!</span>
+            Support You Can <br/> <span className="text-transparent bg-clip-text bg-linear-to-r from-red-500 to-amber-500">Count On!</span>
           </h1>
           
           <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 px-6 py-3 rounded-full mt-6">
@@ -310,7 +310,7 @@ function TiltServiceCard({ title, desc, linkText, linkHref, color, img }: { titl
       className="relative h-[400px] rounded-3xl overflow-hidden cursor-pointer group shadow-xl"
     >
       <Image src={img} alt={title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent opacity-90 group-hover:opacity-80 transition-opacity" />
+      <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/50 to-transparent opacity-90 group-hover:opacity-80 transition-opacity" />
 
       <div className="absolute inset-0 flex flex-col justify-end p-8" style={{ transform: "translateZ(30px)" }}>
         <h3 className="text-2xl font-bold text-white mb-2 leading-tight">{title}</h3>

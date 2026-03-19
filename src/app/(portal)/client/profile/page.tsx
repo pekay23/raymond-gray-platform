@@ -1,88 +1,126 @@
 import { auth } from "@/lib/auth";
-import { User, Mail, Shield, FileText, ChevronRight } from "lucide-react";
+import { Mail, Shield, FileText, ChevronRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { format } from "date-fns";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 
 export default async function ClientProfilePage() {
   const session = await auth();
 
-  if (!session) return <div>Access Denied</div>;
+  if (!session) {
+    return (
+      <div className="p-12 text-center">
+        <ShieldCheck className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
+        <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
+        <p className="text-muted-foreground mt-2">You do not have permission to view this page.</p>
+      </div>
+    );
+  }
 
-  // Fetch linked reports
   const reports = await prisma.discoveryReport.findMany({
     where: { clientId: session.user.id },
     orderBy: { createdAt: "desc" },
   });
 
-  return (
-    <div className="p-4 md:p-8 max-w-4xl mx-auto space-y-8">
-      <h1 className="text-3xl font-bold text-slate-900">My Profile</h1>
+  const initials = session.user.name
+    ?.split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2) ?? "U";
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="bg-slate-900 h-32 relative">
-          <div className="absolute -bottom-12 left-8 w-24 h-24 bg-white p-1 rounded-full">
-            <div className="w-full h-full bg-blue-600 rounded-full flex items-center justify-center text-white text-3xl font-bold">
-              {session.user.name?.charAt(0) || "U"}
+  return (
+    <div className="max-w-2xl mx-auto pb-20 space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+
+      {/* Page Header */}
+      <div>
+        <h1 className="text-2xl font-bold text-foreground tracking-tight">My Profile</h1>
+        <p className="text-muted-foreground text-sm mt-1">Your account information and linked reports.</p>
+      </div>
+
+      {/* Avatar + Name */}
+      <div className="flex items-center gap-4">
+        <Avatar className="h-14 w-14 rounded-xl">
+          <AvatarFallback className="rounded-xl bg-primary text-primary-foreground text-lg font-bold">
+            {initials}
+          </AvatarFallback>
+        </Avatar>
+        <div>
+          <p className="text-base font-semibold text-foreground leading-tight">{session.user.name}</p>
+          <Badge variant="secondary" className="mt-1 capitalize">
+            {session.user.role?.toLowerCase()}
+          </Badge>
+        </div>
+      </div>
+
+      <Separator />
+
+      {/* Account Details */}
+      <div className="space-y-5">
+        <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Account Details</h2>
+
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center shrink-0">
+              <Mail className="w-4 h-4 text-muted-foreground" />
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Email address</p>
+              <p className="text-sm font-medium text-foreground">{session.user.email || "—"}</p>
             </div>
           </div>
-        </div>
 
-        <div className="pt-16 pb-8 px-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-1">{session.user.name}</h2>
-          <p className="text-slate-500 mb-8">Valued Client</p>
-
-          <div className="space-y-6">
-            <ProfileField icon={<Mail />} label="Email Address" value={session.user.email} />
-            <ProfileField icon={<Shield />} label="Account Type" value={session.user.role} />
-            <ProfileField icon={<User />} label="User ID" value={session.user.id} />
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center shrink-0">
+              <Shield className="w-4 h-4 text-muted-foreground" />
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Account type</p>
+              <p className="text-sm font-medium text-foreground capitalize">{session.user.role?.toLowerCase()}</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-        <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center">
-          <FileText className="w-5 h-5 mr-2 text-blue-600" />
-          My Property Reports
-        </h2>
+      <Separator />
+
+      {/* Reports */}
+      <div className="space-y-5">
+        <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Your Reports</h2>
 
         {reports.length === 0 ? (
-          <p className="text-slate-500 italic">No reports have been linked to your profile yet.</p>
+          <p className="text-sm text-muted-foreground italic">No reports have been shared with you yet.</p>
         ) : (
-          <div className="space-y-4">
+          <div className="divide-y divide-border">
             {reports.map((report) => (
               <Link
                 key={report.id}
-                href={`/discovery/${report.id}`}
-                className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50 transition group"
+                href={`/admin/discovery/${report.id}`}
+                className="flex items-center justify-between py-3 hover:bg-muted/40 px-2 rounded-lg transition-colors group"
               >
-                <div className="flex items-center gap-4">
-                  <div className="p-2 bg-white rounded-lg border border-slate-200">
-                    <FileText className="w-5 h-5 text-slate-400 group-hover:text-blue-500" />
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <FileText className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="font-bold text-slate-900">Meeting: {format(new Date(report.meetingDate), "PP")}</p>
-                    <p className="text-sm text-slate-500">Facility Audit / Discovery Form</p>
+                    <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                      Discovery Report
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {format(new Date(report.meetingDate), "PPP")}
+                    </p>
                   </div>
                 </div>
-                <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-blue-500" />
+                <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
               </Link>
             ))}
           </div>
         )}
       </div>
-    </div>
-  );
-}
 
-function ProfileField({ icon, label, value }: any) {
-  return (
-    <div className="flex items-center gap-4 p-4 bg-slate-50 rounded-lg border border-slate-100">
-      <div className="text-slate-400">{icon}</div>
-      <div>
-        <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{label}</p>
-        <p className="text-slate-900 font-medium">{value}</p>
-      </div>
     </div>
   );
 }

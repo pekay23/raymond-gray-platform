@@ -2,7 +2,7 @@
 
 import { authenticate } from "./actions";
 import { useState, Suspense, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Loader2, AlertCircle, ArrowLeft, Lock, Mail, Eye, EyeOff } from "lucide-react";
@@ -16,7 +16,6 @@ function SignInForm() {
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   
-  const router = useRouter();
   const searchParams = useSearchParams();
   
   const callbackUrl = searchParams.get("callbackUrl");
@@ -33,29 +32,18 @@ function SignInForm() {
     setIsLoading(true);
     setError("");
 
-    const result = await authenticate(email, password);
+    try {
+      const result = await authenticate(email, password, callbackUrl);
 
-    if (result.error) {
-      setError(result.error);
-      setIsLoading(false);
-    } else {
-      toast.success("Signed in successfully");
-
-      if (callbackUrl) {
-        router.push(callbackUrl);
-        router.refresh();
-        return;
+      // If we reach here, it implies signIn didn't redirect or error internally, meaning an AuthError object was returned.
+      if (result?.error) {
+        setError(result.error);
+        setIsLoading(false);
       }
-
-      const role = result.role;
-      if (role === "ADMIN") {
-        router.push("/admin/dashboard");
-      } else if (role === "TECHNICIAN") {
-        router.push("/technician/dashboard");
-      } else {
-        router.push("/client/dashboard");
-      }
-      router.refresh();
+    } catch (err) {
+      // In Next.js Server Actions, redirect() throws an error that MUST be re-thrown
+      // so the framework can intercept it and perform the route transition.
+      throw err;
     }
   };
 

@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated files - don't lint these
+    "src/generated/**",
+    "node_modules/**",
+    "*.generated.*",
+    "lint.json",
+    "parse-lint.js",
   ]),
 ]);
 

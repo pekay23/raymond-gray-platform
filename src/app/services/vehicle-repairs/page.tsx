@@ -13,13 +13,10 @@ import {
   Phone,
   Mail,
   Calendar,
-  Camera,
   AlertTriangle,
   Copy,
-  ArrowLeft,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 const SERVICE_TYPES = [
   { value: "A1", label: "A1 – Minor Service", desc: "Oil change, filters, basic checks" },
@@ -50,7 +47,7 @@ export default function VehicleRepairsPage() {
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [jobId, setJobId] = useState<string | null>(null);
-  const [formLoadedAt] = useState(Date.now());
+  const [formLoadedAt] = useState(() => Date.now());
 
   const scrollToForm = () => {
     formRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -79,7 +76,7 @@ export default function VehicleRepairsPage() {
       } else {
         setStatus("error");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
@@ -111,7 +108,7 @@ export default function VehicleRepairsPage() {
           className="object-cover opacity-30"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/70 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/70 to-transparent" />
 
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-blue-600/20 border border-blue-500/30 text-blue-300 text-sm font-bold tracking-widest uppercase mb-6 backdrop-blur-md">
@@ -123,7 +120,7 @@ export default function VehicleRepairsPage() {
 
           <p className="text-xl text-slate-200 font-light mb-8 leading-relaxed max-w-2xl mx-auto">
             From routine servicing to complex diagnostics. Book online or via
-            WhatsApp — we'll handle the rest.
+            WhatsApp &mdash; we&apos;ll handle the rest.
           </p>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
@@ -235,7 +232,7 @@ export default function VehicleRepairsPage() {
                   Booking Received!
                 </h3>
                 <p className="text-slate-600 mb-6">
-                  We'll confirm your booking via WhatsApp within 1 working day.
+                  We&apos;ll confirm your booking via WhatsApp within 1 working day.
                 </p>
 
                 <div className="bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-6 mb-8 w-full max-w-sm">
@@ -336,7 +333,7 @@ export default function VehicleRepairsPage() {
 
                 {/* SERVICE TYPE */}
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 mb-3 uppercase tracking-wide text-xs">
+                  <label className="block text-sm font-bold text-slate-700 mb-3 uppercase tracking-wide">
                     Service Type
                   </label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -377,7 +374,7 @@ export default function VehicleRepairsPage() {
 
                 {/* ISSUE DESCRIPTION */}
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">
+                  <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
                     Describe the Issue / Request
                   </label>
                   <textarea
@@ -542,11 +539,11 @@ function InputField({
 }: {
   label: string;
   icon?: React.ReactNode;
-  [key: string]: any;
+  [key: string]: unknown;
 }) {
   return (
     <div className="w-full">
-      <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">
+      <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">
         {label}
       </label>
       <div className="relative">

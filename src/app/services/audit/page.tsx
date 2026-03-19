@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Loader2, ClipboardCheck, Building, CheckCircle2, FileText, MessageCircle, Zap, Droplets, Flame, Snowflake, Wrench, Phone, Mail, Clock, UploadCloud, Plus, Trash2, X, File } from "lucide-react";
+import { Loader2, ClipboardCheck, Building, CheckCircle2, MessageCircle, Zap, Droplets, Flame, Snowflake, Wrench, Phone, Mail, Clock, UploadCloud, Plus, Trash2, X, File } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -56,7 +56,7 @@ export default function AuditPage() {
 
   const updateSystem = (index: number, field: string, value: string) => {
     const newSystems = [...systems];
-    // @ts-ignore
+    // @ts-expect-error - Event target types for files aren't perfectly typed
     newSystems[index][field] = value;
     setSystems(newSystems);
   };
@@ -73,9 +73,7 @@ export default function AuditPage() {
     }
   };
 
-  const removeFile = (index: number) => {
-    setFiles(prev => prev.filter((_, i) => i !== index));
-  };
+  // removeFile was unused, removed.
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -157,7 +155,7 @@ export default function AuditPage() {
         formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 100);
 
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
@@ -173,7 +171,7 @@ export default function AuditPage() {
       {/* 1. HERO HEADER */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900 pt-32 pb-32">
         <Image src="/bia.jpg" alt="Building Audit" fill className="object-cover opacity-30" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/60 to-transparent" />
 
         <div className="relative z-10 text-center text-white px-6 max-w-5xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-sm font-bold tracking-widest uppercase mb-6 backdrop-blur-md">
@@ -207,7 +205,7 @@ export default function AuditPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">How Our Building Audit Works</h2>
-            <p className="text-slate-600 max-w-2xl mx-auto">Our comprehensive audit provides a complete assessment of your facility's condition, enabling us to develop an effective facility management plan.</p>
+            <p className="text-slate-600 max-w-2xl mx-auto">Our comprehensive audit provides a complete assessment of your facility&apos;s condition, enabling us to develop an effective facility management plan.</p>
           </div>
 
           <div className="grid md:grid-cols-4 gap-8">
@@ -253,10 +251,10 @@ export default function AuditPage() {
                 </p>
               </div>
             </div>
-            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/20 rounded-bl-full -z-0" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/20 rounded-bl-full z-0" />
           </div>
 
-          <div className="bg-gradient-to-br from-blue-900 to-slate-900 text-white p-8 rounded-xl shadow-lg border border-blue-800">
+          <div className="bg-linear-to-br from-blue-900 to-slate-900 text-white p-8 rounded-xl shadow-lg border border-blue-800">
             <h3 className="font-bold text-white mb-2 text-lg">Benefits of Audit</h3>
             <h4 className="text-sm font-bold text-blue-400 mb-6 uppercase tracking-wide">Comprehensive Facility Planning</h4>
             <ul className="space-y-4 text-blue-50">
@@ -332,7 +330,7 @@ export default function AuditPage() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <InputField label="4. Number of Floors" name="floors" value={formData.floors} onChange={handleChange} placeholder="e.g. 10" />
                   <div className="w-full">
-                    <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">5. Current Occupancy/Usage</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">5. Current Occupancy/Usage</label>
                     <textarea name="occupancy" rows={1} className="w-full p-4 rounded-xl border-2 border-slate-200 bg-slate-100 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition-all text-slate-900 font-medium resize-none shadow-sm hover:border-slate-300 h-[60px]" placeholder="Describe usage..." onChange={handleChange} />
                   </div>
                 </div>
@@ -346,7 +344,7 @@ export default function AuditPage() {
                 {/* 7. DYNAMIC SYSTEMS LIST */}
                 <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 shadow-inner">
                   <div className="flex justify-between items-center mb-4">
-                    <label className="block text-sm font-bold text-slate-700 uppercase tracking-wide text-xs">7. Building Systems & Equipment</label>
+                    <label className="block text-sm font-bold text-slate-700 uppercase tracking-wide">7. Building Systems & Equipment</label>
                     <button type="button" onClick={addSystem} className="text-xs flex items-center gap-1 font-bold text-blue-600 hover:text-blue-700 bg-white px-3 py-1.5 rounded-lg border border-blue-200 shadow-sm transition">
                       <Plus className="w-4 h-4" /> Add System
                     </button>
@@ -398,11 +396,11 @@ export default function AuditPage() {
                 {/* 8. Challenges & 9. Goals */}
                 <div className="space-y-6">
                   <div className="w-full">
-                    <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">8. Current Challenges & Issues</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">8. Current Challenges & Issues</label>
                     <textarea name="challenges" rows={3} className="w-full p-4 rounded-xl border-2 border-slate-200 bg-slate-100 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition-all text-slate-900 font-medium resize-none shadow-sm hover:border-slate-300" placeholder="Describe maintenance issues or challenges..." onChange={handleChange} />
                   </div>
                   <div className="w-full">
-                    <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">9. Facility Management Goals</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">9. Facility Management Goals</label>
                     <textarea name="goals" rows={2} className="w-full p-4 rounded-xl border-2 border-slate-200 bg-slate-100 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition-all text-slate-900 font-medium resize-none shadow-sm hover:border-slate-300" placeholder="e.g., cost reduction, improved reliability, compliance, etc." onChange={handleChange} />
                   </div>
                 </div>
@@ -423,7 +421,7 @@ export default function AuditPage() {
                   {/* File Upload UI - MODAL STYLE */}
                   <div className="w-full">
                     <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" multiple />
-                    <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">Upload Building Documents (Optional)</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">Upload Building Documents (Optional)</label>
 
                     {/* Selected Files List */}
                     {files.length > 0 && (
@@ -525,7 +523,7 @@ function ProcessStep({ number, title, desc }: { number: string, title: string, d
   );
 }
 
-function AssessmentCard({ icon, title, desc }: { icon: any, title: string, desc: string }) {
+function AssessmentCard({ icon, title, desc }: { icon: React.ReactNode, title: string, desc: string }) {
   return (
     <div className="flex gap-4 bg-white p-6 rounded-xl border border-slate-200 hover:border-blue-400 transition-colors shadow-sm">
       <div className="text-blue-600 shrink-0 bg-blue-50 w-12 h-12 flex items-center justify-center rounded-lg">
@@ -539,10 +537,10 @@ function AssessmentCard({ icon, title, desc }: { icon: any, title: string, desc:
   );
 }
 
-function InputField({ label, ...props }: any) {
+function InputField({ label, ...props }: { label: string; [key: string]: unknown }) {
   return (
     <div className="w-full">
-      <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">{label}</label>
+      <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>
       <input
         {...props}
         className="w-full p-4 rounded-xl border-2 border-slate-200 bg-slate-100 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 outline-none transition-all text-slate-900 font-medium placeholder:text-slate-400 shadow-sm hover:border-slate-300"
@@ -551,10 +549,10 @@ function InputField({ label, ...props }: any) {
   );
 }
 
-function InputSelect({ label, options, ...props }: any) {
+function InputSelect({ label, options, ...props }: { label: string; options: string[]; [key: string]: unknown }) {
   return (
     <div className="w-full">
-      <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">{label}</label>
+      <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>
       <div className="relative">
         <select
           {...props}
