@@ -46,6 +46,7 @@ async function main() {
   console.log('Seeding test users...');
 
   for (const user of testUsers) {
+    if (!user.email) continue;
     const existing = await prisma.user.findUnique({
       where: { email: user.email },
     });
