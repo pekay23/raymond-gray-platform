@@ -7,7 +7,10 @@
       "Bash(find d:Projectsraymond-gray-platformsrc -type f \\\\\\(-name *theme* -o -name *color* \\\\\\))",
       "Bash(npx tsc:*)",
       "Bash(grep -r \"google.*maps\\\\|mapbox\\\\|leaflet\\\\|react-google-maps\\\\|@react-google-maps\" /d/Projects/raymond-gray-platform --include=package.json --include=*.env* --include=next.config.*)",
-      "Read(//d/Projects/aerojet-academy/app/api/staff/exam-events/**)"
+      "Read(//d/Projects/aerojet-academy/app/api/staff/exam-events/**)",
+      "Bash(node -e \"const l = require\\(''lucide-react''\\); console.log\\(''FileText:'', !!l.FileText\\); console.log\\(''FileType:'', !!l.FileType\\); console.log\\(''File:'', !!l.File\\); console.log\\(''FileTextIcon:'', !!l.FileTextIcon\\); console.log\\(''NotepadText:'', !!l.NotepadText\\); console.log\\(''Text:'', !!l.Text\\);\")",
+      "Bash(node -e \"const l = require\\(''lucide-react''\\); console.log\\(''FileText:'', ''FileText'' in l\\); console.log\\(''FileType:'', ''FileType'' in l\\); console.log\\(''File:'', ''File'' in l\\); console.log\\(''NotepadText:'', ''NotepadText'' in l\\);\")",
+      "Bash(node -e \"const fs=require\\(''''fs''''\\); const pkg=JSON.parse\\(fs.readFileSync\\(''''/dev/stdin'''',''''utf8''''\\)\\); console.log\\(''''lucide-react:'''', pkg.dependencies[''''lucide-react''''] || pkg.devDependencies[''''lucide-react'''']\\);\")"
     ]
   }
 }
