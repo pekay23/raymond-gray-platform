@@ -114,7 +114,7 @@ export function PortalHeader({ onMenuClick }: PortalHeaderProps) {
   return (
     <header className="sticky top-0 z-30 h-16 bg-background/80 backdrop-blur-md border-b border-border flex items-center justify-between px-4 lg:px-8">
       {/* Left: Mobile menu + Breadcrumbs */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 min-w-0 overflow-hidden">
         <button
           onClick={onMenuClick}
           className="lg:hidden p-2 -ml-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
@@ -126,7 +126,7 @@ export function PortalHeader({ onMenuClick }: PortalHeaderProps) {
       </div>
 
       {/* Right: Actions */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 shrink-0">
 
         {/* Date Display */}
         <div className="hidden min-[1100px]:flex items-center gap-2.5 px-3 py-1.5 bg-muted/30 border border-border/50 rounded-xl mr-2">

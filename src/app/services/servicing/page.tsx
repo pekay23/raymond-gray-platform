@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Loader2, Wrench, MessageCircle, CheckCircle2, AlertTriangle, Calendar } from "lucide-react";
+import { Loader2, Wrench, MessageCircle, CheckCircle2, AlertTriangle } from "lucide-react";
 import Image from "next/image";
+import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
 
 export default function ServicingPage() {
   const formRef = useRef<HTMLDivElement>(null);
@@ -21,7 +22,7 @@ export default function ServicingPage() {
     name: "",
     phone: "",
     email: "",
-    mapLink: "",
+    location: null as LocationData | null,
     agreed: false
   });
 
@@ -46,7 +47,7 @@ export default function ServicingPage() {
       ISSUES: ${formData.issues}
       ADDITIONAL EQUIP: ${formData.additionalEquipment}
       WINDOW: ${formData.serviceWindow}
-      MAP: ${formData.mapLink}
+      LOCATION: ${formData.location?.address || "Not provided"}
       AGREED TO TERMS: Yes
     `;
 
@@ -54,10 +55,19 @@ export default function ServicingPage() {
       await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: formData.name, email: formData.email, phone: formData.phone, serviceType: "Equipment Servicing", message }),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          address: formData.location?.address || "",
+          latitude: formData.location?.latitude,
+          longitude: formData.location?.longitude,
+          serviceType: "Equipment Servicing",
+          message,
+        }),
       });
       setStatus("success");
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
@@ -73,7 +83,7 @@ export default function ServicingPage() {
       {/* 1. HERO HEADER */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900 pt-32 pb-32">
         <Image src="/schedmaint.jpg" alt="Equipment Servicing" fill className="object-cover opacity-40" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/60 to-transparent" />
         
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-green-600/20 border border-green-500/30 text-green-300 text-sm font-bold tracking-widest uppercase mb-6 backdrop-blur-md">
@@ -148,7 +158,7 @@ export default function ServicingPage() {
               <li>Additional labor beyond standard servicing</li>
             </ul>
             <p className="text-xs text-amber-900 font-bold italic">
-              "Any damaged parts needing replacement will be raised as a separate work order."
+              &ldquo;Any damaged parts needing replacement will be raised as a separate work order.&rdquo;
             </p>
           </div>
 
@@ -220,7 +230,7 @@ export default function ServicingPage() {
                   <InputField label="8. Last Service Date" name="lastService" value={formData.lastService} onChange={handleChange} placeholder="e.g. 6 months ago, Never" />
 
                   <div className="w-full">
-                    <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">9. Current Issues or Concerns</label>
+                    <label className="block font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">9. Current Issues or Concerns</label>
                     <textarea 
                       name="issues" 
                       rows={3} 
@@ -244,10 +254,11 @@ export default function ServicingPage() {
                   
                   <InputField label="13. Email" type="email" name="email" value={formData.email} onChange={handleChange} placeholder="example@gmail.com" required />
 
-                  <div className="w-full">
-                    <InputField label="14. Location (Google Maps Link)" name="mapLink" value={formData.mapLink} onChange={handleChange} placeholder="Paste Google Maps link here" required />
-                    <a href="https://tinyurl.com/tfynxw37" target="_blank" className="text-xs text-blue-600 hover:underline mt-1 block font-medium">Need help getting a link?</a>
-                  </div>
+                  <LocationPicker
+                    value={formData.location}
+                    onChange={(loc) => setFormData({ ...formData, location: loc })}
+                    required
+                  />
                 </div>
 
                 {/* 15. Agreement */}
@@ -314,10 +325,14 @@ function RateItem({ label, price, sub }: { label: string, price: string, sub: st
   );
 }
 
-function InputField({ label, ...props }: any) {
+interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label: string;
+}
+
+function InputField({ label, ...props }: InputFieldProps) {
   return (
     <div className="w-full">
-      <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">{label}</label>
+      <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>
       <input 
         {...props}
         className="w-full p-4 rounded-xl border-2 border-slate-200 bg-slate-100 focus:bg-white focus:border-green-600 focus:ring-4 focus:ring-green-600/10 outline-none transition-all text-slate-900 font-medium placeholder:text-slate-400 shadow-sm hover:border-slate-300"
@@ -326,10 +341,15 @@ function InputField({ label, ...props }: any) {
   );
 }
 
-function InputSelect({ label, options, ...props }: any) {
+interface InputSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+  label: string;
+  options: string[];
+}
+
+function InputSelect({ label, options, ...props }: InputSelectProps) {
   return (
     <div className="w-full">
-      <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide text-xs">{label}</label>
+      <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>
       <div className="relative">
         <select 
           {...props}

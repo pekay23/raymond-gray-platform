@@ -223,6 +223,8 @@ model VehicleBooking {
   whatsappNumber String
   email         String?
   location      String
+  latitude      Float?
+  longitude     Float?
 
   // Vehicle
   vehicleMake   String

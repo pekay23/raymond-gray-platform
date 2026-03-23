@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function TechJobDetailLoading() {
   return (
-    <div className="max-w-3xl mx-auto space-y-6 animate-in fade-in duration-300">
+    <div className="space-y-6 animate-in fade-in duration-300">
       <Skeleton className="h-5 w-20 rounded-md" />
 
       <div className="bg-card rounded-xl border border-border/50 p-6 space-y-6">

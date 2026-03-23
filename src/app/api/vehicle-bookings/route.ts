@@ -55,6 +55,8 @@ export async function POST(request: Request) {
         whatsappNumber: data.whatsappNumber,
         email: data.email || null,
         location: data.location,
+        latitude: data.latitude || null,
+        longitude: data.longitude || null,
         vehicleMake: data.vehicleMake,
         vehicleModel: data.vehicleModel,
         regNumber: data.regNumber.toUpperCase(),

@@ -120,31 +120,31 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
             <div className="p-6 border-b border-border/50 bg-muted/10">
               <div className="flex items-center gap-3">
                 <Activity className="w-4 h-4 text-primary" />
-                <h3 className="text-[10px] font-black text-foreground uppercase tracking-widest">Command Center</h3>
+                <h3 className="text-[10px] font-black text-foreground uppercase tracking-widest">Actions</h3>
               </div>
             </div>
             
             <div className="p-8 space-y-8">
               <div className="space-y-4">
-                <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Tech Deployment</h4>
+                <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Assigned Technician</h4>
                 
                 {inquiry.technician ? (
                   <div className="bg-primary/5 border border-primary/20 p-5 rounded-2xl relative overflow-hidden group">
                     <div className="absolute -right-2 -bottom-2 opacity-[0.05] group-hover:rotate-12 transition-transform">
                       <ShieldCheck className="w-16 h-16" />
                     </div>
-                    <p className="text-[10px] text-primary font-black uppercase tracking-widest mb-2">Deployed Asset</p>
+                    <p className="text-[10px] text-primary font-black uppercase tracking-widest mb-2">Technician</p>
                     <p className="text-lg font-black text-foreground tracking-tight">{inquiry.technician.name}</p>
                     {inquiry.startCode && (
                       <div className="mt-4 pt-4 border-t border-primary/10">
-                        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-tighter opacity-60">Security Key</p>
+                        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-tighter opacity-60">Start Code</p>
                         <p className="font-mono text-xl font-black tracking-[0.3em] text-primary">{inquiry.startCode}</p>
                       </div>
                     )}
                   </div>
                 ) : (
                   <div className="bg-muted/30 border border-dashed border-border p-6 rounded-2xl text-center">
-                    <p className="text-xs font-bold text-muted-foreground italic">Fleet assignment pending operational requirements...</p>
+                    <p className="text-xs font-bold text-muted-foreground italic">No technician assigned yet.</p>
                   </div>
                 )}
               </div>
@@ -161,9 +161,6 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
         </div>
 
       </div>
-      <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">
-        Record Accessed by Admin Level 0 Authorization
-      </p>
     </div>
   );
 }

@@ -33,7 +33,7 @@ export default async function ClientProfilePage() {
     .slice(0, 2) ?? "U";
 
   return (
-    <div className="max-w-2xl mx-auto pb-20 space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="pb-20 space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
 
       {/* Page Header */}
       <div>

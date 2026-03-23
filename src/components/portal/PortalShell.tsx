@@ -45,7 +45,7 @@ export function PortalShell({ config, children }: PortalShellProps) {
   return (
     <ThemeProvider>
       <a href="#main-content" className="skip-to-main">Skip to main content</a>
-      <div className="min-h-screen flex bg-background text-foreground selection:bg-primary/20 selection:text-primary">
+      <div className="min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary">
         {/* Desktop Sidebar */}
         <aside
           className={`hidden lg:flex lg:flex-col fixed top-0 left-0 bottom-0 z-40 bg-sidebar border-r border-sidebar-border/50 transition-all duration-300 ease-in-out shadow-sm
@@ -74,13 +74,13 @@ export function PortalShell({ config, children }: PortalShellProps) {
         </MobileSheet>
 
         {/* Main Content Area */}
-        <div className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out ${isCollapsed ? "lg:ml-20" : "lg:ml-64"}`}>
+        <div className={`flex-1 flex flex-col min-h-screen overflow-x-hidden transition-all duration-300 ease-in-out ${isCollapsed ? "lg:ml-20" : "lg:ml-64"}`}>
           <PortalHeader
             onMenuClick={() => setIsMobileOpen(true)}
             userName={userName}
             accentColor={config.accentColor}
           />
-          <main id="main-content" className="flex-1 p-4 lg:p-8 max-w-[1600px] w-full mx-auto">
+          <main id="main-content" className="flex-1 p-4 lg:px-6 lg:py-8 w-full">
             {children}
           </main>
           

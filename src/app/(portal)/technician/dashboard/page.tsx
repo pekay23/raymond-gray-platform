@@ -1,13 +1,15 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
-import { CheckCircle, Clock, Play, MapPin, ArrowRight, Activity, ShieldCheck, Zap, Briefcase } from "lucide-react";
+import { CheckCircle, Clock, Play, MapPin, ArrowRight, Activity, ShieldCheck, Briefcase } from "lucide-react";
 import { format } from "date-fns";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default async function TechDashboard() {
   const session = await auth();
-  
+
   if (!session || session.user.role !== "TECHNICIAN") {
     return (
       <Card className="p-12 text-center rounded-3xl animate-in fade-in duration-500">
@@ -17,39 +19,31 @@ export default async function TechDashboard() {
       </Card>
     );
   }
-  // 1. Fetch Inquiries assigned to THIS technician
+
   const assignedInquiries = await prisma.inquiry.findMany({
-    where: { 
+    where: {
       technicianId: session.user.id,
       status: { in: ["ASSIGNED", "IN_PROGRESS"] }
     },
     orderBy: { createdAt: "desc" }
   });
 
-  const completedInquiries = await prisma.inquiry.count({ 
-    where: { 
-      technicianId: session.user.id,
-      status: "RESOLVED" 
-    } 
+  const completedInquiries = await prisma.inquiry.count({
+    where: { technicianId: session.user.id, status: "RESOLVED" }
   });
 
-  // 2. Fetch Vehicle Bookings assigned to THIS technician
   const assignedVehicleBookings = await prisma.vehicleBooking.findMany({
     where: {
       technicianId: session.user.id,
-      status: { in: ["ASSIGNED", "IN_PROGRESS"] }
+      status: { in: ["ASSIGNED", "IN_PROGRESS", "NEW", "BOOKED", "QUOTED", "APPROVED"] }
     },
     orderBy: { createdAt: "desc" }
   });
 
   const completedVehicleBookings = await prisma.vehicleBooking.count({
-    where: {
-      technicianId: session.user.id,
-      status: "COMPLETED"
-    }
+    where: { technicianId: session.user.id, status: "COMPLETED" }
   });
 
-  // Combine and format
   const allAssignedJobs = [
     ...assignedInquiries.map(i => ({
       id: i.id,
@@ -57,7 +51,7 @@ export default async function TechDashboard() {
       status: i.status,
       name: i.name,
       message: i.message,
-      latitude: i.latitude,
+      type: "Service" as const,
       detailLink: `/technician/jobs/${i.id}`,
     })),
     ...assignedVehicleBookings.map(v => ({
@@ -65,8 +59,8 @@ export default async function TechDashboard() {
       createdAt: v.createdAt,
       status: v.status,
       name: v.fullName,
-      message: `[Vehicle Repair] ${v.vehicleMake} ${v.vehicleModel} - ${v.serviceType}`,
-      latitude: null,
+      message: `${v.vehicleMake} ${v.vehicleModel} — ${v.serviceType}`,
+      type: "Vehicle" as const,
       detailLink: `/technician/vehicle-jobs/${v.id}`,
     }))
   ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
@@ -74,157 +68,154 @@ export default async function TechDashboard() {
   const totalCompleted = completedInquiries + completedVehicleBookings;
 
   return (
-    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-5xl mx-auto pb-20">
-      
-      {/* HEADER SECTION */}
-      <div className="flex flex-col md:flex-row justify-between items-end gap-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-3">
-            <span className="bg-primary text-primary-foreground text-[10px] font-black px-2.5 py-1 rounded-lg uppercase tracking-widest shadow-xl shadow-primary/10">
-              Staff Portal
-            </span>
-            <span className="text-muted-foreground font-bold text-[10px] uppercase tracking-widest opacity-50">Welcome, {session.user.name}</span>
-          </div>
-          <h1 className="text-3xl font-extrabold text-foreground tracking-tight leading-none">Dashboard</h1>
-          <p className="text-muted-foreground text-sm font-medium">Manage your assigned jobs and track completions.</p>
-        </div>
-        <div className="flex items-center gap-3">
-           <div className="px-5 py-2.5 bg-card border border-border/50 rounded-2xl shadow-sm text-[10px] font-black text-primary uppercase tracking-[0.2em] flex items-center gap-3">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            System Online
-          </div>
-        </div>
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
+
+      {/* Header */}
+      <div>
+        <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Dashboard</h1>
+        <p className="text-muted-foreground text-sm mt-1">Welcome back, {session.user.name}. Here are your current assignments.</p>
       </div>
 
-      {/* STATS GRID */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <TechStatCard title="Active Jobs" value={allAssignedJobs.length} icon={<Clock className="w-5 h-5" />} variant="primary" />
-        <TechStatCard title="Total Completed" value={totalCompleted} icon={<CheckCircle className="w-5 h-5" />} variant="blue" />
-        <div className="bg-foreground text-background p-6 rounded-4xl border border-foreground shadow-2xl relative overflow-hidden group">
-           <div className="absolute -right-6 -bottom-6 opacity-10 group-hover:rotate-12 transition-transform">
-             <Zap className="w-24 h-24" />
-           </div>
-           <div className="relative z-10">
-             <p className="text-background/40 text-[10px] font-black uppercase tracking-widest mb-1">Status</p>
-             <p className="text-xl font-black tracking-tighter text-background">Ready for Dispatch</p>
-             <div className="mt-4 flex items-center gap-2">
-               <div className="px-3 py-1 bg-primary text-primary-foreground rounded-lg text-[9px] font-black uppercase tracking-widest">Available</div>
-             </div>
-           </div>
-        </div>
-      </div>
-
-      {/* ASSIGNED JOBS BOARD */}
-      <Card className="rounded-[2.5rem] shadow-2xl p-0 overflow-hidden">
-        <div className="p-10 border-b border-border/30 flex justify-between items-center bg-muted/5">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/20">
-              <Activity className="w-6 h-6 text-primary" />
+      {/* Stats */}
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        <Card>
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="w-11 h-11 bg-amber-500/10 rounded-xl flex items-center justify-center shrink-0 border border-amber-500/20">
+              <Briefcase className="w-5 h-5 text-amber-500" />
             </div>
             <div>
-              <h2 className="text-xl font-black text-foreground tracking-tighter">My Jobs</h2>
-              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-50">Current assignments</p>
+              <p className="text-xs text-muted-foreground font-medium">Active Jobs</p>
+              <p className="text-2xl font-extrabold text-foreground tabular-nums">{allAssignedJobs.length}</p>
             </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="w-11 h-11 bg-emerald-500/10 rounded-xl flex items-center justify-center shrink-0 border border-emerald-500/20">
+              <CheckCircle className="w-5 h-5 text-emerald-500" />
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground font-medium">Completed</p>
+              <p className="text-2xl font-extrabold text-foreground tabular-nums">{totalCompleted}</p>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="col-span-2 lg:col-span-1">
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="w-11 h-11 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 border border-primary/20">
+              <Activity className="w-5 h-5 text-primary" />
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground font-medium">Status</p>
+              <p className="text-sm font-bold text-foreground">Online — Ready</p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Jobs Table */}
+      <Card>
+        <CardHeader className="pb-0">
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-base font-bold">My Jobs</CardTitle>
+            <Link href="/technician/jobs" className="text-xs font-semibold text-primary hover:underline">
+              View All
+            </Link>
           </div>
-          <Link href="/technician/jobs" className="text-[10px] font-black text-primary hover:text-foreground uppercase tracking-widest bg-primary/10 px-4 py-2 rounded-xl transition-colors">
-            View All
-          </Link>
-        </div>
-        
-        <div className="divide-y divide-border/30">
+        </CardHeader>
+        <CardContent className="pt-4">
           {allAssignedJobs.length === 0 ? (
-            <div className="p-24 text-center">
-              <div className="w-20 h-20 bg-muted/20 border border-border/50 border-dashed rounded-4xl flex items-center justify-center mx-auto mb-8 animate-pulse">
-                <Briefcase className="w-10 h-10 text-muted-foreground/20" />
-              </div>
-              <h3 className="text-xl font-black text-foreground tracking-tight mb-2">No Active Jobs</h3>
-              <p className="text-muted-foreground font-medium italic">You have no jobs assigned at the moment.</p>
+            <div className="py-16 text-center">
+              <Briefcase className="w-10 h-10 text-muted-foreground/20 mx-auto mb-4" />
+              <p className="text-sm text-muted-foreground">No active jobs at the moment.</p>
             </div>
           ) : (
-            allAssignedJobs.map((job) => (
-              <div key={job.id} className="p-10 hover:bg-muted/30 transition-all flex flex-col lg:flex-row gap-10 justify-between items-start lg:items-center group">
-                
-                <div className="flex-1 space-y-6">
-                  <div className="flex flex-wrap items-center gap-4">
-                    <span className={`text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest border shadow-sm transition-all ${
-                      job.status === 'IN_PROGRESS' 
-                        ? 'bg-primary/20 text-primary border-primary/30' 
-                        : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-                    }`}>
-                      {job.status.replace("_", " ")}
-                    </span>
-                    <span className="text-[10px] font-black text-muted-foreground opacity-40 uppercase tracking-widest flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5"/>
-                      Received: {format(new Date(job.createdAt), "MMM d, HH:mm")}
-                    </span>
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-2xl font-black text-foreground tracking-tighter group-hover:text-primary transition-colors leading-none mb-3">{job.name}</h3>
-                    <p className="text-base text-muted-foreground font-medium line-clamp-2 max-w-2xl italic leading-relaxed">
-                      &quot;{job.message}&quot;
-                    </p>
-                  </div>
-                  
-                  <div className="flex items-center gap-6 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] opacity-50">
-                     <span className="flex items-center gap-2">
-                       <MapPin className="w-4 h-4 text-primary opacity-60"/> 
-                       {job.latitude ? "Location verified" : "Location pending"}
-                     </span>
-                     <div className="w-1 h-1 bg-border rounded-full"></div>
-                     <span className="flex items-center gap-2">
-                       <Zap className="w-4 h-4 text-primary opacity-40" />
-                       Standard Priority
-                     </span>
-                  </div>
-                </div>
-
-                {/* Primary Action Button */}
-                <Link 
-                  href={job.detailLink}
-                  className={`flex items-center gap-4 px-10 py-5 rounded-4xl font-black text-xs uppercase tracking-[0.2em] transition-all shadow-[0_15px_30px_-5px_rgba(0,0,0,0.1)] active:scale-[0.98] w-full lg:w-auto justify-center group/btn relative overflow-hidden ${
-                    job.status === 'IN_PROGRESS' 
-                      ? "bg-primary text-primary-foreground hover:shadow-primary/30" 
-                      : "bg-foreground text-background hover:shadow-foreground/30"
-                  }`}
-                >
-                  <div className="absolute inset-0 bg-white/10 opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
-                  {job.status === 'IN_PROGRESS' ? (
-                    <><Activity className="w-5 h-5 group-hover:animate-pulse" /> Resume Job</>
-                  ) : (
-                    <><Play className="w-5 h-5 fill-current group-hover:scale-110 transition-transform" /> Start Job</>
-                  )}
-                  <ArrowRight className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
-                </Link>
+            <>
+              {/* Desktop Table */}
+              <div className="hidden md:block">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Client</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Received</TableHead>
+                      <TableHead className="text-right">Action</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {allAssignedJobs.map((job) => (
+                      <TableRow key={job.id}>
+                        <TableCell>
+                          <div>
+                            <p className="font-semibold text-foreground text-sm">{job.name}</p>
+                            <p className="text-xs text-muted-foreground line-clamp-1">{job.message}</p>
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                            job.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" : "bg-blue-500/10 text-blue-600 border-blue-500/30"
+                          }`}>
+                            {job.type}
+                          </span>
+                        </TableCell>
+                        <TableCell>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(job.status)}`}>
+                            {statusLabel(job.status)}
+                          </span>
+                        </TableCell>
+                        <TableCell className="text-xs text-muted-foreground whitespace-nowrap">
+                          {format(new Date(job.createdAt), "MMM d, h:mm a")}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <Link
+                            href={job.detailLink}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                          >
+                            {job.status === "IN_PROGRESS" ? "Resume" : "Start"}
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               </div>
-            ))
+
+              {/* Mobile Cards */}
+              <div className="md:hidden space-y-3">
+                {allAssignedJobs.map((job) => (
+                  <Link
+                    key={job.id}
+                    href={job.detailLink}
+                    className="block p-4 bg-muted/20 rounded-xl border border-border hover:border-primary/30 transition-colors"
+                  >
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                          job.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" : "bg-blue-500/10 text-blue-600 border-blue-500/30"
+                        }`}>
+                          {job.type}
+                        </span>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(job.status)}`}>
+                          {statusLabel(job.status)}
+                        </span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                    </div>
+                    <p className="font-semibold text-foreground text-sm">{job.name}</p>
+                    <p className="text-xs text-muted-foreground line-clamp-1 mt-1">{job.message}</p>
+                    <div className="flex items-center gap-1.5 mt-2 text-[11px] text-muted-foreground">
+                      <Clock className="w-3 h-3" />
+                      {format(new Date(job.createdAt), "MMM d, h:mm a")}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </>
           )}
-        </div>
+        </CardContent>
       </Card>
-
     </div>
-  );
-}
-
-function TechStatCard({ title, value, icon, variant }: { title: string, value: number, icon: React.ReactNode, variant: 'primary' | 'blue' }) {
-  const styles = {
-    primary: 'bg-primary/10 text-primary border-primary/20',
-    blue: 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-  };
-
-  return (
-    <Card className="p-8 rounded-4xl shadow-xl flex items-center gap-8 group hover:border-primary/40 transition-all relative overflow-hidden">
-      <div className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 border transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 shadow-inner ${styles[variant]}`}>
-        {icon}
-      </div>
-      <div>
-        <p className="text-muted-foreground text-[10px] font-black uppercase tracking-[0.2em] opacity-50 mb-1">{title}</p>
-        <p className="text-4xl font-black text-foreground tabular-nums tracking-tighter">{value}</p>
-      </div>
-      <div className="absolute -right-4 top-0 h-full w-1 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
-    </Card>
   );
 }

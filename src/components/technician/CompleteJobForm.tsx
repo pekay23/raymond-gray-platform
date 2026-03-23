@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { Loader2, ShieldCheck } from "lucide-react";
+import { Loader2, CheckCircle } from "lucide-react";
 
 export function CompleteJobForm({ jobId }: { jobId: number }) {
   const [code, setCode] = useState("");
@@ -18,34 +18,33 @@ export function CompleteJobForm({ jobId }: { jobId: number }) {
     });
 
     if (res.ok) {
-      toast.success("Job Completed Successfully!");
+      toast.success("Job completed successfully!");
       router.refresh();
     } else {
-      toast.error("Invalid Code. Ask client for the Completion Code.");
+      toast.error("Invalid code. Please ask the client for the completion code.");
     }
     setLoading(false);
   };
 
   return (
-    <div className="flex flex-col gap-4 w-full animate-in fade-in duration-500">
-      <label htmlFor="complete-code" className="sr-only">Enter Completion Authorization Code</label>
+    <div className="flex flex-col gap-4 w-full max-w-xs mx-auto animate-in fade-in duration-500">
+      <label htmlFor="complete-code" className="sr-only">Enter Completion Code</label>
       <input
         id="complete-code"
         type="text"
         maxLength={4}
-        placeholder="----"
-        className="w-full text-center text-4xl font-black font-mono tracking-[0.5em] text-foreground bg-background rounded-2xl border border-border focus:ring-4 focus:ring-primary/20 focus:border-primary py-6 transition-all shadow-inner"
+        placeholder="0000"
+        className="w-full text-center text-3xl font-bold font-mono tracking-[0.4em] text-foreground bg-muted/30 rounded-xl border border-border focus:ring-2 focus:ring-primary/30 focus:border-primary py-4 transition-all"
         value={code}
-        onChange={(e) => setCode(e.target.value)}
+        onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
       />
-      <button 
+      <button
         onClick={handleComplete}
         disabled={loading || code.length < 4}
-        className="w-full bg-primary text-primary-foreground py-5 rounded-2xl font-black text-lg hover:opacity-90 disabled:opacity-30 disabled:grayscale transition-all flex justify-center items-center gap-3 shadow-xl shadow-primary/20 active:scale-[0.98]"
+        className="w-full bg-emerald-600 text-white py-3.5 rounded-xl font-bold text-sm hover:bg-emerald-700 disabled:opacity-30 transition-all flex justify-center items-center gap-2 shadow-sm"
       >
-        {loading ? <Loader2 className="w-6 h-6 animate-spin"/> : <><ShieldCheck className="w-6 h-6"/> FINALIZE REPORT</>}
+        {loading ? <Loader2 className="w-4 h-4 animate-spin"/> : <><CheckCircle className="w-4 h-4"/> Complete Job</>}
       </button>
-      <p className="text-[10px] text-center font-bold text-muted-foreground uppercase tracking-widest opacity-50">Completion Verification Required</p>
     </div>
   );
 }

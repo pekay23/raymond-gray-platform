@@ -33,7 +33,7 @@ export function PortalNavItem({ item, isCollapsed, onClick }: PortalNavItemProps
         ${isCollapsed ? "justify-center p-2.5" : "px-3 py-2"}
       `}
     >
-      <Icon className={`w-4 h-4 flex-shrink-0 transition-colors ${isActive ? "text-primary" : "opacity-70 group-hover:opacity-100"}`} />
+      <Icon className={`w-4 h-4 shrink-0 transition-colors ${isActive ? "text-primary" : "opacity-70 group-hover:opacity-100"}`} />
       {!isCollapsed && (
         <span className="text-[13px] whitespace-nowrap">{item.label}</span>
       )}

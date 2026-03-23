@@ -17,6 +17,7 @@ import {
   Copy,
 } from "lucide-react";
 import Image from "next/image";
+import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
 
 const SERVICE_TYPES = [
   { value: "A1", label: "A1 – Minor Service", desc: "Oil change, filters, basic checks" },
@@ -34,7 +35,7 @@ export default function VehicleRepairsPage() {
     fullName: "",
     whatsappNumber: "",
     email: "",
-    location: "",
+    location: null as LocationData | null,
     vehicleMake: "",
     vehicleModel: "",
     regNumber: "",
@@ -64,6 +65,9 @@ export default function VehicleRepairsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          location: formData.location?.address || "",
+          latitude: formData.location?.latitude,
+          longitude: formData.location?.longitude,
           formLoadedAt,
         }),
       });
@@ -436,13 +440,9 @@ export default function VehicleRepairsPage() {
                       placeholder="name@example.com"
                       icon={<Mail className="w-4 h-4" />}
                     />
-                    <InputField
-                      label="Location / Area"
-                      name="location"
+                    <LocationPicker
                       value={formData.location}
-                      onChange={handleChange}
-                      placeholder="e.g. East Legon, Accra"
-                      icon={<MapPin className="w-4 h-4" />}
+                      onChange={(loc) => setFormData({ ...formData, location: loc })}
                       required
                     />
                   </div>

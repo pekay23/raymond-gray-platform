@@ -5,6 +5,8 @@ export const vehicleBookingCreateSchema = z.object({
   whatsappNumber: z.string().regex(/^\+?[\d\s\-()]{7,20}$/, "Invalid WhatsApp number"),
   email: z.string().email("Invalid email").optional().or(z.literal("")),
   location: z.string().min(1, "Location is required"),
+  latitude: z.number().optional(),
+  longitude: z.number().optional(),
   vehicleMake: z.string().min(1, "Vehicle make is required"),
   vehicleModel: z.string().min(1, "Vehicle model is required"),
   regNumber: z.string().min(1, "Registration number is required"),

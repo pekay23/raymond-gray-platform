@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Loader2, Play, CheckCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 
 export function TechVehicleStatusAction({ jobId, currentStatus }: { jobId: string, currentStatus: string }) {
   const [isLoading, setIsLoading] = useState(false);
@@ -20,24 +21,24 @@ export function TechVehicleStatusAction({ jobId, currentStatus }: { jobId: strin
 
       if (res.ok) {
         router.refresh();
-        toast.success(`Job marked as ${newStatus.replace("_", " ")}`);
+        toast.success(`Job marked as ${statusLabel(newStatus)}`);
       } else {
         toast.error("Failed to update status");
       }
-    } catch (error) {
+    } catch {
       toast.error("Network error");
     }
     setIsLoading(false);
   };
 
-  if (currentStatus === "ASSIGNED") {
+  if (currentStatus === "ASSIGNED" || currentStatus === "NEW" || currentStatus === "BOOKED" || currentStatus === "QUOTED" || currentStatus === "APPROVED") {
     return (
-      <button 
+      <button
         onClick={() => handleUpdate("IN_PROGRESS")}
         disabled={isLoading}
-        className="w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-md disabled:opacity-50"
+        className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground font-bold py-3.5 px-6 rounded-xl transition-all shadow-sm hover:opacity-90 disabled:opacity-50"
       >
-        {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Play className="w-5 h-5" />}
+        {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-current" />}
         Start Job
       </button>
     );
@@ -45,20 +46,20 @@ export function TechVehicleStatusAction({ jobId, currentStatus }: { jobId: strin
 
   if (currentStatus === "IN_PROGRESS") {
     return (
-      <button 
+      <button
         onClick={() => handleUpdate("COMPLETED")}
         disabled={isLoading}
-        className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-md disabled:opacity-50"
+        className="w-full flex items-center justify-center gap-2 bg-emerald-600 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-sm hover:bg-emerald-700 disabled:opacity-50"
       >
-        {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle className="w-5 h-5" />}
+        {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4" />}
         Complete Job
       </button>
     );
   }
 
   return (
-    <div className="w-full text-center py-4 bg-slate-100 rounded-xl border border-slate-200 text-slate-500 font-bold">
-      Status: {currentStatus}
+    <div className={`w-full text-center py-3 rounded-xl border font-bold text-sm ${statusBadgeClasses(currentStatus)}`}>
+      {statusLabel(currentStatus)}
     </div>
   );
 }

@@ -31,7 +31,7 @@ export function ActiveJobsCarousel({ jobs }: { jobs: { name?: string; message?: 
             <div className="flex items-center gap-2 bg-primary px-3 py-1.5 rounded-xl shadow-[0_0_15px_rgba(var(--primary),0.4)] animate-pulse">
               <Sparkles className="w-3.5 h-3.5 text-primary-foreground" />
               <span className="text-primary-foreground text-[10px] font-black uppercase tracking-widest">
-                Mission Active {jobs.length > 1 ? `(${currentIndex + 1}/${jobs.length})` : ""}
+                Active {jobs.length > 1 ? `(${currentIndex + 1}/${jobs.length})` : ""}
               </span>
             </div>
             <h2 className="text-2xl font-black tracking-tighter truncate max-w-[200px] sm:max-w-md">
@@ -63,7 +63,7 @@ export function ActiveJobsCarousel({ jobs }: { jobs: { name?: string; message?: 
         <div className="grid lg:grid-cols-5 gap-8">
           <div className="lg:col-span-3 space-y-6">
             <div>
-              <p className="text-background/50 text-[10px] font-black uppercase tracking-widest mb-2 opacity-70">Operational Summary</p>
+              <p className="text-background/50 text-[10px] font-black uppercase tracking-widest mb-2 opacity-70">Description</p>
               <p className="text-background/90 font-medium leading-relaxed italic text-lg line-clamp-2">
                 &quot;{job.message}&quot;
               </p>
@@ -75,7 +75,7 @@ export function ActiveJobsCarousel({ jobs }: { jobs: { name?: string; message?: 
                   <Play className="w-4 h-4 text-primary fill-current" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-background/40 uppercase tracking-tighter">Engagement</p>
+                  <p className="text-[10px] font-bold text-background/40 uppercase tracking-tighter">Started</p>
                   <p className="text-sm font-black">{job.startedAt ? format(new Date(job.startedAt), "h:mm a") : "TBD"}</p>
                 </div>
               </div>
@@ -85,7 +85,7 @@ export function ActiveJobsCarousel({ jobs }: { jobs: { name?: string; message?: 
                   <Clock className="w-4 h-4 text-background/60" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-background/40 uppercase tracking-tighter">Time Elapsed</p>
+                  <p className="text-[10px] font-bold text-background/40 uppercase tracking-tighter">Elapsed</p>
                   <p className="text-sm font-black tabular-nums">
                     {job.startedAt ? <JobTimer startTime={job.startedAt} /> : "00:00:00"}
                   </p>
@@ -105,9 +105,9 @@ export function ActiveJobsCarousel({ jobs }: { jobs: { name?: string; message?: 
                   <AlertCircle className="w-5 h-5 text-amber-500" />
                 </div>
                 <div>
-                  <h3 className="font-black text-amber-500 text-[10px] uppercase tracking-widest mb-1.5">Verification Key</h3>
+                  <h3 className="font-black text-amber-500 text-[10px] uppercase tracking-widest mb-1.5">Completion Code</h3>
                   <p className="text-[11px] text-background/60 mb-4 font-medium leading-tight">
-                    Deliver this secure code to the field technician only after successful service verification.
+                    Give this code to your technician once you&apos;re satisfied with the work.
                   </p>
                   <div className="bg-background text-foreground font-mono text-3xl font-black tracking-[0.25em] text-center py-4 rounded-xl shadow-2xl border border-foreground/5 transition-transform group-hover/box:scale-[1.02]">
                     {job.endCode}

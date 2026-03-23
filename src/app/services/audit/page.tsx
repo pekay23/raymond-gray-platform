@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { Loader2, ClipboardCheck, Building, CheckCircle2, MessageCircle, Zap, Droplets, Flame, Snowflake, Wrench, Phone, Mail, Clock, UploadCloud, Plus, Trash2, X, File } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
 
 export default function AuditPage() {
   const formRef = useRef<HTMLDivElement>(null);
@@ -24,7 +25,7 @@ export default function AuditPage() {
     totalArea: "",
     floors: "",
     occupancy: "",
-    location: "",
+    location: null as LocationData | null,
     challenges: "",
     goals: "",
     name: "",
@@ -125,7 +126,7 @@ export default function AuditPage() {
       AGE: ${formData.buildingAge}
       SIZE: ${formData.totalArea} (${formData.floors} floors)
       OCCUPANCY: ${formData.occupancy}
-      LOCATION: ${formData.location}
+      LOCATION: ${formData.location?.address || "Not provided"}
       
       --- EQUIPMENT LIST ---
       ${systemsLog}
@@ -146,7 +147,16 @@ export default function AuditPage() {
       await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: formData.name, email: formData.email, phone: formData.phone, serviceType: "Building Audit", message }),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          address: formData.location?.address || "",
+          latitude: formData.location?.latitude,
+          longitude: formData.location?.longitude,
+          serviceType: "Building Audit",
+          message,
+        }),
       });
       setStatus("success");
 
@@ -337,7 +347,11 @@ export default function AuditPage() {
 
                 {/* 6. Location */}
                 <div className="w-full">
-                  <InputField label="6. Building Location (Full Address/Google Maps Link)" name="location" value={formData.location} onChange={handleChange} placeholder="Paste link or type address" required />
+                  <LocationPicker
+                    value={formData.location}
+                    onChange={(loc) => setFormData({ ...formData, location: loc })}
+                    required
+                  />
                   <p className="text-xs text-slate-500 mt-1">Provide complete address for accurate assessment planning. <a href="https://tinyurl.com/tfynxw37" target="_blank" className="text-blue-600 hover:underline font-bold">Need help getting a link?</a></p>
                 </div>
 

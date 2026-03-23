@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function AdminSettingsLoading() {
   return (
-    <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-300">
+    <div className="space-y-8 animate-in fade-in duration-300">
       <div className="space-y-2">
         <Skeleton className="h-8 w-56 rounded-lg" />
         <Skeleton className="h-4 w-80 rounded-md" />

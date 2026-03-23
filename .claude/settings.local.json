@@ -2,7 +2,12 @@
   "permissions": {
     "allow": [
       "Bash(ls -la /d/Projects/raymond-gray-platform/src/app/\\\\\\(portal\\\\\\)/)",
-      "Bash(openssl rand:*)"
+      "Bash(openssl rand:*)",
+      "Bash(find d:Projectsraymond-gray-platform -maxdepth 1 -name *tailwind* -o -name *theme*)",
+      "Bash(find d:Projectsraymond-gray-platformsrc -type f \\\\\\(-name *theme* -o -name *color* \\\\\\))",
+      "Bash(npx tsc:*)",
+      "Bash(grep -r \"google.*maps\\\\|mapbox\\\\|leaflet\\\\|react-google-maps\\\\|@react-google-maps\" /d/Projects/raymond-gray-platform --include=package.json --include=*.env* --include=next.config.*)",
+      "Read(//d/Projects/aerojet-academy/app/api/staff/exam-events/**)"
     ]
   }
 }

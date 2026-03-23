@@ -20,8 +20,8 @@ export function ActiveJobsList({ jobs }: { jobs: Job[] }) {
         <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 border border-primary/20 transition-transform hover:scale-110">
           <Clock className="w-8 h-8 text-primary opacity-40" />
         </div>
-        <h3 className="text-xl font-extrabold text-foreground tracking-tight">Quiet Operations</h3>
-        <p className="text-sm text-muted-foreground font-medium mt-2 max-w-[200px]">No active assignments are currently being tracked.</p>
+        <h3 className="text-xl font-extrabold text-foreground tracking-tight">All Clear</h3>
+        <p className="text-sm text-muted-foreground font-medium mt-2 max-w-[200px]">No jobs are in progress right now.</p>
       </div>
     );
   }
@@ -71,7 +71,7 @@ export function ActiveJobsList({ jobs }: { jobs: Job[] }) {
                 href={job.detailLink || `/admin/inquiries/${job.id}`} 
                 className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline flex items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity"
               >
-                Access Command Center <ArrowRight className="w-3 h-3" />
+                View Details <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
           </div>

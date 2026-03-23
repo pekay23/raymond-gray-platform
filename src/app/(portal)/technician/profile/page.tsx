@@ -24,7 +24,7 @@ export default async function TechnicianProfilePage() {
   });
 
   return (
-    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-4xl mx-auto pb-20">
+    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
       
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row justify-between items-end gap-6">

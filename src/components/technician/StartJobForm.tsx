@@ -18,34 +18,33 @@ export function StartJobForm({ jobId }: { jobId: number }) {
     });
 
     if (res.ok) {
-      toast.success("Code Verified! Job Timer Started.");
+      toast.success("Job started successfully!");
       router.refresh();
     } else {
-      toast.error("Invalid Code. Ask client again.");
+      toast.error("Invalid code. Please ask the client again.");
     }
     setLoading(false);
   };
 
   return (
-    <div className="flex flex-col gap-4 w-full animate-in fade-in duration-500">
-      <label htmlFor="start-code" className="sr-only">Enter 4-Digit Activation Code</label>
+    <div className="flex flex-col gap-4 w-full max-w-xs mx-auto animate-in fade-in duration-500">
+      <label htmlFor="start-code" className="sr-only">Enter 4-Digit Code</label>
       <input
         id="start-code"
         type="text"
         maxLength={4}
-        placeholder="----"
-        className="w-full text-center text-4xl font-black font-mono tracking-[0.5em] text-foreground bg-background rounded-2xl border border-border focus:ring-4 focus:ring-primary/20 focus:border-primary py-6 transition-all shadow-inner"
+        placeholder="0000"
+        className="w-full text-center text-3xl font-bold font-mono tracking-[0.4em] text-foreground bg-muted/30 rounded-xl border border-border focus:ring-2 focus:ring-primary/30 focus:border-primary py-4 transition-all"
         value={code}
-        onChange={(e) => setCode(e.target.value)}
+        onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
       />
-      <button 
+      <button
         onClick={handleStart}
         disabled={loading || code.length < 4}
-        className="w-full bg-primary text-primary-foreground py-5 rounded-2xl font-black text-lg hover:opacity-90 disabled:opacity-30 disabled:grayscale transition-all flex justify-center items-center gap-3 shadow-xl shadow-primary/20 active:scale-[0.98]"
+        className="w-full bg-primary text-primary-foreground py-3.5 rounded-xl font-bold text-sm hover:opacity-90 disabled:opacity-30 transition-all flex justify-center items-center gap-2 shadow-sm"
       >
-        {loading ? <Loader2 className="w-6 h-6 animate-spin"/> : <><Play className="w-5 h-5 fill-current"/> INITIALIZE MISSION</>}
+        {loading ? <Loader2 className="w-4 h-4 animate-spin"/> : <><Play className="w-4 h-4 fill-current"/> Start Job</>}
       </button>
-      <p className="text-[10px] text-center font-bold text-muted-foreground uppercase tracking-widest opacity-50">Secure Handshake Required</p>
     </div>
   );
 }

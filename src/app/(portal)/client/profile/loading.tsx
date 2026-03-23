@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ClientProfileLoading() {
   return (
-    <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-300">
+    <div className="space-y-8 animate-in fade-in duration-300">
       <Skeleton className="h-8 w-32 rounded-lg" />
 
       <div className="bg-card rounded-2xl border border-border/50 overflow-hidden">

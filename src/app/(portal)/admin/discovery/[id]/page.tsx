@@ -131,7 +131,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
 
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
-            <div className="max-w-5xl mx-auto space-y-8">
+            <div className="space-y-8">
                 
                 {/* TOP NAVIGATION / ACTIONS */}
                 <div className="flex flex-col md:flex-row justify-between items-end gap-6">
@@ -287,10 +287,10 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                           {/* 6. Performance Indicators */}
                           <DocumentSection title="Performance SLs & KPIs" icon={<Activity className="text-primary" />}>
                               <div className="grid grid-cols-2 gap-8">
-                                  <StatItem label="Target Deployment (RT)" value={report.responseTimes} />
-                                  <StatItem label="Reporting Cadence" value={report.reportingFrequency} />
-                                  <StatItem label="Mission Critical KPIs" value={report.requiredKPIs} isFullWidth />
-                                  <StatItem label="Authority Thresholds" value={report.approvalThresholds} isFullWidth />
+                                  <StatItem label="Response Times" value={report.responseTimes} />
+                                  <StatItem label="Reporting Frequency" value={report.reportingFrequency} />
+                                  <StatItem label="Key Performance Indicators" value={report.requiredKPIs} isFullWidth />
+                                  <StatItem label="Approval Thresholds" value={report.approvalThresholds} isFullWidth />
                                   <StatItem label="Secure Comm Channels" value={report.communicationChannels} />
                               </div>
                           </DocumentSection>

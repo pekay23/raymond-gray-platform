@@ -17,7 +17,7 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
   if (!booking) return notFound();
 
   return (
-    <div className="p-4 md:p-8 max-w-4xl mx-auto">
+    <div className="space-y-6">
       {/* TOP NAVIGATION */}
       <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>

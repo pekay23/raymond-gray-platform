@@ -141,7 +141,7 @@ export default function DiscoveryFormPage() {
     };
 
     return (
-        <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-[1440px] px-6 lg:px-12 mx-auto pb-32">
+        <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-32">
             
             {/* HEADER */}
             <div className="flex flex-col md:flex-row justify-between items-end gap-6">

@@ -100,7 +100,6 @@ export const technicianConfig: PortalConfig = {
       items: [
         { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
         { href: "/technician/jobs", label: "Jobs", icon: CheckSquare },
-        { href: "/technician/vehicle-jobs", label: "Vehicle Jobs", icon: Car },
         { href: "/technician/discovery", label: "History", icon: FileText },
       ],
     },

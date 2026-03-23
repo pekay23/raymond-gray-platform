@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { Loader2, Zap, ShieldCheck, CheckCircle2, MessageCircle, Calendar, MapPin, AlertCircle, Clock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
 
 export default function EmergencyRepairPage() {
   const formRef = useRef<HTMLDivElement>(null);
@@ -15,7 +16,7 @@ export default function EmergencyRepairPage() {
     repairCategory: "",
     timeWindow: "",
     description: "",
-    mapLink: "",
+    location: null as LocationData | null,
     accessInfo: "",
     name: "",
     phone: "",
@@ -41,7 +42,7 @@ export default function EmergencyRepairPage() {
       URGENCY: ${formData.urgency}
       CATEGORY: ${formData.repairCategory}
       TIME: ${formData.timeWindow}
-      MAP: ${formData.mapLink}
+      LOCATION: ${formData.location?.address || "Not provided"}
       ACCESS: ${formData.accessInfo}
       ISSUE: ${formData.description}
       AGREED TO TERMS: Yes
@@ -51,7 +52,16 @@ export default function EmergencyRepairPage() {
       await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: formData.name, email: formData.email, phone: formData.phone, serviceType: "Emergency Repair", message }),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          address: formData.location?.address || "",
+          latitude: formData.location?.latitude,
+          longitude: formData.location?.longitude,
+          serviceType: "Emergency Repair",
+          message,
+        }),
       });
       setStatus("success");
       setTimeout(() => { formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 100);
@@ -236,11 +246,12 @@ export default function EmergencyRepairPage() {
 
                 {/* 6. Location */}
                 <div className="space-y-6">
-                  <div className="w-full">
-                    <InputField label="6. Location (Google Maps link preferred)" name="mapLink" value={formData.mapLink} onChange={handleChange} placeholder="Paste Google Maps link here" required />
-                    <a href="https://tinyurl.com/tfynxw37" target="_blank" className="text-xs text-blue-600 hover:underline mt-1 block font-medium">Need help getting a Google Maps link?</a>
-                  </div>
-                  <InputField label="10. Access info (gate code, caretaker)" name="accessInfo" value={formData.accessInfo} onChange={handleChange} placeholder="Gate code, caretaker contact..." />
+                  <LocationPicker
+                    value={formData.location}
+                    onChange={(loc) => setFormData({ ...formData, location: loc })}
+                    required
+                  />
+                  <InputField label="Access info (gate code, caretaker)" name="accessInfo" value={formData.accessInfo} onChange={handleChange} placeholder="Gate code, caretaker contact..." />
                 </div>
 
                 {/* 7-9. Contact Info */}

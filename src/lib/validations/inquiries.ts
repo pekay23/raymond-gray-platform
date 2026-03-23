@@ -5,6 +5,8 @@ export const contactSchema = z.object({
   email: z.string().email("Invalid email address"),
   phone: z.string().regex(/^\+?[\d\s\-()]{7,20}$/, "Invalid phone number").optional().or(z.literal("")),
   address: z.string().optional(),
+  latitude: z.number().optional(),
+  longitude: z.number().optional(),
   serviceType: z.string().optional(),
   message: z.string().min(1, "Message is required"),
   honeypot: z.string().optional(),

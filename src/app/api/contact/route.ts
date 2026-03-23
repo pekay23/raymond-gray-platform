@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { name, email, phone, address, serviceType, message, honeypot, formLoadedAt } = result.data;
+    const { name, email, phone, address, latitude, longitude, serviceType, message, honeypot, formLoadedAt } = result.data;
 
     // Honeypot check: if bot filled the hidden field, silently reject
     if (honeypot) {
@@ -44,6 +44,8 @@ export async function POST(request: Request) {
         email,
         phone: phone || '',
         address: address || '',
+        latitude: latitude || null,
+        longitude: longitude || null,
         message: `[Service: ${serviceType || 'General'}] ${message}`,
       },
     });

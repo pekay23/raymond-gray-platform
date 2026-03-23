@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { ChevronDown, ChevronRight, Clock, MapPin, Phone, Mail } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
@@ -20,12 +20,11 @@ interface Request {
 }
 
 function StatusBadge({ status }: { status: string | null }) {
-  const s = status ?? "PENDING";
-  const label = s.replace(/_/g, " ");
-  if (s === "RESOLVED") return <Badge variant="default">{label}</Badge>;
-  if (s === "IN_PROGRESS") return <Badge variant="secondary">{label}</Badge>;
-  if (s === "ASSIGNED") return <Badge variant="outline">{label}</Badge>;
-  return <Badge variant="outline">{label}</Badge>;
+  return (
+    <span className={`inline-flex items-center text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-widest border ${statusBadgeClasses(status)}`}>
+      {statusLabel(status)}
+    </span>
+  );
 }
 
 function RequestRow({ req }: { req: Request }) {

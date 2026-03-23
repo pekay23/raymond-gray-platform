@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function TechnicianLoading() {
   return (
-    <div className="space-y-10 animate-in fade-in duration-300 max-w-5xl mx-auto pb-20">
+    <div className="space-y-10 animate-in fade-in duration-300 pb-20">
       {/* Header skeleton */}
       <div className="flex flex-col md:flex-row justify-between items-end gap-6">
         <div className="space-y-3">
