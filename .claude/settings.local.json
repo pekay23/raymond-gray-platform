@@ -10,7 +10,9 @@
       "Read(//d/Projects/aerojet-academy/app/api/staff/exam-events/**)",
       "Bash(node -e \"const l = require\\(''lucide-react''\\); console.log\\(''FileText:'', !!l.FileText\\); console.log\\(''FileType:'', !!l.FileType\\); console.log\\(''File:'', !!l.File\\); console.log\\(''FileTextIcon:'', !!l.FileTextIcon\\); console.log\\(''NotepadText:'', !!l.NotepadText\\); console.log\\(''Text:'', !!l.Text\\);\")",
       "Bash(node -e \"const l = require\\(''lucide-react''\\); console.log\\(''FileText:'', ''FileText'' in l\\); console.log\\(''FileType:'', ''FileType'' in l\\); console.log\\(''File:'', ''File'' in l\\); console.log\\(''NotepadText:'', ''NotepadText'' in l\\);\")",
-      "Bash(node -e \"const fs=require\\(''''fs''''\\); const pkg=JSON.parse\\(fs.readFileSync\\(''''/dev/stdin'''',''''utf8''''\\)\\); console.log\\(''''lucide-react:'''', pkg.dependencies[''''lucide-react''''] || pkg.devDependencies[''''lucide-react'''']\\);\")"
+      "Bash(node -e \"const fs=require\\(''''fs''''\\); const pkg=JSON.parse\\(fs.readFileSync\\(''''/dev/stdin'''',''''utf8''''\\)\\); console.log\\(''''lucide-react:'''', pkg.dependencies[''''lucide-react''''] || pkg.devDependencies[''''lucide-react'''']\\);\")",
+      "Bash(node -e \"try { const {FileText} = require\\(''lucide-react''\\); console.log\\(''FileText exists:'', typeof FileText\\); } catch\\(e\\) { console.log\\(''Error:'', e.message\\); }\")",
+      "Bash(node -e \"const pkg = require\\(''lucide-react/package.json''\\); console.log\\(''Installed version:'', pkg.version\\);\")"
     ]
   }
 }
