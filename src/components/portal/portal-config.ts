@@ -8,6 +8,9 @@ import {
   PlusCircle,
   Home,
   Car,
+  Settings,
+  User,
+  Compass,
 } from "lucide-react";
 
 export interface NavItem {
@@ -53,7 +56,8 @@ export const adminConfig: PortalConfig = {
         { href: "/admin/users", label: "Users", icon: Users },
         { href: "/admin/inquiries", label: "Inquiries", icon: MessageSquare },
         { href: "/admin/vehicle-bookings", label: "Vehicle Bookings", icon: Car },
-        { href: "/admin/discovery", label: "Reports", icon: FileText },
+        { href: "/admin/discovery", label: "Discovery", icon: Compass },
+        { href: "/admin/settings", label: "Settings", icon: Settings },
       ],
     },
   ],
@@ -77,6 +81,7 @@ export const clientConfig: PortalConfig = {
       items: [
         { href: "/client/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
         { href: "/client/requests", label: "Requests", icon: FileText },
+        { href: "/client/profile", label: "Profile", icon: User },
       ],
     },
   ],
@@ -94,8 +99,9 @@ export const technicianConfig: PortalConfig = {
     {
       items: [
         { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
-        { href: "/technician/discovery", label: "History", icon: FileText },
         { href: "/technician/jobs", label: "Jobs", icon: CheckSquare },
+        { href: "/technician/vehicle-jobs", label: "Vehicle Jobs", icon: Car },
+        { href: "/technician/discovery", label: "History", icon: FileText },
       ],
     },
   ],

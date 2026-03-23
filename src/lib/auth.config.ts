@@ -28,8 +28,10 @@ export const authConfig = {
       }
       return session;
     },
-    authorized({ auth }) {
-      return !!auth;
+    authorized() {
+      // Always return true — let the custom middleware function handle all routing logic.
+      // Returning false here would short-circuit and redirect before our middleware body runs.
+      return true;
     },
   },
   providers: [],

@@ -3,17 +3,18 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { CheckCircle, Clock, Play, MapPin, ArrowRight, Activity, ShieldCheck, Zap, Briefcase } from "lucide-react";
 import { format } from "date-fns";
+import { Card } from "@/components/ui/card";
 
 export default async function TechDashboard() {
   const session = await auth();
   
   if (!session || session.user.role !== "TECHNICIAN") {
     return (
-      <div className="p-12 text-center bg-card border border-border rounded-3xl animate-in fade-in duration-500">
+      <Card className="p-12 text-center rounded-3xl animate-in fade-in duration-500">
         <ShieldCheck className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
         <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
         <p className="text-muted-foreground mt-2">You do not have the required permissions to view this dashboard.</p>
-      </div>
+      </Card>
     );
   }
   // 1. Fetch Inquiries assigned to THIS technician
@@ -117,7 +118,7 @@ export default async function TechDashboard() {
       </div>
 
       {/* ASSIGNED JOBS BOARD */}
-      <div className="bg-card rounded-[2.5rem] shadow-2xl border border-border/50 overflow-hidden">
+      <Card className="rounded-[2.5rem] shadow-2xl p-0 overflow-hidden">
         <div className="p-10 border-b border-border/30 flex justify-between items-center bg-muted/5">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/20">
@@ -202,8 +203,8 @@ export default async function TechDashboard() {
             ))
           )}
         </div>
-      </div>
-      
+      </Card>
+
     </div>
   );
 }
@@ -215,7 +216,7 @@ function TechStatCard({ title, value, icon, variant }: { title: string, value: n
   };
 
   return (
-    <div className="bg-card p-8 rounded-4xl shadow-xl border border-border/50 flex items-center gap-8 group hover:border-primary/40 transition-all relative overflow-hidden">
+    <Card className="p-8 rounded-4xl shadow-xl flex items-center gap-8 group hover:border-primary/40 transition-all relative overflow-hidden">
       <div className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 border transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 shadow-inner ${styles[variant]}`}>
         {icon}
       </div>
@@ -224,6 +225,6 @@ function TechStatCard({ title, value, icon, variant }: { title: string, value: n
         <p className="text-4xl font-black text-foreground tabular-nums tracking-tighter">{value}</p>
       </div>
       <div className="absolute -right-4 top-0 h-full w-1 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
-    </div>
+    </Card>
   );
 }

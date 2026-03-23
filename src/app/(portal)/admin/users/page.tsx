@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Trash2, UserPlus, Shield, User, Wrench, Loader2, Search, Edit2, X, Camera } from "lucide-react";
+import { Trash2, UserPlus, Shield, User, Wrench, Loader2, Search, Edit2, X, Camera, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmModal } from "@/components/ConfirmModal";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface UserRecord {
   id: string;
@@ -23,6 +29,10 @@ export default function AdminUsersPage() {
 
   // New User Form State
   const [formData, setFormData] = useState({ name: "", email: "", password: "", role: "CLIENT" });
+
+  // Pagination State
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 10;
 
   // Edit User State
   const [editingUser, setEditingUser] = useState<UserRecord | null>(null);
@@ -117,12 +127,19 @@ export default function AdminUsersPage() {
     });
   };
 
-  // 🔍 Filter Logic
+  // Filter Logic
   const filteredUsers = users.filter((user) =>
     user.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     user.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     user.role?.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  // Pagination
+  const totalPages = Math.ceil(filteredUsers.length / pageSize);
+  const paginatedUsers = filteredUsers.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  // Reset page when search changes
+  useEffect(() => { setCurrentPage(1); }, [searchTerm]);
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -132,70 +149,70 @@ export default function AdminUsersPage() {
           <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Users</h1>
           <p className="text-muted-foreground font-medium mt-1">Manage platform users and their roles.</p>
         </div>
-        
+
         <div className="flex items-center gap-3 w-full md:w-auto">
           <div className="relative flex-1 md:w-72">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
-            <input
+            <Input
               type="text"
               placeholder="Search by name, email, or role..."
-              className="w-full pl-10 pr-4 py-2.5 bg-card border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-medium"
+              className="pl-10 h-10 rounded-xl"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <button
+          <Button
             onClick={() => setShowForm(!showForm)}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-sm
-              ${showForm 
-                ? "bg-secondary text-secondary-foreground hover:bg-secondary/80" 
-                : "bg-primary text-primary-foreground hover:opacity-90 shadow-primary/20"
-              }
-            `}
+            variant={showForm ? "secondary" : "default"}
+            className="rounded-xl shadow-sm"
           >
             {showForm ? <X className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
             {showForm ? "Cancel" : "Add User"}
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* CREATE USER FORM */}
       {showForm && (
-        <div className="bg-card p-8 rounded-2xl shadow-xl border border-border/50 animate-in slide-in-from-top-4 duration-300">
-          <h3 className="font-bold text-lg mb-6 flex items-center gap-2">
-            <UserPlus className="w-5 h-5 text-primary" />
-            Create New Account
-          </h3>
-          <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 items-end">
-            <div className="lg:col-span-1">
-              <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Full Name</label>
-              <input required className="w-full px-4 py-2.5 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} placeholder="John Doe" />
-            </div>
-            <div className="lg:col-span-1">
-              <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Email Address</label>
-              <input required type="email" className="w-full px-4 py-2.5 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} placeholder="john@example.com" />
-            </div>
-            <div className="lg:col-span-1">
-              <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Password</label>
-              <input required type="password" className="w-full px-4 py-2.5 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none" value={formData.password} onChange={e => setFormData({ ...formData, password: e.target.value })} placeholder="••••••••" />
-            </div>
-            <div className="lg:col-span-1">
-              <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Role</label>
-              <select className="w-full px-4 py-2.5 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none" value={formData.role} onChange={e => setFormData({ ...formData, role: e.target.value })}>
-                <option value="CLIENT">Client</option>
-                <option value="TECHNICIAN">Technician</option>
-                <option value="ADMIN">Admin</option>
-              </select>
-            </div>
-            <button type="submit" className="w-full bg-primary text-primary-foreground py-2.5 rounded-xl font-bold text-sm hover:opacity-90 shadow-lg shadow-primary/20 transition-all active:scale-95">
-              Create User
-            </button>
-          </form>
-        </div>
+        <Card className="shadow-xl animate-in slide-in-from-top-4 duration-300">
+          <CardHeader>
+            <CardTitle className="font-bold text-lg flex items-center gap-2">
+              <UserPlus className="w-5 h-5 text-primary" />
+              Create New Account
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 items-end">
+              <div className="lg:col-span-1">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Full Name</Label>
+                <Input required className="h-10 rounded-xl" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} placeholder="John Doe" />
+              </div>
+              <div className="lg:col-span-1">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Email Address</Label>
+                <Input required type="email" className="h-10 rounded-xl" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} placeholder="john@example.com" />
+              </div>
+              <div className="lg:col-span-1">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Password</Label>
+                <Input required type="password" className="h-10 rounded-xl" value={formData.password} onChange={e => setFormData({ ...formData, password: e.target.value })} placeholder="••••••••" />
+              </div>
+              <div className="lg:col-span-1">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Role</Label>
+                <select className="w-full h-10 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none" value={formData.role} onChange={e => setFormData({ ...formData, role: e.target.value })}>
+                  <option value="CLIENT">Client</option>
+                  <option value="TECHNICIAN">Technician</option>
+                  <option value="ADMIN">Admin</option>
+                </select>
+              </div>
+              <Button type="submit" className="w-full h-10 rounded-xl shadow-lg shadow-primary/20">
+                Create User
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
       )}
 
       {/* USERS TABLE */}
-      <div className="bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden">
+      <Card className="overflow-hidden">
         <div className="w-full overflow-x-auto no-scrollbar">
           <table className="w-full text-left border-collapse min-w-[800px]">
             <thead>
@@ -213,7 +230,8 @@ export default function AdminUsersPage() {
               ) : filteredUsers.length === 0 ? (
                 <tr><td colSpan={5} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</td></tr>
               ) : (
-                filteredUsers.map(user => (
+                <TooltipProvider delayDuration={200}>
+                {paginatedUsers.map(user => (
                   <tr key={user.id} className="group hover:bg-muted/30 transition-colors">
                     <td className="p-5">
                       <div className="flex items-center gap-3">
@@ -239,27 +257,37 @@ export default function AdminUsersPage() {
                       </span>
                     </td>
                     <td className="p-5">
-                      {user.emailVerified 
-                        ? <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Verified</span> 
+                      {user.emailVerified
+                        ? <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Verified</span>
                         : <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md">Pending</span>
                       }
                     </td>
                     <td className="p-5">
                       <div className="flex justify-end gap-1.5">
-                        <button
-                          onClick={() => openEditModal(user)}
-                          className="p-2.5 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
-                          aria-label={`Edit user ${user.name}`}
-                        >
-                          <Edit2 className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => setDeleteTarget(user.id)}
-                          className="p-2.5 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
-                          aria-label={`Delete user ${user.name}`}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <button
+                              onClick={() => openEditModal(user)}
+                              className="p-2.5 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                              aria-label={`Edit user ${user.name}`}
+                            >
+                              <Edit2 className="w-4 h-4" />
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent>Edit user</TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <button
+                              onClick={() => setDeleteTarget(user.id)}
+                              className="p-2.5 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
+                              aria-label={`Delete user ${user.name}`}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent>Delete user</TooltipContent>
+                        </Tooltip>
                         <ConfirmModal
                           isOpen={deleteTarget === user.id}
                           title="Verify Deletion"
@@ -272,112 +300,154 @@ export default function AdminUsersPage() {
                       </div>
                     </td>
                   </tr>
-                ))
+                ))}
+                </TooltipProvider>
               )}
             </tbody>
           </table>
         </div>
-      </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between px-5 py-4 border-t border-border/50 bg-muted/10">
+            <p className="text-xs font-bold text-muted-foreground">
+              Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredUsers.length)} of {filteredUsers.length}
+            </p>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(p => p - 1)}
+                className="rounded-lg"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </Button>
+              {[...Array(totalPages)].map((_, i) => (
+                <Button
+                  key={i}
+                  variant={currentPage === i + 1 ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setCurrentPage(i + 1)}
+                  className="rounded-lg w-8 h-8 p-0"
+                >
+                  {i + 1}
+                </Button>
+              ))}
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage(p => p + 1)}
+                className="rounded-lg"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
+        )}
+      </Card>
 
       {/* EDIT USER MODAL */}
-      {editingUser && (
-        <div className="fixed inset-0 bg-background/60 backdrop-blur-md z-100 flex items-center justify-center p-4 animate-in fade-in duration-300">
-          <div className="bg-card w-full max-w-lg rounded-2xl shadow-2xl border border-border overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="p-8 border-b border-border/50 flex justify-between items-center">
+      <Dialog open={!!editingUser} onOpenChange={(open) => !open && setEditingUser(null)}>
+        <DialogContent className="sm:max-w-lg p-0 gap-0 rounded-2xl" showCloseButton={false}>
+          <DialogHeader className="p-8 pb-0">
+            <div className="flex justify-between items-center">
               <div>
-                <h3 className="text-xl font-extrabold text-foreground">Edit User</h3>
+                <DialogTitle className="text-xl font-extrabold text-foreground">Edit User</DialogTitle>
                 <p className="text-sm text-muted-foreground mt-1 font-medium">Modify credentials and access level.</p>
               </div>
-              <button 
-                onClick={() => setEditingUser(null)} 
+              <button
+                onClick={() => setEditingUser(null)}
                 className="p-2 rounded-xl text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
+          </DialogHeader>
 
-            <form onSubmit={handleUpdate} className="p-8 space-y-6">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="col-span-2">
-                  <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Display Name</label>
-                  <input
-                    required
-                    className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-medium"
-                    value={editFormData.name}
-                    onChange={e => setEditFormData({ ...editFormData, name: e.target.value })}
-                  />
-                </div>
-
-                <div className="col-span-2">
-                  <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Primary Email</label>
-                  <input
-                    required
-                    type="email"
-                    className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-medium"
-                    value={editFormData.email}
-                    onChange={e => setEditFormData({ ...editFormData, email: e.target.value })}
-                  />
-                </div>
-
-                <div className="col-span-1">
-                  <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Account Role</label>
-                  <select
-                    className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-medium"
-                    value={editFormData.role}
-                    onChange={e => setEditFormData({ ...editFormData, role: e.target.value })}
-                  >
-                    <option value="CLIENT">Client</option>
-                    <option value="TECHNICIAN">Technician</option>
-                    <option value="ADMIN">Admin</option>
-                  </select>
-                </div>
-
-                <div className="col-span-1">
-                  <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Password Reset</label>
-                  <input
-                    type="password"
-                    className="w-full px-4 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-medium"
-                    placeholder="Unchanged"
-                    value={editFormData.password}
-                    onChange={e => setEditFormData({ ...editFormData, password: e.target.value })}
-                  />
-                </div>
-
-                <div className="col-span-2">
-                  <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Profile Image URL</label>
-                  <div className="relative">
-                    <Camera className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50" />
-                    <input
-                      type="text"
-                      className="w-full pl-10 pr-4 py-3 bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-medium"
-                      placeholder="https://images.com/user.jpg"
-                      value={editFormData.image}
-                      onChange={e => setEditFormData({ ...editFormData, image: e.target.value })}
-                    />
-                  </div>
-                </div>
+          <form onSubmit={handleUpdate} className="p-8 space-y-6">
+            <div className="grid grid-cols-2 gap-6">
+              <div className="col-span-2">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Display Name</Label>
+                <Input
+                  required
+                  className="h-11 rounded-xl"
+                  value={editFormData.name}
+                  onChange={e => setEditFormData({ ...editFormData, name: e.target.value })}
+                />
               </div>
 
-              <div className="pt-4 flex gap-4">
-                <button
-                  type="button"
-                  onClick={() => setEditingUser(null)}
-                  className="flex-1 px-6 py-3 border border-border rounded-xl font-bold text-sm text-foreground hover:bg-muted/50 transition-colors"
-                >
-                  Discard
-                </button>
-                <button
-                  type="submit"
-                  className="flex-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-bold text-sm hover:opacity-90 shadow-lg shadow-primary/20 transition-all active:scale-95"
-                >
-                  Save Changes
-                </button>
+              <div className="col-span-2">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Primary Email</Label>
+                <Input
+                  required
+                  type="email"
+                  className="h-11 rounded-xl"
+                  value={editFormData.email}
+                  onChange={e => setEditFormData({ ...editFormData, email: e.target.value })}
+                />
               </div>
-            </form>
-          </div>
-        </div>
-      )}
+
+              <div className="col-span-1">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Account Role</Label>
+                <select
+                  className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
+                  value={editFormData.role}
+                  onChange={e => setEditFormData({ ...editFormData, role: e.target.value })}
+                >
+                  <option value="CLIENT">Client</option>
+                  <option value="TECHNICIAN">Technician</option>
+                  <option value="ADMIN">Admin</option>
+                </select>
+              </div>
+
+              <div className="col-span-1">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Password Reset</Label>
+                <Input
+                  type="password"
+                  className="h-11 rounded-xl"
+                  placeholder="Unchanged"
+                  value={editFormData.password}
+                  onChange={e => setEditFormData({ ...editFormData, password: e.target.value })}
+                />
+              </div>
+
+              <div className="col-span-2">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Profile Image URL</Label>
+                <div className="relative">
+                  <Camera className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50" />
+                  <Input
+                    type="text"
+                    className="pl-10 h-11 rounded-xl"
+                    placeholder="https://images.com/user.jpg"
+                    value={editFormData.image}
+                    onChange={e => setEditFormData({ ...editFormData, image: e.target.value })}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <DialogFooter className="mx-0 mb-0 rounded-none border-none bg-transparent p-0 pt-4 flex-row">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setEditingUser(null)}
+                className="flex-1 h-11 rounded-xl"
+              >
+                Discard
+              </Button>
+              <Button
+                type="submit"
+                className="flex-2 h-11 rounded-xl shadow-lg shadow-primary/20"
+              >
+                Save Changes
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

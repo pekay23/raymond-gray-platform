@@ -7,17 +7,18 @@ import { ActiveJobsCarousel } from "@/components/client/ActiveJobsCarousel";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 export default async function ClientDashboard() {
   const session = await auth();
 
   if (!session) {
     return (
-      <div className="p-12 text-center bg-card border border-border rounded-3xl animate-in fade-in duration-500">
+      <Card className="p-12 text-center rounded-3xl animate-in fade-in duration-500">
         <ShieldCheck className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
         <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
         <p className="text-muted-foreground mt-2">You do not have the required permissions to view this dashboard.</p>
-      </div>
+      </Card>
     );
   }
 
@@ -181,7 +182,7 @@ function ClientStatCard({ title, value, icon, variant }: { title: string, value:
   };
 
   return (
-    <div className="bg-card p-8 rounded-4xl shadow-xl border border-border/50 flex items-center gap-8 group hover:border-primary/40 transition-all relative overflow-hidden">
+    <Card className="p-8 rounded-4xl shadow-xl flex items-center gap-8 group hover:border-primary/40 transition-all relative overflow-hidden">
       <div className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 border transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 shadow-inner ${styles[variant]}`}>
         {icon}
       </div>
@@ -190,6 +191,6 @@ function ClientStatCard({ title, value, icon, variant }: { title: string, value:
         <p className="text-4xl font-black text-foreground tabular-nums tracking-tighter">{value}</p>
       </div>
       <div className="absolute -right-4 top-0 h-full w-1 bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
-    </div>
+    </Card>
   );
 }

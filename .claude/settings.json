@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn@latest add card input select textarea dialog alert-dialog tooltip skeleton dropdown-menu popover sheet label --yes)",
+      "Bash(npx next:*)",
+      "Read(//d/Projects/skills/**)",
+      "Bash(NEXT_TURBOPACK=0 npx next build)",
+      "Bash(ls d:/Projects/raymond-gray-platform/src/app/\\\\\\(portal\\\\\\)/admin/ d:/Projects/raymond-gray-platform/src/app/\\\\\\(portal\\\\\\)/client/ d:/Projects/raymond-gray-platform/src/app/\\\\\\(portal\\\\\\)/technician/)",
+      "Read(//c/Users/PC/AppData/Local/Temp/**)",
+      "Bash(node -e \"console.log\\(require\\(''next/package.json''\\).version\\)\")",
+      "Bash(node -e \"console.log\\(require\\(''next-auth/package.json''\\).version\\)\")",
+      "Bash(node -e \"try { const m = require\\(''next/dist/client/components/redirect-error''\\); console.log\\(''exports:'', Object.keys\\(m\\)\\); } catch\\(e\\) { console.log\\(''ERROR:'', e.message\\); }\")",
+      "Bash(node -e \"const m = require\\(''next-auth/react''\\); console.log\\(Object.keys\\(m\\)\\)\")",
+      "Bash(grep -E \"\\\\.\\(ts|tsx|js|jsx\\)$\")",
+      "Bash(grep -r \"export.*auth\\\\|import.*auth\" d:Projectsraymond-gray-platformsrclib --include=*.ts --include=*.tsx)",
+      "Bash(ls \"d:\\\\Projects\\\\raymond-gray-platform\\\\src\\\\app\\\\\\(portal\\)\"\")",
+      "Bash(node -e \":*)",
+      "Bash(ls -la .env*)",
+      "Bash(source .env)",
+      "Bash(nslookup ep-ancient-sun-ahghyh2z.c-3.us-east-1.aws.neon.tech)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" --connect-timeout 5 https://ep-ancient-sun-ahghyh2z.c-3.us-east-1.aws.neon.tech)",
+      "Bash(npm ls:*)",
+      "Bash(npm info:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

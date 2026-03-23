@@ -2,6 +2,7 @@
 
 import { AlertTriangle, RotateCcw, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function AdminError({
   error,
@@ -11,28 +12,24 @@ export default function AdminError({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-neutral-50 px-6">
+    <div className="min-h-screen flex items-center justify-center bg-background px-6">
       <div className="text-center max-w-md">
-        <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
-          <AlertTriangle className="w-8 h-8 text-red-600" />
+        <div className="w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-6">
+          <AlertTriangle className="w-8 h-8 text-destructive" />
         </div>
-        <h1 className="text-3xl font-bold text-neutral-900 mb-3">Dashboard Error</h1>
-        <p className="text-neutral-600 mb-8">
+        <h1 className="text-3xl font-bold text-foreground mb-3">Dashboard Error</h1>
+        <p className="text-muted-foreground mb-8">
           Something went wrong in the admin panel. Please try again.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <button
-            onClick={reset}
-            className="flex items-center justify-center gap-2 px-6 py-3 bg-neutral-900 text-white font-bold rounded-lg hover:bg-neutral-800 transition"
-          >
+          <Button onClick={reset} size="lg">
             <RotateCcw className="w-4 h-4" /> Try Again
-          </button>
-          <Link
-            href="/admin/dashboard"
-            className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-neutral-900 font-bold rounded-lg border border-neutral-200 hover:bg-neutral-50 transition"
-          >
-            <LayoutDashboard className="w-4 h-4" /> Dashboard
-          </Link>
+          </Button>
+          <Button variant="outline" size="lg" asChild>
+            <Link href="/admin/dashboard">
+              <LayoutDashboard className="w-4 h-4" /> Dashboard
+            </Link>
+          </Button>
         </div>
       </div>
     </div>

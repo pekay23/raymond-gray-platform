@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Loader2, AlertCircle, ArrowLeft, Lock, Mail, Eye, EyeOff } from "lucide-react";
 import { motion } from "framer-motion";
-import { toast } from "sonner"; // Import toast
+import { toast } from "sonner";
 
 function SignInForm() {
   const [email, setEmail] = useState("");
@@ -15,9 +15,9 @@ function SignInForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  
+
   const searchParams = useSearchParams();
-  
+
   const callbackUrl = searchParams.get("callbackUrl");
   const registered = searchParams.get("registered");
 
@@ -32,19 +32,13 @@ function SignInForm() {
     setIsLoading(true);
     setError("");
 
-    try {
-      const result = await authenticate(email, password, callbackUrl);
-
-      // If we reach here, it implies signIn didn't redirect or error internally, meaning an AuthError object was returned.
-      if (result?.error) {
-        setError(result.error);
-        setIsLoading(false);
-      }
-    } catch (err) {
-      // In Next.js Server Actions, redirect() throws an error that MUST be re-thrown
-      // so the framework can intercept it and perform the route transition.
-      throw err;
+    const result = await authenticate(email, password, callbackUrl);
+    // If authenticate() succeeded, it called redirect() — we never reach here.
+    // If we reach here, there was an error.
+    if (result?.error) {
+      setError(result.error);
     }
+    setIsLoading(false);
   };
 
   return (

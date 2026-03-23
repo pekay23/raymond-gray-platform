@@ -7,6 +7,7 @@ import { ActiveJobsList } from "@/components/admin/ActiveJobsList";
 import { format, subDays } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default async function AdminDashboard() {
   const session = await auth();
@@ -155,22 +156,26 @@ export default async function AdminDashboard() {
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Left: Charts (Span 2 cols) */}
         <div className="lg:col-span-2 space-y-8">
-          <div className="bg-card p-6 rounded-2xl shadow-sm border border-border/50 overflow-hidden">
-            <AnalyticsCharts timelineData={timelineData} serviceData={serviceData} />
-          </div>
+          <Card>
+            <CardContent>
+              <AnalyticsCharts timelineData={timelineData} serviceData={serviceData} />
+            </CardContent>
+          </Card>
 
           {/* Recent Inquiries Table */}
-          <div className="bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden">
-            <div className="p-6 border-b border-border/50 flex justify-between items-center bg-muted/20">
-              <div>
-                <h2 className="text-lg font-bold text-foreground">Inquiry Pipeline</h2>
-                <p className="text-sm text-muted-foreground font-medium mt-0.5">Latest service requests.</p>
+          <Card className="p-0">
+            <CardHeader className="p-6 border-b border-border/50 bg-muted/20">
+              <div className="flex justify-between items-center">
+                <div>
+                  <CardTitle className="text-lg font-bold text-foreground">Inquiry Pipeline</CardTitle>
+                  <p className="text-sm text-muted-foreground font-medium mt-0.5">Latest service requests.</p>
+                </div>
+                <Link href="/admin/inquiries" className="group flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 px-4 py-2 rounded-xl hover:bg-primary transition-all hover:text-primary-foreground shadow-sm">
+                  View All
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
-              <Link href="/admin/inquiries" className="group flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 px-4 py-2 rounded-xl hover:bg-primary transition-all hover:text-primary-foreground shadow-sm">
-                View All
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
+            </CardHeader>
 
             <Table>
               <TableHeader>
@@ -222,13 +227,13 @@ export default async function AdminDashboard() {
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </Card>
         </div>
 
         {/* Right: Live Operations */}
         <div className="lg:col-span-1">
           <div className="sticky top-8 space-y-6">
-            <div className="bg-card text-card-foreground rounded-2xl p-8 shadow-sm border border-border relative overflow-hidden group">
+            <Card className="p-8 border-border relative group">
               <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
                 <UsersIcon className="w-24 h-24 rotate-12" />
               </div>
@@ -252,11 +257,11 @@ export default async function AdminDashboard() {
                 </div>
                 <span className="text-xs font-black uppercase tracking-widest opacity-60">Field Activity</span>
               </div>
-            </div>
-            
-            <div className="bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden">
+            </Card>
+
+            <Card className="p-0">
               <ActiveJobsList jobs={activeJobs} />
-            </div>
+            </Card>
           </div>
         </div>
       </div>
@@ -272,7 +277,7 @@ function StatCard({ title, value, icon, variant, trend }: { title: string, value
   };
 
   return (
-    <div className="bg-card p-6 rounded-2xl shadow-sm border border-border/50 group hover:border-primary/50 transition-all duration-300">
+    <Card className="group hover:border-primary/50 transition-all duration-300">
       <div className="flex justify-between items-start mb-6">
         <div className={`p-3 rounded-xl border transition-all duration-300 group-hover:scale-110 shadow-sm ${styles[variant]}`}>
           {icon}
@@ -286,7 +291,7 @@ function StatCard({ title, value, icon, variant, trend }: { title: string, value
         <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-60">{trend}</span>
         <div className={`w-1.5 h-1.5 rounded-full ${variant === 'destructive' ? 'bg-destructive shadow-[0_0_8px_rgba(239,68,68,0.5)]' : 'bg-primary shadow-[0_0_8px_rgba(16,185,129,0.5)]'}`} />
       </div>
-    </div>
+    </Card>
   );
 }
 

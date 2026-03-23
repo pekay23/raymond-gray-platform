@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import type { PortalConfig } from "./portal-config";
 import { PortalSidebar } from "./PortalSidebar";
 import { PortalHeader } from "./PortalHeader";
@@ -16,7 +15,6 @@ interface PortalShellProps {
 
 export function PortalShell({ config, children }: PortalShellProps) {
   const { data: session, status } = useSession();
-  const router = useRouter();
   const [isCollapsed, setIsCollapsed] = useState(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem(`portal-collapsed-${config.portalSlug}`);
@@ -32,13 +30,7 @@ export function PortalShell({ config, children }: PortalShellProps) {
     localStorage.setItem(`portal-collapsed-${config.portalSlug}`, String(next));
   };
 
-  // Auth guard
-  useEffect(() => {
-    if (status !== "loading" && (!session || (config.allowedRoles.length > 0 && !config.allowedRoles.includes(session.user?.role as string)))) {
-      router.push("/signin");
-    }
-  }, [session, status, config.allowedRoles, router]);
-
+  // Middleware handles auth redirects — just show loading spinner while session hydrates
   if (status === "loading") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -47,15 +39,12 @@ export function PortalShell({ config, children }: PortalShellProps) {
     );
   }
 
-  if (!session || (config.allowedRoles.length > 0 && !config.allowedRoles.includes(session.user?.role as string))) {
-    return null;
-  }
-
-  const userName = session.user?.name || "User";
-  const userRole = (session.user?.role as string) || "";
+  const userName = session?.user?.name || "User";
+  const userRole = (session?.user?.role as string) || "";
 
   return (
     <ThemeProvider>
+      <a href="#main-content" className="skip-to-main">Skip to main content</a>
       <div className="min-h-screen flex bg-background text-foreground selection:bg-primary/20 selection:text-primary">
         {/* Desktop Sidebar */}
         <aside
@@ -91,7 +80,7 @@ export function PortalShell({ config, children }: PortalShellProps) {
             userName={userName}
             accentColor={config.accentColor}
           />
-          <main className="flex-1 p-4 lg:p-8 max-w-[1600px] w-full mx-auto">
+          <main id="main-content" className="flex-1 p-4 lg:p-8 max-w-[1600px] w-full mx-auto">
             {children}
           </main>
           

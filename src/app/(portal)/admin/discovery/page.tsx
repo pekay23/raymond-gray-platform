@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { format } from "date-fns";
 import { FileText, Plus, Loader2, Search, ArrowRight, User, Calendar, Briefcase } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 interface Report {
     id: string;
@@ -74,10 +76,10 @@ export default function DiscoveryReportsPage() {
             <div className="flex flex-col md:flex-row gap-4 items-center">
               <div className="relative flex-1 w-full">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
-                <input
+                <Input
                   type="text"
                   placeholder="Search reports by client, type, or author..."
-                  className="w-full pl-11 pr-4 py-3 bg-card border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-medium"
+                  className="pl-11 h-11 rounded-xl"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -97,15 +99,15 @@ export default function DiscoveryReportsPage() {
                     <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading reports...</p>
                 </div>
             ) : filteredReports.length === 0 ? (
-                <div className="bg-card rounded-3xl border border-border/50 p-20 text-center shadow-sm">
+                <Card className="rounded-3xl p-20 text-center">
                     <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <FileText className="w-8 h-8 text-muted-foreground/30" />
                     </div>
                     <h3 className="text-xl font-bold text-foreground">No Intel Records Found</h3>
                     <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">The discovery archives are currently empty or no records match your query.</p>
-                </div>
+                </Card>
             ) : (
-                <div className="bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden">
+                <Card className="p-0 overflow-hidden">
                     <div className="w-full overflow-x-auto no-scrollbar">
                         <table className="w-full text-left border-collapse min-w-[900px]">
                             <thead>
@@ -168,9 +170,9 @@ export default function DiscoveryReportsPage() {
                             </tbody>
                         </table>
                     </div>
-                </div>
+                </Card>
             )}
-            
+
             <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">
               Raymond Gray Reports
             </p>

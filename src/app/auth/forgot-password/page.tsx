@@ -27,7 +27,7 @@ function ForgotPasswordForm() {
       } else {
         setStatus("error");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
@@ -78,7 +78,7 @@ function ForgotPasswordForm() {
           <KeyRound className="w-6 h-6" />
         </div>
         <h2 className="text-3xl font-bold text-slate-900 mb-2">Forgot Password?</h2>
-        <p className="text-slate-500 text-sm">No worries, we'll send you reset instructions.</p>
+        <p className="text-slate-500 text-sm">No worries, we&apos;ll send you reset instructions.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -129,7 +129,7 @@ export default function ForgotPassword() {
           className="object-cover opacity-60" 
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-tr from-slate-900 via-slate-900/80 to-blue-900/40" />
+        <div className="absolute inset-0 bg-linear-to-tr from-slate-900 via-slate-900/80 to-blue-900/40" />
         
         <div className="relative z-10 text-white p-12 max-w-lg text-center">
           <h1 className="text-4xl font-bold mb-4 leading-tight">Secure Account Recovery</h1>

@@ -1,35 +1,40 @@
+import { Skeleton } from "@/components/ui/skeleton";
+
 export default function AdminSettingsLoading() {
   return (
-    <div className="p-4 md:p-8 max-w-4xl mx-auto animate-pulse">
-      <div className="h-8 w-56 bg-neutral-200 rounded-lg mb-2" />
-      <div className="h-4 w-80 bg-neutral-200 rounded mb-8" />
-      <div className="space-y-8">
-        <div className="bg-white p-8 rounded-xl border border-neutral-200">
-          <div className="h-6 w-32 bg-neutral-200 rounded mb-6" />
+    <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-300">
+      <div className="space-y-2">
+        <Skeleton className="h-8 w-56 rounded-lg" />
+        <Skeleton className="h-4 w-80 rounded-md" />
+      </div>
+
+      <div className="bg-card p-8 rounded-xl border border-border/50">
+        <Skeleton className="h-6 w-32 rounded-md mb-6" />
+        <div className="grid md:grid-cols-2 gap-4">
+          <Skeleton className="h-12 rounded-lg" />
+          <Skeleton className="h-12 rounded-lg" />
+        </div>
+        <Skeleton className="mt-4 h-10 w-36 rounded-lg" />
+      </div>
+
+      <div className="bg-card p-8 rounded-xl border border-border/50">
+        <Skeleton className="h-6 w-24 rounded-md mb-6" />
+        <div className="space-y-4">
+          <Skeleton className="h-12 rounded-lg" />
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="h-12 bg-neutral-100 rounded-lg" />
-            <div className="h-12 bg-neutral-100 rounded-lg" />
+            <Skeleton className="h-12 rounded-lg" />
+            <Skeleton className="h-12 rounded-lg" />
           </div>
-          <div className="mt-4 h-10 w-36 bg-neutral-200 rounded-lg" />
         </div>
-        <div className="bg-white p-8 rounded-xl border border-neutral-200">
-          <div className="h-6 w-24 bg-neutral-200 rounded mb-6" />
-          <div className="space-y-4">
-            <div className="h-12 bg-neutral-100 rounded-lg" />
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="h-12 bg-neutral-100 rounded-lg" />
-              <div className="h-12 bg-neutral-100 rounded-lg" />
-            </div>
-          </div>
-          <div className="mt-4 h-10 w-40 bg-neutral-200 rounded-lg" />
-        </div>
-        <div className="bg-neutral-900 p-8 rounded-xl">
-          <div className="h-6 w-32 bg-neutral-700 rounded mb-4" />
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="h-16 bg-neutral-800 rounded" />
-            <div className="h-16 bg-neutral-800 rounded" />
-            <div className="h-16 bg-neutral-800 rounded" />
-          </div>
+        <Skeleton className="mt-4 h-10 w-40 rounded-lg" />
+      </div>
+
+      <div className="bg-foreground/5 p-8 rounded-xl">
+        <Skeleton className="h-6 w-32 rounded-md mb-4" />
+        <div className="grid md:grid-cols-3 gap-6">
+          <Skeleton className="h-16 rounded-md" />
+          <Skeleton className="h-16 rounded-md" />
+          <Skeleton className="h-16 rounded-md" />
         </div>
       </div>
     </div>

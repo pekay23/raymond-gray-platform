@@ -11,6 +11,10 @@ import { THEME_GROUPS, DEFAULT_THEME, DEFAULT_DARK_THEME, THEME_PRESETS, DEFAULT
 import { injectThemeStyle } from "@/components/providers/ThemeProvider";
 import { Check, Monitor, Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 
 interface SystemStatus {
   database: { status: string; host: string };
@@ -49,15 +53,15 @@ export default function SettingsPage() {
       .then((data) => {
         if (data && typeof data === "object" && !data.error) {
           if (data.light && data.dark) {
-            setThemeColors({ 
-              light: { ...DEFAULT_THEME, ...data.light }, 
-              dark: { ...DEFAULT_DARK_THEME, ...data.dark } 
+            setThemeColors({
+              light: { ...DEFAULT_THEME, ...data.light },
+              dark: { ...DEFAULT_DARK_THEME, ...data.dark }
             });
           } else {
             // Migration for old flat data — treat as light palette only
-            setThemeColors({ 
-              light: { ...DEFAULT_THEME, ...data }, 
-              dark: { ...DEFAULT_DARK_THEME } 
+            setThemeColors({
+              light: { ...DEFAULT_THEME, ...data },
+              dark: { ...DEFAULT_DARK_THEME }
             });
           }
         }
@@ -154,7 +158,7 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-5xl mx-auto pb-20">
-      
+
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
@@ -181,10 +185,10 @@ export default function SettingsPage() {
 
         {/* LEFT COLUMN: Profile & Security */}
         <div className="lg:col-span-12 space-y-10">
-          
+
           <div className="grid md:grid-cols-2 gap-10">
             {/* PROFILE SETTINGS */}
-            <div className="bg-card p-8 rounded-3xl shadow-sm border border-border/50 space-y-8">
+            <Card className="p-8 rounded-3xl space-y-8">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <User className="w-5 h-5 text-primary" />
@@ -192,27 +196,27 @@ export default function SettingsPage() {
                 </div>
                 <div className="h-px bg-border flex-1 ml-6 opacity-50"></div>
               </div>
-              
+
               <form onSubmit={handleSave} className="space-y-6">
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Display Name</label>
-                    <input type="text" defaultValue="Raymond Gray Admin" className="w-full px-4 py-3 bg-muted/20 border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-bold" />
+                    <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Display Name</Label>
+                    <Input type="text" defaultValue="Raymond Gray Admin" className="h-11 rounded-xl bg-muted/20 font-bold" />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Email</label>
-                    <input type="email" defaultValue="admin@raymond-gray.org" disabled className="w-full px-4 py-3 bg-muted/40 border border-border rounded-xl text-muted-foreground cursor-not-allowed text-sm font-bold italic" />
+                    <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Email</Label>
+                    <Input type="email" defaultValue="admin@raymond-gray.org" disabled className="h-11 rounded-xl bg-muted/40 font-bold italic" />
                   </div>
                 </div>
-                <button disabled={isLoading} className="w-full flex items-center justify-center gap-3 bg-foreground text-background px-6 py-3.5 rounded-xl hover:opacity-90 transition-all font-black text-xs uppercase tracking-widest shadow-xl shadow-foreground/10 active:scale-[0.98]">
+                <Button disabled={isLoading} className="w-full h-11 rounded-xl font-black text-xs uppercase tracking-widest shadow-xl" variant="default">
                   {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   Update Profile
-                </button>
+                </Button>
               </form>
-            </div>
+            </Card>
 
             {/* SECURITY SETTINGS */}
-            <div className="bg-card p-8 rounded-3xl shadow-sm border border-border/50 space-y-8">
+            <Card className="p-8 rounded-3xl space-y-8">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <Lock className="w-5 h-5 text-destructive" />
@@ -223,29 +227,29 @@ export default function SettingsPage() {
 
               <form onSubmit={handleSave} className="space-y-6">
                 <div>
-                  <label className="block text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Current Password</label>
-                  <input type="password" placeholder="••••••••" className="w-full px-4 py-3 bg-muted/20 border border-border rounded-xl focus:ring-2 focus:ring-destructive/20 focus:border-destructive outline-none transition-all text-sm font-bold" />
+                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Current Password</Label>
+                  <Input type="password" placeholder="••••••••" className="h-11 rounded-xl bg-muted/20 font-bold" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">New Password</label>
-                    <input type="password" placeholder="New Secret" className="w-full px-4 py-3 bg-muted/20 border border-border rounded-xl focus:ring-2 focus:ring-destructive/20 focus:border-destructive outline-none transition-all text-sm font-bold" />
+                    <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">New Password</Label>
+                    <Input type="password" placeholder="New Secret" className="h-11 rounded-xl bg-muted/20 font-bold" />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Confirm New Password</label>
-                    <input type="password" placeholder="Confirm Secret" className="w-full px-4 py-3 bg-muted/20 border border-border rounded-xl focus:ring-2 focus:ring-destructive/20 focus:border-destructive outline-none transition-all text-sm font-bold" />
+                    <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Confirm New Password</Label>
+                    <Input type="password" placeholder="Confirm Secret" className="h-11 rounded-xl bg-muted/20 font-bold" />
                   </div>
                 </div>
-                <button disabled={isLoading} className="w-full flex items-center justify-center gap-3 bg-destructive text-destructive-foreground px-6 py-3.5 rounded-xl hover:opacity-90 transition-all font-black text-xs uppercase tracking-widest shadow-xl shadow-destructive/10 active:scale-[0.98]">
+                <Button disabled={isLoading} variant="destructive" className="w-full h-11 rounded-xl font-black text-xs uppercase tracking-widest shadow-xl shadow-destructive/10">
                   {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldAlert className="w-4 h-4" />}
                   Update Password
-                </button>
+                </Button>
               </form>
-            </div>
+            </Card>
           </div>
 
           {/* THEME CUSTOMIZATION */}
-          <div className="bg-card rounded-3xl shadow-sm border border-border/50 overflow-hidden">
+          <Card className="rounded-3xl p-0">
             <div className="p-8 border-b border-border/50 bg-muted/10">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-primary/10 text-primary border border-primary/20 rounded-2xl flex items-center justify-center">
@@ -271,9 +275,9 @@ export default function SettingsPage() {
                     <button
                       key={mode.id}
                       onClick={() => setTheme(mode.id)}
-                      className={`flex items-center justify-center gap-3 p-4 rounded-2xl border transition-all 
-                        ${theme === mode.id 
-                          ? "bg-primary/10 border-primary text-primary shadow-lg shadow-primary/5" 
+                      className={`flex items-center justify-center gap-3 p-4 rounded-2xl border transition-all
+                        ${theme === mode.id
+                          ? "bg-primary/10 border-primary text-primary shadow-lg shadow-primary/5"
                           : "bg-muted/5 border-border hover:bg-muted/10 text-muted-foreground"
                         }`}
                     >
@@ -290,15 +294,15 @@ export default function SettingsPage() {
                   <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Theme Presets</h3>
                   <div className="h-px bg-border flex-1 ml-6 opacity-30"></div>
                 </div>
-                
+
                 <div className="grid sm:grid-cols-3 gap-6">
                   {THEME_PRESETS.map((preset) => (
                     <button
                       key={preset.id}
                       onClick={() => handleApplyPreset(preset.id)}
                       className={`group relative p-6 rounded-4xl border-2 transition-all text-left overflow-hidden
-                        ${activePreset === preset.id 
-                          ? "border-primary bg-primary/5 shadow-2xl shadow-primary/10" 
+                        ${activePreset === preset.id
+                          ? "border-primary bg-primary/5 shadow-2xl shadow-primary/10"
                           : "border-border hover:border-primary/30 bg-muted/5 hover:bg-muted/10 grayscale-[0.5] hover:grayscale-0"
                         }`}
                     >
@@ -307,7 +311,7 @@ export default function SettingsPage() {
                           <Check className="w-4 h-4" />
                         </div>
                       )}
-                      
+
                       <div className="space-y-4">
                         <div className="flex gap-2">
                           <div className="w-4 h-4 rounded-full shadow-sm" style={{ backgroundColor: preset[editMode]["--primary"] }}></div>
@@ -329,7 +333,7 @@ export default function SettingsPage() {
                   <Palette className="w-4 h-4 text-muted-foreground" />
                   <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Advanced Colors</h3>
                 </div>
-                <button 
+                <button
                   onClick={() => toggleGroup("advanced")}
                   className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline"
                 >
@@ -392,16 +396,16 @@ export default function SettingsPage() {
                                     <span className="text-xs font-black text-foreground uppercase tracking-widest block">{token.label}</span>
                                     <span className="text-[10px] font-mono text-muted-foreground opacity-50 block uppercase tracking-tighter">{token.cssVar}</span>
                                   </div>
-                                  
+
                                   <div className="flex items-center gap-4">
                                     <input
                                       type="text"
                                       value={themeColors[editMode][token.cssVar] || token.defaultValue}
                                       onChange={(e) => {
                                         const v = e.target.value;
-                                        setThemeColors((prev) => ({ 
-                                          ...prev, 
-                                          [editMode]: { ...prev[editMode], [token.cssVar]: v } 
+                                        setThemeColors((prev) => ({
+                                          ...prev,
+                                          [editMode]: { ...prev[editMode], [token.cssVar]: v }
                                         }));
                                         document.documentElement.style.setProperty(token.cssVar, v);
                                       }}
@@ -432,31 +436,34 @@ export default function SettingsPage() {
               )}
 
               <div className="flex items-center gap-4 mt-10 pt-10 border-t border-border/30">
-                <button
+                <Button
                   onClick={handleSaveTheme}
                   disabled={isSavingTheme}
-                  className="flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-2xl hover:opacity-90 transition-all font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/20 active:scale-[0.98]"
+                  size="lg"
+                  className="rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/20 px-8"
                 >
                   {isSavingTheme ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   Save Theme
-                </button>
-                <button
+                </Button>
+                <Button
                   onClick={handleResetTheme}
-                  className="flex items-center gap-3 px-8 py-4 rounded-2xl border border-border text-foreground hover:bg-muted/30 transition-all font-black text-xs uppercase tracking-widest active:scale-[0.98]"
+                  variant="outline"
+                  size="lg"
+                  className="rounded-2xl font-black text-xs uppercase tracking-widest px-8"
                 >
                   <RotateCcw className="w-4 h-4" />
                   Reset to Defaults
-                </button>
+                </Button>
               </div>
             </div>
-          </div>
+          </Card>
 
           {/* SYSTEM STATUS */}
           <div className="bg-foreground text-background p-10 rounded-3xl shadow-2xl relative overflow-hidden group">
             <div className="absolute -right-10 -top-10 opacity-5 group-hover:opacity-10 transition-opacity">
               <Cpu className="w-64 h-64" />
             </div>
-            
+
             <div className="relative z-10 space-y-10">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center border border-primary/20">
@@ -466,32 +473,32 @@ export default function SettingsPage() {
               </div>
 
               <div className="grid md:grid-cols-4 gap-10">
-                <StatusItem 
-                  icon={<HardDrive className="w-4 h-4" />} 
-                  label="Database" 
-                  value={isStatusLoading ? "Syncing..." : systemStatus?.database.status ?? "Offline"} 
-                  host={isStatusLoading ? "Neon PostgreSQL" : systemStatus?.database.host ?? "PostgreSQL"} 
+                <StatusItem
+                  icon={<HardDrive className="w-4 h-4" />}
+                  label="Database"
+                  value={isStatusLoading ? "Syncing..." : systemStatus?.database.status ?? "Offline"}
+                  host={isStatusLoading ? "Neon PostgreSQL" : systemStatus?.database.host ?? "PostgreSQL"}
                   isLoading={isStatusLoading}
                 />
-                <StatusItem 
-                  icon={<Globe className="w-4 h-4" />} 
-                  label="Service" 
-                  value={isStatusLoading ? "Syncing..." : systemStatus?.service.status ?? "Offline"} 
-                  host={isStatusLoading ? "Resend API" : systemStatus?.service.host ?? "API Service"} 
+                <StatusItem
+                  icon={<Globe className="w-4 h-4" />}
+                  label="Service"
+                  value={isStatusLoading ? "Syncing..." : systemStatus?.service.status ?? "Offline"}
+                  host={isStatusLoading ? "Resend API" : systemStatus?.service.host ?? "API Service"}
                   isLoading={isStatusLoading}
                 />
-                <StatusItem 
-                  icon={<Cpu className="w-4 h-4" />} 
-                  label="Engine" 
-                  value={isStatusLoading ? "Production" : systemStatus?.engine.status ?? "Production"} 
-                  host={isStatusLoading ? "Next.js 15.x" : systemStatus?.engine.host ?? "Next.js"} 
+                <StatusItem
+                  icon={<Cpu className="w-4 h-4" />}
+                  label="Engine"
+                  value={isStatusLoading ? "Production" : systemStatus?.engine.status ?? "Production"}
+                  host={isStatusLoading ? "Next.js 15.x" : systemStatus?.engine.host ?? "Next.js"}
                   isLoading={isStatusLoading}
                 />
-                <StatusItem 
-                  icon={<Zap className="w-4 h-4" />} 
-                  label="Latency" 
-                  value={isStatusLoading ? "Checking..." : systemStatus?.latency.status ?? "N/A"} 
-                  host={isStatusLoading ? "Optimal" : systemStatus?.latency.host ?? "Checking..."} 
+                <StatusItem
+                  icon={<Zap className="w-4 h-4" />}
+                  label="Latency"
+                  value={isStatusLoading ? "Checking..." : systemStatus?.latency.status ?? "N/A"}
+                  host={isStatusLoading ? "Optimal" : systemStatus?.latency.host ?? "Checking..."}
                   isLoading={isStatusLoading}
                 />
               </div>
@@ -500,7 +507,7 @@ export default function SettingsPage() {
 
         </div>
       </div>
-      
+
       <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">
         Raymond Gray Platform v4.0.5
       </p>
@@ -518,7 +525,7 @@ function StatusItem({ icon, label, value, host, isLoading }: { icon: React.React
       <div className={isLoading ? "animate-pulse" : ""}>
         <p className={`text-lg font-black tracking-tight leading-none mb-1 ${
           value === 'Connected' || value === 'Operational' || value === 'Optimal' || value === 'Production'
-            ? 'text-primary' 
+            ? 'text-primary'
             : value === 'Error' || value === 'Disconnected'
             ? 'text-destructive'
             : 'text-amber-500'

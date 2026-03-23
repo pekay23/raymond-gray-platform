@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { NavItem } from "./portal-config";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface PortalNavItemProps {
   item: NavItem;
   isCollapsed: boolean;
-  accentColor: string; // Kept for interface compatibility but theme uses global vars
+  accentColor: string;
   onClick?: () => void;
 }
 
@@ -19,10 +20,11 @@ export function PortalNavItem({ item, isCollapsed, onClick }: PortalNavItemProps
 
   const Icon = item.icon;
 
-  return (
+  const linkContent = (
     <Link
       href={item.href}
       onClick={onClick}
+      aria-current={isActive ? "page" : undefined}
       className={`group relative flex items-center gap-3 rounded-lg transition-all duration-200 font-medium
         ${isActive
           ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
@@ -35,18 +37,26 @@ export function PortalNavItem({ item, isCollapsed, onClick }: PortalNavItemProps
       {!isCollapsed && (
         <span className="text-[13px] whitespace-nowrap">{item.label}</span>
       )}
-      
+
       {/* Active Indicator Bar */}
       {isActive && !isCollapsed && (
         <div className="absolute left-0 top-2 bottom-2 w-1 bg-primary rounded-r-full" />
       )}
-
-      {/* Tooltip for collapsed state */}
-      {isCollapsed && (
-        <span className="absolute left-full ml-3 px-2.5 py-1.5 rounded-lg bg-popover text-popover-foreground text-xs font-semibold shadow-xl border border-border opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-200 translate-x-[-4px] group-hover:translate-x-0 z-50">
-          {item.label}
-        </span>
-      )}
     </Link>
   );
+
+  if (isCollapsed) {
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>
+          {linkContent}
+        </TooltipTrigger>
+        <TooltipContent side="right" sideOffset={8}>
+          {item.label}
+        </TooltipContent>
+      </Tooltip>
+    );
+  }
+
+  return linkContent;
 }

@@ -6,6 +6,8 @@ import { Search, Loader2, RefreshCcw, Trash2, Eye, MessageSquare } from "lucide-
 import Link from "next/link";
 import { toast } from "sonner";
 import { ConfirmModal } from "@/components/ConfirmModal";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 interface Inquiry {
   id: number;
@@ -88,10 +90,10 @@ export default function InquiriesPage() {
         <div className="flex items-center gap-3 w-full md:w-auto">
           <div className="relative flex-1 md:w-72">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
-            <input
+            <Input
               type="text"
               placeholder="Filter by name, email or content..."
-              className="w-full pl-10 pr-4 py-2.5 bg-card border border-border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-sm font-medium"
+              className="pl-10 h-10 rounded-xl"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -114,15 +116,15 @@ export default function InquiriesPage() {
           <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading inquiries...</p>
         </div>
       ) : filteredInquiries.length === 0 ? (
-        <div className="bg-card rounded-3xl border border-border/50 p-20 text-center shadow-sm">
+        <Card className="rounded-3xl p-20 text-center">
           <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
             <MessageSquare className="w-8 h-8 text-muted-foreground/30" />
           </div>
           <h3 className="text-xl font-bold text-foreground">No Inquiries</h3>
           <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">Either the database is empty or no records match your search.</p>
-        </div>
+        </Card>
       ) : (
-        <div className="bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden">
+        <Card className="p-0 overflow-hidden">
           <div className="w-full overflow-x-auto no-scrollbar">
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
@@ -178,7 +180,7 @@ export default function InquiriesPage() {
               </tbody>
             </table>
           </div>
-        </div>
+        </Card>
       )}
 
       <ConfirmModal

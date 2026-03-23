@@ -20,6 +20,12 @@ export default auth((req: NextRequest & { auth: Session | null }) => {
   const { pathname } = req.nextUrl;
   const session = req.auth;
 
+  // Authenticated user visiting /signin — redirect to their dashboard
+  if (pathname === "/signin" && session) {
+    const redirectPath = getRoleDashboard(session.user?.role as Role);
+    return NextResponse.redirect(new URL(redirectPath, req.url));
+  }
+
   // Unauthenticated — redirect to signin with callback
   if (!session) {
     const signInUrl = new URL("/signin", req.url);
@@ -62,5 +68,6 @@ export const config = {
     "/admin/:path*",
     "/client/:path*",
     "/technician/:path*",
+    "/signin",
   ],
 };
