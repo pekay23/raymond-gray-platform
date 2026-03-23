@@ -233,7 +233,7 @@
 
   /* Skip to main content link */
   .skip-to-main {
-    @apply absolute -top-full left-4 z-[9999] bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium;
+    @apply absolute -top-full left-4 z-9999 bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium;
     &:focus {
       @apply top-4;
     }

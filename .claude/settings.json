@@ -21,7 +21,9 @@
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" --connect-timeout 5 https://ep-ancient-sun-ahghyh2z.c-3.us-east-1.aws.neon.tech)",
       "Bash(npm ls:*)",
       "Bash(npm info:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Read(//d d:/Projects/**)",
+      "Bash(npx prisma:*)"
     ]
   }
 }
