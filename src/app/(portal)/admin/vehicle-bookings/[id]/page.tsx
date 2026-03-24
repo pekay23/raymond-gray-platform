@@ -22,10 +22,11 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
       <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <Link href="/admin/dashboard" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition mb-2">
-            <ArrowLeft className="w-4 h-4" /> Back to Dashboard
+            <ArrowLeft className="w-4 h-4" /> Back to List
           </Link>
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground">Vehicle Job: {booking.jobId}</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">Booking: {booking.jobId}</h1>
         </div>
+
         <div className="self-start md:self-auto flex items-center gap-3 bg-card p-2 rounded-xl shadow-sm border border-border">
           <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider pl-2">Status</span>
           <VehicleStatusDropdown id={booking.id} initialStatus={booking.status || "NEW"} />
@@ -56,31 +57,31 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
             <div className="p-6 grid gap-6">
               {/* Data Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-muted/30 p-4 rounded-xl border border-border/50">
-                <InfoBox icon={<Mail />} label="Email" value={booking.email || "N/A"} href={booking.email ? `mailto:${booking.email}` : undefined} />
+                <InfoBox icon={<Mail />} label="Email Address" value={booking.email || "N/A"} href={booking.email ? `mailto:${booking.email}` : undefined} />
                 <InfoBox icon={<Phone />} label="WhatsApp" value={booking.whatsappNumber} href={`https://wa.me/${booking.whatsappNumber.replace(/[^0-9]/g, "")}`} isExternal />
                 <InfoBox icon={<MapPin />} label="Location" value={booking.location} />
-                <InfoBox icon={<Calendar />} label="Preferred Date" value={booking.preferredDate || "As soon as possible"} />
+                <InfoBox icon={<Calendar />} label="Preferred Date" value={booking.preferredDate || "Anytime"} />
               </div>
+
 
               {/* Vehicle Context */}
               <div className="bg-foreground text-background p-5 rounded-xl flex justify-between items-center shadow-lg">
                 <div>
-                   <h3 className="text-xs font-bold text-background/50 uppercase tracking-wider mb-1">Vehicle Details</h3>
+                   <h3 className="text-xs font-bold text-background/50 uppercase tracking-wider mb-1">Vehicle Info</h3>
                    <p className="font-bold text-lg">{booking.vehicleMake} {booking.vehicleModel}</p>
                    <p className="text-sm text-background/70">Reg: {booking.regNumber} &bull; Odo: {booking.odometer || 'Unknown'}</p>
                 </div>
                 <PenTool className="w-10 h-10 text-background/20" />
               </div>
 
+
               {/* Issue Description */}
               <div className="bg-muted/50 p-5 rounded-xl border border-border/50 w-full">
                 <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-2">
-                  <ClipboardList className="w-4 h-4" /> Issue Description
+                  <ClipboardList className="w-4 h-4" /> Message
                 </h3>
                 <div className="w-full">
-                  <p className="text-foreground/80 text-sm md:text-base leading-relaxed whitespace-pre-wrap wrap-break-word border-l-2 border-primary/30 pl-3 italic">
-                    {booking.description}
-                  </p>
+                  <MessageDisplay message={booking.description} />
                 </div>
               </div>
             </div>
@@ -91,15 +92,19 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
         <div className="md:col-span-1">
           <div className="bg-card p-6 rounded-2xl shadow-sm border border-border sticky top-6">
             <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4">
-              Technician Assignment
+              Assign Technician
             </h3>
+
+
 
             {booking.technician ? (
               <div className="bg-success/10 border border-success/20 p-4 rounded-lg mb-4">
-                <p className="text-xs text-success font-bold uppercase mb-1">Assigned To</p>
+                <p className="text-xs text-success font-bold uppercase mb-1">Technician</p>
                 <p className="text-foreground font-bold">{booking.technician.name}</p>
               </div>
             ) : (
+
+
               <p className="text-sm text-muted-foreground mb-4 italic">No technician assigned yet.</p>
             )}
 
@@ -117,7 +122,15 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
   );
 }
 
-function InfoBox({ icon, label, value, href, isExternal }: any) {
+interface InfoBoxProps {
+  icon: React.ReactNode;
+  label: string;
+  value: React.ReactNode;
+  href?: string;
+  isExternal?: boolean;
+}
+
+function InfoBox({ icon, label, value, href, isExternal }: InfoBoxProps) {
   return (
     <div className="flex items-start gap-3">
       <div className="mt-1 text-muted-foreground/60 shrink-0">{icon}</div>
@@ -136,6 +149,57 @@ function InfoBox({ icon, label, value, href, isExternal }: any) {
           <p className="text-sm font-medium text-foreground wrap-break-word">{value}</p>
         )}
       </div>
+    </div>
+  );
+}
+
+function MessageDisplay({ message }: { message: string }) {
+  const lines = message.split('\n').filter(line => line.trim().length > 0);
+  
+  // Detection for structured patterns
+  const isStructured = lines.some(line => line.includes(':'));
+  
+  if (!isStructured) {
+    return (
+      <p className="text-foreground/80 text-sm md:text-base leading-relaxed whitespace-pre-wrap wrap-break-word border-l-2 border-primary/30 pl-3 italic">
+        {message}
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-4 pt-2">
+      {lines.map((line, idx) => {
+        if (line.includes(':')) {
+          const [key, ...vals] = line.split(':');
+          const value = vals.join(':').trim();
+          
+          if (line.toUpperCase() === line || line.startsWith('FROM')) {
+            return (
+              <div key={idx} className="pb-1 border-b border-primary/10">
+                <p className="text-[10px] font-black text-primary uppercase tracking-widest">{line}</p>
+              </div>
+            );
+          }
+
+          return (
+            <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 border-l-2 border-primary/10 pl-3 py-1 group/item hover:border-primary/40 transition-colors">
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest pt-0.5">
+                {key.trim()}
+              </span>
+              <span className="sm:col-span-2 text-sm font-bold text-foreground tracking-tight">
+                {value || "-"}
+              </span>
+            </div>
+          );
+        }
+        
+        return (
+          <p key={idx} className="text-sm text-foreground/80 font-medium pl-3 italic border-l-2 border-primary/10 opacity-70">
+            {line}
+          </p>
+        );
+      })}
     </div>
   );
 }

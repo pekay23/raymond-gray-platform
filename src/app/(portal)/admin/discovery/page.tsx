@@ -103,9 +103,10 @@ export default function DiscoveryReportsPage() {
                     <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <FileText className="w-8 h-8 text-muted-foreground/30" />
                     </div>
-                    <h3 className="text-xl font-bold text-foreground">No Intel Records Found</h3>
-                    <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">The discovery archives are currently empty or no records match your query.</p>
+                    <h3 className="text-xl font-bold text-foreground">No Reports Found</h3>
+                    <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">There are no reports recorded in the archives matching your search.</p>
                 </Card>
+
             ) : (
                 <Card className="p-0 overflow-hidden">
                     <div className="w-full overflow-x-auto no-scrollbar">
@@ -116,8 +117,9 @@ export default function DiscoveryReportsPage() {
                                     <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Client</th>
                                     <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Type</th>
                                     <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Author</th>
-                                    <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Access</th>
+                                    <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">View</th>
                                 </tr>
+
                             </thead>
                             <tbody className="divide-y divide-border/30">
                                 {filteredReports.map((report) => (
@@ -137,8 +139,9 @@ export default function DiscoveryReportsPage() {
                                             </div>
                                             <div>
                                               <div className="font-extrabold text-foreground text-sm tracking-tight">{report.contactPerson}</div>
-                                              <div className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest opacity-60">Verified Identity</div>
+                                              <div className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest opacity-60">Confirmed Contact</div>
                                             </div>
+
                                           </div>
                                         </td>
                                         <td className="p-5">

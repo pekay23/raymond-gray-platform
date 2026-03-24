@@ -143,7 +143,7 @@ export default function SignIn() {
       {/* Left Side - Image/Brand */}
       <div className="hidden lg:flex w-1/2 relative bg-slate-900 overflow-hidden items-center justify-center">
         <Image 
-          src="/hero-home.jpg" 
+          src="/images/hero-home.webp" 
           alt="Raymond Gray Office" 
           fill 
           className="object-cover opacity-60" 

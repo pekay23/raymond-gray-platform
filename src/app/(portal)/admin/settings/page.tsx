@@ -11,7 +11,7 @@ import { THEME_GROUPS, DEFAULT_THEME, DEFAULT_DARK_THEME, THEME_PRESETS, DEFAULT
 import { injectThemeStyle } from "@/components/providers/ThemeProvider";
 import { Check, Monitor, Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -459,7 +459,8 @@ export default function SettingsPage() {
           </Card>
 
           {/* SYSTEM STATUS */}
-          <div className="bg-foreground text-background p-10 rounded-3xl shadow-2xl relative overflow-hidden group">
+          <div className="bg-[#09090b] text-zinc-400 p-10 rounded-3xl shadow-2xl relative overflow-hidden group border border-white/5">
+
             <div className="absolute -right-10 -top-10 opacity-5 group-hover:opacity-10 transition-opacity">
               <Cpu className="w-64 h-64" />
             </div>
@@ -469,8 +470,9 @@ export default function SettingsPage() {
                 <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center border border-primary/20">
                   <ShieldAlert className="w-6 h-6 text-primary" />
                 </div>
-                <h2 className="text-2xl font-black tracking-tighter">System Status</h2>
+                <h2 className="text-2xl font-black tracking-tighter text-white">System Status</h2>
               </div>
+
 
               <div className="grid md:grid-cols-4 gap-10">
                 <StatusItem
@@ -530,8 +532,9 @@ function StatusItem({ icon, label, value, host, isLoading }: { icon: React.React
             ? 'text-destructive'
             : 'text-amber-500'
         }`}>{value}</p>
-        <p className="text-[10px] font-bold text-background/40 uppercase tracking-tighter">{host}</p>
+        <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-tighter">{host}</p>
       </div>
+
     </div>
   );
 }

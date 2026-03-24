@@ -9,13 +9,10 @@ import {
   Trash2,
   Eye,
   Car,
-  Calendar,
-  MapPin,
-  Wrench,
-  Smartphone,
-  ClipboardCheck,
   Filter
 } from "lucide-react";
+
+
 import Link from "next/link";
 import { toast } from "sonner";
 import { ConfirmModal } from "@/components/ConfirmModal";
@@ -110,9 +107,10 @@ export default function VehicleBookingsPage() {
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Fleet Logbook</h1>
-          <p className="text-muted-foreground font-medium mt-1">Lifecycle management for all vehicle service engagements.</p>
+          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Vehicle Bookings</h1>
+          <p className="text-muted-foreground font-medium mt-1">Manage and track all vehicle service bookings.</p>
         </div>
+
 
         <div className="flex items-center gap-3 w-full md:w-auto">
           <div className="relative flex-1 md:w-72">
@@ -163,29 +161,32 @@ export default function VehicleBookingsPage() {
       {isLoading ? (
         <div className="p-24 text-center">
           <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-50 mb-4" />
-          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Accessing Fleet Records...</p>
+          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading Bookings...</p>
         </div>
+
       ) : filtered.length === 0 ? (
         <Card className="rounded-3xl p-20 text-center">
           <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
             <Car className="w-8 h-8 text-muted-foreground/30" />
           </div>
-          <h3 className="text-xl font-bold text-foreground">No Assignments Found</h3>
-          <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">The fleet registry contains no records matching these filter coordinates.</p>
+          <h3 className="text-xl font-bold text-foreground">No Bookings Found</h3>
+          <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">There are no records matching your filter criteria.</p>
         </Card>
+
       ) : (
         <Card className="p-0 overflow-hidden">
           <div className="w-full overflow-x-auto no-scrollbar">
             <table className="w-full text-left border-collapse min-w-[1100px]">
               <thead>
                 <tr className="border-b border-border/50 bg-muted/20">
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Assignment ID</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Deployment</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Asset & Client</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Service Protocol</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Operational Status</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Tools</th>
+                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Job ID</th>
+                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Date</th>
+                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Vehicle & Customer</th>
+                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Service Type</th>
+                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Status</th>
+                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Actions</th>
                 </tr>
+
               </thead>
               <tbody className="divide-y divide-border/30">
                 {filtered.map((b) => (
@@ -254,17 +255,19 @@ export default function VehicleBookingsPage() {
 
       <ConfirmModal
         isOpen={deleteTarget !== null}
-        title="Execute Data Wipe"
-        message="This will permanently dismantle the entire vehicle booking record and linked sub-processes. This action is terminal."
+        title="Delete Booking"
+        message="This will permanently delete this booking record. This action cannot be undone."
         variant="danger"
-        confirmText="Confirm Wipe"
+        confirmText="Delete"
         onConfirm={() => deleteTarget !== null && handleDelete(deleteTarget)}
         onCancel={() => setDeleteTarget(null)}
       />
 
+
       <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">
-        Fleet Management Subsystem Active [Encryption Level 4]
+        Vehicle Booking System
       </p>
+
     </div>
   );
 }

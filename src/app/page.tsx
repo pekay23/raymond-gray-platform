@@ -68,7 +68,7 @@ export default function Home() {
 
         <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
           <Image
-            src="/hero-home.jpg"
+            src="/images/hero-home.webp"
             alt="Building Maintenance"
             fill
             className="object-cover"

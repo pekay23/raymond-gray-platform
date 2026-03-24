@@ -114,20 +114,21 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
     if (loading) return (
       <div className="p-24 text-center">
         <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-50 mb-4" />
-        <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Decrypting Intel Archive...</p>
+        <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading Report...</p>
       </div>
     );
     
     if (!report) return (
       <div className="p-24 text-center bg-card border border-dashed border-border rounded-3xl">
         <ShieldAlert className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
-        <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
-        <p className="text-muted-foreground mt-2">Intel record [ID: {id}] could not be retrieved from the intelligence vault.</p>
+        <h3 className="text-xl font-bold text-foreground">Report Not Found</h3>
+        <p className="text-muted-foreground mt-2">Report [ID: {id}] could not be retrieved.</p>
         <Link href="/admin/discovery" className="mt-6 inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-widest bg-primary/10 px-6 py-2.5 rounded-xl border border-primary/20">
-           <ArrowLeft className="w-4 h-4" /> Return to Hub
+           <ArrowLeft className="w-4 h-4" /> Return to List
         </Link>
       </div>
     );
+
 
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
@@ -137,15 +138,17 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                 <div className="flex flex-col md:flex-row justify-between items-end gap-6">
                   <div className="space-y-4">
                     <Link href="/admin/discovery" className="inline-flex items-center gap-2 text-[10px] font-black text-muted-foreground uppercase tracking-widest hover:text-primary transition-colors group">
-                      <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" /> Return to Intelligence Vault
+                      <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" /> Return to Discovery Reports
                     </Link>
+
                     <div>
                       <div className="flex items-center gap-3 mb-2">
                         <span className="bg-foreground text-background text-[10px] font-black px-2.5 py-1 rounded-lg uppercase tracking-widest shadow-xl shadow-foreground/10">
-                          Secure Intel Report
+                          Discovery Report
                         </span>
-                        <span className="text-muted-foreground font-bold text-xs uppercase tracking-tighter opacity-50">Ref: {report.id}</span>
+                        <span className="text-muted-foreground font-bold text-xs uppercase tracking-tighter opacity-50">ID: {report.id}</span>
                       </div>
+
                       <h1 className="text-3xl font-extrabold text-foreground tracking-tight">{report.contactPerson} &mdash; Initial Discovery</h1>
                     </div>
                   </div>
@@ -174,7 +177,8 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                                 <Activity className="w-4 h-4" /> Property & Infrastructure Assessment
                             </div>
                             <div>
-                              <h2 className="text-4xl font-black tracking-tighter leading-none mb-4">Strategic Onboarding Brief</h2>
+                              <h2 className="text-4xl font-black tracking-tighter leading-none mb-4">Discovery Report Details</h2>
+
                               <div className="flex flex-wrap gap-8 items-center">
                                 <div className="space-y-1">
                                   <p className="text-[10px] font-black text-background/40 uppercase tracking-widest">Origin Date</p>
@@ -187,9 +191,10 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                                 </div>
                                 <div className="w-px h-8 bg-background/10"></div>
                                 <div className="space-y-1">
-                                  <p className="text-[10px] font-black text-background/40 uppercase tracking-widest">Deployment Platform</p>
+                                  <p className="text-[10px] font-black text-background/40 uppercase tracking-widest">Location</p>
                                   <p className="font-bold text-sm">{report.meetingLocation}</p>
                                 </div>
+
                               </div>
                             </div>
                         </div>
@@ -220,8 +225,9 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                           </DocumentSection>
                         </div>
 
-                        {/* 3. Portfolio Intel */}
-                        <DocumentSection title="Infrastructure Portfolio Snapshot" icon={<Building className="text-primary" />}>
+                        {/* 3. Portfolio Details */}
+                        <DocumentSection title="Property Portfolio" icon={<Building className="text-primary" />}>
+
                             <div className="overflow-hidden border border-border/50 rounded-3xl shadow-sm bg-muted/5">
                                 <table className="w-full text-left">
                                     <thead>
@@ -229,8 +235,9 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                                             <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">Asset Name</th>
                                             <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">Asset Category</th>
                                             <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">Units</th>
-                                            <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest text-right">Occupancy Velocity</th>
+                                            <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest text-right">Occupancy</th>
                                         </tr>
+
                                     </thead>
                                     <tbody className="divide-y divide-border/30">
                                         {report.portfolioSnapshot?.map((site, i) => (
@@ -242,8 +249,9 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                                             </tr>
                                         ))}
                                         {(!report.portfolioSnapshot || report.portfolioSnapshot.length === 0) && (
-                                            <tr><td colSpan={4} className="px-8 py-12 text-center text-muted-foreground font-medium italic">Intel zero: No assets recorded in this sector.</td></tr>
+                                            <tr><td colSpan={4} className="px-8 py-12 text-center text-muted-foreground font-medium italic">No assets recorded in this sector.</td></tr>
                                         )}
+
                                     </tbody>
                                 </table>
                             </div>
@@ -341,40 +349,43 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                             </div>
                         </DocumentSection>
 
-                        {/* 9. Intelligence Override */}
-                        <DocumentSection title="Intel Supplemental" icon={<PenTool className="text-primary" />}>
+                        {/* 9. Additional Notes */}
+                        <DocumentSection title="Notes" icon={<PenTool className="text-primary" />}>
                             <div className="p-10 bg-muted/20 rounded-4xl border border-border/50 relative overflow-hidden">
-                                <p className="text-foreground/80 font-medium text-lg italic leading-relaxed relative z-10">&quot;{report.additionalNotes || "No supplemental intelligence recorded for this briefing."}&quot;</p>
+                                <p className="text-foreground/80 font-medium text-lg italic leading-relaxed relative z-10">&quot;{report.additionalNotes || "No supplemental notes recorded for this briefing."}&quot;</p>
                             </div>
                         </DocumentSection>
+
 
                         {/* FINAL SIGN-OFF */}
                         <div className="pt-20 border-t border-border/30">
                             <div className="grid md:grid-cols-2 gap-16">
                                 <div className="space-y-4">
-                                    <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-50">Intel Authenticated By</h4>
+                                    <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-50">Prepared By</h4>
                                     <div className="flex items-center gap-5">
                                       <div className="w-16 h-16 bg-foreground text-background rounded-2xl flex items-center justify-center shadow-2xl">
                                         <span className="text-3xl font-black">{report.preparedBy?.[0]?.toUpperCase() || "R"}</span>
                                       </div>
                                       <div>
-                                        <p className="text-2xl font-black text-foreground tracking-tighter leading-none mb-1">{report.preparedBy || "System Operator"}</p>
-                                        <p className="text-[10px] font-black text-primary uppercase tracking-widest">Authorized RG Personnel</p>
+                                        <p className="text-2xl font-black text-foreground tracking-tighter leading-none mb-1">{report.preparedBy || "Staff Member"}</p>
+                                        <p className="text-[10px] font-black text-primary uppercase tracking-widest">Raymond Gray Staff</p>
                                       </div>
                                     </div>
                                 </div>
+
                                 <div className="space-y-6">
-                                    <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-50">Operational Authorization</h4>
+                                    <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-50">Signature</h4>
                                     <div className="relative group/sig">
                                       <div className="absolute -inset-4 bg-primary/5 rounded-4xl opacity-0 group-hover/sig:opacity-100 transition-opacity"></div>
                                       <div className="p-8 border-b-4 border-foreground text-center relative z-10 italic text-4xl text-foreground font-serif tracking-tighter shadow-sm">
-                                          {report.signature || "Verified Electronically"}
+                                          {report.signature || "Signed Electronically"}
                                       </div>
                                     </div>
                                     <div className="flex justify-between items-center text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] opacity-40 px-2">
-                                        <span className="flex items-center gap-2"><Globe className="w-3 h-3" /> Digitally Secure Hash</span>
+                                        <span className="flex items-center gap-2"><Globe className="w-3 h-3" /> Signed Electronically</span>
                                         <span className="flex items-center gap-2"><Clock className="w-3 h-3" /> {format(new Date(report.createdAt), "PPP p")}</span>
                                     </div>
+
                                 </div>
                             </div>
                         </div>
@@ -382,8 +393,9 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                 </div>
             </div>
             <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30">
-              Raymond Gray Intelligence Grid &bull; Secure Transmission Link
+              Raymond Gray Discovery Portal
             </p>
+
         </div>
     );
 }

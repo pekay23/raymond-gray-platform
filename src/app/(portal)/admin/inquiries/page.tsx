@@ -61,7 +61,8 @@ export default function InquiriesPage() {
     try {
       const res = await fetch(`/api/admin/inquiries/${id}`, { method: "DELETE" });
       if (res.ok) {
-        toast.success("Inquiry deleted");
+        toast.success("Enquiry deleted");
+
         fetchInquiriesManually();
       } else {
         toast.error("Failed to delete");
@@ -83,46 +84,51 @@ export default function InquiriesPage() {
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Inquiries</h1>
-          <p className="text-muted-foreground font-medium mt-1">View and manage client inquiries.</p>
+          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Enquiries</h1>
+          <p className="text-muted-foreground font-medium mt-1">View and manage customer messages.</p>
         </div>
+
 
         <div className="flex items-center gap-3 w-full md:w-auto">
           <div className="relative flex-1 md:w-72">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
             <Input
               type="text"
-              placeholder="Filter by name, email or content..."
+              placeholder="Search by name or email..."
               className="pl-10 h-10 rounded-xl"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
+
           </div>
           <button
             onClick={fetchInquiriesManually}
             className={`p-2.5 bg-card border border-border rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all shadow-sm
               ${isLoading ? 'opacity-50 pointer-events-none' : ''}
             `}
-            aria-label="Refresh inquiries list"
+            aria-label="Refresh list"
           >
             <RefreshCcw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
+
         </div>
       </div>
 
       {isLoading ? (
         <div className="p-24 text-center">
           <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-50 mb-4" />
-          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading inquiries...</p>
+          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading messages...</p>
         </div>
+
       ) : filteredInquiries.length === 0 ? (
         <Card className="rounded-3xl p-20 text-center">
           <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
             <MessageSquare className="w-8 h-8 text-muted-foreground/30" />
           </div>
-          <h3 className="text-xl font-bold text-foreground">No Inquiries</h3>
-          <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">Either the database is empty or no records match your search.</p>
+          <h3 className="text-xl font-bold text-foreground">No Enquiries Found</h3>
+          <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">There are no messages yet or none match your search.</p>
         </Card>
+
       ) : (
         <Card className="p-0 overflow-hidden">
           <div className="w-full overflow-x-auto no-scrollbar">
@@ -162,14 +168,16 @@ export default function InquiriesPage() {
                         <Link 
                           href={`/admin/inquiries/${inq.id}`} 
                           className="p-2.5 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all" 
-                          aria-label={`View inquiry from ${inq.name}`}
+                          aria-label={`View enquiry from ${inq.name}`}
+
                         >
                           <Eye className="w-4 h-4" />
                         </Link>
                         <button 
                           onClick={() => setDeleteTarget(inq.id)} 
                           className="p-2.5 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all" 
-                          aria-label={`Delete inquiry from ${inq.name}`}
+                          aria-label={`Delete enquiry from ${inq.name}`}
+
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -185,13 +193,14 @@ export default function InquiriesPage() {
 
       <ConfirmModal
         isOpen={deleteTarget !== null}
-        title="Delete Inquiry"
-        message="This will permanently delete the inquiry. This operation is irreversible."
+        title="Delete Message"
+        message="This will delete the message forever. You cannot undo this."
         variant="danger"
         confirmText="Confirm Delete"
         onConfirm={() => deleteTarget !== null && handleDelete(deleteTarget)}
         onCancel={() => setDeleteTarget(null)}
       />
+
       
       <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">
         Raymond Gray Inquiries

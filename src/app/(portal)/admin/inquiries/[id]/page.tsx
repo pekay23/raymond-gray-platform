@@ -31,13 +31,14 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-4">
           <Link href="/admin/inquiries" className="inline-flex items-center gap-2 text-[10px] font-black text-muted-foreground uppercase tracking-widest hover:text-primary transition-colors group">
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" /> Return to Inquiry Hub
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" /> Back to Enquiries
           </Link>
           <div>
             <div className="flex items-center gap-3 mb-2">
               <span className="bg-foreground text-background text-[10px] font-black px-2.5 py-1 rounded-lg uppercase tracking-widest shadow-xl shadow-foreground/10">
-                Inquiry Profile
+                Enquiry Details
               </span>
+
               <span className="text-muted-foreground font-bold text-xs uppercase tracking-tighter opacity-50">Ref ID: {inquiry.id}</span>
             </div>
             <h1 className="text-3xl font-extrabold text-foreground tracking-tight">{inquiry.name}</h1>
@@ -46,10 +47,11 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
         
         <div className="bg-card border border-border px-6 py-4 rounded-2xl shadow-sm flex items-center gap-6">
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Engagement Status</p>
+            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Status</p>
             <StatusToggle id={inquiry.id} initialStatus={inquiry.status || "PENDING"} />
           </div>
         </div>
+
       </div>
 
       <div className="grid lg:grid-cols-3 gap-8">
@@ -66,7 +68,7 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
                    <h2 className="text-xl font-extrabold text-foreground tracking-tight leading-none mb-1.5">{inquiry.name}</h2>
                    <p className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                      <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-                     Primary Client
+                     Customer
                    </p>
                  </div>
                </div>
@@ -77,10 +79,11 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
                    {format(new Date(inquiry.createdAt), "PPP p")}
                  </div>
                  <a 
-                   href={`mailto:${inquiry.email}?subject=Re: Your Inquiry - Raymond Gray&body=Hi ${inquiry.name},%0D%0A%0D%0AThank you for contacting Raymond Gray...`}
+                   href={`mailto:${inquiry.email}?subject=Re: Your Enquiry - Raymond Gray&body=Hi ${inquiry.name},%0D%0A%0D%0AThank you for contacting Raymond Gray...`}
+
                    className="inline-flex items-center justify-center gap-3 bg-foreground text-background px-6 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest hover:opacity-90 transition-all shadow-xl shadow-foreground/10 active:scale-[0.98]"
                  >
-                   <Reply className="w-4 h-4 fill-current" /> Dispatch Response
+                   <Reply className="w-4 h-4 fill-current" /> Send Reply
                  </a>
                </div>
             </div>
@@ -88,27 +91,28 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
             <div className="p-8 grid gap-8">
               {/* Detailed Intel Grid */}
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <DetailBox icon={<Mail className="w-4 h-4" />} label="Digital ID" value={inquiry.email} href={`mailto:${inquiry.email}`} />
-                <DetailBox icon={<Phone className="w-4 h-4" />} label="Line Access" value={inquiry.phone || "UNSPECIFIED"} href={inquiry.phone ? `tel:${inquiry.phone}` : undefined} />
+                <DetailBox icon={<Mail className="w-4 h-4" />} label="Email Address" value={inquiry.email} href={`mailto:${inquiry.email}`} />
+                <DetailBox icon={<Phone className="w-4 h-4" />} label="Phone Number" value={inquiry.phone || "UNSPECIFIED"} href={inquiry.phone ? `tel:${inquiry.phone}` : undefined} />
                 {mapLink && (
-                  <DetailBox icon={<MapPin className="w-4 h-4" />} label="Geo Coordinates" value="View Satellite Intel" href={mapLink} isExternal />
+                  <DetailBox icon={<MapPin className="w-4 h-4" />} label="Location" value="View on Map" href={mapLink} isExternal />
                 )}
               </div>
+
 
               {/* Message Payload */}
               <div className="space-y-4 pt-4 border-t border-border/30">
                 <div className="flex items-center gap-3">
                   <MessageSquare className="w-4 h-4 text-primary opacity-50" />
-                  <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Transmission Content</h3>
+                  <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Message Content</h3>
                 </div>
-                <div className="bg-muted/20 p-8 rounded-3xl border border-border/50 relative overflow-hidden group">
-                  <div className="absolute -right-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity">
+
+                <div className="bg-muted/20 p-6 sm:p-8 rounded-3xl border border-border/50 relative overflow-hidden group">
+                  <div className="absolute -right-4 -bottom-4 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity pointer-events-none">
                     <MessageSquare className="w-32 h-32" />
                   </div>
-                  <p className="text-foreground/90 font-medium text-lg italic leading-relaxed whitespace-pre-wrap wrap-break-word relative z-10">
-                    &quot;{inquiry.message}&quot;
-                  </p>
+                  <MessageDisplay message={inquiry.message} />
                 </div>
+
               </div>
             </div>
           </div>
@@ -120,13 +124,16 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
             <div className="p-6 border-b border-border/50 bg-muted/10">
               <div className="flex items-center gap-3">
                 <Activity className="w-4 h-4 text-primary" />
-                <h3 className="text-[10px] font-black text-foreground uppercase tracking-widest">Actions</h3>
+                <h3 className="text-[10px] font-black text-foreground uppercase tracking-widest">Manage Enquiry</h3>
               </div>
             </div>
+
             
             <div className="p-8 space-y-8">
               <div className="space-y-4">
                 <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Assigned Technician</h4>
+
+
                 
                 {inquiry.technician ? (
                   <div className="bg-primary/5 border border-primary/20 p-5 rounded-2xl relative overflow-hidden group">
@@ -137,7 +144,8 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
                     <p className="text-lg font-black text-foreground tracking-tight">{inquiry.technician.name}</p>
                     {inquiry.startCode && (
                       <div className="mt-4 pt-4 border-t border-primary/10">
-                        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-tighter opacity-60">Start Code</p>
+                        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-tighter opacity-60">Job Code</p>
+
                         <p className="font-mono text-xl font-black tracking-[0.3em] text-primary">{inquiry.startCode}</p>
                       </div>
                     )}
@@ -184,6 +192,58 @@ function DetailBox({ icon, label, value, href, isExternal }: { icon: React.React
       ) : (
         <p className="text-sm font-black text-foreground wrap-break-word tracking-tight">{value}</p>
       )}
+    </div>
+  );
+}
+
+function MessageDisplay({ message }: { message: string }) {
+  const lines = message.split('\n').filter(line => line.trim().length > 0);
+  
+  // Detection for structured patterns
+  const isStructured = lines.some(line => line.includes(':'));
+  
+  if (!isStructured) {
+    return (
+      <p className="text-foreground/90 font-medium text-lg italic leading-relaxed whitespace-pre-wrap wrap-break-word relative z-10">
+        &quot;{message}&quot;
+      </p>
+    );
+  }
+
+  return (
+    <div className="relative z-10 space-y-6">
+      {lines.map((line, idx) => {
+        if (line.includes(':')) {
+          const [key, ...vals] = line.split(':');
+          const value = vals.join(':').trim();
+          
+          // Header detection (all caps or contains certain words)
+          if (line.toUpperCase() === line || line.startsWith('FROM')) {
+            return (
+              <div key={idx} className="pt-2 pb-2 border-b border-primary/10">
+                <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">{line}</p>
+              </div>
+            );
+          }
+
+          return (
+            <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 group/item">
+              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60 group-hover/item:opacity-100 transition-opacity pt-1">
+                {key.trim()}
+              </span>
+              <span className="sm:col-span-2 text-sm font-bold text-foreground tracking-tight leading-snug">
+                {value || "-"}
+              </span>
+            </div>
+          );
+        }
+        
+        return (
+          <p key={idx} className="text-sm font-medium text-foreground/80 italic pl-4 border-l-2 border-primary/20">
+            {line}
+          </p>
+        );
+      })}
     </div>
   );
 }
