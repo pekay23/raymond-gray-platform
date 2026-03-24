@@ -72,12 +72,11 @@ export default async function ClientDashboard() {
           <h1 className="text-2xl font-extrabold text-foreground tracking-tight">My Dashboard</h1>
           <p className="text-muted-foreground text-sm mt-1">Welcome back, {session.user.name}. Track your service requests here.</p>
         </div>
-        <Link
-          href="/services"
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold shadow-sm hover:opacity-90 transition-all shrink-0"
-        >
-          <Plus className="w-4 h-4" /> New Request
-        </Link>
+        <Button asChild size="lg" className="gap-2 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm shrink-0">
+          <Link href="/services">
+            <Plus className="w-4 h-4" /> New Request
+          </Link>
+        </Button>
       </div>
 
       {/* Active Jobs Carousel */}

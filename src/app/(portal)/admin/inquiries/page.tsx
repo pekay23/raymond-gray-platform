@@ -8,6 +8,8 @@ import { toast } from "sonner";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 
 interface Inquiry {
   id: number;
@@ -101,15 +103,16 @@ export default function InquiriesPage() {
             />
 
           </div>
-          <button
+          <Button
+            variant="outline"
+            size="icon"
             onClick={fetchInquiriesManually}
-            className={`p-2.5 bg-card border border-border rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all shadow-sm
-              ${isLoading ? 'opacity-50 pointer-events-none' : ''}
-            `}
+            disabled={isLoading}
+            className="rounded-xl"
             aria-label="Refresh list"
           >
             <RefreshCcw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
-          </button>
+          </Button>
 
         </div>
       </div>
@@ -131,63 +134,59 @@ export default function InquiriesPage() {
 
       ) : (
         <Card className="p-0 overflow-hidden">
-          <div className="w-full overflow-x-auto no-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[900px]">
-              <thead>
-                <tr className="border-b border-border/50 bg-muted/20">
-                  <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Date</th>
-                  <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Client</th>
-                  <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Message</th>
-                  <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/30">
-                {filteredInquiries.map((inq) => (
-                  <tr key={inq.id} className="group hover:bg-muted/30 transition-colors">
-                    <td className="p-5 text-xs font-bold text-muted-foreground tabular-nums opacity-60">
-                      {format(new Date(inq.createdAt), 'MMM d, yyyy • HH:mm')}
-                    </td>
-                    <td className="p-5">
-                      <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20 group-hover:scale-105 transition-transform">
-                          {inq.name ? inq.name[0].toUpperCase() : "U"}
-                        </div>
-                        <div>
-                          <div className="font-bold text-foreground text-sm tracking-tight">{inq.name}</div>
-                          <div className="text-[11px] font-medium text-muted-foreground opacity-70 break-all">{inq.email}</div>
-                        </div>
+          <Table className="min-w-[900px]">
+            <TableHeader>
+              <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Date</TableHead>
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Client</TableHead>
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Message</TableHead>
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filteredInquiries.map((inq) => (
+                <TableRow key={inq.id} className="group hover:bg-muted/30">
+                  <TableCell className="p-5 text-xs font-bold text-muted-foreground tabular-nums opacity-60">
+                    {format(new Date(inq.createdAt), 'MMM d, yyyy • HH:mm')}
+                  </TableCell>
+                  <TableCell className="p-5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20 group-hover:scale-105 transition-transform">
+                        {inq.name ? inq.name[0].toUpperCase() : "U"}
                       </div>
-                    </td>
-                    <td className="p-5">
-                      <div className="text-sm text-muted-foreground font-medium italic line-clamp-2 max-w-xl opacity-80 group-hover:opacity-100 transition-opacity">
-                        &quot;{inq.message}&quot;
+                      <div>
+                        <div className="font-bold text-foreground text-sm tracking-tight">{inq.name}</div>
+                        <div className="text-[11px] font-medium text-muted-foreground opacity-70 break-all">{inq.email}</div>
                       </div>
-                    </td>
-                    <td className="p-5">
-                      <div className="flex justify-end gap-2">
-                        <Link 
-                          href={`/admin/inquiries/${inq.id}`} 
-                          className="p-2.5 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all" 
-                          aria-label={`View enquiry from ${inq.name}`}
-
-                        >
+                    </div>
+                  </TableCell>
+                  <TableCell className="p-5">
+                    <div className="text-sm text-muted-foreground font-medium italic line-clamp-2 max-w-xl opacity-80 group-hover:opacity-100 transition-opacity">
+                      &quot;{inq.message}&quot;
+                    </div>
+                  </TableCell>
+                  <TableCell className="p-5">
+                    <div className="flex justify-end gap-2">
+                      <Button variant="ghost" size="icon" asChild className="rounded-xl hover:text-primary hover:bg-primary/10">
+                        <Link href={`/admin/inquiries/${inq.id}`} aria-label={`View enquiry from ${inq.name}`}>
                           <Eye className="w-4 h-4" />
                         </Link>
-                        <button 
-                          onClick={() => setDeleteTarget(inq.id)} 
-                          className="p-2.5 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all" 
-                          aria-label={`Delete enquiry from ${inq.name}`}
-
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setDeleteTarget(inq.id)}
+                        className="rounded-xl hover:text-destructive hover:bg-destructive/10"
+                        aria-label={`Delete enquiry from ${inq.name}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </Card>
       )}
 

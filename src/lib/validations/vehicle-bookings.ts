@@ -1,18 +1,18 @@
 import { z } from "zod";
 
 export const vehicleBookingCreateSchema = z.object({
-  fullName: z.string().min(2, "Full name is required"),
+  fullName: z.string().min(2, "Full name is required").max(200),
   whatsappNumber: z.string().regex(/^\+?[\d\s\-()]{7,20}$/, "Invalid WhatsApp number"),
-  email: z.string().email("Invalid email").optional().or(z.literal("")),
-  location: z.string().min(1, "Location is required"),
+  email: z.string().email("Invalid email").max(320).optional().or(z.literal("")),
+  location: z.string().min(1, "Location is required").max(500),
   latitude: z.number().optional(),
   longitude: z.number().optional(),
-  vehicleMake: z.string().min(1, "Vehicle make is required"),
-  vehicleModel: z.string().min(1, "Vehicle model is required"),
-  regNumber: z.string().min(1, "Registration number is required"),
-  odometer: z.string().optional(),
+  vehicleMake: z.string().min(1, "Vehicle make is required").max(100),
+  vehicleModel: z.string().min(1, "Vehicle model is required").max(100),
+  regNumber: z.string().min(1, "Registration number is required").max(30),
+  odometer: z.string().max(20).optional(),
   serviceType: z.enum(["A1", "A2", "B1", "B2", "Repairs", "Diagnostics"]),
-  description: z.string().min(1, "Description is required"),
+  description: z.string().min(1, "Description is required").max(5000),
   preferredDate: z.string().optional(),
   photoUrls: z.array(z.string().url()).optional(),
   honeypot: z.string().optional(),
@@ -28,9 +28,9 @@ export const vehicleBookingUpdateSchema = z.object({
   technicianId: z.string().optional(),
   quotedAmount: z.number().positive().optional(),
   approvedAmount: z.number().positive().optional(),
-  invoiceNo: z.string().optional(),
+  invoiceNo: z.string().max(100).optional(),
   paymentStatus: z.enum(["UNPAID", "PARTIAL", "PAID"]).optional(),
-  notes: z.string().optional(),
+  notes: z.string().max(5000).optional(),
 });
 
 export type VehicleBookingCreateInput = z.infer<typeof vehicleBookingCreateSchema>;

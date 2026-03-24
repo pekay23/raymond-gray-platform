@@ -64,7 +64,8 @@ export default function LocationPickerMap({ position, onPositionChange, center, 
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+        url="https://cartodb-basemaps-{s}.global.ssl.fastly.net/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+        subdomains="abcd"
       />
       <MapClickHandler onPositionChange={onPositionChange} />
       <MapCenterUpdater center={center} zoom={zoom} />

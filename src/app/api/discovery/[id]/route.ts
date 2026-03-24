@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { discoveryReportSchema } from "@/lib/validations";
+import type { Prisma } from "@/generated/prisma";
 
 export async function GET(
     req: Request,
@@ -91,7 +92,7 @@ export async function PUT(
                 sitesDiscussed: data.sitesDiscussed ? parseInt(String(data.sitesDiscussed), 10) || undefined : undefined,
                 clientObjectives: data.clientObjectives,
                 painPoints: data.painPoints,
-                portfolioSnapshot: data.portfolioSnapshot,
+                portfolioSnapshot: data.portfolioSnapshot as Prisma.InputJsonValue | undefined,
                 handoverDocsAvailable: data.handoverDocsAvailable,
                 dlpPeriod: data.dlpPeriod,
                 keyOEMWarranties: data.keyOEMWarranties,
@@ -110,7 +111,7 @@ export async function PUT(
                 contractTerm: data.contractTerm,
                 startDate: data.startDate,
                 decisionTimeline: data.decisionTimeline,
-                nextSteps: data.nextSteps,
+                nextSteps: data.nextSteps as Prisma.InputJsonValue | undefined,
                 additionalNotes: data.additionalNotes,
                 preparedBy: data.preparedBy,
                 signature: data.signature,

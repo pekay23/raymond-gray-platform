@@ -6,6 +6,8 @@ import { format } from "date-fns";
 import { FileText, Plus, Loader2, Search, ArrowRight, User, Calendar, Briefcase } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 
 interface Report {
     id: string;
@@ -63,13 +65,12 @@ export default function DiscoveryReportsPage() {
                     <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Reports</h1>
                     <p className="text-muted-foreground font-medium mt-1">View and manage discovery reports.</p>
                 </div>
-                <Link
-                    href="/admin/discovery/new"
-                    className="w-full md:w-auto flex items-center justify-center gap-3 bg-primary text-primary-foreground px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest hover:opacity-90 transition-all shadow-xl shadow-primary/20 active:scale-[0.98]"
-                >
-                    <Plus className="w-4 h-4" />
-                    New Report
-                </Link>
+                <Button asChild size="lg" className="w-full md:w-auto gap-3 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 active:scale-[0.98]">
+                    <Link href="/admin/discovery/new">
+                        <Plus className="w-4 h-4" />
+                        New Report
+                    </Link>
+                </Button>
             </div>
 
             {/* SEARCH & FILTER BAR */}
@@ -109,70 +110,65 @@ export default function DiscoveryReportsPage() {
 
             ) : (
                 <Card className="p-0 overflow-hidden">
-                    <div className="w-full overflow-x-auto no-scrollbar">
-                        <table className="w-full text-left border-collapse min-w-[900px]">
-                            <thead>
-                                <tr className="border-b border-border/50 bg-muted/20">
-                                    <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Date</th>
-                                    <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Client</th>
-                                    <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Type</th>
-                                    <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Author</th>
-                                    <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">View</th>
-                                </tr>
-
-                            </thead>
-                            <tbody className="divide-y divide-border/30">
-                                {filteredReports.map((report) => (
-                                    <tr key={report.id} className="group hover:bg-muted/30 transition-colors">
-                                        <td className="p-5">
-                                          <div className="flex items-center gap-3">
-                                            <Calendar className="w-3.5 h-3.5 text-muted-foreground opacity-40" />
-                                            <span className="text-xs font-bold text-muted-foreground tabular-nums">
-                                              {format(new Date(report.meetingDate), "PPP")}
-                                            </span>
-                                          </div>
-                                        </td>
-                                        <td className="p-5">
-                                          <div className="flex items-center gap-4">
-                                            <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center border border-foreground/10 group-hover:scale-105 transition-transform">
-                                              <User className="w-5 h-5 text-foreground opacity-60" />
-                                            </div>
-                                            <div>
-                                              <div className="font-extrabold text-foreground text-sm tracking-tight">{report.contactPerson}</div>
-                                              <div className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest opacity-60">Confirmed Contact</div>
-                                            </div>
-
-                                          </div>
-                                        </td>
-                                        <td className="p-5">
-                                          <div className="flex items-center gap-3">
-                                            <Briefcase className="w-3.5 h-3.5 text-primary opacity-50" />
-                                            <span className="bg-primary/10 text-primary border border-primary/20 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest shadow-sm">
-                                                {report.opportunityType}
-                                            </span>
-                                          </div>
-                                        </td>
-                                        <td className="p-5">
-                                          <div className="flex items-center gap-3">
-                                            <div className="w-7 h-7 rounded-lg bg-muted flex items-center justify-center text-[10px] font-black text-muted-foreground border border-border">
-                                              {report.author.name[0].toUpperCase()}
-                                            </div>
-                                            <span className="text-sm font-bold text-foreground/80 tracking-tight">{report.author.name}</span>
-                                          </div>
-                                        </td>
-                                        <td className="p-5 text-right">
-                                            <Link
-                                                href={`/admin/discovery/${report.id}`}
-                                                className="inline-flex items-center justify-center h-10 w-10 bg-card border border-border text-muted-foreground rounded-xl hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-all shadow-sm group/btn"
-                                            >
-                                                <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                    <Table className="min-w-[900px]">
+                        <TableHeader>
+                            <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
+                                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Date</TableHead>
+                                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Client</TableHead>
+                                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Type</TableHead>
+                                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Author</TableHead>
+                                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">View</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {filteredReports.map((report) => (
+                                <TableRow key={report.id} className="group hover:bg-muted/30">
+                                    <TableCell className="p-5">
+                                      <div className="flex items-center gap-3">
+                                        <Calendar className="w-3.5 h-3.5 text-muted-foreground opacity-40" />
+                                        <span className="text-xs font-bold text-muted-foreground tabular-nums">
+                                          {format(new Date(report.meetingDate), "PPP")}
+                                        </span>
+                                      </div>
+                                    </TableCell>
+                                    <TableCell className="p-5">
+                                      <div className="flex items-center gap-4">
+                                        <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center border border-foreground/10 group-hover:scale-105 transition-transform">
+                                          <User className="w-5 h-5 text-foreground opacity-60" />
+                                        </div>
+                                        <div>
+                                          <div className="font-extrabold text-foreground text-sm tracking-tight">{report.contactPerson}</div>
+                                          <div className="text-[10px] font-medium text-muted-foreground uppercase tracking-widest opacity-60">Confirmed Contact</div>
+                                        </div>
+                                      </div>
+                                    </TableCell>
+                                    <TableCell className="p-5">
+                                      <div className="flex items-center gap-3">
+                                        <Briefcase className="w-3.5 h-3.5 text-primary opacity-50" />
+                                        <span className="bg-primary/10 text-primary border border-primary/20 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest shadow-sm">
+                                            {report.opportunityType}
+                                        </span>
+                                      </div>
+                                    </TableCell>
+                                    <TableCell className="p-5">
+                                      <div className="flex items-center gap-3">
+                                        <div className="w-7 h-7 rounded-lg bg-muted flex items-center justify-center text-[10px] font-black text-muted-foreground border border-border">
+                                          {report.author.name[0].toUpperCase()}
+                                        </div>
+                                        <span className="text-sm font-bold text-foreground/80 tracking-tight">{report.author.name}</span>
+                                      </div>
+                                    </TableCell>
+                                    <TableCell className="p-5 text-right">
+                                        <Button variant="outline" size="icon" asChild className="h-10 w-10 rounded-xl hover:text-primary hover:border-primary/50 hover:bg-primary/5">
+                                            <Link href={`/admin/discovery/${report.id}`}>
+                                                <ArrowRight className="w-4 h-4 transition-transform group-hover/button:translate-x-1" />
                                             </Link>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                                        </Button>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
                 </Card>
             )}
 

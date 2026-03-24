@@ -1,14 +1,14 @@
 import { z } from "zod";
 
 export const contactSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  email: z.string().email("Invalid email address"),
+  name: z.string().min(1, "Name is required").max(200),
+  email: z.string().email("Invalid email address").max(320),
   phone: z.string().regex(/^\+?[\d\s\-()]{7,20}$/, "Invalid phone number").optional().or(z.literal("")),
-  address: z.string().optional(),
+  address: z.string().max(500).optional(),
   latitude: z.number().optional(),
   longitude: z.number().optional(),
   serviceType: z.string().optional(),
-  message: z.string().min(1, "Message is required"),
+  message: z.string().min(1, "Message is required").max(5000),
   honeypot: z.string().optional(),
   formLoadedAt: z.number().optional(),
 });

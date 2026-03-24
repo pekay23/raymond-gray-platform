@@ -9,7 +9,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { roleBadgeClasses } from "@/lib/status-colors";
 
 interface UserRecord {
   id: string;
@@ -213,99 +215,97 @@ export default function AdminUsersPage() {
 
       {/* USERS TABLE */}
       <Card className="overflow-hidden">
-        <div className="w-full overflow-x-auto no-scrollbar">
-          <table className="w-full text-left border-collapse min-w-[800px]">
-            <thead>
-              <tr className="border-b border-border/50 bg-muted/30">
-                <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Name</th>
-                <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Email</th>
-                <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Role</th>
-                <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Verification</th>
-                <th className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/30">
-              {isLoading ? (
-                <tr><td colSpan={5} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></td></tr>
-              ) : filteredUsers.length === 0 ? (
-                <tr><td colSpan={5} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</td></tr>
-              ) : (
-                <TooltipProvider delayDuration={200}>
-                {paginatedUsers.map(user => (
-                  <tr key={user.id} className="group hover:bg-muted/30 transition-colors">
-                    <td className="p-5">
-                      <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20">
-                          {user.name ? user.name[0].toUpperCase() : "U"}
-                        </div>
-                        <span className="font-bold text-foreground text-sm">{user.name || "No Name Provided"}</span>
+        <Table className="min-w-[800px]">
+          <TableHeader>
+            <TableRow className="border-b border-border/50 bg-muted/30 hover:bg-muted/30">
+              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Name</TableHead>
+              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Email</TableHead>
+              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Role</TableHead>
+              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Verification</TableHead>
+              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {isLoading ? (
+              <TableRow><TableCell colSpan={5} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
+            ) : filteredUsers.length === 0 ? (
+              <TableRow><TableCell colSpan={5} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
+            ) : (
+              <TooltipProvider delayDuration={200}>
+              {paginatedUsers.map(user => (
+                <TableRow key={user.id} className="group hover:bg-muted/30">
+                  <TableCell className="p-5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20">
+                        {user.name ? user.name[0].toUpperCase() : "U"}
                       </div>
-                    </td>
-                    <td className="p-5">
-                      <span className="text-sm font-medium text-muted-foreground">{user.email}</span>
-                    </td>
-                    <td className="p-5">
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border ${
-                        user.role === 'ADMIN' ? 'bg-purple-500/10 text-purple-400 border-purple-500/20' :
-                        user.role === 'TECHNICIAN' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' :
-                        'bg-primary/10 text-primary border-primary/20'
-                      }`}>
-                        {user.role === 'ADMIN' && <Shield className="w-3 h-3" />}
-                        {user.role === 'TECHNICIAN' && <Wrench className="w-3 h-3" />}
-                        {user.role === 'CLIENT' && <User className="w-3 h-3" />}
-                        {user.role}
-                      </span>
-                    </td>
-                    <td className="p-5">
-                      {user.emailVerified
-                        ? <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Verified</span>
-                        : <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md">Pending</span>
-                      }
-                    </td>
-                    <td className="p-5">
-                      <div className="flex justify-end gap-1.5">
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <button
-                              onClick={() => openEditModal(user)}
-                              className="p-2.5 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
-                              aria-label={`Edit user ${user.name}`}
-                            >
-                              <Edit2 className="w-4 h-4" />
-                            </button>
-                          </TooltipTrigger>
-                          <TooltipContent>Edit user</TooltipContent>
-                        </Tooltip>
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <button
-                              onClick={() => setDeleteTarget(user.id)}
-                              className="p-2.5 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
-                              aria-label={`Delete user ${user.name}`}
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </TooltipTrigger>
-                          <TooltipContent>Delete user</TooltipContent>
-                        </Tooltip>
-                        <ConfirmModal
-                          isOpen={deleteTarget === user.id}
-                          title="Verify Deletion"
-                          message={`This will permanently remove ${user.name} from the platform. Access will be revoked immediately.`}
-                          variant="danger"
-                          confirmText="Confirm Delete"
-                          onConfirm={() => handleDelete(user.id)}
-                          onCancel={() => setDeleteTarget(null)}
-                        />
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                </TooltipProvider>
-              )}
-            </tbody>
-          </table>
-        </div>
+                      <span className="font-bold text-foreground text-sm">{user.name || "No Name Provided"}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="p-5">
+                    <span className="text-sm font-medium text-muted-foreground">{user.email}</span>
+                  </TableCell>
+                  <TableCell className="p-5">
+                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border ${roleBadgeClasses(user.role)}`}>
+                      {user.role === 'ADMIN' && <Shield className="w-3 h-3" />}
+                      {user.role === 'TECHNICIAN' && <Wrench className="w-3 h-3" />}
+                      {user.role === 'CLIENT' && <User className="w-3 h-3" />}
+                      {user.role}
+                    </span>
+                  </TableCell>
+                  <TableCell className="p-5">
+                    {user.emailVerified
+                      ? <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Verified</span>
+                      : <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md">Pending</span>
+                    }
+                  </TableCell>
+                  <TableCell className="p-5">
+                    <div className="flex justify-end gap-1.5">
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => openEditModal(user)}
+                            className="rounded-xl hover:text-primary hover:bg-primary/10"
+                            aria-label={`Edit user ${user.name}`}
+                          >
+                            <Edit2 className="w-4 h-4" />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Edit user</TooltipContent>
+                      </Tooltip>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setDeleteTarget(user.id)}
+                            className="rounded-xl hover:text-destructive hover:bg-destructive/10"
+                            aria-label={`Delete user ${user.name}`}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Delete user</TooltipContent>
+                      </Tooltip>
+                      <ConfirmModal
+                        isOpen={deleteTarget === user.id}
+                        title="Verify Deletion"
+                        message={`This will permanently remove ${user.name} from the platform. Access will be revoked immediately.`}
+                        variant="danger"
+                        confirmText="Confirm Delete"
+                        onConfirm={() => handleDelete(user.id)}
+                        onCancel={() => setDeleteTarget(null)}
+                      />
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+              </TooltipProvider>
+            )}
+          </TableBody>
+        </Table>
 
         {/* Pagination */}
         {totalPages > 1 && (
@@ -357,13 +357,15 @@ export default function AdminUsersPage() {
                 <DialogTitle className="text-xl font-extrabold text-foreground">Edit User</DialogTitle>
                 <p className="text-sm text-muted-foreground mt-1 font-medium">Modify credentials and access level.</p>
               </div>
-              <button
+              <Button
+                variant="ghost"
+                size="icon"
                 onClick={() => setEditingUser(null)}
-                className="p-2 rounded-xl text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+                className="rounded-xl"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
-              </button>
+              </Button>
             </div>
           </DialogHeader>
 

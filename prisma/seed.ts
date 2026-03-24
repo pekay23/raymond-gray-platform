@@ -3,6 +3,11 @@ import { hash } from 'bcryptjs';
 import { Role, Prisma } from '../src/generated/prisma';
 
 async function main() {
+  if (process.env.NODE_ENV === 'production') {
+    console.error('ERROR: Seed script must not run in production.');
+    process.exit(1);
+  }
+
   const password = await hash('123', 12);
 
   const testUsers: Prisma.UserCreateInput[] = [

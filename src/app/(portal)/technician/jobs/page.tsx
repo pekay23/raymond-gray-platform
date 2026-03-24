@@ -6,6 +6,7 @@ import { MapPin, Clock, ArrowRight, ShieldCheck, Briefcase } from "lucide-react"
 import { format } from "date-fns";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
 
 export default async function TechJobsList({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
   const { search } = await searchParams;
@@ -143,12 +144,11 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
                         {format(new Date(job.createdAt), "MMM d, h:mm a")}
                       </TableCell>
                       <TableCell className="text-right">
-                        <Link
-                          href={job.href}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-                        >
-                          View <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                        <Button variant="link" size="sm" asChild className="gap-1.5 text-xs font-semibold">
+                          <Link href={job.href}>
+                            View <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </Button>
                       </TableCell>
                     </TableRow>
                   ))}

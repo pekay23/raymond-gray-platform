@@ -11,11 +11,9 @@ class TooManyAttemptsError extends CredentialsSignin {
   code = "Too many login attempts. Please try again in 15 minutes.";
 }
 
-/*
 class EmailNotVerifiedError extends CredentialsSignin {
   code = "Please verify your email before signing in. Check your inbox for the verification link.";
 }
-*/
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -55,6 +53,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const isPasswordValid = await compare(password, user.password);
         if (!isPasswordValid) {
           return null;
+        }
+
+        if (!user.emailVerified) {
+          throw new EmailNotVerifiedError();
         }
 
         return {

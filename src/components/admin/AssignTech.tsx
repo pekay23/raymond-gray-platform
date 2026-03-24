@@ -4,6 +4,7 @@ import { UserPlus, Loader2, Check } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { ConfirmModal } from "@/components/ConfirmModal";
+import { Button } from "@/components/ui/button";
 
 interface Technician {
   id: string;
@@ -49,8 +50,8 @@ export function AssignTech({ inquiryId, currentTechId, apiUrl = `/api/admin/inqu
 
   if (isAssigned) {
     return (
-      <div className="bg-slate-50 border border-slate-200 p-3 rounded-lg flex items-center justify-between" aria-live="polite">
-        <div className="flex items-center gap-2 text-green-700 text-sm font-bold">
+      <div className="bg-emerald-500/10 border border-emerald-500/20 p-3 rounded-lg flex items-center justify-between" aria-live="polite">
+        <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-sm font-bold">
           <Check className="w-4 h-4" />
           <span>Job Assigned</span>
         </div>
@@ -60,24 +61,25 @@ export function AssignTech({ inquiryId, currentTechId, apiUrl = `/api/admin/inqu
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-slate-500">Select a technician to handle this job.</p>
+      <p className="text-sm text-muted-foreground">Select a technician to handle this job.</p>
       <div className="flex flex-col sm:flex-row gap-2 w-full">
         <select
-          className="border rounded-lg p-2 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none w-full flex-1"
+          className="border border-border rounded-lg p-2 text-sm bg-background text-foreground focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none w-full flex-1 transition-colors"
           value={selectedTech}
           onChange={(e) => setSelectedTech(e.target.value)}
         >
           <option value="">Select Technician...</option>
           {techs.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
         </select>
-        <button
+        <Button
           onClick={() => setShowConfirm(true)}
           disabled={loading || !selectedTech}
-          className="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-slate-800 disabled:opacity-50 w-full sm:w-auto whitespace-nowrap"
+          size="lg"
+          className="gap-2 w-full sm:w-auto"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin"/> : <UserPlus className="w-4 h-4"/>}
           Confirm
-        </button>
+        </Button>
       </div>
 
       <ConfirmModal

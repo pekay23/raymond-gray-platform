@@ -26,8 +26,8 @@ interface LocationPickerProps {
   required?: boolean;
 }
 
-const DEFAULT_CENTER: [number, number] = [5.6037, -0.187];
-const DEFAULT_ZOOM = 13;
+const DEFAULT_CENTER: [number, number] = [7.9465, -1.0232]; // Center of Ghana
+const DEFAULT_ZOOM = 7;
 
 export function LocationPicker({ value, onChange, required }: LocationPickerProps) {
   const { searchAddress, reverseGeocode } = useGeocoding();

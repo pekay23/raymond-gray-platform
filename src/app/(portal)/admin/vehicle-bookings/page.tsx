@@ -18,6 +18,8 @@ import { toast } from "sonner";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 
 interface Booking {
   id: string;
@@ -35,16 +37,7 @@ interface Booking {
   technician: { id: string; name: string; email: string } | null;
 }
 
-const STATUS_SHIELDS: Record<string, string> = {
-  NEW: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-  BOOKED: "bg-indigo-500/10 text-indigo-400 border-indigo-200",
-  QUOTED: "bg-amber-500/10 text-amber-500 border-amber-500/20",
-  APPROVED: "bg-primary/10 text-primary border-primary/20",
-  IN_PROGRESS: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-  COMPLETED: "bg-teal-500/10 text-teal-400 border-teal-500/20",
-  INVOICED: "bg-orange-500/10 text-orange-500 border-orange-500/20",
-  PAID: "bg-primary text-primary-foreground border-primary",
-};
+import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 
 export default function VehicleBookingsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -123,15 +116,16 @@ export default function VehicleBookingsPage() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <button
+          <Button
+            variant="outline"
+            size="icon"
             onClick={fetchBookings}
-            className={`p-2.5 bg-card border border-border rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all shadow-sm
-              ${isLoading ? 'opacity-50 pointer-events-none' : ''}
-            `}
+            disabled={isLoading}
+            className="rounded-xl"
             aria-label="Refresh bookings list"
           >
             <RefreshCcw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -142,17 +136,17 @@ export default function VehicleBookingsPage() {
           <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mr-2">Status</span>
           <div className="flex gap-1.5">
             {statuses.map((s) => (
-              <button
+              <Button
                 key={s}
+                variant={statusFilter === s ? "default" : "ghost"}
+                size="xs"
                 onClick={() => setStatusFilter(s)}
-                className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter transition-all 
-                  ${statusFilter === s
-                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-105"
-                    : "bg-muted/50 text-muted-foreground hover:bg-muted"
-                  }`}
+                className={`px-3 rounded-lg text-[10px] font-black uppercase tracking-tighter ${
+                  statusFilter === s ? "shadow-lg shadow-primary/20 scale-105" : ""
+                }`}
               >
                 {s.replace("_", " ")}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -175,81 +169,74 @@ export default function VehicleBookingsPage() {
 
       ) : (
         <Card className="p-0 overflow-hidden">
-          <div className="w-full overflow-x-auto no-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[1100px]">
-              <thead>
-                <tr className="border-b border-border/50 bg-muted/20">
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Job ID</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Date</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Vehicle & Customer</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Service Type</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Status</th>
-                  <th className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Actions</th>
-                </tr>
-
-              </thead>
-              <tbody className="divide-y divide-border/30">
-                {filtered.map((b) => (
-                  <tr key={b.id} className="group hover:bg-muted/30 transition-colors">
-                    <td className="p-5">
-                      <span className="font-mono font-black text-foreground text-xs tracking-tighter bg-muted/50 px-2 py-1 rounded-lg">
-                        {b.jobId}
-                      </span>
-                    </td>
-                    <td className="p-5 text-xs font-bold text-muted-foreground tabular-nums opacity-60">
-                      {format(new Date(b.createdAt), "MMM d, yyyy")}
-                    </td>
-                    <td className="p-5">
-                      <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center border border-foreground/10 group-hover:scale-105 transition-transform">
-                          <Car className="w-5 h-5 text-foreground opacity-60" />
-                        </div>
-                        <div>
-                          <div className="font-bold text-foreground text-sm tracking-tight">{b.vehicleMake} {b.vehicleModel}</div>
-                          <div className="text-[10px] font-black text-muted-foreground tracking-widest uppercase opacity-60">{b.fullName} &bull; {b.regNumber}</div>
-                        </div>
+          <Table className="min-w-[1100px]">
+            <TableHeader>
+              <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
+                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Job ID</TableHead>
+                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Date</TableHead>
+                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Vehicle & Customer</TableHead>
+                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Service Type</TableHead>
+                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Status</TableHead>
+                <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filtered.map((b) => (
+                <TableRow key={b.id} className="group hover:bg-muted/30">
+                  <TableCell className="p-5">
+                    <span className="font-mono font-black text-foreground text-xs tracking-tighter bg-muted/50 px-2 py-1 rounded-lg">
+                      {b.jobId}
+                    </span>
+                  </TableCell>
+                  <TableCell className="p-5 text-xs font-bold text-muted-foreground tabular-nums opacity-60">
+                    {format(new Date(b.createdAt), "MMM d, yyyy")}
+                  </TableCell>
+                  <TableCell className="p-5">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center border border-foreground/10 group-hover:scale-105 transition-transform">
+                        <Car className="w-5 h-5 text-foreground opacity-60" />
                       </div>
-                    </td>
-                    <td className="p-5 text-xs font-bold text-foreground/80 tracking-tight">
-                      <span className="bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-md uppercase text-[10px] font-black tracking-tighter mr-2">
-                        {b.serviceType}
-                      </span>
-                      {b.technician?.name && (
-                        <span className="text-muted-foreground opacity-60 font-medium italic">Assigned: {b.technician.name}</span>
-                      )}
-                    </td>
-                    <td className="p-5">
-                      <span
-                        className={`inline-flex px-2.5 py-1 text-[10px] font-black rounded-lg border uppercase tracking-widest shadow-sm ${
-                          STATUS_SHIELDS[b.status] || "bg-muted text-muted-foreground border-border"
-                        }`}
-                      >
-                        {b.status.replace("_", " ")}
-                      </span>
-                    </td>
-                    <td className="p-5">
-                      <div className="flex justify-end gap-2">
-                        <Link
-                          href={`/admin/vehicle-bookings/${b.id}`}
-                          className="p-2.5 rounded-xl text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
-                          aria-label={`Inspect booking ${b.jobId}`}
-                        >
+                      <div>
+                        <div className="font-bold text-foreground text-sm tracking-tight">{b.vehicleMake} {b.vehicleModel}</div>
+                        <div className="text-[10px] font-black text-muted-foreground tracking-widest uppercase opacity-60">{b.fullName} &bull; {b.regNumber}</div>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="p-5 text-xs font-bold text-foreground/80 tracking-tight">
+                    <span className="bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-md uppercase text-[10px] font-black tracking-tighter mr-2">
+                      {b.serviceType}
+                    </span>
+                    {b.technician?.name && (
+                      <span className="text-muted-foreground opacity-60 font-medium italic">Assigned: {b.technician.name}</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="p-5">
+                    <span className={`inline-flex px-2.5 py-1 text-[10px] font-black rounded-lg border uppercase tracking-widest shadow-sm ${statusBadgeClasses(b.status)}`}>
+                      {statusLabel(b.status)}
+                    </span>
+                  </TableCell>
+                  <TableCell className="p-5">
+                    <div className="flex justify-end gap-2">
+                      <Button variant="ghost" size="icon" asChild className="rounded-xl hover:text-primary hover:bg-primary/10">
+                        <Link href={`/admin/vehicle-bookings/${b.id}`} aria-label={`Inspect booking ${b.jobId}`}>
                           <Eye className="w-4 h-4" />
                         </Link>
-                        <button
-                          onClick={() => setDeleteTarget(b.id)}
-                          className="p-2.5 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
-                          aria-label={`Flush booking ${b.jobId}`}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setDeleteTarget(b.id)}
+                        className="rounded-xl hover:text-destructive hover:bg-destructive/10"
+                        aria-label={`Delete booking ${b.jobId}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </Card>
       )}
 

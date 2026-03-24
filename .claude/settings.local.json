@@ -12,7 +12,14 @@
       "Bash(node -e \"const l = require\\(''lucide-react''\\); console.log\\(''FileText:'', ''FileText'' in l\\); console.log\\(''FileType:'', ''FileType'' in l\\); console.log\\(''File:'', ''File'' in l\\); console.log\\(''NotepadText:'', ''NotepadText'' in l\\);\")",
       "Bash(node -e \"const fs=require\\(''''fs''''\\); const pkg=JSON.parse\\(fs.readFileSync\\(''''/dev/stdin'''',''''utf8''''\\)\\); console.log\\(''''lucide-react:'''', pkg.dependencies[''''lucide-react''''] || pkg.devDependencies[''''lucide-react'''']\\);\")",
       "Bash(node -e \"try { const {FileText} = require\\(''lucide-react''\\); console.log\\(''FileText exists:'', typeof FileText\\); } catch\\(e\\) { console.log\\(''Error:'', e.message\\); }\")",
-      "Bash(node -e \"const pkg = require\\(''lucide-react/package.json''\\); console.log\\(''Installed version:'', pkg.version\\);\")"
+      "Bash(node -e \"const pkg = require\\(''lucide-react/package.json''\\); console.log\\(''Installed version:'', pkg.version\\);\")",
+      "Bash(grep -E \"\\\\.\\(ts|mjs|json\\)$\")",
+      "Bash(ls -la /d/Projects/raymond-gray-platform/src/app/\\\\\\(portal\\\\\\)/admin/)",
+      "Bash(find /d/Projects/raymond-gray-platform -type f \\\\\\(-name .env* -o -name *.env* \\\\\\))",
+      "Bash(cat \"/d/Projects/raymond-gray-platform/src/app/\\(portal\\)/admin/layout.tsx\")",
+      "Bash(grep -r \"csrf\\\\|CSRF\\\\|token\" /d/Projects/raymond-gray-platform/src/lib --include=*.ts)",
+      "Bash(cat \"/d/Projects/raymond-gray-platform/src/app/\\(portal\\)/admin/inquiries/page.tsx\")",
+      "Bash(head -60 /d/Projects/raymond-gray-platform/src/app/\\\\\\(portal\\\\\\)/admin/settings/page.tsx)"
     ]
   }
 }

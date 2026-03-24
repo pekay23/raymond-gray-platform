@@ -2,10 +2,21 @@
 
 import { useCallback, useRef } from "react";
 
-interface NominatimResult {
-  display_name: string;
-  lat: string;
-  lon: string;
+interface PhotonFeature {
+  geometry: { coordinates: [number, number] }; // [lon, lat]
+  properties: {
+    name?: string;
+    street?: string;
+    housenumber?: string;
+    city?: string;
+    state?: string;
+    country?: string;
+    postcode?: string;
+  };
+}
+
+interface PhotonResponse {
+  features: PhotonFeature[];
 }
 
 export interface GeocodingResult {
@@ -14,8 +25,26 @@ export interface GeocodingResult {
   longitude: number;
 }
 
-const NOMINATIM_BASE = "https://nominatim.openstreetmap.org";
-const MIN_INTERVAL_MS = 1100; // Nominatim requires max 1 req/sec
+const PHOTON_BASE = "https://photon.komoot.io";
+const MIN_INTERVAL_MS = 500;
+// Bias results toward Ghana (center of country)
+const BIAS_LAT = 7.9465;
+const BIAS_LON = -1.0232;
+
+function formatPhotonAddress(props: PhotonFeature["properties"]): string {
+  const parts: string[] = [];
+  if (props.name) parts.push(props.name);
+  if (props.housenumber && props.street) {
+    parts.push(`${props.housenumber} ${props.street}`);
+  } else if (props.street) {
+    parts.push(props.street);
+  }
+  if (props.city) parts.push(props.city);
+  if (props.state) parts.push(props.state);
+  if (props.country) parts.push(props.country);
+  // Deduplicate consecutive identical parts (e.g. name === city)
+  return parts.filter((p, i) => i === 0 || p !== parts[i - 1]).join(", ");
+}
 
 export function useGeocoding() {
   const lastRequestTime = useRef(0);
@@ -27,9 +56,7 @@ export function useGeocoding() {
       await new Promise((r) => setTimeout(r, MIN_INTERVAL_MS - elapsed));
     }
     lastRequestTime.current = Date.now();
-    return fetch(url, {
-      headers: { "Accept-Language": "en" },
-    });
+    return fetch(url);
   }, []);
 
   const searchAddress = useCallback(
@@ -38,20 +65,18 @@ export function useGeocoding() {
       try {
         const params = new URLSearchParams({
           q: query,
-          format: "json",
-          addressdetails: "1",
           limit: "5",
-          countrycodes: "gh",
-          viewbox: "-0.6,5.3,0.3,5.9",
-          bounded: "0",
+          lang: "en",
+          lat: BIAS_LAT.toString(),
+          lon: BIAS_LON.toString(),
         });
-        const res = await throttledFetch(`${NOMINATIM_BASE}/search?${params}`);
+        const res = await throttledFetch(`${PHOTON_BASE}/api/?${params}`);
         if (!res.ok) return [];
-        const data: NominatimResult[] = await res.json();
-        return data.map((r) => ({
-          address: r.display_name,
-          latitude: parseFloat(r.lat),
-          longitude: parseFloat(r.lon),
+        const data: PhotonResponse = await res.json();
+        return data.features.map((f) => ({
+          address: formatPhotonAddress(f.properties),
+          latitude: f.geometry.coordinates[1],
+          longitude: f.geometry.coordinates[0],
         }));
       } catch {
         return [];
@@ -66,13 +91,16 @@ export function useGeocoding() {
         const params = new URLSearchParams({
           lat: lat.toString(),
           lon: lng.toString(),
-          format: "json",
-          addressdetails: "1",
+          limit: "1",
+          lang: "en",
         });
-        const res = await throttledFetch(`${NOMINATIM_BASE}/reverse?${params}`);
+        const res = await throttledFetch(`${PHOTON_BASE}/reverse?${params}`);
         if (!res.ok) return `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-        const data = await res.json();
-        return data.display_name || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        const data: PhotonResponse = await res.json();
+        if (data.features.length > 0) {
+          return formatPhotonAddress(data.features[0].properties);
+        }
+        return `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
       } catch {
         return `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
       }

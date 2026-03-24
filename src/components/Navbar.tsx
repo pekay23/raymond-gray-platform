@@ -28,7 +28,7 @@ export function Navbar() {
       <div className="max-w-7xl w-full mx-auto px-6 flex justify-between items-center h-full">
         
         {/* LOGO FIX: Huge container with negative margins to crop empty space */}
-        <Link href="/" className="relative block h-40 w-64 -ml-4 flex-shrink-0 hover:opacity-90 transition">
+        <Link href="/" className="relative block h-40 w-64 -ml-4 shrink-0 hover:opacity-90 transition">
           <Image 
             src="/raymond-gray-logo1.svg" 
             alt="Raymond Gray" 

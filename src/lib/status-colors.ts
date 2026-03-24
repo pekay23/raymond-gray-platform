@@ -54,3 +54,22 @@ export function statusBadgeClasses(status: string | null | undefined): string {
 export function statusLabel(status: string | null | undefined): string {
   return (status ?? "PENDING").replace(/_/g, " ");
 }
+
+/* ── Role colors ── */
+
+const ROLE_MAP: Record<string, StatusStyle> = {
+  ADMIN:      { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/20", dot: "bg-purple-400" },
+  TECHNICIAN: { bg: "bg-blue-500/10",   text: "text-blue-400",   border: "border-blue-500/20",   dot: "bg-blue-400" },
+  CLIENT:     { bg: "bg-primary/10",    text: "text-primary",    border: "border-primary/20",    dot: "bg-primary" },
+};
+
+/** Get Tailwind class strings for a given role. */
+export function getRoleStyle(role: string | null | undefined): StatusStyle {
+  return ROLE_MAP[(role ?? "CLIENT").toUpperCase()] ?? FALLBACK;
+}
+
+/** Get the combined badge class string for a role. */
+export function roleBadgeClasses(role: string | null | undefined): string {
+  const s = getRoleStyle(role);
+  return `${s.bg} ${s.text} ${s.border}`;
+}
