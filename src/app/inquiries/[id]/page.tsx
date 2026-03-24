@@ -66,7 +66,14 @@ export default async function InquiryDetailPage({ params }: { params: { id: stri
   );
 }
 
-function InfoBox({ icon, label, value, href }: any) {
+interface InfoBoxProps {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  href?: string;
+}
+
+function InfoBox({ icon, label, value, href }: InfoBoxProps) {
   return (
     <div className="flex items-start gap-4">
       <div className="mt-1 text-slate-400">{icon}</div>

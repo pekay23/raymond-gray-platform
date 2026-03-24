@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   Wrench,
   Gauge,
-  MapPin,
   User,
   Phone,
   Mail,
@@ -106,7 +105,7 @@ export default function VehicleRepairsPage() {
       {/* HERO */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900 pt-32 pb-32">
         <Image
-          src="/hero-home.jpg"
+          src="/images/hero-home.webp"
           alt="Vehicle Repairs"
           fill
           className="object-cover opacity-30"

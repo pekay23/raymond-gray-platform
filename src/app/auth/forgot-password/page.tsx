@@ -123,7 +123,7 @@ export default function ForgotPassword() {
       {/* Left Side - Image/Brand (Reuse Hero Image for consistency) */}
       <div className="hidden lg:flex w-1/2 relative bg-slate-900 overflow-hidden items-center justify-center">
         <Image 
-          src="/hero-home.webp" 
+          src="/images/hero-home.webp" 
           alt="Raymond Gray Office" 
           fill 
           className="object-cover opacity-60" 

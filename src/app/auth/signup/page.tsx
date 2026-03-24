@@ -34,7 +34,7 @@ export default function SignUp() {
         toast.error(msg);
         setIsLoading(false);
       }
-    } catch (err) {
+    } catch {
       const msg = "Failed to connect to server";
       setError(msg);
       toast.error(msg);

@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { 
   ArrowRight, 
-  Wrench, 
   Zap, 
   Thermometer, 
   Cpu, 
@@ -29,14 +28,14 @@ export default function EngineeringPage() {
           className="absolute inset-0 z-0"
         >
           <Image 
-            src="/hero-engineering.jpg"
+            src="/images/hero-engineering.webp"
             alt="Engineering Services"
             fill
             className="object-cover opacity-40"
             priority
             quality={100}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/40 to-transparent" />
         </motion.div>
         
         <div className="relative z-10 text-center max-w-5xl px-6">
@@ -51,7 +50,7 @@ export default function EngineeringPage() {
             
             <h1 className="text-4xl md:text-7xl font-bold mb-6 leading-tight tracking-tight text-white">
               Engineering <br/> 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-white">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-white">
                 Solutions
               </span>
             </h1>
@@ -69,7 +68,7 @@ export default function EngineeringPage() {
         {/* Background Image Layer */}
         <div className="absolute inset-0 z-0">
           <Image 
-            src="/engineering.jpg"
+            src="/images/engineering.webp"
             alt="Engineering Background"
             fill
             className="object-cover"
@@ -83,7 +82,7 @@ export default function EngineeringPage() {
           {/* Introduction Text */}
           <div className="max-w-4xl mx-auto text-center mb-20">
             <h2 className="text-3xl md:text-4xl font-bold mb-6 leading-tight text-white drop-shadow-md">
-              Your building's complex systems are its lifeblood. <br/>
+              Your building&apos;s complex systems are its lifeblood. <br/>
               <span className="text-blue-400">When they fail, your business stops.</span>
             </h2>
             <p className="text-lg text-slate-200 leading-relaxed font-medium drop-shadow-sm">
@@ -120,7 +119,7 @@ export default function EngineeringPage() {
 
           {/* Mailto CTA */}
           <div className="mt-16 text-center">
-            <p className="text-white mb-4 text-sm font-bold uppercase tracking-wider drop-shadow-md">Is your building’s performance built on engineering excellence?</p>
+            <p className="text-white mb-4 text-sm font-bold uppercase tracking-wider drop-shadow-md">Is your building&apos;s performance built on engineering excellence?</p>
             <a 
               href="mailto:engineering@raymond-gray.org" 
               className="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-900 hover:bg-blue-50 font-bold rounded-full transition-all shadow-xl hover:-translate-y-1"
@@ -217,7 +216,7 @@ export default function EngineeringPage() {
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold text-slate-900 mb-6">Need an Engineering Audit?</h2>
           <p className="text-lg text-slate-600 mb-10">
-            Identify risks and optimize your building's performance with a comprehensive engineering assessment.
+            Identify risks and optimize your building&apos;s performance with a comprehensive engineering assessment.
           </p>
           <Link 
             href="/contact" 
@@ -234,7 +233,14 @@ export default function EngineeringPage() {
 
 // --- HELPER COMPONENTS ---
 
-function EthosCard({ number, title, desc, icon }: { number: string, title: string, desc: string, icon: any }) {
+interface EthosCardProps {
+  number: string;
+  title: string;
+  desc: string;
+  icon: React.ReactNode;
+}
+
+function EthosCard({ number, title, desc, icon }: EthosCardProps) {
   return (
     <div className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-lg border border-white/20 hover:bg-white/15 transition-all text-left group">
       <div className="flex justify-between items-start mb-4">
@@ -247,7 +253,15 @@ function EthosCard({ number, title, desc, icon }: { number: string, title: strin
   );
 }
 
-function DisciplineCard({ title, subtitle, items, img, icon }: { title: string, subtitle: string, items: string[], img: string, icon: any }) {
+interface DisciplineCardProps {
+  title: string;
+  subtitle: string;
+  items: string[];
+  img: string;
+  icon: React.ReactNode;
+}
+
+function DisciplineCard({ title, subtitle, items, img, icon }: DisciplineCardProps) {
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 flex flex-col md:flex-row group h-full hover:shadow-xl transition-shadow duration-300">
       {/* Image Side */}
@@ -258,7 +272,7 @@ function DisciplineCard({ title, subtitle, items, img, icon }: { title: string, 
           fill 
           className="object-cover transition-transform duration-700 group-hover:scale-110" 
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/60 to-transparent md:bg-gradient-to-t" />
+        <div className="absolute inset-0 bg-linear-to-r from-slate-900/60 to-transparent md:bg-linear-to-t" />
         <div className="absolute top-4 left-4 w-10 h-10 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center text-white border border-white/20">
           <div className="[&>svg]:w-5 [&>svg]:h-5">{icon}</div>
         </div>

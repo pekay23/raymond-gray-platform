@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Loader2, Zap, ShieldCheck, CheckCircle2, MessageCircle, Calendar, MapPin, AlertCircle, Clock } from "lucide-react";
+import { Loader2, Zap, ShieldCheck, CheckCircle2, MessageCircle, Calendar } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
@@ -66,6 +66,7 @@ export default function EmergencyRepairPage() {
       setStatus("success");
       setTimeout(() => { formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 100);
     } catch (error) {
+      console.error(error);
       setStatus("error");
     }
   };
@@ -80,8 +81,8 @@ export default function EmergencyRepairPage() {
       
       {/* 1. HERO HEADER */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900 pt-32 pb-32">
-        <Image src="/247emerg.jpg" alt="Emergency Repair" fill className="object-cover opacity-40" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+        <Image src="/images/247emerg.webp" alt="Emergency Repair" fill className="object-cover opacity-40" priority />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/60 to-transparent" />
         
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-red-600/20 border border-red-500/30 text-red-300 text-sm font-bold tracking-widest uppercase mb-6 backdrop-blur-md">
@@ -328,7 +329,11 @@ function RateItem({ label, price, sub }: { label: string, price: string, sub: st
   );
 }
 
-function InputField({ label, ...props }: any) {
+interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label: string;
+}
+
+function InputField({ label, ...props }: InputFieldProps) {
   return (
     <div className="w-full">
       <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>
@@ -340,7 +345,12 @@ function InputField({ label, ...props }: any) {
   );
 }
 
-function InputSelect({ label, options, ...props }: any) {
+interface InputSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+  label: string;
+  options: string[];
+}
+
+function InputSelect({ label, options, ...props }: InputSelectProps) {
   return (
     <div className="w-full">
       <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>

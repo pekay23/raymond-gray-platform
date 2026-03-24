@@ -62,7 +62,7 @@ export default function Contact() {
       {/* 1. HERO SECTION */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden bg-slate-900">
         <Image
-          src="/contact.jpg"
+          src="/images/contact.webp"
           alt="Contact Raymond Gray"
           fill
           className="object-cover opacity-40"

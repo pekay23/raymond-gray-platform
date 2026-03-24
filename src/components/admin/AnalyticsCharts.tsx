@@ -7,7 +7,17 @@ import {
 
 const COLORS = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6'];
 
-export function AnalyticsCharts({ timelineData, serviceData }: { timelineData: any[], serviceData: any[] }) {
+interface TimelineData {
+  date: string;
+  count: number;
+}
+
+interface ServiceData {
+  name: string;
+  value: number;
+}
+
+export function AnalyticsCharts({ timelineData, serviceData }: { timelineData: TimelineData[], serviceData: ServiceData[] }) {
   // Guard clause: Don't render if data is empty to prevent crashes
   if (!timelineData || timelineData.length === 0) {
     return <div className="p-4 text-center text-muted-foreground">No analytics data available yet.</div>;

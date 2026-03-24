@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Loader2, Calendar, Clock, ShieldCheck, CheckCircle2, Zap, MessageCircle, AlertCircle, MapPin } from "lucide-react";
+import { Loader2, Calendar, Clock, ShieldCheck, CheckCircle2, Zap, MessageCircle, MapPin, AlertCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
@@ -65,6 +65,7 @@ export default function ScheduledRepairPage() {
       setStatus("success");
       setTimeout(() => { formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 100);
     } catch (error) {
+      console.error(error);
       setStatus("error");
     }
   };
@@ -79,8 +80,8 @@ export default function ScheduledRepairPage() {
       
       {/* 1. HERO HEADER */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900 pt-32 pb-32">
-        <Image src="/schedmaint.jpg" alt="Scheduled Maintenance" fill className="object-cover opacity-40" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+        <Image src="/images/schedmaint.webp" alt="Scheduled Maintenance" fill className="object-cover opacity-40" priority />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/60 to-transparent" />
         
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
           <span className="inline-block py-1.5 px-4 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-sm font-bold tracking-widest uppercase mb-6 backdrop-blur-md">
@@ -138,7 +139,7 @@ export default function ScheduledRepairPage() {
 
           {/* Features List */}
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hidden md:block">
-            <h3 className="font-bold text-slate-900 mb-4">What's Included</h3>
+            <h3 className="font-bold text-slate-900 mb-4">What&apos;s Included</h3>
             <ul className="space-y-4 text-sm text-slate-600">
               <li className="flex gap-3"><ShieldCheck className="w-5 h-5 text-green-600 shrink-0" /> 60-Day Workmanship Guarantee</li>
               <li className="flex gap-3"><MapPin className="w-5 h-5 text-blue-600 shrink-0" /> GPS Arrival Verification</li>
@@ -263,19 +264,13 @@ export default function ScheduledRepairPage() {
 
 // --- HELPER COMPONENTS ---
 
-function RateItem({ label, price, sub }: { label: string, price: string, sub: string }) {
-  return (
-    <div className="flex justify-between items-start border-b border-slate-100 pb-2 last:border-0">
-      <div>
-        <span className="block text-slate-700 font-medium">{label}</span>
-        <span className="text-xs text-slate-500">{sub}</span>
-      </div>
-      <span className="font-bold text-slate-900">{price}</span>
-    </div>
-  );
+// Removed unused RateItem component
+
+interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label: string;
 }
 
-function InputField({ label, ...props }: any) {
+function InputField({ label, ...props }: InputFieldProps) {
   return (
     <div className="w-full">
       <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>
@@ -287,7 +282,12 @@ function InputField({ label, ...props }: any) {
   );
 }
 
-function InputSelect({ label, options, ...props }: any) {
+interface InputSelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+  label: string;
+  options: string[];
+}
+
+function InputSelect({ label, options, ...props }: InputSelectProps) {
   return (
     <div className="w-full">
       <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>

@@ -66,7 +66,7 @@ export default function IFMPage() {
           className="absolute inset-0 z-0"
         >
           <Image 
-            src="/exploreifm.jpg"
+            src="/images/exploreifm.webp"
             alt="Integrated Facilities Management"
             fill
             className="object-cover opacity-40"
@@ -126,7 +126,7 @@ export default function IFMPage() {
           </div>
           <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl border border-slate-100">
             <Image 
-              src="/ifm1.jpg"
+              src="/images/ifm1.webp"
               alt="Integrated Management"
               fill
               className="object-cover"

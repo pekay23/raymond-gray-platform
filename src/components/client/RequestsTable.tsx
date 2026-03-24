@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 interface Request {
-  id: number;
+  id: number | string;
   name: string | null;
   email: string | null;
   phone: string | null;

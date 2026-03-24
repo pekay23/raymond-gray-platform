@@ -5,10 +5,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export default function ClientRequestsError({
-  error,
   reset,
 }: {
-  error: Error & { digest?: string };
   reset: () => void;
 }) {
   return (
@@ -19,7 +17,7 @@ export default function ClientRequestsError({
         </div>
         <h1 className="text-3xl font-bold text-foreground mb-3">Requests Error</h1>
         <p className="text-muted-foreground mb-8">
-          We couldn't load your service requests. Please try again.
+          We couldn&apos;t load your requests. Please try again.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Button onClick={reset} size="lg">

@@ -12,7 +12,7 @@ export default function About() {
       {/* 1. HERO SECTION */}
       <section className="relative h-[80vh] md:h-screen flex items-center justify-center overflow-hidden">
         <Image
-          src="/ifm.jpg"
+          src="/images/ifm.webp"
           alt="Raymond Gray Operations"
           fill
           className="object-cover scale-110" 
@@ -51,7 +51,7 @@ export default function About() {
               {/* Solid Foundation Block */}
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-slate-900">
+                  <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-slate-900">
                     Solid Foundation
                   </span>
                 </h2>
@@ -63,7 +63,7 @@ export default function About() {
               {/* Built to Last Block */}
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-slate-900">
+                  <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-slate-900">
                     Built to Last
                   </span>
                 </h2>
@@ -93,7 +93,7 @@ export default function About() {
                   className="bg-slate-900 p-6 rounded-xl border-l-4 border-red-600 shadow-lg text-white"
                 >
                   <p className="text-slate-200 font-medium italic">
-                    "From technical maintenance to canteen operations and workplace support — Raymond Gray delivers seamless, integrated solutions that let you focus on your core business."
+                    &quot;From technical maintenance to canteen operations and workplace support — Raymond Gray delivers seamless, integrated solutions that let you focus on your core business.&quot;
                   </p>
                 </motion.div>
               </div>
@@ -107,9 +107,9 @@ export default function About() {
               className="relative lg:sticky lg:top-24"
             >
               {/* FIX: Use aspect ratio instead of fixed height for better mobile display */}
-              <div className="relative w-full aspect-[3/4] md:aspect-[4/5] lg:h-[700px] lg:aspect-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
+              <div className="relative w-full aspect-3/4 md:aspect-4/5 lg:h-[700px] lg:aspect-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
                 <Image
-                  src="/grayteam.jpg"
+                  src="/images/grayteam.webp"
                   alt="Raymond Gray Team"
                   fill
                   className="object-cover object-top" // Focus on faces (top)
@@ -150,7 +150,7 @@ export default function About() {
 
       {/* 4. MISSION & VISION */}
       <section className="relative py-32 bg-slate-950 text-white overflow-hidden perspective-1000">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 to-slate-950 z-0" />
+        <div className="absolute inset-0 bg-linear-to-b from-blue-900/20 to-slate-950 z-0" />
         <div className="absolute inset-0 z-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
         
         <div className="relative z-10 max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">

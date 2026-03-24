@@ -46,7 +46,7 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
       status: i.status,
       message: i.message,
     })),
-    ...vehicleBookings.map((v: any) => ({
+    ...vehicleBookings.map((v) => ({
       id: v.id,
       createdAt: v.createdAt,
       status: v.status,

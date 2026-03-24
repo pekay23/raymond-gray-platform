@@ -5,8 +5,13 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { ConfirmModal } from "@/components/ConfirmModal";
 
-export function AssignTech({ inquiryId, currentTechId, status, apiUrl = `/api/admin/inquiries/${inquiryId}/assign` }: { inquiryId: number | string, currentTechId: string | null, status: string, apiUrl?: string }) {
-  const [techs, setTechs] = useState<any[]>([]);
+interface Technician {
+  id: string;
+  name: string;
+}
+
+export function AssignTech({ inquiryId, currentTechId, apiUrl = `/api/admin/inquiries/${inquiryId}/assign` }: { inquiryId: number | string, currentTechId: string | null, apiUrl?: string }) {
+  const [techs, setTechs] = useState<Technician[]>([]);
   const [selectedTech, setSelectedTech] = useState(currentTechId || "");
   const [loading, setLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -36,7 +41,7 @@ export function AssignTech({ inquiryId, currentTechId, status, apiUrl = `/api/ad
       } else {
         toast.error("Assignment failed");
       }
-    } catch (e) {
+    } catch {
       toast.error("Network error");
     }
     setLoading(false);

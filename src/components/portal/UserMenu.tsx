@@ -1,5 +1,6 @@
 "use client";
 
+import React, { useState, useEffect } from "react";
 import { LucideIcon } from "lucide-react";
 import { LogOut, Settings, Globe, Sun, Moon, Monitor } from "lucide-react";
 import { signOut } from "next-auth/react";
@@ -38,6 +39,12 @@ function getInitials(name: string): string {
 
 export function UserMenu({ name, role, isCollapsed, websiteLink, settingsPath }: UserMenuProps) {
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const toggleTheme = () => {
     if (theme === "light") setTheme("dark");
@@ -57,12 +64,23 @@ export function UserMenu({ name, role, isCollapsed, websiteLink, settingsPath }:
     return "System Theme";
   };
 
+  if (!mounted) {
+    return (
+      <div className="p-3">
+        <div className="flex items-center gap-3 w-full rounded-lg px-2 py-2.5 opacity-0">
+          <div className="w-8 h-8 rounded-md bg-muted animate-pulse shrink-0" />
+          {!isCollapsed && <div className="flex-1 h-3 bg-muted animate-pulse rounded" />}
+        </div>
+      </div>
+    );
+  }
+
   const initials = getInitials(name || "U");
   const roleLabel = role?.charAt(0) + role?.slice(1).toLowerCase();
 
   const trigger = (
     <button
-      className="flex items-center gap-3 w-full rounded-lg px-2 py-2.5 transition-all duration-200 text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground data-[state=open]:shadow-sm"
+      className="flex items-center gap-3 w-full rounded-lg px-2 py-2.5 transition-all duration-200 text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground data-[state=open]:shadow-sm outline-none"
     >
       <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-[11px] font-bold text-primary-foreground shrink-0 shadow-sm">
         {initials}
@@ -79,41 +97,15 @@ export function UserMenu({ name, role, isCollapsed, websiteLink, settingsPath }:
     </button>
   );
 
-  const menuContent = (
-    <DropdownMenuContent
-      side={isCollapsed ? "right" : "top"}
-      align={isCollapsed ? "end" : "start"}
-      sideOffset={8}
-      className="w-48 rounded-xl"
-    >
-      <DropdownMenuLabel>Account</DropdownMenuLabel>
-      <DropdownMenuItem onClick={() => { window.location.href = settingsPath; }}>
-        <Settings className="w-4 h-4 opacity-70" />
-        Settings
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={toggleTheme}>
-        {getThemeIcon()}
-        {getThemeLabel()}
-      </DropdownMenuItem>
-      {websiteLink && (
-        <DropdownMenuItem onClick={() => { window.location.href = websiteLink.href; }}>
-          <Globe className="w-4 h-4 opacity-70" />
-          {websiteLink.label}
-        </DropdownMenuItem>
-      )}
-      <DropdownMenuSeparator />
-      <DropdownMenuItem variant="destructive" onClick={() => signOut({ callbackUrl: "/signin" })}>
-        <LogOut className="w-4 h-4" />
-        Sign out
-      </DropdownMenuItem>
-    </DropdownMenuContent>
-  );
-
   return (
     <div className="p-3">
       <DropdownMenu>
         {isCollapsed ? (
           <Tooltip>
+            {/* 
+                Radix best practice: To avoid nesting triggers, wrap the DropdownMenuTrigger content 
+                directly inside the TooltipTrigger, keeping both as part of the same base element.
+            */}
             <TooltipTrigger asChild>
               <DropdownMenuTrigger asChild>
                 {trigger}
@@ -128,7 +120,39 @@ export function UserMenu({ name, role, isCollapsed, websiteLink, settingsPath }:
             {trigger}
           </DropdownMenuTrigger>
         )}
-        {menuContent}
+        
+        <DropdownMenuContent
+          side={isCollapsed ? "right" : "top"}
+          align={isCollapsed ? "end" : "start"}
+          sideOffset={8}
+          className="w-48 rounded-xl z-100"
+        >
+          <DropdownMenuLabel>Account</DropdownMenuLabel>
+          <DropdownMenuItem onClick={() => { window.location.href = settingsPath; }}>
+            <Settings className="w-4 h-4 opacity-70" />
+            Settings
+          </DropdownMenuItem>
+          <DropdownMenuItem 
+            onSelect={(e) => {
+              e.preventDefault();
+              toggleTheme();
+            }}
+          >
+            {getThemeIcon()}
+            {getThemeLabel()}
+          </DropdownMenuItem>
+          {websiteLink && (
+            <DropdownMenuItem onClick={() => { window.location.href = websiteLink.href; }}>
+              <Globe className="w-4 h-4 opacity-70" />
+              {websiteLink.label}
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem variant="destructive" onClick={() => signOut({ callbackUrl: "/signin" })}>
+            <LogOut className="w-4 h-4" />
+            Sign out
+          </DropdownMenuItem>
+        </DropdownMenuContent>
       </DropdownMenu>
     </div>
   );

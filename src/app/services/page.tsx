@@ -116,7 +116,7 @@ export default function ServicesPage() {
           className="absolute inset-0 z-0"
         >
           <Image 
-            src="/hero-services.jpeg"
+            src="/images/hero-services.webp"
             alt="Raymond Gray Services"
             fill
             className="object-cover opacity-40"

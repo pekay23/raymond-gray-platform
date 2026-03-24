@@ -4,11 +4,9 @@ import { AlertTriangle, RotateCcw, CheckSquare } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-export default function TechJobsError({
-  error,
+export default function TechnicianJobsError({
   reset,
 }: {
-  error: Error & { digest?: string };
   reset: () => void;
 }) {
   return (

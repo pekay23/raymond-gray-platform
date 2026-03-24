@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Loader2, CheckCircle, XCircle } from "lucide-react";
 import Link from "next/link";
 
@@ -30,7 +30,7 @@ function VerifyContent() {
           setStatus("error");
           setMessage(data.message);
         }
-      } catch (e) {
+      } catch {
         setStatus("error");
         setMessage("Something went wrong");
       }

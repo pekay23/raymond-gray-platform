@@ -151,14 +151,14 @@ export default function FAQ() {
           className="absolute inset-0 z-0"
         >
           <Image 
-            src="/faqs.jpg"
+            src="/images/faqs.webp"
             alt="Frequently Asked Questions"
             fill
             className="object-cover opacity-50"
             priority
             quality={100}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/60 to-transparent" />
         </motion.div>
         
         <div className="relative z-10 text-center px-6">
@@ -176,7 +176,7 @@ export default function FAQ() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-xl text-slate-200 max-w-2xl mx-auto"
           >
-            Everything you need to know about Raymond Gray’s services.
+            Everything you need to know about Raymond Gray&apos;s services.
           </motion.p>
         </div>
       </section>
@@ -240,7 +240,7 @@ export default function FAQ() {
           </div>
 
           <div className="mt-12 p-8 bg-blue-50 rounded-xl border border-blue-100 text-center">
-            <p className="text-slate-700 font-medium mb-4">Can't find your answer?</p>
+            <p className="text-slate-700 font-medium mb-4">Can&apos;t find your answer?</p>
             <a href="/contact" className="inline-block px-6 py-3 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition">
               Contact Support
             </a>
@@ -252,7 +252,12 @@ export default function FAQ() {
 }
 
 // --- SEPARATE COMPONENT TO FIX OVERLAPPING ---
-function FAQItem({ question, answer }: { question: string, answer: string }) {
+interface FAQItemProps {
+  question: string;
+  answer: string;
+}
+
+function FAQItem({ question, answer }: FAQItemProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (

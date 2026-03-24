@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
-import { CheckCircle, Clock, Play, MapPin, ArrowRight, Activity, ShieldCheck, Briefcase } from "lucide-react";
+import { CheckCircle, Clock, ArrowRight, Activity, ShieldCheck, Briefcase } from "lucide-react";
 import { format } from "date-fns";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";

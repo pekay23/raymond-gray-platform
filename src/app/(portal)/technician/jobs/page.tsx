@@ -2,9 +2,9 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
-import { MapPin, Clock, ArrowRight, ShieldCheck, Briefcase, Car } from "lucide-react";
+import { MapPin, Clock, ArrowRight, ShieldCheck, Briefcase } from "lucide-react";
 import { format } from "date-fns";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default async function TechJobsList({ searchParams }: { searchParams: Promise<{ search?: string }> }) {

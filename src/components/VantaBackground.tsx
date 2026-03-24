@@ -5,8 +5,12 @@ import * as THREE from "three";
 // @ts-expect-error - Vanta NET missing type declarations
 import NET from "vanta/dist/vanta.net.min";
 
+interface VantaEffect {
+  destroy: () => void;
+}
+
 export default function VantaBackground({ children }: { children: React.ReactNode }) {
-  const [vantaEffect, setVantaEffect] = useState<any>(null);
+  const [vantaEffect, setVantaEffect] = useState<VantaEffect | null>(null);
   const vantaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

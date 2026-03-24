@@ -82,7 +82,7 @@ export default function ServicingPage() {
       
       {/* 1. HERO HEADER */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900 pt-32 pb-32">
-        <Image src="/schedmaint.jpg" alt="Equipment Servicing" fill className="object-cover opacity-40" priority />
+        <Image src="/images/schedmaint.webp" alt="Equipment Servicing" fill className="object-cover opacity-40" priority />
         <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/60 to-transparent" />
         
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">

@@ -26,14 +26,14 @@ export default function ConstructionPage() {
           className="absolute inset-0 z-0"
         >
           <Image 
-            src="/hero-construction-finishing.jpg"
+            src="/images/hero-construction-finishing.webp"
             alt="Construction Finishing"
             fill
             className="object-cover opacity-50"
             priority
             quality={100}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/40 to-transparent" />
         </motion.div>
         
         <div className="relative z-10 text-center max-w-5xl px-6">
@@ -48,7 +48,7 @@ export default function ConstructionPage() {
             
             <h1 className="text-4xl md:text-7xl font-bold mb-6 leading-tight tracking-tight text-white">
               Construction <br/> 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-white">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-red-400 to-white">
                 Finishing
               </span>
             </h1>
@@ -77,7 +77,7 @@ export default function ConstructionPage() {
           {/* FIX: Responsive Aspect Ratio */}
           <div className="relative w-full aspect-video lg:h-[500px] lg:aspect-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-100">
             <Image 
-              src="/collabconstruction.jpg"
+              src="/images/collabconstruction.webp"
               alt="Construction Collaboration"
               fill
               className="object-cover"
@@ -149,9 +149,9 @@ export default function ConstructionPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
              {/* FIX: Responsive Aspect Ratio */}
-             <div className="order-2 lg:order-1 relative w-full aspect-[4/5] lg:h-[600px] lg:aspect-auto rounded-2xl overflow-hidden shadow-2xl">
+             <div className="order-2 lg:order-1 relative w-full aspect-4/5 lg:h-[600px] lg:aspect-auto rounded-2xl overflow-hidden shadow-2xl">
                 <Image 
-                  src="/construfurn1.jpg"
+                  src="/images/construfurn1.webp"
                   alt="Finishing Standard"
                   fill
                   className="object-cover"
@@ -200,7 +200,7 @@ export default function ConstructionPage() {
           </div>
           {/* FIX: Responsive Aspect Ratio */}
           <div className="relative w-full aspect-video lg:h-[500px] lg:aspect-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
-             <Image src="/case1.jpg" alt="Case Study 1" fill className="object-cover" />
+             <Image src="/images/case1.webp" alt="Case Study 1" fill className="object-cover" />
           </div>
         </div>
       </section>
@@ -210,7 +210,7 @@ export default function ConstructionPage() {
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
            {/* FIX: Responsive Aspect Ratio */}
            <div className="order-2 lg:order-1 relative w-full aspect-video lg:h-[500px] lg:aspect-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
-             <Image src="/case2.jpg" alt="Case Study 2" fill className="object-cover" />
+             <Image src="/images/case2.webp" alt="Case Study 2" fill className="object-cover" />
           </div>
           
           <div className="order-1 lg:order-2">
@@ -237,7 +237,7 @@ export default function ConstructionPage() {
       {/* 8. CTA SECTION */}
       <section className="py-24 bg-slate-900 text-center relative overflow-hidden">
          <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Let's discuss how our disciplined approach to construction finishing can bring your vision to life.</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Let&apos;s discuss how our disciplined approach to construction finishing can bring your vision to life.</h2>
           <p className="text-xl text-slate-300 mb-10">
             On time and to the highest possible standard.
           </p>
@@ -256,7 +256,15 @@ export default function ConstructionPage() {
 
 // --- HELPER COMPONENTS ---
 
-function ServiceCard({ title, desc, items, icon, img }: any) {
+interface ServiceCardProps {
+  title: string;
+  desc: string;
+  items: string[];
+  icon: React.ReactNode;
+  img: string;
+}
+
+function ServiceCard({ title, desc, items, icon, img }: ServiceCardProps) {
   return (
     <div className="bg-white rounded-2xl shadow-lg border border-slate-100 hover:shadow-xl transition-all group h-full flex flex-col hover:-translate-y-2 duration-300 overflow-hidden">
       {/* FIX: Fixed height for card images is fine, but added object-top for better framing */}
@@ -267,15 +275,15 @@ function ServiceCard({ title, desc, items, icon, img }: any) {
           fill 
           className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
         <div className="absolute bottom-4 left-4 w-12 h-12 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center text-red-600 shadow-sm">
            <div className="[&>svg]:w-6 [&>svg]:h-6">{icon}</div>
         </div>
       </div>
       
-      <div className="p-8 flex flex-col flex-grow">
+      <div className="p-8 flex flex-col grow">
         <h3 className="text-2xl font-bold text-slate-900 mb-4">{title}</h3>
-        <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">{desc}</p>
+        <p className="text-slate-600 text-sm leading-relaxed mb-6 grow">{desc}</p>
         <div className="bg-blue-50/50 p-4 rounded-lg">
           <ul className="space-y-2">
             {items.map((item: string, idx: number) => (

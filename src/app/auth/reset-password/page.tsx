@@ -1,12 +1,11 @@
 "use client";
 
 import { useState, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Loader2, CheckCircle, AlertCircle, Lock } from "lucide-react";
 
 function ResetPasswordForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
 
@@ -46,7 +45,7 @@ function ResetPasswordForm() {
         setStatus("error");
         setMessage(data.error || "Failed to reset password");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
       setMessage("Something went wrong");
     }

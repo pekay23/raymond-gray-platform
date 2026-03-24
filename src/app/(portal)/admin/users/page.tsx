@@ -138,9 +138,6 @@ export default function AdminUsersPage() {
   const totalPages = Math.ceil(filteredUsers.length / pageSize);
   const paginatedUsers = filteredUsers.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-  // Reset page when search changes
-  useEffect(() => { setCurrentPage(1); }, [searchTerm]);
-
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       {/* HEADER SECTION */}
@@ -158,7 +155,10 @@ export default function AdminUsersPage() {
               placeholder="Search by name, email, or role..."
               className="pl-10 h-10 rounded-xl"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setCurrentPage(1);
+              }}
             />
           </div>
           <Button

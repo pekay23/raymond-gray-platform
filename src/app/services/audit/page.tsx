@@ -180,7 +180,7 @@ export default function AuditPage() {
 
       {/* 1. HERO HEADER */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-slate-900 pt-32 pb-32">
-        <Image src="/bia.jpg" alt="Building Audit" fill className="object-cover opacity-30" priority />
+        <Image src="/images/bia.webp" alt="Building Audit" fill className="object-cover opacity-30" priority />
         <div className="absolute inset-0 bg-linear-to-t from-slate-900 via-slate-900/60 to-transparent" />
 
         <div className="relative z-10 text-center text-white px-6 max-w-5xl mx-auto">

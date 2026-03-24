@@ -28,7 +28,7 @@ export function StatusToggle({ id, initialStatus, apiUrl = `/api/admin/inquiries
       } else {
         toast.error("Failed to update status");
       }
-    } catch (error) {
+    } catch {
       toast.error("Network error while updating status");
     }
     setIsLoading(false);
