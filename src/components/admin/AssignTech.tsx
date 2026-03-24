@@ -10,7 +10,7 @@ interface Technician {
   name: string;
 }
 
-export function AssignTech({ inquiryId, currentTechId, apiUrl = `/api/admin/inquiries/${inquiryId}/assign` }: { inquiryId: number | string, currentTechId: string | null, apiUrl?: string }) {
+export function AssignTech({ inquiryId, currentTechId, status, apiUrl = `/api/admin/inquiries/${inquiryId}/assign` }: { inquiryId: number | string, currentTechId: string | null, status?: string, apiUrl?: string }) {
   const [techs, setTechs] = useState<Technician[]>([]);
   const [selectedTech, setSelectedTech] = useState(currentTechId || "");
   const [loading, setLoading] = useState(false);
