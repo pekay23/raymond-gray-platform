@@ -61,6 +61,22 @@ export default function VehicleRepairsPage() {
     formRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const generateWhatsAppLink = () => {
+    const baseUrl = "https://wa.me/233551010108";
+    const text = `Hi Raymond Gray, I'd like to book a Vehicle Service:
+    
+*Customer:* ${formData.fullName}
+*WhatsApp:* ${formData.whatsappNumber}
+*Vehicle:* ${formData.vehicleMake} ${formData.vehicleModel} (${formData.regNumber})
+*Service:* ${formData.serviceType}
+*Option:* ${formData.bookingOption === "callout" ? "Home Call / Recovery" : "Workshop Drop-off"}
+*Location:* ${formData.bookingOption === "callout" ? formData.location?.address || "Selected on map" : "N/A"}
+*Description:* ${formData.description}
+*Preferred:* ${formData.preferredDate || "Not specified"}`;
+
+    return `${baseUrl}?text=${encodeURIComponent(text)}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.agreed) return;
@@ -144,12 +160,11 @@ export default function VehicleRepairsPage() {
             </button>
 
             <a
-              href="https://wa.me/233551010108?text=Hi%2C%20I'd%20like%20to%20book%20a%20vehicle%20service."
+              href={generateWhatsAppLink()}
               target="_blank"
               className="inline-flex items-center gap-2 bg-slate-800/80 px-6 py-4 rounded-full border border-slate-700 shadow-xl backdrop-blur-sm hover:bg-slate-700/80 transition font-bold text-white"
             >
-              <MessageCircle className="w-5 h-5 text-green-400" /> Book via
-              WhatsApp
+              <MessageCircle className="w-5 h-5 text-green-400" /> Book via WhatsApp
             </a>
           </div>
         </div>
@@ -276,7 +291,7 @@ export default function VehicleRepairsPage() {
                     Book Another
                   </button>
                   <a
-                    href={`https://wa.me/233551010108?text=Hi%2C%20my%20Job%20ID%20is%20${jobId}`}
+                    href={`https://wa.me/233551010108?text=${encodeURIComponent("Hi, my Job ID is " + jobId + ". I'd like to follow up on my vehicle booking.")}`}
                     target="_blank"
                     className="flex-1 px-6 py-3 border-2 border-green-600 text-green-700 font-bold rounded-lg hover:bg-green-50 transition flex items-center justify-center gap-2"
                   >
@@ -589,7 +604,7 @@ export default function VehicleRepairsPage() {
                   </button>
 
                   <a
-                    href="https://wa.me/233551010108?text=Hi%2C%20I'd%20like%20to%20book%20a%20vehicle%20service."
+                    href={generateWhatsAppLink()}
                     target="_blank"
                     className="w-full py-3 border-2 border-green-600 text-green-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 hover:bg-green-50"
                   >

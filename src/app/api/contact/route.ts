@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { contactSchema } from '@/lib/validations';
 import { rateLimit } from '@/lib/rate-limit';
+import { sendAdminInquiryNotification } from '@/lib/email';
 
 const MIN_SUBMIT_TIME_MS = 3000;
 
@@ -49,6 +50,16 @@ export async function POST(request: Request) {
         message: `[Service: ${serviceType || 'General'}] ${message}`,
       },
     });
+
+    // Send admin notification (non-blocking)
+    sendAdminInquiryNotification({
+      name,
+      email,
+      phone: phone || '',
+      address: address || '',
+      serviceType: serviceType || 'General Inquiry',
+      message,
+    }).catch(err => console.error("[Contact] Email notification failed:", err));
 
     return NextResponse.json({ success: true, data: newInquiry }, { status: 200 });
   } catch (error) {

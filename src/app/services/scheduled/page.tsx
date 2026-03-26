@@ -26,11 +26,24 @@ export default function ScheduledRepairPage() {
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
+  const generateWhatsAppLink = () => {
+    const baseUrl = "https://wa.me/233551010108";
+    const text = `NEW SCHEDULED REPAIR REQUEST:
+    
+*Customer:* ${formData.name}
+*WhatsApp:* ${formData.phone}
+*Property:* ${formData.propertyType}
+*Category:* ${formData.repairCategory}
+*Date:* ${formData.date} (${formData.timeWindow})
+*Location:* ${formData.location?.address || "Selected on map"}
+*Issue:* ${formData.description}`;
+
+    return `${baseUrl}?text=${encodeURIComponent(text)}`;
+  };
+
   const scrollToForm = () => {
     formRef.current?.scrollIntoView({ behavior: "smooth" });
   };
-
-  // --- MAIN FORM SUBMIT ---
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.agreed) return;
@@ -236,7 +249,7 @@ export default function ScheduledRepairPage() {
                   >
                     {status === "loading" ? <Loader2 className="animate-spin" /> : "Pay GHS 350 & Confirm Booking"}
                   </button>
-                  <a href="https://wa.me/233551010108" target="_blank" className="w-full py-3 border-2 border-green-600 text-green-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 hover:bg-green-50">
+                   <a href={generateWhatsAppLink()} target="_blank" className="w-full py-3 border-2 border-green-600 text-green-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 hover:bg-green-50">
                     <MessageCircle className="w-5 h-5" /> Request via WhatsApp
                   </a>
                 </div>

@@ -20,6 +20,15 @@ interface BookingNotification {
   preferredDate?: string | null;
 }
 
+interface InquiryNotification {
+  name: string;
+  email: string;
+  phone: string;
+  address?: string;
+  serviceType: string;
+  message: string;
+}
+
 /**
  * Send an email notification to the admin when a new vehicle booking is created.
  * Non-blocking: logs errors but doesn't throw.
@@ -76,6 +85,54 @@ export async function sendAdminBookingNotification(
     console.log(`[Email] Admin notification sent for ${booking.jobId}`);
   } catch (error) {
     console.error("[Email] Failed to send admin notification:", error);
+  }
+}
+
+/**
+ * Send an email notification to the admin when a new general inquiry/repair is requested.
+ */
+export async function sendAdminInquiryNotification(
+  inquiry: InquiryNotification
+): Promise<void> {
+  if (!process.env.RESEND_API_KEY) {
+    return;
+  }
+
+  try {
+    await resend.emails.send({
+      from: FROM_EMAIL,
+      to: ADMIN_EMAIL,
+      subject: `🛠️ New Service Request: ${inquiry.serviceType} — ${inquiry.name}`,
+      html: `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: #0f172a; color: white; padding: 24px; border-radius: 12px 12px 0 0;">
+            <h1 style="margin: 0; font-size: 20px;">🛠️ New Service Request</h1>
+            <p style="margin: 8px 0 0; opacity: 0.7; font-size: 14px;">Type: <strong>${inquiry.serviceType}</strong></p>
+          </div>
+          
+          <div style="background: white; padding: 24px; border: 1px solid #e2e8f0; border-top: none;">
+            <h2 style="font-size: 16px; color: #1e293b; margin: 0 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Customer Details</h2>
+            <table style="width: 100%; font-size: 14px; border-collapse: collapse;">
+              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${inquiry.name}</td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b;">WhatsApp</td><td style="padding: 6px 0; font-weight: 600;">${inquiry.phone}</td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b;">Email</td><td style="padding: 6px 0;">${inquiry.email}</td></tr>
+              ${inquiry.address ? `<tr><td style="padding: 6px 0; color: #64748b;">Address</td><td style="padding: 6px 0;">${inquiry.address}</td></tr>` : ""}
+            </table>
+            
+            <h2 style="font-size: 16px; color: #1e293b; margin: 24px 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Request Details</h2>
+            <div style="font-size: 14px; color: #334155; line-height: 1.6; background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; white-space: pre-wrap;">${inquiry.message}</div>
+          </div>
+          
+          <div style="background: #f8fafc; padding: 16px 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; text-align: center;">
+            <p style="margin: 0; font-size: 12px; color: #64748b;">Raymond Gray – Professional Maintenance & Repairs</p>
+          </div>
+        </div>
+      `,
+    });
+
+    console.log(`[Email] Admin inquiry notification sent for ${inquiry.name}`);
+  } catch (error) {
+    console.error("[Email] Failed to send admin inquiry notification:", error);
   }
 }
 
