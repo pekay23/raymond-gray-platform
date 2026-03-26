@@ -236,6 +236,7 @@ model VehicleBooking {
   serviceType   String   // A1, A2, B1, B2, Repairs, Diagnostics
   description   String
   preferredDate String?
+  bookingOption String?  // "dropoff" or "callout"
   photoUrls     String[] // Optional uploaded photos
 
   // Workflow

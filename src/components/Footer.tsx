@@ -63,14 +63,14 @@ export function Footer() {
               Accra, Greater Accra Region<br />Ghana
             </li>
             <li className="flex items-center gap-2">
-              <Phone className="w-3 h-3 text-red-500 flex-shrink-0" />
+              <Phone className="w-3 h-3 text-red-500 shrink-0" />
               <a href="tel:+233551010108" className="hover:text-white transition whitespace-nowrap">+233 551 010 108</a>
             </li>
             <li className="flex items-start gap-2">
-              <Mail className="w-3 h-3 text-red-500 mt-0.5 flex-shrink-0" />
+              <Mail className="w-3 h-3 text-red-500 mt-0.5 shrink-0" />
               <div className="flex flex-col">
                 <a href="mailto:contactus@raymond-gray.org" className="hover:text-white transition whitespace-nowrap">contactus@raymond-gray.org</a>
-                <a href="mailto:repairs@raymond-gray.org" className="hover:text-white transition whitespace-nowrap">repairs@raymond-gray.org</a>
+                <a href="mailto:technicalservices@raymond-gray.org" className="hover:text-white transition whitespace-nowrap">technicalservices@raymond-gray.org</a>
               </div>
             </li>
           </ul>

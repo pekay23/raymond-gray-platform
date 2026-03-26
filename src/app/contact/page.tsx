@@ -129,7 +129,7 @@ export default function Contact() {
                     
                     <div>
                       <span className="text-slate-400 text-xs font-bold uppercase tracking-wider block mb-1">Repairs & Maintenance</span>
-                      <a href="mailto:repairs@raymond-gray.org" className="hover:text-red-600 transition block font-medium">repairs@raymond-gray.org</a>
+                      <a href="mailto:technicalservices@raymond-gray.org" className="hover:text-red-600 transition block font-medium">technicalservices@raymond-gray.org</a>
                     </div>
 
                     <div>

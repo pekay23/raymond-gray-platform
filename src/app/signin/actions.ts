@@ -2,39 +2,35 @@
 
 import { signIn } from "@/lib/auth";
 import { AuthError } from "next-auth";
-import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 
 export async function authenticate(
   email: string,
   password: string,
   callbackUrl?: string | null
-): Promise<{ error: string }> {
+): Promise<{ error: string } | undefined> {
+  // Determine redirect URL before sign-in because sign-in throws a redirect
+  let url = callbackUrl || "/client/dashboard";
+  if (!callbackUrl) {
+    const user = await prisma.user.findUnique({
+      where: { email },
+      select: { role: true },
+    });
+    if (user?.role === "ADMIN") url = "/admin/dashboard";
+    else if (user?.role === "TECHNICIAN") url = "/technician/dashboard";
+  }
+
   try {
-    await signIn("credentials", { email, password, redirect: false });
+    await signIn("credentials", { email, password, redirectTo: url });
   } catch (error) {
     if (error instanceof AuthError) {
-      if (error.type === "CredentialsSignin") {
-        return { error: "Invalid credentials. Please try again." };
+      const customCode = (error as AuthError & { code?: string }).code;
+      if (customCode && customCode !== "CredentialsSignin") {
+        return { error: customCode };
       }
-      const msg = (error as AuthError & { code?: string }).code;
-      return { error: msg || "Something went wrong." };
+      return { error: "Invalid credentials. Please try again." };
     }
     // Re-throw NEXT_REDIRECT or unexpected errors
     throw error;
   }
-
-  // Auth succeeded — determine redirect target
-  if (callbackUrl) {
-    redirect(callbackUrl);
-  }
-
-  const user = await prisma.user.findUnique({
-    where: { email },
-    select: { role: true },
-  });
-
-  if (user?.role === "ADMIN") redirect("/admin/dashboard");
-  else if (user?.role === "TECHNICIAN") redirect("/technician/dashboard");
-  else redirect("/client/dashboard");
 }

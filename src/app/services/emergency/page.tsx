@@ -301,7 +301,7 @@ export default function EmergencyRepairPage() {
 
       {/* FOOTER NOTE */}
       <div className="max-w-6xl mx-auto px-6 mt-16 text-center text-slate-500 text-sm border-t border-slate-200 pt-8">
-        <p className="mb-2 font-bold text-slate-700">Questions? Call +233 551010108 or Email repairs@raymond-gray.org</p>
+        <p className="mb-2 font-bold text-slate-700">Questions? Call +233 551010108 or Email technicalservices@raymond-gray.org</p>
         <p>© 2026 Raymond Gray – Emergency Repairs · Professional fixes when you need them.</p>
       </div>
 

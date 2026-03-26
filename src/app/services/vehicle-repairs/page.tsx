@@ -11,12 +11,13 @@ import {
   User,
   Phone,
   Mail,
-  Calendar,
   AlertTriangle,
   Copy,
+  Truck,
 } from "lucide-react";
 import Image from "next/image";
 import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
+import { DatePicker } from "@/components/ui/date-picker";
 
 const SERVICE_TYPES = [
   { value: "A1", label: "A1 – Minor Service", desc: "Oil change, filters, basic checks" },
@@ -25,6 +26,12 @@ const SERVICE_TYPES = [
   { value: "B2", label: "B2 – Complete Service", desc: "B1 + timing belt, transmission" },
   { value: "Repairs", label: "Repairs", desc: "Specific fault or breakdown repair" },
   { value: "Diagnostics", label: "Diagnostics", desc: "Computer scan & fault analysis" },
+];
+
+// Booking options
+const BOOKING_OPTIONS = [
+  { value: "dropoff", label: "I will drop off my vehicle", icon: Car, desc: "Bring your vehicle to our workshop" },
+  { value: "callout", label: "Home Call / Roadside Recovery", icon: Truck, desc: "We come to your location" },
 ];
 
 export default function VehicleRepairsPage() {
@@ -42,6 +49,7 @@ export default function VehicleRepairsPage() {
     serviceType: "",
     description: "",
     preferredDate: "",
+    bookingOption: "dropoff" as "dropoff" | "callout",
     agreed: false,
   });
 
@@ -64,9 +72,10 @@ export default function VehicleRepairsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          location: formData.location?.address || "",
-          latitude: formData.location?.latitude,
-          longitude: formData.location?.longitude,
+          bookingOption: formData.bookingOption,
+          location: formData.bookingOption === "callout" ? formData.location?.address || "" : "",
+          latitude: formData.bookingOption === "callout" ? formData.location?.latitude : null,
+          longitude: formData.bookingOption === "callout" ? formData.location?.longitude : null,
           formLoadedAt,
         }),
       });
@@ -391,15 +400,95 @@ export default function VehicleRepairsPage() {
                   />
                 </div>
 
+                {/* BOOKING OPTIONS */}
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-3 uppercase tracking-wide">
+                    How would you like to book?
+                  </label>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {BOOKING_OPTIONS.map((option) => {
+                      const Icon = option.icon;
+                      return (
+                        <label
+                          key={option.value}
+                          className={`cursor-pointer rounded-xl border-2 p-4 transition-all select-none ${
+                            formData.bookingOption === option.value
+                              ? "border-blue-500 bg-blue-50 shadow-md"
+                              : "border-slate-200 bg-white hover:border-slate-300"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="bookingOption"
+                            value={option.value}
+                            checked={formData.bookingOption === option.value}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                bookingOption: e.target.value as "dropoff" | "callout",
+                              })
+                            }
+                            className="sr-only"
+                          />
+                          <div className="flex items-start gap-3">
+                            <div
+                              className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
+                                formData.bookingOption === option.value
+                                  ? "bg-blue-100 text-blue-600"
+                                  : "bg-slate-100 text-slate-500"
+                              }`}
+                            >
+                              <Icon className="w-5 h-5" />
+                            </div>
+                            <div>
+                              <span
+                                className={`text-sm font-bold block ${
+                                  formData.bookingOption === option.value
+                                    ? "text-blue-700"
+                                    : "text-slate-700"
+                                }`}
+                              >
+                                {option.label}
+                              </span>
+                              <span className="text-xs text-slate-500 block mt-0.5">
+                                {option.desc}
+                              </span>
+                            </div>
+                          </div>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* CONDITIONAL LOCATION - Only show for callout */}
+                {formData.bookingOption === "callout" && (
+                  <div className="bg-amber-50 p-6 rounded-xl border border-amber-200 space-y-4">
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center shrink-0">
+                        <Truck className="w-5 h-5 text-amber-600" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-amber-900">Home Call / Roadside Recovery</h4>
+                        <p className="text-xs text-amber-700 mt-1">
+                          Our technician will come to your location. The servicing may be done at the breakdown location 
+                          of the vehicle, or the vehicle will be towed and worked on at our workshop.
+                        </p>
+                      </div>
+                    </div>
+                    <LocationPicker
+                      value={formData.location}
+                      onChange={(loc) => setFormData({ ...formData, location: loc })}
+                      required
+                    />
+                  </div>
+                )}
+
                 {/* PREFERRED DATE */}
-                <InputField
-                  label="Preferred Date/Time"
-                  name="preferredDate"
-                  type="text"
+                <DatePicker
                   value={formData.preferredDate}
-                  onChange={handleChange}
-                  placeholder="e.g. Monday morning, 15th March"
-                  icon={<Calendar className="w-4 h-4" />}
+                  onChange={(value) => setFormData({ ...formData, preferredDate: value })}
+                  label="Preferred Date/Time"
                 />
 
                 {/* PERSONAL DETAILS */}
@@ -439,11 +528,7 @@ export default function VehicleRepairsPage() {
                       placeholder="name@example.com"
                       icon={<Mail className="w-4 h-4" />}
                     />
-                    <LocationPicker
-                      value={formData.location}
-                      onChange={(loc) => setFormData({ ...formData, location: loc })}
-                      required
-                    />
+                    {/* Location is now shown only for callout bookings */}
                   </div>
                 </div>
 
@@ -521,7 +606,7 @@ export default function VehicleRepairsPage() {
       <div className="max-w-6xl mx-auto px-6 mt-16 text-center text-slate-500 text-sm border-t border-slate-200 pt-8">
         <p className="mb-2 font-bold text-slate-700">
           Vehicle Repairs Inquiries: +233 551010108 or Email
-          service@raymond-gray.org
+          vehiclerepairs@raymond-gray.org
         </p>
         <p>© 2026 Raymond Gray – Professional Vehicle Repairs & Servicing</p>
       </div>
