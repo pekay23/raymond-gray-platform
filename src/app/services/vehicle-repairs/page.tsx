@@ -61,9 +61,9 @@ export default function VehicleRepairsPage() {
     formRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const generateWhatsAppLink = () => {
+  const generateWhatsAppLink = (id?: string) => {
     const baseUrl = "https://wa.me/233551010108";
-    const text = `Hi Raymond Gray, I'd like to book a Vehicle Service:
+    const text = `${id ? `*[JOB ID: ${id}]*\n` : ""}Hi Raymond Gray, I'd like to book a Vehicle Service:
     
 *Customer:* ${formData.fullName}
 *WhatsApp:* ${formData.whatsappNumber}
@@ -77,8 +77,8 @@ export default function VehicleRepairsPage() {
     return `${baseUrl}?text=${encodeURIComponent(text)}`;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent, viaWhatsApp = false) => {
+    if (e) e.preventDefault();
     if (!formData.agreed) return;
     setStatus("loading");
 
@@ -101,6 +101,11 @@ export default function VehicleRepairsPage() {
       if (res.ok && data.success) {
         setJobId(data.jobId);
         setStatus("success");
+        
+        if (viaWhatsApp) {
+          // Open WhatsApp in new tab
+          window.open(generateWhatsAppLink(data.jobId), "_blank");
+        }
       } else {
         setStatus("error");
       }
@@ -159,13 +164,13 @@ export default function VehicleRepairsPage() {
               <Car className="w-5 h-5" /> Book a Service
             </button>
 
-            <a
-              href={generateWhatsAppLink()}
-              target="_blank"
-              className="inline-flex items-center gap-2 bg-slate-800/80 px-6 py-4 rounded-full border border-slate-700 shadow-xl backdrop-blur-sm hover:bg-slate-700/80 transition font-bold text-white"
+            <button
+              onClick={(e) => handleSubmit(e, true)}
+              disabled={status === "loading"}
+              className="inline-flex items-center gap-2 bg-slate-800/80 px-6 py-4 rounded-full border border-slate-700 shadow-xl backdrop-blur-sm hover:bg-slate-700/80 transition font-bold text-white disabled:opacity-50"
             >
-              <MessageCircle className="w-5 h-5 text-green-400" /> Book via WhatsApp
-            </a>
+              <MessageCircle className="w-5 h-5 text-green-400" /> {status === "loading" ? "Saving..." : "Book via WhatsApp"}
+            </button>
           </div>
         </div>
       </section>
@@ -603,13 +608,14 @@ export default function VehicleRepairsPage() {
                     )}
                   </button>
 
-                  <a
-                    href={generateWhatsAppLink()}
-                    target="_blank"
-                    className="w-full py-3 border-2 border-green-600 text-green-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 hover:bg-green-50"
+                  <button
+                    type="button"
+                    onClick={(e) => handleSubmit(e, true)}
+                    disabled={status === "loading" || !formData.agreed}
+                    className="w-full py-3 border-2 border-green-600 text-green-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 hover:bg-green-50 disabled:opacity-50"
                   >
-                    <MessageCircle className="w-5 h-5" /> Book via WhatsApp Instead
-                  </a>
+                    <MessageCircle className="w-5 h-5" /> {status === "loading" ? "Processing..." : "Book via WhatsApp Instead"}
+                  </button>
                 </div>
               </form>
             )}

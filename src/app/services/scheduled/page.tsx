@@ -26,9 +26,9 @@ export default function ScheduledRepairPage() {
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const generateWhatsAppLink = () => {
+  const generateWhatsAppLink = (id?: string) => {
     const baseUrl = "https://wa.me/233551010108";
-    const text = `NEW SCHEDULED REPAIR REQUEST:
+    const text = `${id ? `*[REQ ID: ${id}]*\n` : ""}NEW SCHEDULED REPAIR REQUEST:
     
 *Customer:* ${formData.name}
 *WhatsApp:* ${formData.phone}
@@ -44,8 +44,8 @@ export default function ScheduledRepairPage() {
   const scrollToForm = () => {
     formRef.current?.scrollIntoView({ behavior: "smooth" });
   };
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent, viaWhatsApp = false) => {
+    if (e) e.preventDefault();
     if (!formData.agreed) return;
     setStatus("loading");
 
@@ -61,7 +61,7 @@ export default function ScheduledRepairPage() {
     `;
 
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -75,8 +75,18 @@ export default function ScheduledRepairPage() {
           message,
         }),
       });
-      setStatus("success");
-      setTimeout(() => { formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 100);
+      
+      const resData = await res.json();
+      
+      if (res.ok && resData.success) {
+        setStatus("success");
+        if (viaWhatsApp) {
+          window.open(generateWhatsAppLink(resData.data.id), "_blank");
+        }
+        setTimeout(() => { formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 100);
+      } else {
+        setStatus("error");
+      }
     } catch (error) {
       console.error(error);
       setStatus("error");
@@ -249,9 +259,14 @@ export default function ScheduledRepairPage() {
                   >
                     {status === "loading" ? <Loader2 className="animate-spin" /> : "Pay GHS 350 & Confirm Booking"}
                   </button>
-                   <a href={generateWhatsAppLink()} target="_blank" className="w-full py-3 border-2 border-green-600 text-green-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 hover:bg-green-50">
-                    <MessageCircle className="w-5 h-5" /> Request via WhatsApp
-                  </a>
+                   <button 
+                    type="button"
+                    onClick={(e) => handleSubmit(e, true)}
+                    disabled={status === "loading" || !formData.agreed}
+                    className="w-full py-3 border-2 border-green-600 text-green-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 hover:bg-green-50 disabled:opacity-50"
+                  >
+                    <MessageCircle className="w-5 h-5" /> {status === "loading" ? "Processing..." : "Request via WhatsApp Instead"}
+                  </button>
                 </div>
               </form>
             )}
