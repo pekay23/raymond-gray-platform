@@ -3,11 +3,34 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import Script from "next/script";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import * as THREE from "three";
-// @ts-expect-error - Vanta requires window context which isn't present in generic types
-import NET from "vanta/dist/vanta.net.min";
+
+interface VantaEffect {
+  destroy: () => void;
+}
+
+interface VantaFactory {
+  WAVES?: (options: {
+    el: HTMLElement;
+    mouseControls: boolean;
+    touchControls: boolean;
+    gyroControls: boolean;
+    minHeight: number;
+    minWidth: number;
+    scale: number;
+    scaleMobile: number;
+    color: number;
+    waveHeight: number;
+    waveSpeed: number;
+    zoom: number;
+  }) => VantaEffect;
+}
+
+interface VantaWindow extends Window {
+  VANTA?: VantaFactory;
+}
 
 // Soft Services Data with Images
 const softServices = [
@@ -74,38 +97,63 @@ const softServices = [
 ];
 
 export default function ServicesPage() {
-  const vantaRef = useRef<HTMLDivElement>(null);
-  const [vantaEffect, setVantaEffect] = useState<unknown>(null);
+  const vantaRef = useRef<HTMLElement | null>(null);
+  const vantaEffectRef = useRef<VantaEffect | null>(null);
+  const [threeReady, setThreeReady] = useState(false);
+  const [vantaReady, setVantaReady] = useState(false);
 
-  // Vanta.js Effect Hook
+  // Vanta Waves background for the core technical services section.
   useEffect(() => {
-    if (!vantaEffect && vantaRef.current) {
-      setVantaEffect(
-        NET({
-          el: vantaRef.current,
-          THREE: THREE,
-          mouseControls: true,
-          touchControls: true,
-          gyroControls: false,
-          minHeight: 200.00,
-          minWidth: 200.00,
-          scale: 1.00,
-          scaleMobile: 1.00,
-          color: 0x3b82f6, // Raymond Gray Blue
-          backgroundColor: 0xffffff, // White Background
-          points: 12.00,
-          maxDistance: 22.00,
-          spacing: 18.00
-        })
-      );
+    if (!vantaReady || !vantaRef.current || vantaEffectRef.current) return;
+
+    let effect: VantaEffect | null = null;
+
+    try {
+      const waves = (window as VantaWindow).VANTA?.WAVES;
+      if (!waves) return;
+
+      effect = waves({
+        el: vantaRef.current,
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0x627d92,
+        waveHeight: 4.50,
+        waveSpeed: 0.65,
+        zoom: 0.66,
+      }) as VantaEffect;
+
+      vantaEffectRef.current = effect;
+    } catch (error) {
+      console.warn("Vanta initialization failed:", error);
     }
+
     return () => {
-      if (vantaEffect) (vantaEffect as { destroy: () => void }).destroy();
+      effect?.destroy();
+      vantaEffectRef.current = null;
     };
-  }, [vantaEffect]);
+  }, [vantaReady]);
 
   return (
     <div className="bg-slate-50 overflow-hidden">
+      <Script
+        id="three-r134"
+        src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"
+        strategy="afterInteractive"
+        onReady={() => setThreeReady(true)}
+      />
+      {threeReady && (
+        <Script
+          id="vanta-waves"
+          src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"
+          strategy="afterInteractive"
+          onReady={() => setVantaReady(true)}
+        />
+      )}
       
       {/* 1. HERO SECTION */}
       <section className="relative h-[60vh] md:h-screen flex items-center justify-center overflow-hidden bg-slate-900">
@@ -146,15 +194,24 @@ export default function ServicesPage() {
         </motion.div>
       </section>
 
-      {/* 2. CORE SERVICES GRID (With Vanta Background) */}
-      <section ref={vantaRef} className="py-24 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 relative z-10 pointer-events-none">
-          <div className="text-center mb-16 pointer-events-auto">
-            <h2 className="text-4xl font-bold text-slate-900 mb-4">Core Technical Services</h2>
-            <p className="text-slate-600">Expert engineering, maintenance, and finishing solutions.</p>
+      {/* 2. CORE SERVICES GRID (With Vanta Waves Background) */}
+      <section ref={vantaRef} className="relative overflow-hidden bg-slate-950 py-24">
+        <div className="absolute inset-0 bg-linear-to-b from-slate-950/45 via-slate-950/20 to-slate-950/55" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pointer-events-none">
+          <div className="mb-16 text-center pointer-events-auto">
+            <div className="mx-auto max-w-3xl rounded-[32px] border border-white/10 bg-slate-950/35 px-8 py-10 shadow-[0_24px_80px_rgba(2,12,27,0.28)] backdrop-blur-md">
+              <span className="mb-3 block text-sm font-bold uppercase tracking-[0.35em] text-cyan-200/80">
+                Core Technical Services
+              </span>
+              <h2 className="mb-4 text-4xl font-bold text-white md:text-5xl">Built for urgent realities on site.</h2>
+              <p className="text-slate-200/85">
+                Expert engineering, maintenance, and finishing solutions presented over a live Vanta Waves field.
+              </p>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 pointer-events-auto">
+          <div className="grid gap-8 pointer-events-auto md:grid-cols-2 lg:grid-cols-3">
             
             <TiltServiceCard 
               title="24/7 Emergency Repairs"
