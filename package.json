@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "npx prisma generate && cross-env NODE_OPTIONS='--max_old_space_size=4096' next build",
-    "postinstall": "prisma generate",
+    "build": "prisma generate && cross-env NODE_OPTIONS='--max_old_space_size=4096' next build",
+    "postinstall": "prisma generate || true",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run"
