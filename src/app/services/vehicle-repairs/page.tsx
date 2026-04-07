@@ -54,6 +54,7 @@ export default function VehicleRepairsPage() {
   });
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [jobId, setJobId] = useState<string | null>(null);
   const [formLoadedAt] = useState(() => Date.now());
 
@@ -101,15 +102,19 @@ export default function VehicleRepairsPage() {
       if (res.ok && data.success) {
         setJobId(data.jobId);
         setStatus("success");
+        setErrorMessage(null);
         
         if (viaWhatsApp) {
-          // Open WhatsApp in new tab
           window.open(generateWhatsAppLink(data.jobId), "_blank");
         }
       } else {
+        console.error("Booking error details:", data);
+        setErrorMessage(data.message || data.error || "Internal Server Error");
         setStatus("error");
       }
-    } catch {
+    } catch (err: any) {
+      console.error("Submission failed:", err);
+      setErrorMessage(err.message || "Network Error");
       setStatus("error");
     }
   };
@@ -590,9 +595,17 @@ export default function VehicleRepairsPage() {
                 {/* ACTIONS */}
                 <div className="space-y-4 pt-2">
                   {status === "error" && (
-                    <div className="bg-red-50 text-red-700 p-4 rounded-lg text-sm font-medium border border-red-100 flex items-center gap-2">
-                      <AlertTriangle className="w-4 h-4" />
-                      Something went wrong. Please try again or WhatsApp us directly.
+                    <div className="bg-red-50 text-red-700 p-4 rounded-lg text-sm font-medium border border-red-100 flex flex-col gap-2">
+                      <div className="flex items-center gap-2">
+                        <AlertTriangle className="w-4 h-4" />
+                        Something went wrong.
+                      </div>
+                      {errorMessage && (
+                        <p className="text-xs opacity-80 pl-6">
+                          Details: {errorMessage}
+                        </p>
+                      )}
+                      <p className="text-xs pl-6">Please try again or WhatsApp us directly.</p>
                     </div>
                   )}
 

@@ -2,11 +2,11 @@ import { z } from "zod";
 
 export const vehicleBookingCreateSchema = z.object({
   fullName: z.string().min(2, "Full name is required").max(200),
-  whatsappNumber: z.string().regex(/^\+?[\d\s\-()]{7,20}$/, "Invalid WhatsApp number"),
+  whatsappNumber: z.string().regex(/^\+?[\d\s\-().]{7,30}$/, "Invalid WhatsApp number"),
   email: z.string().email("Invalid email").max(320).optional().or(z.literal("")),
-  location: z.string().min(1, "Location is required").max(500),
-  latitude: z.number().optional(),
-  longitude: z.number().optional(),
+  location: z.string().max(500), // Allowing empty string for workshop drop-offs
+  latitude: z.number().nullable().optional(),
+  longitude: z.number().nullable().optional(),
   vehicleMake: z.string().min(1, "Vehicle make is required").max(100),
   vehicleModel: z.string().min(1, "Vehicle model is required").max(100),
   regNumber: z.string().min(1, "Registration number is required").max(30),
@@ -14,6 +14,7 @@ export const vehicleBookingCreateSchema = z.object({
   serviceType: z.enum(["A1", "A2", "B1", "B2", "Repairs", "Diagnostics"]),
   description: z.string().min(1, "Description is required").max(5000),
   preferredDate: z.string().optional(),
+  bookingOption: z.enum(["dropoff", "callout"]).optional(),
   photoUrls: z.array(z.string().url()).optional(),
   honeypot: z.string().optional(),
   formLoadedAt: z.number().optional(),

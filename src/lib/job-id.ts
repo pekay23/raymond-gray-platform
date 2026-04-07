@@ -5,7 +5,20 @@ import { prisma } from "@/lib/prisma";
  * Counts existing VehicleBooking records and increments.
  */
 export async function generateJobId(): Promise<string> {
-  const count = await prisma.vehicleBooking.count();
-  const nextId = count + 1;
+  // Find the record with the highest Job ID
+  const lastBooking = await prisma.vehicleBooking.findFirst({
+    orderBy: { jobId: "desc" },
+    select: { jobId: true },
+  });
+
+  let nextId = 1;
+
+  if (lastBooking && lastBooking.jobId.startsWith("RGV-")) {
+    const lastNumber = parseInt(lastBooking.jobId.replace("RGV-", ""), 10);
+    if (!isNaN(lastNumber)) {
+      nextId = lastNumber + 1;
+    }
+  }
+
   return `RGV-${String(nextId).padStart(5, "0")}`;
 }

@@ -52,7 +52,7 @@ export default function ServicingPage() {
     `;
 
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -66,8 +66,16 @@ export default function ServicingPage() {
           message,
         }),
       });
-      setStatus("success");
-    } catch {
+
+      if (res.ok) {
+        setStatus("success");
+      } else {
+        const errorData = await res.json();
+        console.error("Servicing request error:", errorData);
+        setStatus("error");
+      }
+    } catch (err) {
+      console.error("Submission failed:", err);
       setStatus("error");
     }
   };
@@ -282,6 +290,13 @@ export default function ServicingPage() {
 
                 {/* Actions */}
                 <div className="space-y-4 pt-2">
+                  {status === "error" && (
+                    <div className="bg-red-50 text-red-700 p-4 rounded-lg text-sm font-medium border border-red-100 flex items-center gap-2">
+                      <AlertTriangle className="w-4 h-4" />
+                      Something went wrong. Please try again or WhatsApp us directly.
+                    </div>
+                  )}
+
                   <button 
                     type="submit" 
                     disabled={status === "loading" || !formData.agreed}

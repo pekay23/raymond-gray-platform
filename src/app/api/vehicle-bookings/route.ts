@@ -28,6 +28,7 @@ export async function POST(request: Request) {
     const result = vehicleBookingCreateSchema.safeParse(body);
 
     if (!result.success) {
+      console.error("[Vehicle Booking] Validation Failed:", JSON.stringify(result.error.format(), null, 2));
       return NextResponse.json(
         { error: "Validation Failed", details: result.error.format() },
         { status: 400 }
@@ -64,6 +65,7 @@ export async function POST(request: Request) {
         serviceType: data.serviceType,
         description: data.description,
         preferredDate: data.preferredDate || null,
+        bookingOption: data.bookingOption || "dropoff",
         photoUrls: data.photoUrls || [],
       },
     });
@@ -115,10 +117,15 @@ export async function POST(request: Request) {
       jobId: booking.jobId,
       message: `Booking received! Your Job ID is ${booking.jobId}. We'll confirm via WhatsApp.`,
     });
-  } catch (error) {
-    console.error("[Vehicle Booking POST]", error);
+  } catch (error: any) {
+    console.error("[Vehicle Booking POST] ERROR:", error);
     return NextResponse.json(
-      { error: "Failed to create booking" },
+      { 
+        error: "Failed to create booking", 
+        message: error.message,
+        //@ts-ignore - only for debugging
+        code: error.code 
+      },
       { status: 500 }
     );
   }
