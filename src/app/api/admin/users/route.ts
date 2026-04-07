@@ -14,7 +14,30 @@ export async function GET() {
   try {
     const users = await prisma.user.findMany({
       orderBy: { role: 'asc' },
-      select: { id: true, name: true, email: true, role: true, emailVerified: true }
+      select: { 
+        id: true, 
+        name: true, 
+        email: true, 
+        role: true, 
+        emailVerified: true,
+        _count: {
+          select: {
+            vehicleJobs: true // Total jobs
+          }
+        },
+        vehicleJobs: {
+          where: {
+            status: {
+              in: ["BOOKED", "QUOTED", "APPROVED", "IN_PROGRESS"]
+            }
+          },
+          select: {
+            id: true,
+            jobId: true,
+            status: true
+          }
+        }
+      }
     });
 
     return NextResponse.json(users);

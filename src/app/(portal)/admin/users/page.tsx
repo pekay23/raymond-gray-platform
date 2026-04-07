@@ -20,6 +20,10 @@ interface UserRecord {
   role: string;
   image: string | null;
   emailVerified: string | null;
+  _count?: {
+    vehicleJobs: number;
+  };
+  vehicleJobs?: { id: string; jobId: string; status: string }[];
 }
 
 export default function AdminUsersPage() {

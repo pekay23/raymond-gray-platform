@@ -11,6 +11,7 @@ import {
   Settings,
   User,
   Compass,
+  Activity,
 } from "lucide-react";
 
 export interface NavItem {
@@ -53,6 +54,7 @@ export const adminConfig: PortalConfig = {
     {
       items: [
         { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
+        { href: "/admin/technician-monitor", label: "Tech Monitor", icon: Activity },
         { href: "/admin/users", label: "Users", icon: Users },
         { href: "/admin/inquiries", label: "Inquiries", icon: MessageSquare },
         { href: "/admin/vehicle-bookings", label: "Vehicle Bookings", icon: Car },

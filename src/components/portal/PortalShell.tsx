@@ -43,7 +43,7 @@ export function PortalShell({ config, children }: PortalShellProps) {
   const userRole = (session?.user?.role as string) || "";
 
   return (
-    <ThemeProvider>
+    <>
       <a href="#main-content" className="skip-to-main">Skip to main content</a>
       <div className="min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary">
         {/* Desktop Sidebar */}
@@ -92,6 +92,6 @@ export function PortalShell({ config, children }: PortalShellProps) {
           </footer>
         </div>
       </div>
-    </ThemeProvider>
+    </>
   );
 }
