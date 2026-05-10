@@ -5,19 +5,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { RequestsTable } from "@/components/client/RequestsTable";
+import { redirect } from "next/navigation";
 
 export default async function ClientRequestsPage({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
   const session = await auth();
   const { search } = await searchParams;
 
   if (!session) {
-    return (
-      <div className="p-12 text-center bg-card border border-border rounded-3xl animate-in fade-in duration-500">
-        <ShieldCheck className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
-        <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
-        <p className="text-muted-foreground mt-2">You do not have permission to view this page.</p>
-      </div>
-    );
+    redirect("/signin?callbackUrl=/client/requests");
   }
 
   const inquiries = await prisma.inquiry.findMany({

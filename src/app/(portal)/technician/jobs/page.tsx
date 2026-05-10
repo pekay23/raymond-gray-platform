@@ -7,19 +7,14 @@ import { format } from "date-fns";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { redirect } from "next/navigation";
 
 export default async function TechJobsList({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
   const { search } = await searchParams;
   const session = await auth();
 
   if (!session || session.user.role !== "TECHNICIAN") {
-    return (
-      <div className="p-12 text-center bg-card border border-border rounded-xl animate-in fade-in duration-500">
-        <ShieldCheck className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
-        <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
-        <p className="text-muted-foreground mt-2">You don&apos;t have permission to view this page.</p>
-      </div>
-    );
+    redirect("/signin?callbackUrl=/technician/jobs");
   }
 
   const jobs = await prisma.inquiry.findMany({

@@ -49,3 +49,17 @@ next-env.d.ts
 !.env.project
 !.env.vault
 .env*.local
+
+# Development artifacts
+lint.json
+lint_report.txt
+list-users.ts
+verify-users.ts
+test-booking-creation.ts
+test-prisma.ts
+parse-lint.js
+resolve.py
+convertImages.js
+
+# Antigravity chat backups
+.antigravity-backup-*

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import type { PortalConfig } from "./portal-config";
 import { PortalNavItem } from "./PortalNavItem";
@@ -30,7 +31,13 @@ export function PortalSidebar({
   return (
     <TooltipProvider delayDuration={100}>
       <div className="flex flex-col h-full bg-sidebar">
-        <div className={`h-16 flex items-center border-b border-border ${isCollapsed ? "justify-center px-3" : "justify-end px-7"}`}>
+        <div className={`h-16 flex items-center border-b border-border ${isCollapsed ? "justify-center px-3" : "justify-between px-4"}`}>
+          {!isCollapsed && (
+            <Link href={config.dashboardPath} className="portal-wordmark" onClick={handleNavClick}>
+              <span>Raymond</span>
+              <em>Gray</em>
+            </Link>
+          )}
           <button
             onClick={() => {
               onToggleCollapse();
@@ -46,6 +53,16 @@ export function PortalSidebar({
             )}
           </button>
         </div>
+
+        {!isCollapsed && (
+          <div className="portal-sidebar-visual" aria-hidden="true">
+            <div className="portal-sidebar-photo" />
+            <div className="portal-sidebar-caption">
+              <span>{config.portalIndex}</span>
+              <p>{config.portalKicker}</p>
+            </div>
+          </div>
+        )}
 
         {/* Navigation */}
         <nav className={`flex-1 overflow-y-auto no-scrollbar py-2 ${isCollapsed ? "px-2" : "px-3"}`}>

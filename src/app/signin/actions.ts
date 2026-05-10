@@ -10,14 +10,22 @@ export async function authenticate(
   callbackUrl?: string | null
 ): Promise<{ error: string } | undefined> {
   // Determine redirect URL before sign-in because sign-in throws a redirect
-  let url = callbackUrl || "/client/dashboard";
-  if (!callbackUrl) {
-    const user = await prisma.user.findUnique({
-      where: { email },
-      select: { role: true },
-    });
-    if (user?.role === "ADMIN") url = "/admin/dashboard";
-    else if (user?.role === "TECHNICIAN") url = "/technician/dashboard";
+  // Dynamically resolve route based on user role to prevent unauthorized cross-portal traversal
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: { role: true },
+  });
+
+  let rolePath = "/client";
+  if (user?.role === "ADMIN") rolePath = "/admin";
+  else if (user?.role === "TECHNICIAN") rolePath = "/technician";
+
+  // Default to the role's specific dashboard
+  let url = `${rolePath}/dashboard`;
+
+  // Only honor callbackUrl if it safely aligns with the authorized role ecosystem
+  if (callbackUrl && callbackUrl.startsWith(rolePath)) {
+    url = callbackUrl;
   }
 
   try {

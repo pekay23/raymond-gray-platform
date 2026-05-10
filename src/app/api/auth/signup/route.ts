@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { hash } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { Resend } from 'resend';
+import { resend } from "@/lib/resend";
 import crypto from "crypto";
 import { rateLimit } from "@/lib/rate-limit";
 import { signupSchema } from "@/lib/validations";
@@ -52,17 +52,17 @@ export async function POST(req: Request) {
     });
 
     const verifyToken = crypto.randomBytes(32).toString("hex");
+    const hashedToken = crypto.createHash("sha256").update(verifyToken).digest("hex");
     const expires = new Date(new Date().getTime() + 24 * 60 * 60 * 1000);
 
     await prisma.verificationToken.create({
       data: {
         identifier: email,
-        token: verifyToken,
+        token: hashedToken,
         expires,
       },
     });
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
     const senderEmail = process.env.EMAIL_FROM || "Raymond Gray <noreply@raymond-gray.org>";
     const baseUrl = process.env.AUTH_URL || process.env.NEXTAUTH_URL || "http://localhost:3000";
 

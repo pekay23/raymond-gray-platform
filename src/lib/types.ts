@@ -24,11 +24,14 @@ export type InquiryStatus = (typeof InquiryStatus)[keyof typeof InquiryStatus];
 
 // Vehicle booking status enum
 export const VehicleBookingStatus = {
-  PENDING: "PENDING",
+  NEW: "NEW",
+  BOOKED: "BOOKED",
+  QUOTED: "QUOTED",
   APPROVED: "APPROVED",
-  REJECTED: "REJECTED",
+  IN_PROGRESS: "IN_PROGRESS",
   COMPLETED: "COMPLETED",
-  CANCELLED: "CANCELLED",
+  INVOICED: "INVOICED",
+  PAID: "PAID",
 } as const;
 
 export type VehicleBookingStatus = (typeof VehicleBookingStatus)[keyof typeof VehicleBookingStatus];

@@ -56,13 +56,13 @@ function getAuth() {
 export async function appendBookingToSheet(booking: BookingRow): Promise<void> {
   const sheetId = process.env.GOOGLE_SHEETS_ID;
   if (!sheetId) {
-    console.log("[Google Sheets] GOOGLE_SHEETS_ID not configured, skipping sync.");
+    console.warn("[Google Sheets] GOOGLE_SHEETS_ID not configured, skipping sync.");
     return;
   }
 
   const auth = getAuth();
   if (!auth) {
-    console.log("[Google Sheets] Service account not configured, skipping sync.");
+    console.warn("[Google Sheets] Service account not configured, skipping sync.");
     return;
   }
 
@@ -101,7 +101,7 @@ export async function appendBookingToSheet(booking: BookingRow): Promise<void> {
       },
     });
 
-    console.log(`[Google Sheets] Synced booking ${booking.jobId}`);
+    console.info(`[Google Sheets] Synced booking ${booking.jobId}`);
   } catch (error) {
     // Non-blocking: log but don't throw
     console.error("[Google Sheets] Sync failed:", error);
@@ -158,7 +158,7 @@ export async function ensureSheetHeaders(): Promise<void> {
           ],
         },
       });
-      console.log("[Google Sheets] Headers created.");
+      console.info("[Google Sheets] Headers created.");
     }
   } catch (error) {
     console.error("[Google Sheets] Header setup failed:", error);

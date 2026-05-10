@@ -6,46 +6,58 @@ import { CheckCircle, Clock, ArrowRight, Activity, ShieldCheck, Briefcase } from
 import { format } from "date-fns";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { redirect } from "next/navigation";
 
 export default async function TechDashboard() {
   const session = await auth();
 
   if (!session || session.user.role !== "TECHNICIAN") {
-    return (
-      <Card className="p-12 text-center rounded-3xl animate-in fade-in duration-500">
-        <ShieldCheck className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
-        <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
-        <p className="text-muted-foreground mt-2">You do not have the required permissions to view this dashboard.</p>
-      </Card>
-    );
+    redirect("/signin?callbackUrl=/technician/dashboard");
   }
 
-  const assignedInquiries = await prisma.inquiry.findMany({
-    where: {
-      technicianId: session.user.id,
-      status: { in: ["ASSIGNED", "IN_PROGRESS"] }
-    },
-    orderBy: { createdAt: "desc" }
-  });
-
-  const completedInquiries = await prisma.inquiry.count({
-    where: { technicianId: session.user.id, status: "RESOLVED" }
-  });
-
-  const assignedVehicleBookings = await prisma.vehicleBooking.findMany({
-    where: {
-      technicianId: session.user.id,
-      status: { in: ["ASSIGNED", "IN_PROGRESS", "NEW", "BOOKED", "QUOTED", "APPROVED"] }
-    },
-    orderBy: { createdAt: "desc" }
-  });
-
-  const completedVehicleBookings = await prisma.vehicleBooking.count({
-    where: { technicianId: session.user.id, status: "COMPLETED" }
-  });
+  // Parallel data fetching with granular selects
+  const [assignedInquiries, completedInquiries, assignedVehicleBookings, completedVehicleBookings] =
+    await Promise.all([
+      prisma.inquiry.findMany({
+        where: {
+          technicianId: session.user.id,
+          status: { in: ["ASSIGNED", "IN_PROGRESS"] },
+        },
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          createdAt: true,
+          status: true,
+          name: true,
+          message: true,
+        },
+      }),
+      prisma.inquiry.count({
+        where: { technicianId: session.user.id, status: "RESOLVED" },
+      }),
+      prisma.vehicleBooking.findMany({
+        where: {
+          technicianId: session.user.id,
+          status: { in: ["IN_PROGRESS", "NEW", "BOOKED", "QUOTED", "APPROVED"] },
+        },
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          createdAt: true,
+          status: true,
+          fullName: true,
+          vehicleMake: true,
+          vehicleModel: true,
+          serviceType: true,
+        },
+      }),
+      prisma.vehicleBooking.count({
+        where: { technicianId: session.user.id, status: "COMPLETED" },
+      }),
+    ]);
 
   const allAssignedJobs = [
-    ...assignedInquiries.map(i => ({
+    ...assignedInquiries.map((i) => ({
       id: i.id,
       createdAt: i.createdAt,
       status: i.status,
@@ -54,7 +66,7 @@ export default async function TechDashboard() {
       type: "Service" as const,
       detailLink: `/technician/jobs/${i.id}`,
     })),
-    ...assignedVehicleBookings.map(v => ({
+    ...assignedVehicleBookings.map((v) => ({
       id: v.id,
       createdAt: v.createdAt,
       status: v.status,
@@ -62,18 +74,19 @@ export default async function TechDashboard() {
       message: `${v.vehicleMake} ${v.vehicleModel} — ${v.serviceType}`,
       type: "Vehicle" as const,
       detailLink: `/technician/vehicle-jobs/${v.id}`,
-    }))
+    })),
   ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 
   const totalCompleted = completedInquiries + completedVehicleBookings;
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
-
       {/* Header */}
       <div>
         <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground text-sm mt-1">Welcome back, {session.user.name}. Here are your current assignments.</p>
+        <p className="text-muted-foreground text-sm mt-1">
+          Welcome back, {session.user.name}. Here are your current assignments.
+        </p>
       </div>
 
       {/* Stats */}
@@ -153,14 +166,20 @@ export default async function TechDashboard() {
                           </div>
                         </TableCell>
                         <TableCell>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                            job.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" : "bg-blue-500/10 text-blue-600 border-blue-500/30"
-                          }`}>
+                          <span
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                              job.type === "Vehicle"
+                                ? "bg-amber-500/10 text-amber-600 border-amber-500/30"
+                                : "bg-blue-500/10 text-blue-600 border-blue-500/30"
+                            }`}
+                          >
                             {job.type}
                           </span>
                         </TableCell>
                         <TableCell>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(job.status)}`}>
+                          <span
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(job.status)}`}
+                          >
                             {statusLabel(job.status)}
                           </span>
                         </TableCell>
@@ -192,12 +211,18 @@ export default async function TechDashboard() {
                   >
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                          job.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" : "bg-blue-500/10 text-blue-600 border-blue-500/30"
-                        }`}>
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                            job.type === "Vehicle"
+                              ? "bg-amber-500/10 text-amber-600 border-amber-500/30"
+                              : "bg-blue-500/10 text-blue-600 border-blue-500/30"
+                          }`}
+                        >
                           {job.type}
                         </span>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(job.status)}`}>
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(job.status)}`}
+                        >
                           {statusLabel(job.status)}
                         </span>
                       </div>

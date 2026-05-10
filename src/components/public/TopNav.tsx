@@ -1,0 +1,146 @@
+"use client";
+
+import React, { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { OverlayMenu } from "./OverlayMenu";
+import { MotionTabs } from "./MotionTabs";
+import { cn } from "@/lib/utils";
+
+const NAV_TABS = [
+  { id: "/", label: "Homepage" },
+  { id: "/services/ifm", label: "Integrated" },
+  { id: "/services/engineering", label: "Technical" },
+  { id: "/services/workplace", label: "Workplace" },
+  { id: "/services/hospitality", label: "Hospitality" },
+];
+
+export const TopNav: React.FC = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const [currentSection, setCurrentSection] = useState("");
+  const pathname = usePathname();
+
+  const handleScroll = useCallback(() => {
+    const scrollY = window.scrollY;
+    setIsScrolled(scrollY > 50);
+
+    // Hide when footer is in view
+    const footer = document.querySelector("footer");
+    if (footer) {
+      const footerRect = footer.getBoundingClientRect();
+      setIsHidden(footerRect.top < window.innerHeight * 0.5);
+    }
+
+    // Section tracking
+    const sections = Array.from(document.querySelectorAll("[data-screen-label]"));
+    let activeSection = "";
+    for (let i = sections.length - 1; i >= 0; i--) {
+      const rect = sections[i].getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.4) {
+        activeSection = sections[i].getAttribute("data-screen-label") || "";
+        break;
+      }
+    }
+    setCurrentSection(activeSection);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+
+  return (
+    <>
+      <header
+        className="rg-public"
+        style={{
+          position: 'fixed',
+          top: 0, left: 0, right: 0,
+          zIndex: 100,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: isScrolled ? '12px var(--rg-pad-x)' : '20px var(--rg-pad-x)',
+          transition: 'all 500ms cubic-bezier(0.16, 1, 0.3, 1)',
+          background: isScrolled ? 'var(--rg-bg)' : 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 100%)',
+          borderBottom: isScrolled ? '1px solid var(--rg-line)' : 'none',
+          backdropFilter: isScrolled ? 'blur(12px)' : 'none',
+          WebkitBackdropFilter: isScrolled ? 'blur(12px)' : 'none',
+          color: isScrolled ? 'var(--rg-ink)' : '#fff',
+          pointerEvents: 'none' as const,
+          transform: isHidden ? 'translateY(-100%)' : 'translateY(0)',
+          opacity: isHidden ? 0 : 1,
+        }}
+      >
+        {/* Wordmark — handoff: font-display 18px tracking -0.02em */}
+        <Link
+          href="/"
+          style={{
+            fontFamily: 'var(--rg-display)',
+            fontWeight: 400,
+            fontSize: '18px',
+            letterSpacing: '-0.02em',
+            lineHeight: 1,
+            pointerEvents: 'auto',
+            transition: 'color 400ms',
+          }}
+        >
+          RAYMOND GRAY
+        </Link>
+
+        {/* Section Title — handoff: mono 10px, tracking 0.15em, accent color */}
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            transform: `translateX(-50%) translateY(${isScrolled && currentSection ? '0' : '10px'})`,
+            fontFamily: 'var(--rg-mono)',
+            fontSize: '10px',
+            letterSpacing: '0.15em',
+            textTransform: 'uppercase' as const,
+            color: 'var(--rg-accent)',
+            opacity: isScrolled && currentSection ? 1 : 0,
+            transition: 'all 400ms cubic-bezier(0.16, 1, 0.3, 1)',
+            pointerEvents: 'none' as const,
+          }}
+        >
+          {currentSection}
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '32px', pointerEvents: 'auto' }}>
+          {/* Motion Tabs removed per user request to avoid duplication with the main menu */}
+
+          {/* Menu button — handoff: mono 11px, tracking 0.12em, gap 12px */}
+          <button
+            onClick={() => setIsMenuOpen(true)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              fontFamily: 'var(--rg-mono)',
+              fontSize: '11px',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase' as const,
+              fontWeight: 500,
+              transition: 'color 400ms',
+              pointerEvents: 'auto',
+              visibility: isMenuOpen ? 'hidden' : 'visible',
+            }}
+            aria-label="Open Menu"
+          >
+            <span className="hidden sm:inline">Menu</span>
+            <div className="relative w-7 h-3">
+              <span className="absolute top-[2px] right-0 w-full h-px bg-current" />
+              <span className="absolute bottom-[2px] right-0 w-3/4 h-px bg-current" />
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <OverlayMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+    </>
+  );
+};

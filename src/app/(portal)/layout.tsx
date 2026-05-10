@@ -6,8 +6,10 @@ export default function PortalDashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ThemeProvider>
-      {children}
-    </ThemeProvider>
+    <div suppressHydrationWarning className="contents">
+      <ThemeProvider>
+        {children}
+      </ThemeProvider>
+    </div>
   );
 }

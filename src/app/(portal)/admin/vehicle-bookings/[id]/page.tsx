@@ -1,12 +1,18 @@
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Calendar, Mail, Phone, Car, MapPin, ClipboardList, PenTool } from "lucide-react";
 import { format } from "date-fns";
 import { VehicleStatusDropdown } from "@/components/admin/VehicleStatusDropdown";
 import { AssignTech } from "@/components/admin/AssignTech";
 
 export default async function VehicleBookingDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const session = await auth();
+  if (!session || session.user?.role !== "ADMIN") {
+    redirect("/signin");
+  }
+
   const { id } = await params;
   
   const booking = await prisma.vehicleBooking.findUnique({

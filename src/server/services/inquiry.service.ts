@@ -119,19 +119,23 @@ export class InquiryService {
     activeJobs: number;
   }>> {
     try {
-      const all = await inquiryRepository.findAll();
-      const pending = all.filter((i) => i.status === "PENDING").length;
-      const inProgress = all.filter((i) => i.status === "IN_PROGRESS").length;
-      const resolved = all.filter((i) => i.status === "RESOLVED").length;
-      const activeJobs = await inquiryRepository.countActive();
+      const [statusCounts, activeJobs] = await Promise.all([
+        inquiryRepository.countByStatus(),
+        inquiryRepository.countActive(),
+      ]);
+
+      const getCount = (status: string) =>
+        statusCounts.find((s) => s.status === status)?.count ?? 0;
+
+      const total = statusCounts.reduce((sum, s) => sum + s.count, 0);
 
       return {
         success: true,
         data: {
-          total: all.length,
-          pending,
-          inProgress,
-          resolved,
+          total,
+          pending: getCount("PENDING"),
+          inProgress: getCount("IN_PROGRESS"),
+          resolved: getCount("RESOLVED"),
           activeJobs,
         },
         };

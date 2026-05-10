@@ -207,7 +207,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                         <div className="grid md:grid-cols-2 gap-10">
                           {/* 1. Meeting Details */}
                           <DocumentSection title="Executive Summary" icon={<Calendar className="text-primary" />}>
-                              <div className="grid grid-cols-2 gap-8">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                   <StatItem label="Client/Entity" value={report.contactPerson} />
                                   <StatItem label="Client Email" value={report.clientEmail || "UNIDENTIFIED"} />
                                   <StatItem label="RG Attendees" value={report.rgAttendees?.join(", ")} isFullWidth />
@@ -228,8 +228,8 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                         {/* 3. Portfolio Details */}
                         <DocumentSection title="Property Portfolio" icon={<Building className="text-primary" />}>
 
-                            <div className="overflow-hidden border border-border/50 rounded-3xl shadow-sm bg-muted/5">
-                                <table className="w-full text-left">
+                            <div className="overflow-x-auto border border-border/50 rounded-3xl shadow-sm bg-muted/5">
+                                <table className="w-full text-left min-w-[600px]">
                                     <thead>
                                         <tr className="bg-muted/30 border-b border-border/50">
                                             <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">Asset Name</th>
@@ -260,7 +260,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                         <div className="grid md:grid-cols-2 gap-10">
                           {/* 4. Compliance & Protocol */}
                           <DocumentSection title="Compliance & Warranties" icon={<ShieldCheck className="text-primary" />}>
-                              <div className="grid grid-cols-2 gap-8">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                   <StatItem label="Handover Protocol" value={report.handoverDocsAvailable ? "VALIDATED" : "PENDING"} isStatus ok={report.handoverDocsAvailable} />
                                   <StatItem label="DLP Operational Window" value={report.dlpPeriod} />
                                   <StatItem label="Snag List Integrity" value={report.snagListKnown ? "VERIFIED" : "UNKNOWN"} isStatus ok={report.snagListKnown} />
@@ -294,7 +294,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                         <div className="grid md:grid-cols-2 gap-10">
                           {/* 6. Performance Indicators */}
                           <DocumentSection title="Performance SLs & KPIs" icon={<Activity className="text-primary" />}>
-                              <div className="grid grid-cols-2 gap-8">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                   <StatItem label="Response Times" value={report.responseTimes} />
                                   <StatItem label="Reporting Frequency" value={report.reportingFrequency} />
                                   <StatItem label="Key Performance Indicators" value={report.requiredKPIs} isFullWidth />
@@ -305,7 +305,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
 
                           {/* 7. Commercial Architecture */}
                           <DocumentSection title="Commercial Framework" icon={<Building className="text-primary" />}>
-                              <div className="grid grid-cols-2 gap-8">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                   <StatItem label="Engagement Model" value={report.preferredModel} />
                                   <StatItem label="Fiscal Parameters" value={report.budgetConstraints} />
                                   <StatItem label="Operational Term" value={report.contractTerm} />
@@ -317,7 +317,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
 
                         {/* 8. Next Steps - The Execution Board */}
                         <DocumentSection title="Agreed Execution Roadmap" icon={<Clock className="text-primary" />}>
-                            <div className="grid sm:grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 {report.nextSteps?.map((step, i) => (
                                     <div key={i} className="flex flex-col p-6 bg-primary/5 rounded-3xl border border-primary/10 shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all group">
                                         <div className="flex items-center justify-between mb-4">

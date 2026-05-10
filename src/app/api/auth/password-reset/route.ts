@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
+import { resend } from "@/lib/resend";
 import { prisma } from "@/lib/prisma";
 import crypto from "crypto";
 import { rateLimit } from "@/lib/rate-limit";
@@ -36,6 +36,7 @@ export async function POST(req: Request) {
 
     // Generate a secure token
     const resetToken = crypto.randomBytes(32).toString("hex");
+    const hashedResetToken = crypto.createHash("sha256").update(resetToken).digest("hex");
     const expires = new Date(new Date().getTime() + 30 * 60 * 1000); // 30 min expiry
 
     // Save token — delete old tokens first
@@ -43,12 +44,11 @@ export async function POST(req: Request) {
     await prisma.passwordResetToken.create({
       data: {
         identifier: email,
-        token: resetToken,
+        token: hashedResetToken,
         expires,
       }
     });
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
     const senderEmail = process.env.EMAIL_FROM || "Raymond Gray Support <noreply@raymond-gray.org>";
     const baseUrl = process.env.AUTH_URL || process.env.NEXTAUTH_URL || "http://localhost:3000";
 

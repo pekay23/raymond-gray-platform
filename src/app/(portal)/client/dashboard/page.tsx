@@ -8,69 +8,94 @@ import { ActiveJobsCarousel } from "@/components/client/ActiveJobsCarousel";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { redirect } from "next/navigation";
 
 export default async function ClientDashboard() {
   const session = await auth();
 
   if (!session) {
-    return (
-      <Card className="p-12 text-center rounded-3xl animate-in fade-in duration-500">
-        <ShieldCheck className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
-        <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
-        <p className="text-muted-foreground mt-2">You do not have the required permissions to view this dashboard.</p>
-      </Card>
-    );
+    redirect("/signin?callbackUrl=/client/dashboard");
   }
 
-  const myInquiries = await prisma.inquiry.findMany({
-    where: { email: session.user.email || "" },
-    orderBy: { createdAt: 'desc' },
-  });
-
-  const myVehicleBookings = await prisma.vehicleBooking.findMany({
-    where: { email: session.user.email || "" },
-    orderBy: { createdAt: 'desc' },
-  });
+  // Parallel data fetching with granular selects
+  const [myInquiries, myVehicleBookings] = await Promise.all([
+    prisma.inquiry.findMany({
+      where: { email: session.user.email || "" },
+      orderBy: { createdAt: "desc" },
+      take: 50,
+      select: {
+        id: true,
+        createdAt: true,
+        startedAt: true,
+        status: true,
+        message: true,
+        name: true,
+        endCode: true,
+      },
+    }),
+    prisma.vehicleBooking.findMany({
+      where: { email: session.user.email || "" },
+      orderBy: { createdAt: "desc" },
+      take: 50,
+      select: {
+        id: true,
+        createdAt: true,
+        updatedAt: true,
+        status: true,
+        vehicleMake: true,
+        vehicleModel: true,
+        serviceType: true,
+        fullName: true,
+      },
+    }),
+  ]);
 
   const allRequests = [
-    ...myInquiries.map(i => ({
+    ...myInquiries.map((i) => ({
       id: i.id,
       createdAt: i.createdAt,
       startedAt: i.startedAt,
       status: i.status,
       message: i.message,
-      type: 'Service' as const,
+      type: "Service" as const,
       name: i.name,
       endCode: i.endCode,
     })),
-    ...myVehicleBookings.map(v => ({
+    ...myVehicleBookings.map((v) => ({
       id: v.id,
       createdAt: v.createdAt,
       startedAt: v.updatedAt,
       status: v.status,
       message: `${v.vehicleMake} ${v.vehicleModel} — ${v.serviceType}`,
-      type: 'Vehicle' as const,
+      type: "Vehicle" as const,
       name: v.fullName,
       endCode: null,
-    }))
+    })),
   ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 
   const stats = {
     total: allRequests.length,
-    pending: allRequests.filter(i => i.status !== "RESOLVED" && i.status !== "COMPLETED" && i.status !== "PAID").length,
-    resolved: allRequests.filter(i => i.status === "RESOLVED" || i.status === "COMPLETED" || i.status === "PAID").length,
+    pending: allRequests.filter(
+      (i) => i.status !== "RESOLVED" && i.status !== "COMPLETED" && i.status !== "PAID"
+    ).length,
+    resolved: allRequests.filter(
+      (i) => i.status === "RESOLVED" || i.status === "COMPLETED" || i.status === "PAID"
+    ).length,
   };
 
-  const activeJobs = allRequests.filter(job => job.status === "IN_PROGRESS" || job.status === "ASSIGNED");
+  const activeJobs = allRequests.filter(
+    (job) => job.status === "IN_PROGRESS" || job.status === "ASSIGNED"
+  );
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
-
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground tracking-tight">My Dashboard</h1>
-          <p className="text-muted-foreground text-sm mt-1">Welcome back, {session.user.name}. Track your service requests here.</p>
+          <p className="text-muted-foreground text-sm mt-1">
+            Welcome back, {session.user.name}. Track your service requests here.
+          </p>
         </div>
         <Button asChild size="lg" className="gap-2 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm shrink-0">
           <Link href="/services">
@@ -80,12 +105,10 @@ export default async function ClientDashboard() {
       </div>
 
       {/* Active Jobs Carousel */}
-      {activeJobs.length > 0 && (
-        <ActiveJobsCarousel jobs={activeJobs} />
-      )}
+      {activeJobs.length > 0 && <ActiveJobsCarousel jobs={activeJobs} />}
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card>
           <CardContent className="p-5 flex items-center gap-4">
             <div className="w-11 h-11 bg-amber-500/10 rounded-xl flex items-center justify-center shrink-0 border border-amber-500/20">
@@ -173,8 +196,11 @@ export default async function ClientDashboard() {
                           <span className="line-clamp-1">{req.message}</span>
                         </TableCell>
                         <TableCell>
-                          <Link href="/client/requests">
-                            <ArrowRight className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors" />
+                          <Link
+                            href={`/client/requests/${req.id}`}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                          >
+                            Details <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
                         </TableCell>
                       </TableRow>
@@ -188,7 +214,7 @@ export default async function ClientDashboard() {
                 {allRequests.slice(0, 10).map((req) => (
                   <Link
                     key={req.id}
-                    href="/client/requests"
+                    href={`/client/requests/${req.id}`}
                     className="block p-4 bg-muted/20 rounded-xl border border-border hover:border-primary/30 transition-colors"
                   >
                     <div className="flex items-center justify-between mb-2">

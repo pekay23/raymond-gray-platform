@@ -23,7 +23,8 @@
       "Bash(npm info:*)",
       "Bash(npm install:*)",
       "Read(//d d:/Projects/**)",
-      "Bash(npx prisma:*)"
+      "Bash(npx prisma:*)",
+      "WebFetch(domain:api.anthropic.com)"
     ]
   }
 }

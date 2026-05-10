@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
-import { ChevronDown, ChevronRight, Clock, MapPin, Phone, Mail } from "lucide-react";
+import { ChevronDown, ChevronRight, Clock, MapPin, Phone, Mail, ArrowRight } from "lucide-react";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import Link from "next/link";
 
 interface Request {
   id: number | string;
@@ -116,6 +117,16 @@ function RequestRow({ req }: { req: Request }) {
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Reference ID</p>
                     <p className="text-xs font-mono text-muted-foreground bg-muted px-1.5 py-0.5 rounded w-fit">{req.id}</p>
                   </div>
+                </div>
+
+                {/* View full details link */}
+                <div className="pt-3 border-t border-border/50">
+                  <Link
+                    href={`/client/requests/${req.id}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                  >
+                    View full details <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
             </td>

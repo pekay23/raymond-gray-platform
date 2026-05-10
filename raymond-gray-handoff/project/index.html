@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raymond Gray — The difference is in the detail.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..900,0..100;1,9..144,200..900,0..100&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  /* === HOME-only flourishes === */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 140px var(--pad-x) clamp(40px, 6vw, 80px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .hero-meta {
+    position: absolute;
+    top: 110px;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: clamp(56px, 12.5vw, 220px);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    font-variation-settings: "opsz" 144, "SOFT" 0;
+    margin: 0 0 32px;
+  }
+  .hero h1 .ital {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .hero h1 .small {
+    display: block;
+    font-size: 0.45em;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    color: var(--ink-soft);
+  }
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(24px, 4vw, 80px);
+    align-items: end;
+    margin-top: 32px;
+  }
+  @media (max-width: 800px) { .hero-bottom { grid-template-columns: 1fr; } }
+  .hero-bottom .lede { max-width: 52ch; }
+
+  /* Quick service capsule under hero */
+  .service-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 800px) { .service-strip { grid-template-columns: 1fr; } }
+  .service-strip a {
+    display: block;
+    padding: clamp(24px, 3vw, 40px);
+    border-right: 1px solid var(--line);
+    transition: background 300ms;
+    position: relative;
+  }
+  .service-strip a:last-child { border-right: 0; }
+  @media (max-width: 800px) {
+    .service-strip a { border-right: 0; border-bottom: 1px solid var(--line); }
+    .service-strip a:last-child { border-bottom: 0; }
+  }
+  .service-strip a:hover { background: var(--bg-2); }
+  .service-strip .num { color: var(--accent); }
+  .service-strip h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 16px 0 12px;
+    font-variation-settings: "opsz" 32;
+  }
+  .service-strip p { font-size: 14px; color: var(--ink-mute); margin: 0 0 28px; max-width: 32ch; line-height: 1.5; }
+  .service-strip .cta-row {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .service-strip .arrow { color: var(--ink); transition: transform 300ms; }
+  .service-strip a:hover .arrow { transform: translate(4px, -4px); }
+
+  /* Three pillars feature */
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: clamp(16px, 2vw, 24px);
+  }
+  @media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } }
+  .pillar {
+    border: 1px solid var(--line);
+    padding: clamp(24px, 2.5vw, 36px);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 420px;
+  }
+  .pillar .imgph { aspect-ratio: 4 / 3; }
+  .pillar h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0;
+    font-variation-settings: "opsz" 36;
+  }
+  .pillar ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 8px;
+    font-size: 14px; color: var(--ink-soft);
+  }
+  .pillar ul li {
+    padding-left: 18px;
+    position: relative;
+  }
+  .pillar ul li::before {
+    content: "";
+    position: absolute; left: 0; top: 10px;
+    width: 8px; height: 1px; background: var(--ink-mute);
+  }
+
+  /* Difference cards */
+  .diff {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 900px) { .diff { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .diff { grid-template-columns: 1fr; } }
+  .diff-cell {
+    padding: clamp(28px, 3vw, 48px) clamp(20px, 2.5vw, 32px);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .diff-cell:nth-child(4n) { border-right: 0; }
+  @media (max-width: 900px) {
+    .diff-cell:nth-child(2n) { border-right: 0; }
+    .diff-cell:nth-child(4n) { border-right: 1px solid var(--line); }
+    .diff-cell:nth-last-child(-n+2):nth-child(2n+1) { border-right: 1px solid var(--line); }
+  }
+  .diff-cell h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 24px 0 14px;
+    font-variation-settings: "opsz" 36;
+  }
+  .diff-cell p { font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin: 0; }
+  .diff-cell .glyph {
+    width: 56px; height: 56px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-style: italic;
+    font-variation-settings: "opsz" 36, "SOFT" 100;
+  }
+
+  /* Big quote slab */
+  .quote-slab {
+    background: var(--invert-bg);
+    color: var(--invert-ink);
+    padding: clamp(80px, 12vw, 180px) var(--pad-x);
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-slab .qmeta {
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 32px;
+  }
+  .quote-slab blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: clamp(32px, 5.6vw, 88px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+    font-variation-settings: "opsz" 144, "SOFT" 0;
+  }
+  .quote-slab blockquote em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .quote-slab .qcite {
+    margin-top: 48px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* Values list */
+  .values {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
+  }
+  @media (max-width: 900px) { .values { grid-template-columns: 1fr; } }
+
+  /* Updates ticker (admin-can-edit feel) */
+  .updates {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: clamp(20px, 4vw, 80px);
+  }
+  @media (max-width: 800px) { .updates { grid-template-columns: 1fr; } }
+  .update-row {
+    display: grid;
+    grid-template-columns: 80px 120px 1fr 140px;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    transition: padding-left 300ms;
+  }
+  .update-row:last-child { border-bottom: 1px solid var(--line); }
+  .update-row:hover { padding-left: 16px; }
+  .update-row .date,
+  .update-row .kind { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); }
+  .update-row .ti {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(18px, 1.8vw, 24px);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    font-variation-settings: "opsz" 24;
+  }
+  .update-row .arr { text-align: right; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); }
+  @media (max-width: 800px) {
+    .update-row { grid-template-columns: 1fr; gap: 6px; }
+    .update-row .arr { text-align: left; }
+  }
+
+  /* Floating CTA capsule */
+  .cta-band {
+    background: var(--bg-2);
+    padding: clamp(80px, 12vw, 180px) var(--pad-x);
+    text-align: center;
+  }
+  .cta-band h2 {
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: clamp(40px, 7vw, 110px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin: 0 auto 40px;
+    max-width: 16ch;
+    font-variation-settings: "opsz" 144;
+  }
+  .cta-band em {
+    font-style: italic;
+    color: var(--accent);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+
+  /* Hero variants */
+  [data-hero="split"] .hero h1 { font-size: clamp(48px, 9vw, 140px); }
+  [data-hero="split"] .hero-bottom { grid-template-columns: 1fr 1fr; }
+  [data-hero="marquee"] .hero { padding-bottom: 0; }
+  [data-hero="marquee"] .hero-marquee { display: block; }
+  .hero-marquee { display: none; }
+  .hero-marquee .marquee-track .item { color: var(--ink); }
+</style>
+</head>
+<body>
+<div id="rg-tweaks-root"></div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" data-screen-label="Home / Hero" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('../../public/hero-home.webp') center/cover no-repeat;">
+    <div class="hero-meta r-fade">
+      <span class="eyebrow" style="color:rgba(255,255,255,0.7)"><span class="num">01</span>Index</span>
+      <span class="eyebrow" style="color:rgba(255,255,255,0.7)">Accra · Ghana — UK Engineering Standards</span>
+    </div>
+
+    <h1 style="color:#fff">
+      <span class="r-line" style="--rd:0ms"><span>The difference</span></span><br>
+      <span class="r-line" style="--rd:120ms"><span>is in the <span class="ital">detail</span>.</span></span>
+      <span class="small r-line" style="--rd:280ms"><span style="color:rgba(255,255,255,0.8)">Building maintenance &amp; facility support.</span></span>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="lede r-fade" style="--rd:400ms; color:rgba(255,255,255,0.9)">
+        One accountable partner. Three coordinated service pillars. One standard
+        of excellence — applied across engineering, workplace operations, and
+        hospitality throughout your entire facility.
+      </p>
+      <div class="cluster r-fade" style="--rd:520ms; justify-content: flex-end;">
+        <a href="ifm.html" class="btn btn--filled">
+          <span>Explore IFM</span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="pre-mobilisation.html" class="btn btn--outline">
+          <span>Schedule Assessment</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-marquee" style="margin-top: 60px;">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="item">Engineered reliability</span><span class="dot">●</span>
+          <span class="item"><em>Workplace experience</em></span><span class="dot">●</span>
+          <span class="item">Hospitality at scale</span><span class="dot">●</span>
+          <span class="item"><em>BUILD MY HOME FOR ME®</em></span><span class="dot">●</span>
+          <span class="item">EV &amp; Automotive</span><span class="dot">●</span>
+          <span class="item"><em>Engineered reliability</em></span><span class="dot">●</span>
+          <span class="item">Workplace experience</span><span class="dot">●</span>
+          <span class="item"><em>Hospitality at scale</em></span><span class="dot">●</span>
+          <span class="item">BUILD MY HOME FOR ME®</span><span class="dot">●</span>
+          <span class="item"><em>EV &amp; Automotive</em></span><span class="dot">●</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE STRIP -->
+  <section class="service-strip" data-screen-label="Home / Service Strip">
+    <a href="ifm.html" class="r-fade">
+      <span class="eyebrow"><span class="num">02 / 03</span>Pillar</span>
+      <h3>Integrated Facility Management</h3>
+      <p>Three pillars under one SLA, one helpdesk, one report — for corporate &amp; commercial clients.</p>
+      <div class="cta-row"><span>Explore IFM</span><span class="arrow">↗</span></div>
+    </a>
+    <a href="ev.html" class="r-fade" style="--rd:120ms">
+      <span class="eyebrow"><span class="num">06 / 03</span>Pillar</span>
+      <h3>EV &amp; Automotive Services</h3>
+      <p>Vehicle sales, fleet maintenance, battery diagnostics &amp; charging infrastructure.</p>
+      <div class="cta-row"><span>Explore EV</span><span class="arrow">↗</span></div>
+    </a>
+    <a href="specialist.html" class="r-fade" style="--rd:240ms">
+      <span class="eyebrow"><span class="num">07 / 03</span>Pillar</span>
+      <h3>Specialist &amp; Bespoke</h3>
+      <p>Construction finishing, BUILD MY HOME FOR ME®, residential FM &amp; estate management.</p>
+      <div class="cta-row"><span>Explore Specialist</span><span class="arrow">↗</span></div>
+    </a>
+  </section>
+
+  <!-- ABOUT / FOUNDED -->
+  <section class="section" data-screen-label="Home / Founded On">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="num">A</span>Foundations</span>
+      <p class="display-md r-fade">
+        Raymond Gray was founded on a powerful principle: property owners and
+        developers in Ghana deserve the same uncompromising standards found in
+        the world&rsquo;s most demanding markets. With <em>UK-trained engineers</em>
+        and finishing specialists, we bring disciplined, proactive delivery to
+        every site.
+      </p>
+    </div>
+  </section>
+
+  <!-- THREE PILLARS -->
+  <section class="section" style="padding-top: 0;" data-screen-label="Home / Three Pillars">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="num">B</span>Three Ways of Working</span>
+      <div>
+        <h2 class="display-lg r-fade">One provider for your <em>entire facility</em>.</h2>
+        <p class="lede r-fade" style="--rd:160ms; margin-top: 28px;">
+          Facility management shouldn&rsquo;t require your leadership team to
+          coordinate multiple vendors. Our IFM model consolidates every building
+          service under one accountable partner.
+        </p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar r-fade">
+        <div class="r-img" style="aspect-ratio: 4/3;">
+          <img src="../../public/engineering.jpg" alt="Technical Services" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <span class="eyebrow"><span class="num">i.</span>Technical Services</span>
+        <h3>Engineering-led maintenance, compliance &amp; lifecycle planning.</h3>
+        <ul>
+          <li>HVAC, electrical, plumbing, fire safety</li>
+          <li>BMS, IT &amp; data infrastructure</li>
+          <li>Energy management &amp; optimisation</li>
+          <li>Capital projects &amp; lifecycle planning</li>
+        </ul>
+        <a href="technical.html" class="link-arrow"><span>03 — Technical</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="pillar r-fade" style="--rd:120ms">
+        <div class="r-img" style="aspect-ratio: 4/3;">
+          <img src="../../public/interiordesign.jpg" alt="Workplace Support" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <span class="eyebrow"><span class="num">ii.</span>Workplace Support</span>
+        <h3>Space planning, concierge, travel &amp; employee experience.</h3>
+        <ul>
+          <li>Space planning &amp; utilisation</li>
+          <li>Moves, relocations, fit-out</li>
+          <li>Concierge &amp; front-of-house</li>
+          <li>Travel management solutions</li>
+        </ul>
+        <a href="workplace.html" class="link-arrow"><span>04 — Workplace</span><span class="arrow">→</span></a>
+      </article>
+
+      <article class="pillar r-fade" style="--rd:240ms">
+        <div class="r-img" style="aspect-ratio: 4/3;">
+          <img src="../../public/catering.jpg" alt="Hospitality & Housekeeping" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <span class="eyebrow"><span class="num">iii.</span>Hospitality &amp; Housekeeping</span>
+        <h3>Cleaning, catering, waste, boardroom management &amp; events.</h3>
+        <ul>
+          <li>Cleaning &amp; janitorial programmes</li>
+          <li>Canteen &amp; catering operations</li>
+          <li>Boardroom &amp; meeting management</li>
+          <li>Events &amp; client hosting</li>
+        </ul>
+        <a href="hospitality.html" class="link-arrow"><span>05 — Hospitality</span><span class="arrow">→</span></a>
+      </article>
+    </div>
+
+    <div style="margin-top: clamp(48px, 6vw, 96px); display: grid; grid-template-columns: 200px 1fr 1fr; gap: clamp(20px, 4vw, 80px); align-items: start; padding-top: 32px; border-top: 1px solid var(--line);">
+      <span class="eyebrow"><span class="num">iv.</span>Governance</span>
+      <h3 class="display-md r-fade" style="grid-column: span 2;">
+        One SLA, one helpdesk, one account manager, one monthly report —
+        <em>across everything</em>.
+      </h3>
+    </div>
+  </section>
+
+  <!-- QUOTE SLAB -->
+  <section class="quote-slab" data-screen-label="Home / Quote">
+    <div class="qmeta uc-mono">— C / The Raymond Gray Difference</div>
+    <blockquote class="r-fade">
+      UK-standard <em>discipline</em> in Ghana. International best practice with deep local expertise.
+    </blockquote>
+    <div class="qcite">— Operating principle, est. 2019</div>
+  </section>
+
+  <!-- DIFFERENCE GRID -->
+  <section class="section" data-screen-label="Home / Difference">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="num">D</span>The Raymond Gray Difference</span>
+      <h2 class="display-lg r-fade">Four <em>commitments</em> we make to every site.</h2>
+    </div>
+
+    <div class="diff">
+      <div class="diff-cell r-fade">
+        <span class="glyph"><em>I</em></span>
+        <div>
+          <h3>UK-Standard Discipline in Ghana.</h3>
+          <p>Precision, accountability, and long-term thinking applied consistently across Ghana — international best practice with deep local expertise.</p>
+        </div>
+      </div>
+      <div class="diff-cell r-fade" style="--rd:120ms">
+        <span class="glyph"><em>II</em></span>
+        <div>
+          <h3>One partner. One contract. One SLA.</h3>
+          <p>We don&rsquo;t just supply services. We operate your property as one integrated system — from engineers to canteen to housekeeping to finishing.</p>
+        </div>
+      </div>
+      <div class="diff-cell r-fade" style="--rd:240ms">
+        <span class="glyph"><em>III</em></span>
+        <div>
+          <h3>A 60-day workmanship guarantee.</h3>
+          <p>Every repair and maintenance job carries our 60-day workmanship guarantee. We stand behind the quality of our work, always.</p>
+        </div>
+      </div>
+      <div class="diff-cell r-fade" style="--rd:360ms">
+        <span class="glyph"><em>IV</em></span>
+        <div>
+          <h3>Proactive, not reactive.</h3>
+          <p>Asset Health Indexes, preventive programmes, and capital expenditure planned years ahead — your building gets better over time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section" style="padding-top: 0;" data-screen-label="Home / Values">
+    <div class="values">
+      <div>
+        <span class="eyebrow"><span class="num">E</span>Mission &amp; Vision</span>
+        <h2 class="display-lg r-fade" style="margin-top: 24px;">
+          Redefining facility management in <em>Africa</em>.
+        </h2>
+        <p class="body r-fade" style="--rd:160ms; margin-top: 28px;">
+          <em>Our mission</em> — to deliver end-to-end building services with
+          uncompromising quality, innovation, and sustainability.
+        </p>
+        <p class="body r-fade" style="--rd:240ms;">
+          <em>Our vision</em> — to redefine facility management in Africa
+          through integrated solutions that enhance safety, efficiency, and
+          experience.
+        </p>
+      </div>
+      <div>
+        <span class="eyebrow"><span class="num">F</span>Core Values</span>
+        <ol class="numlist" style="margin-top: 24px;">
+          <li class="r-fade"><span class="n">01</span><div><h4 class="ti">Integrity</h4><p class="bd">Transparent, reliable, accountable delivery.</p></div></li>
+          <li class="r-fade" style="--rd:80ms"><span class="n">02</span><div><h4 class="ti">Partnership</h4><p class="bd">Long-term collaboration that adds measurable value.</p></div></li>
+          <li class="r-fade" style="--rd:160ms"><span class="n">03</span><div><h4 class="ti">Safety First</h4><p class="bd">Zero accident culture, compliance-led operations.</p></div></li>
+          <li class="r-fade" style="--rd:240ms"><span class="n">04</span><div><h4 class="ti">Sustainability</h4><p class="bd">Recycling, renewables, eco-conscious practices.</p></div></li>
+          <li class="r-fade" style="--rd:320ms"><span class="n">05</span><div><h4 class="ti">Innovation</h4><p class="bd">Smart technologies and energy-efficient solutions.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPDATES (CMS-driven feel; admins post jobs/news here) -->
+  <section class="section" style="padding-top: 0;" data-screen-label="Home / Updates">
+    <div class="updates">
+      <span class="eyebrow"><span class="num">G</span>Recent Activity</span>
+      <div>
+        <h2 class="display-md r-fade" style="margin-bottom: 32px;">
+          Live from our portal — projects, posts &amp; open roles.
+        </h2>
+        <div class="r-fade" style="--rd:120ms">
+          <a class="update-row" href="#">
+            <span class="date">07.05.2026</span>
+            <span class="kind">Project · live</span>
+            <span class="ti">Cantonments tower IFM mobilisation — phase 2 complete.</span>
+            <span class="arr">Read ↗</span>
+          </a>
+          <a class="update-row" href="#">
+            <span class="date">02.05.2026</span>
+            <span class="kind">Open role</span>
+            <span class="ti">Senior BMS engineer — Accra. Apply by 30 May.</span>
+            <span class="arr">Apply ↗</span>
+          </a>
+          <a class="update-row" href="#">
+            <span class="date">28.04.2026</span>
+            <span class="kind">Build my home®</span>
+            <span class="ti">Cape Coast residence — phase 3 weather-tight close-out.</span>
+            <span class="arr">View ↗</span>
+          </a>
+          <a class="update-row" href="#">
+            <span class="date">21.04.2026</span>
+            <span class="kind">Insight</span>
+            <span class="ti">Asset Health Index — what 12 months of trend data tells us.</span>
+            <span class="arr">Read ↗</span>
+          </a>
+          <a class="update-row" href="#">
+            <span class="date">14.04.2026</span>
+            <span class="kind">EV · fleet</span>
+            <span class="ti">Mixed-fleet PPM rollout — first 40 vehicles onboarded.</span>
+            <span class="arr">View ↗</span>
+          </a>
+        </div>
+        <div style="margin-top: 32px; display: flex; justify-content: space-between; align-items: center;">
+          <span class="uc-mono muted">Posts created in admin portal · synced hourly</span>
+          <a href="#" class="link-arrow"><span>All updates</span><span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band" data-screen-label="Home / CTA">
+    <p class="eyebrow r-fade" style="margin-bottom: 32px;">— Start with an Assessment</p>
+    <h2 class="r-fade" style="--rd:120ms">
+      Tell us about your <em>building</em>, project, or fleet.
+    </h2>
+    <p class="lede r-fade" style="--rd:240ms; margin: 0 auto 48px;">
+      We&rsquo;ll schedule a short assessment and return a tailored proposal —
+      scope, staffing matrix, SLAs, mobilisation, and commercials. Every
+      proposal is built around what you actually need.
+    </p>
+    <div class="cluster r-fade" style="--rd:360ms; justify-content: center;">
+      <a href="pre-mobilisation.html" class="btn btn--filled"><span>Pre-Mobilisation Form</span><span class="arrow">→</span></a>
+      <a href="about.html" class="btn btn--outline"><span>About Raymond Gray</span><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- React + tweaks -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="assets/rg-tweaks.jsx"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

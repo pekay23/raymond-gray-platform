@@ -7,14 +7,18 @@ import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import Link from "next/link";
 import { format } from "date-fns";
 import { TechVehicleStatusAction } from "@/components/technician/TechVehicleStatusAction";
+import { notFound, redirect } from "next/navigation";
 
 export default async function TechVehicleJobPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await auth();
+  if (!session || session.user.role !== "TECHNICIAN") {
+    redirect(`/signin?callbackUrl=/technician/vehicle-jobs/${id}`);
+  }
 
   const job = await prisma.vehicleBooking.findUnique({ where: { id } });
 
-  if (!job) return <div className="p-8 text-center text-foreground font-bold">Job Not Found</div>;
+  if (!job) notFound();
 
   if (job.technicianId !== session?.user.id) {
       return (

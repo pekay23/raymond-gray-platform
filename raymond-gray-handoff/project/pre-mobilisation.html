@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Mobilisation — Raymond Gray</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..900,0..100;1,9..144,200..900,0..100&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/service.css">
+<style>
+  .form-shell {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    min-height: 100vh;
+  }
+  @media (max-width: 1000px) { .form-shell { grid-template-columns: 1fr; } }
+  .form-aside {
+    background: var(--invert-bg); color: var(--invert-ink);
+    padding: clamp(60px, 8vw, 120px) clamp(40px, 5vw, 80px);
+    position: sticky; top: 0; align-self: start; min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  @media (max-width: 1000px) { .form-aside { position: static; min-height: auto; } }
+  .form-aside h1 {
+    font-family: var(--font-display); font-weight: 200;
+    font-size: clamp(40px, 5vw, 72px); line-height: 0.96; letter-spacing: -0.03em;
+    margin: 32px 0; font-variation-settings: "opsz" 144, "SOFT" 0;
+  }
+  .form-aside h1 em { color: var(--accent); font-style: italic; font-variation-settings: "opsz" 144, "SOFT" 100; }
+  .form-aside p { color: rgba(255,255,255,0.78); max-width: 38ch; }
+
+  .workflow {
+    margin-top: 48px; display: flex; flex-direction: column; gap: 0;
+  }
+  .workflow .step {
+    display: grid; grid-template-columns: 28px 1fr; gap: 16px;
+    padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .workflow .step:last-child { border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .workflow .step .n { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; padding-top: 2px; }
+  .workflow .step .t { font-size: 14px; color: rgba(255,255,255,0.85); }
+
+  .form-main {
+    background: var(--surface);
+    padding: clamp(60px, 8vw, 120px) clamp(40px, 5vw, 80px);
+  }
+  .form-main h2 {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: clamp(28px, 3vw, 40px); line-height: 1; letter-spacing: -0.02em;
+    margin: 48px 0 8px; font-variation-settings: "opsz" 60;
+  }
+  .form-main h2:first-of-type { margin-top: 0; }
+  .form-main h2 em { color: var(--accent); font-style: italic; font-variation-settings: "opsz" 60, "SOFT" 100; }
+  .form-main .sec-eyebrow {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 8px;
+  }
+  .form-main .sec-eyebrow .num {
+    color: var(--accent); margin-right: 12px;
+  }
+  .form-main hr {
+    border: 0; border-top: 1px solid var(--line); margin: 56px 0;
+  }
+  .field { margin-bottom: 28px; }
+  .field label {
+    display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-mute); margin-bottom: 10px;
+  }
+  .field label .req { color: var(--accent); }
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"],
+  .field input[type="number"], .field input[type="date"], .field select, .field textarea {
+    width: 100%; padding: 14px 0; background: transparent;
+    border: 0; border-bottom: 1px solid var(--line);
+    font-family: var(--font-sans); font-size: 16px; color: var(--ink);
+    transition: border-color 200ms ease; outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--accent);
+  }
+  .field textarea { resize: vertical; min-height: 100px; }
+  .field-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  @media (max-width: 700px) { .field-row { grid-template-columns: 1fr; } }
+  .checks {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px;
+  }
+  @media (max-width: 700px) { .checks { grid-template-columns: 1fr; } }
+  .check {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--line-soft);
+    cursor: pointer; user-select: none;
+  }
+  .check input { accent-color: var(--accent); margin-top: 4px; }
+  .check span { font-size: 15px; }
+  .submit-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 60px; padding-top: 32px; border-top: 1px solid var(--line);
+    flex-wrap: wrap; gap: 16px;
+  }
+  .submit-row p { font-size: 13px; color: var(--ink-mute); max-width: 40ch; }
+  .submit-btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 32px; background: var(--ink); color: var(--bg);
+    border: 0; cursor: pointer; border-radius: 0;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 200ms ease;
+  }
+  .submit-btn:hover { background: var(--accent); color: var(--ink); }
+  .submitted {
+    text-align: center; padding: clamp(60px, 10vw, 140px) 0;
+  }
+  .submitted h3 {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: clamp(36px, 4.5vw, 64px); line-height: 1; letter-spacing: -0.02em;
+    margin: 0 0 24px; font-variation-settings: "opsz" 144;
+  }
+  .submitted h3 em { color: var(--accent); font-style: italic; font-variation-settings: "opsz" 144, "SOFT" 100; }
+  .submitted .ref {
+    font-family: var(--font-mono); font-size: 13px; color: var(--ink-mute);
+    letter-spacing: 0.08em; margin-top: 32px;
+  }
+  .submitted .ref strong { color: var(--accent); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="rg-tweaks-root"></div>
+
+<main>
+  <section class="form-shell" data-screen-label="Pre-Mobilisation / Form">
+    <aside class="form-aside">
+      <div>
+        <span class="eyebrow" style="color: rgba(255,255,255,0.5);"><span class="num accent">09</span>Pre-Mobilisation</span>
+        <h1 class="r-fade">A <em>structured</em> way to begin a conversation.</h1>
+        <p class="r-fade" style="--rd:120ms">
+          Tell us about the property, the brief, and the timeline. A senior
+          team member will respond within two business days with next steps.
+        </p>
+        <div class="workflow r-fade" style="--rd:240ms">
+          <p class="eyebrow" style="color: rgba(255,255,255,0.5); margin-bottom: 16px;"><span class="num accent">→</span>What happens next</p>
+          <div class="step"><span class="n">01</span><span class="t">Submission acknowledged within minutes by email.</span></div>
+          <div class="step"><span class="n">02</span><span class="t">Senior contact assigned and introduced within 2 business days.</span></div>
+          <div class="step"><span class="n">03</span><span class="t">Site visit and scoping conversation scheduled.</span></div>
+          <div class="step"><span class="n">04</span><span class="t">Tailored proposal &amp; commercial structure delivered.</span></div>
+          <div class="step"><span class="n">05</span><span class="t">Mobilisation plan confirmed and operations begin.</span></div>
+        </div>
+      </div>
+      <p class="uc-mono muted" style="color: rgba(255,255,255,0.4); margin-top: 60px;">All information is treated in confidence.</p>
+    </aside>
+
+    <div class="form-main">
+      <form id="pre-mob-form">
+        <p class="sec-eyebrow"><span class="num">A</span>About You</p>
+        <h2 class="r-fade">Who are <em>we speaking with</em>?</h2>
+        <div class="field-row" style="margin-top: 32px;">
+          <div class="field"><label>Full name <span class="req">*</span></label><input type="text" name="name" required></div>
+          <div class="field"><label>Role / Title</label><input type="text" name="role"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Organisation <span class="req">*</span></label><input type="text" name="org" required></div>
+          <div class="field"><label>Sector</label>
+            <select name="sector">
+              <option value="">Select…</option>
+              <option>Corporate / Commercial</option>
+              <option>Hospitality</option>
+              <option>Healthcare</option>
+              <option>Diplomatic / Government</option>
+              <option>Education</option>
+              <option>Industrial / Manufacturing</option>
+              <option>Private Residence</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="email" required></div>
+          <div class="field"><label>Phone</label><input type="tel" name="phone"></div>
+        </div>
+
+        <hr>
+
+        <p class="sec-eyebrow"><span class="num">B</span>The Property</p>
+        <h2 class="r-fade">Tell us about <em>the site</em>.</h2>
+        <div class="field-row" style="margin-top: 32px;">
+          <div class="field"><label>City / Country <span class="req">*</span></label><input type="text" name="location" required></div>
+          <div class="field"><label>Property type</label>
+            <select name="prop_type">
+              <option value="">Select…</option>
+              <option>Single building</option>
+              <option>Multi-building campus</option>
+              <option>Estate / Residence</option>
+              <option>Distributed portfolio</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Approximate floor area (sqm)</label><input type="number" name="area"></div>
+          <div class="field"><label>Headcount on site</label><input type="number" name="headcount"></div>
+        </div>
+
+        <hr>
+
+        <p class="sec-eyebrow"><span class="num">C</span>The Brief</p>
+        <h2 class="r-fade">Which services are you <em>exploring</em>?</h2>
+        <div class="checks" style="margin-top: 32px;">
+          <label class="check"><input type="checkbox" name="svc" value="ifm"><span>Integrated Facility Management (full IFM)</span></label>
+          <label class="check"><input type="checkbox" name="svc" value="technical"><span>Technical &amp; Engineering services</span></label>
+          <label class="check"><input type="checkbox" name="svc" value="workplace"><span>Workplace Support &amp; Operations</span></label>
+          <label class="check"><input type="checkbox" name="svc" value="hospitality"><span>Hospitality &amp; Housekeeping</span></label>
+          <label class="check"><input type="checkbox" name="svc" value="ev"><span>EV charging infrastructure</span></label>
+          <label class="check"><input type="checkbox" name="svc" value="fleet"><span>Vehicle &amp; fleet services</span></label>
+          <label class="check"><input type="checkbox" name="svc" value="bmhfm"><span>BUILD MY HOME FOR ME® programme</span></label>
+          <label class="check"><input type="checkbox" name="svc" value="bespoke"><span>Other bespoke / specialist commission</span></label>
+        </div>
+
+        <div class="field" style="margin-top: 40px;">
+          <label>Brief description of the requirement</label>
+          <textarea name="brief" rows="5" placeholder="A few sentences on the property, current arrangement, and what you'd like to change."></textarea>
+        </div>
+
+        <hr>
+
+        <p class="sec-eyebrow"><span class="num">D</span>Timeline</p>
+        <h2 class="r-fade">When would you <em>like to start</em>?</h2>
+        <div class="field-row" style="margin-top: 32px;">
+          <div class="field"><label>Target mobilisation date</label><input type="date" name="target_date"></div>
+          <div class="field"><label>Urgency</label>
+            <select name="urgency">
+              <option value="">Select…</option>
+              <option>Exploratory — researching options</option>
+              <option>Within 6 months</option>
+              <option>Within 3 months</option>
+              <option>Urgent — within 30 days</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <p>By submitting, you consent to Raymond Gray contacting you about your enquiry. We will not share your details with third parties.</p>
+          <button type="submit" class="submit-btn"><span>Submit Pre-Mobilisation</span><span>→</span></button>
+        </div>
+      </form>
+
+      <div id="submitted" class="submitted" style="display: none;">
+        <span class="eyebrow"><span class="num accent">✓</span>Received</span>
+        <h3 style="margin-top: 32px;">Thank you. <em>We&rsquo;ll be in touch.</em></h3>
+        <p style="max-width: 44ch; margin: 0 auto;">
+          A senior team member will respond within two business days with next steps,
+          a proposed site visit window, and the team you&rsquo;ll be working with.
+        </p>
+        <p class="ref">Reference &mdash; <strong id="ref-id">RG-PM-0000</strong></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.getElementById('pre-mob-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var ref = 'RG-PM-' + String(Math.floor(Math.random() * 9000) + 1000);
+    document.getElementById('ref-id').textContent = ref;
+    document.getElementById('pre-mob-form').style.display = 'none';
+    document.getElementById('submitted').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="assets/rg-tweaks.jsx"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { rateLimit } from "@/lib/rate-limit";
 import { verifyTokenSchema } from "@/lib/validations";
+import crypto from "crypto";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim()
@@ -21,18 +22,19 @@ export async function POST(req: Request) {
     }
 
     const { token } = result.data;
+    const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
 
     // Use a transaction for atomicity — prevents race conditions
     const verified = await prisma.$transaction(async (tx) => {
       const record = await tx.verificationToken.findUnique({
-        where: { token },
+        where: { token: hashedToken },
       });
 
       if (!record) return null;
 
       if (new Date() > record.expires) {
         // Clean up expired token
-        await tx.verificationToken.delete({ where: { token } });
+        await tx.verificationToken.delete({ where: { token: hashedToken } });
         return null;
       }
 
@@ -44,7 +46,7 @@ export async function POST(req: Request) {
         data: { emailVerified: new Date() },
       });
 
-      await tx.verificationToken.delete({ where: { token } });
+      await tx.verificationToken.delete({ where: { token: hashedToken } });
 
       return true;
     });

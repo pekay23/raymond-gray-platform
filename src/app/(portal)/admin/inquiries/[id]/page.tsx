@@ -1,12 +1,18 @@
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Calendar, Mail, Phone, User, MessageSquare, Reply, MapPin, ShieldCheck, Activity } from "lucide-react";
 import { format } from "date-fns";
 import { StatusToggle } from "@/components/admin/StatusToggle";
 import { AssignTech } from "@/components/admin/AssignTech";
 
 export default async function InquiryDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const session = await auth();
+  if (!session || session.user?.role !== "ADMIN") {
+    redirect("/signin");
+  }
+
   const resolvedParams = await params;
   const inquiryId = parseInt(resolvedParams.id);
   

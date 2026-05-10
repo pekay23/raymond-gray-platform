@@ -5,19 +5,14 @@ import { format } from "date-fns";
 import { FileText, Plus, ShieldCheck, ArrowRight, User, Calendar, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import { redirect } from "next/navigation";
 
 export default async function TechnicianDiscoveryPage({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
   const session = await auth();
   const { search } = await searchParams;
 
   if (!session || session.user.role !== "TECHNICIAN") {
-    return (
-      <div className="p-12 text-center bg-card border border-border rounded-3xl animate-in fade-in duration-500">
-        <ShieldCheck className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
-        <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
-        <p className="text-muted-foreground mt-2">You do not have permission to view this page.</p>
-      </div>
-    );
+    redirect("/signin?callbackUrl=/technician/discovery");
   }
 
   const reports = await prisma.discoveryReport.findMany({

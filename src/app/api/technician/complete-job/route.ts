@@ -10,6 +10,9 @@ export async function POST(req: Request) {
   if (!session || !session.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  if (session.user.role !== "TECHNICIAN") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim()
     ?? req.headers.get("x-real-ip")
@@ -29,7 +32,10 @@ export async function POST(req: Request) {
 
     const { jobId, code } = result.data;
 
-    const job = await prisma.inquiry.findUnique({ where: { id: jobId } });
+    const job = await prisma.inquiry.findUnique({
+      where: { id: jobId },
+      select: { id: true, technicianId: true, status: true, endCode: true },
+    });
 
     if (!job) {
       return NextResponse.json({ error: "Job not found" }, { status: 404 });
@@ -47,14 +53,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid Completion Code" }, { status: 400 });
     }
 
-    await prisma.inquiry.update({
-      where: { id: jobId },
+    const updateResult = await prisma.inquiry.updateMany({
+      where: { id: jobId, technicianId: session.user.id, status: "IN_PROGRESS" },
       data: {
         status: "RESOLVED",
         completedAt: new Date(),
         endCode: null, // Clear code after use
       }
     });
+    if (updateResult.count !== 1) {
+      return NextResponse.json({ error: "Job state changed. Please refresh and try again." }, { status: 409 });
+    }
 
     return NextResponse.json({ success: true });
   } catch (error) {

@@ -36,6 +36,10 @@ export interface PortalConfig {
   portalName: string;
   portalSlug: string;
   accentColor: string;
+  portalImage: string;
+  portalKicker: string;
+  portalTagline: string;
+  portalIndex: string;
   dashboardPath: string;
   allowedRoles: string[];
   navSections: NavSection[];
@@ -47,7 +51,11 @@ export interface PortalConfig {
 export const adminConfig: PortalConfig = {
   portalName: "Admin",
   portalSlug: "admin",
-  accentColor: "var(--color-accent-admin)",
+  accentColor: "oklch(0.44 0.048 256)",
+  portalImage: "/images/heros/hero-engineering.webp",
+  portalKicker: "Control room",
+  portalTagline: "One SLA, one helpdesk, one monthly report.",
+  portalIndex: "01",
   dashboardPath: "/admin/dashboard",
   allowedRoles: ["ADMIN"],
   navSections: [
@@ -70,7 +78,11 @@ export const adminConfig: PortalConfig = {
 export const clientConfig: PortalConfig = {
   portalName: "Client",
   portalSlug: "client",
-  accentColor: "var(--color-accent-client)",
+  accentColor: "oklch(0.48 0.092 160)",
+  portalImage: "/images/exploreifm.webp",
+  portalKicker: "Service desk",
+  portalTagline: "Track every request from assessment to resolution.",
+  portalIndex: "02",
   dashboardPath: "/client/dashboard",
   allowedRoles: ["CLIENT", "ADMIN"],
   quickAction: {
@@ -94,7 +106,11 @@ export const clientConfig: PortalConfig = {
 export const technicianConfig: PortalConfig = {
   portalName: "Technician",
   portalSlug: "technician",
-  accentColor: "var(--color-accent-tech)",
+  accentColor: "oklch(0.56 0.128 45)",
+  portalImage: "/images/hardhat.webp",
+  portalKicker: "Field operations",
+  portalTagline: "Assigned work, site evidence, and close-out discipline.",
+  portalIndex: "03",
   dashboardPath: "/technician/dashboard",
   allowedRoles: ["TECHNICIAN"],
   navSections: [
@@ -102,7 +118,9 @@ export const technicianConfig: PortalConfig = {
       items: [
         { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
         { href: "/technician/jobs", label: "Jobs", icon: CheckSquare },
+        { href: "/technician/vehicle-jobs", label: "Vehicle Jobs", icon: Car },
         { href: "/technician/discovery", label: "History", icon: FileText },
+        { href: "/technician/profile", label: "Profile", icon: User },
       ],
     },
   ],

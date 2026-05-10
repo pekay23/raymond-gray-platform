@@ -66,7 +66,7 @@ export default function SettingsPage() {
           }
         }
       })
-      .catch(() => {});
+      .catch((err) => console.warn("[Settings] Failed to load saved theme:", err));
 
     // Fetch System Status
     const fetchStatus = async () => {

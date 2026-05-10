@@ -5,9 +5,10 @@ import { useState, Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Loader2, AlertCircle, ArrowLeft, Lock, Mail, Eye, EyeOff } from "lucide-react";
+import { Loader2, AlertCircle, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
+import { DisplayHeading, Reveal } from "@/components/public";
 
 function SignInForm() {
   const [email, setEmail] = useState("");
@@ -33,8 +34,6 @@ function SignInForm() {
     setError("");
 
     const result = await authenticate(email, password, callbackUrl);
-    // If authenticate() succeeded, it called redirect() — we never reach here.
-    // If we reach here, there was an error.
     if (result?.error) {
       setError(result.error);
     }
@@ -42,60 +41,57 @@ function SignInForm() {
   };
 
   return (
-    <div className="w-full max-w-md bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-slate-100 relative z-10">
-      <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-slate-900 mb-2">Welcome Back</h2>
-        <p className="text-slate-500 text-sm">Sign in to access your portal</p>
+    <div className="w-full max-w-md bg-white p-10 md:p-12 shadow-soft border border-rg-line relative z-10">
+      <div className="mb-10">
+        <DisplayHeading as="h2" size="md" className="m-0">Welcome <em>back</em>.</DisplayHeading>
       </div>
 
       {error && (
         <motion.div 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-red-50 text-red-600 p-4 rounded-lg mb-6 flex items-center gap-3 text-sm font-medium border border-red-100"
+          className="bg-rg-destructive/5 text-rg-destructive p-4 mb-8 flex items-center gap-3 text-sm font-mono uppercase tracking-tight border border-rg-destructive/10"
         >
-          <AlertCircle className="w-5 h-5 shrink-0" />
+          <AlertCircle className="w-4 h-4 shrink-0" />
           {error}
         </motion.div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div>
-          <label className="block text-sm font-bold text-slate-700 mb-2">Email Address</label>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+        <div className="flex flex-col gap-2">
+          <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Email Address</label>
           <div className="relative">
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-all bg-slate-50 focus:bg-white text-slate-900"
+              className="w-full bg-transparent border-b border-rg-line py-3 focus:border-rg-accent outline-none transition-colors text-rg-ink"
               placeholder="name@company.com"
               required
               disabled={isLoading}
             />
-            <Mail className="absolute left-3 top-3.5 w-5 h-5 text-slate-400" />
           </div>
         </div>
 
-        <div>
-          <label className="block text-sm font-bold text-slate-700 mb-2">Password</label>
+        <div className="flex flex-col gap-2">
+          <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Password</label>
           <div className="relative">
             <input
               type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full pl-11 pr-11 py-3 rounded-lg border border-slate-200 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-all bg-slate-50 focus:bg-white text-slate-900"
+              className="w-full bg-transparent border-b border-rg-line py-3 focus:border-rg-accent outline-none transition-colors text-rg-ink"
               placeholder="••••••••"
               required
               disabled={isLoading}
             />
-            <Lock className="absolute left-3 top-3.5 w-5 h-5 text-slate-400" />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-3.5 text-slate-400 hover:text-slate-600 transition-colors"
+              className="absolute right-0 top-3 text-rg-ink-mute hover:text-rg-accent transition-colors"
               tabIndex={-1}
             >
-              {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
         </div>
@@ -103,33 +99,30 @@ function SignInForm() {
         <div className="flex justify-end">
           <Link 
             href="/auth/forgot-password" 
-            className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+            className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute hover:text-rg-accent transition-colors"
           >
-            Forgot your password?
+            Forgot Password?
           </Link>
         </div>
 
         <button 
           type="submit" 
           disabled={isLoading}
-          className="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed"
+          className="rg-btn rg-btn-filled w-full justify-center h-[60px]"
         >
-          {isLoading ? <Loader2 className="animate-spin w-5 h-5" /> : "Sign In"}
+          {isLoading ? <Loader2 className="animate-spin w-5 h-5" /> : "Sign In"} <span>→</span>
         </button>
       </form>
 
-      <div className="mt-6 text-center">
-        <p className="text-slate-600 text-sm">
+      <div className="mt-10 pt-10 border-t border-rg-line flex flex-col gap-4 text-center">
+        <p className="text-rg-ink-soft text-sm italic-font">
           Don&apos;t have an account?{' '}
-          <Link href="/auth/signup" className="text-blue-600 font-bold hover:underline">
-            Create one now
+          <Link href="/auth/signup" className="text-rg-ink font-bold hover:text-rg-accent transition-colors">
+            Create one
           </Link>
         </p>
-      </div>
-
-      <div className="mt-8 text-center border-t border-slate-100 pt-6">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Back to Home
+        <Link href="/" className="inline-flex items-center justify-center gap-2 text-[10px] font-mono tracking-widest uppercase text-rg-ink-mute hover:text-rg-accent transition-colors">
+          <ArrowLeft className="w-3 h-3" /> Back to Home
         </Link>
       </div>
     </div>
@@ -138,33 +131,40 @@ function SignInForm() {
 
 export default function SignIn() {
   return (
-    <div className="min-h-screen flex bg-slate-50">
+    <div className="min-h-screen flex bg-rg-bg-2 rg-public">
       
       {/* Left Side - Image/Brand */}
-      <div className="hidden lg:flex w-1/2 relative bg-slate-900 overflow-hidden items-center justify-center">
-        <Image 
-          src="/images/hero-home.webp" 
-          alt="Raymond Gray Office" 
-          fill 
-          className="object-cover opacity-60" 
-          priority
-        />
-        <div className="absolute inset-0 bg-linear-to-tr from-slate-900 via-slate-900/80 to-blue-900/40" />
+      <div className="hidden lg:flex w-1/2 relative bg-rg-invert-bg overflow-hidden items-center justify-center">
+        <Reveal variant="img" className="absolute inset-0">
+          <Image 
+            src="/images/heros/hero-signin.webp" 
+            alt="Raymond Gray Office" 
+            fill 
+            sizes="50vw"
+            className="object-cover" 
+            priority
+          />
+        </Reveal>
         
-        <div className="relative z-10 text-white p-12 max-w-lg">
-          <div className="w-16 h-1 bg-blue-500 mb-6" />
-          <h1 className="text-4xl font-bold mb-4 leading-tight">Professional Facility Management</h1>
-          <p className="text-slate-300 text-lg leading-relaxed">
-            Manage your properties, track requests, and monitor performance—all in one place.
-          </p>
+        <div className="relative z-10 text-white p-20 max-w-2xl">
+          <Reveal>
+            <DisplayHeading as="h1" size="lg" className="text-white mb-8">
+              Professional <em>facility</em> management, governed.
+            </DisplayHeading>
+            <p className="text-white/70 text-xl leading-relaxed max-w-md">
+              Manage your properties, track requests, and monitor performance — all in one disciplined workspace.
+            </p>
+          </Reveal>
         </div>
       </div>
 
       {/* Right Side - Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 pt-24 lg:pt-6">
-        <Suspense fallback={<div className="text-slate-500">Loading form...</div>}>
-          <SignInForm />
-        </Suspense>
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 bg-rg-bg lg:bg-rg-bg-2">
+        <Reveal delay={300} variant="fade">
+          <Suspense fallback={<div className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Loading Portal...</div>}>
+            <SignInForm />
+          </Suspense>
+        </Reveal>
       </div>
 
     </div>

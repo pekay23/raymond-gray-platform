@@ -27,35 +27,42 @@ export default function DiscoveryReportsPage() {
     const [reports, setReports] = useState<Report[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    
     const [searchTerm, setSearchTerm] = useState(querySearch);
+    const [debouncedSearch, setDebouncedSearch] = useState(querySearch);
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+
+    // Standard 400ms search debounce
+    useEffect(() => {
+        const handler = setTimeout(() => setDebouncedSearch(searchTerm), 400);
+        return () => clearTimeout(handler);
+    }, [searchTerm]);
+
+    // Reset to page 1 on search change
+    useEffect(() => setPage(1), [debouncedSearch]);
 
     useEffect(() => {
-        setSearchTerm(querySearch);
-    }, [querySearch]);
-
-    useEffect(() => {
-        fetchReports();
-    }, []);
-
-    const fetchReports = async () => {
-        try {
-            const res = await fetch("/api/discovery");
-            if (!res.ok) throw new Error("Failed to fetch reports");
-            const data = await res.json();
-            setReports(data || []);
-        } catch (err: unknown) {
-            if (err instanceof Error) setError(err.message);
-            else setError("An unknown error occurred");
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const filteredReports = reports.filter(r => 
-        r.contactPerson.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        r.opportunityType.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        r.author.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+        const loadReports = async () => {
+            setLoading(true);
+            try {
+                const q = new URLSearchParams({
+                    search: debouncedSearch,
+                    page: page.toString()
+                });
+                const res = await fetch(`/api/discovery?${q.toString()}`);
+                if (!res.ok) throw new Error("Failed to retrieve reports");
+                const json = await res.json();
+                setReports(json.data || []);
+                setTotalPages(json.meta?.totalPages || 1);
+            } catch (err: unknown) {
+                setError(err instanceof Error ? err.message : "An unknown network error occurred");
+            } finally {
+                setLoading(false);
+            }
+        };
+        loadReports();
+    }, [debouncedSearch, page]);
 
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -99,17 +106,18 @@ export default function DiscoveryReportsPage() {
                     <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-50 mb-4" />
                     <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading reports...</p>
                 </div>
-            ) : filteredReports.length === 0 ? (
+            ) : reports.length === 0 ? (
                 <Card className="rounded-3xl p-20 text-center">
                     <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <FileText className="w-8 h-8 text-muted-foreground/30" />
                     </div>
                     <h3 className="text-xl font-bold text-foreground">No Reports Found</h3>
-                    <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">There are no reports recorded in the archives matching your search.</p>
+                    <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">There are no reports recorded matching your query.</p>
                 </Card>
-
             ) : (
-                <Card className="p-0 overflow-hidden">
+                <div className="space-y-6">
+                  {/* Desktop View */}
+                  <div className="hidden md:block overflow-hidden rounded-2xl border border-border/50 shadow-sm bg-card">
                     <Table className="min-w-[900px]">
                         <TableHeader>
                             <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
@@ -121,7 +129,7 @@ export default function DiscoveryReportsPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {filteredReports.map((report) => (
+                            {reports.map((report) => (
                                 <TableRow key={report.id} className="group hover:bg-muted/30">
                                     <TableCell className="p-5">
                                       <div className="flex items-center gap-3">
@@ -169,7 +177,63 @@ export default function DiscoveryReportsPage() {
                             ))}
                         </TableBody>
                     </Table>
-                </Card>
+                  </div>
+
+                  {/* Mobile Responsive Flow Cards */}
+                  <div className="md:hidden space-y-4">
+                      {reports.map((report) => (
+                          <Link key={report.id} href={`/admin/discovery/${report.id}`} className="block bg-card border border-border rounded-2xl p-5 active:scale-[0.99] transition-all duration-200 shadow-sm">
+                              <div className="flex justify-between items-start mb-4">
+                                  <div>
+                                      <p className="text-sm font-extrabold text-foreground tracking-tight">{report.contactPerson}</p>
+                                      <p className="text-[11px] font-medium text-muted-foreground mt-0.5">{format(new Date(report.meetingDate), "PPP")}</p>
+                                  </div>
+                                  <span className="bg-primary/10 text-primary text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-lg">
+                                      {report.opportunityType}
+                                  </span>
+                              </div>
+                              <div className="pt-4 border-t border-border/50 flex justify-between items-center">
+                                  <div className="flex items-center gap-2">
+                                      <div className="w-5 h-5 bg-muted rounded-full flex items-center justify-center text-[8px] font-bold text-muted-foreground border border-border">
+                                          {report.author.name[0]}
+                                      </div>
+                                      <span className="text-xs font-semibold text-muted-foreground">{report.author.name}</span>
+                                  </div>
+                                  <ArrowRight className="w-4 h-4 text-primary opacity-60" />
+                              </div>
+                          </Link>
+                      ))}
+                  </div>
+
+                  {/* Unified Pagination Matrix */}
+                  {totalPages > 1 && (
+                      <div className="flex justify-between items-center pt-4 border-t border-border/30">
+                          <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">
+                              Page {page} of {totalPages}
+                          </p>
+                          <div className="flex gap-2">
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                disabled={page === 1}
+                                onClick={() => setPage(p => Math.max(1, p - 1))}
+                                className="rounded-xl h-9 text-[10px] font-black uppercase tracking-widest"
+                              >
+                                Prev
+                              </Button>
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                disabled={page >= totalPages}
+                                onClick={() => setPage(p => p + 1)}
+                                className="rounded-xl h-9 text-[10px] font-black uppercase tracking-widest"
+                              >
+                                Next
+                              </Button>
+                          </div>
+                      </div>
+                  )}
+                </div>
             )}
 
             <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">

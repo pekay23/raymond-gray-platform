@@ -6,18 +6,13 @@ import { format } from "date-fns";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { redirect } from "next/navigation";
 
 export default async function ClientProfilePage() {
   const session = await auth();
 
   if (!session) {
-    return (
-      <div className="p-12 text-center">
-        <ShieldCheck className="w-12 h-12 text-destructive mx-auto mb-4 opacity-50" />
-        <h3 className="text-xl font-bold text-foreground">Access Denied</h3>
-        <p className="text-muted-foreground mt-2">You do not have permission to view this page.</p>
-      </div>
-    );
+    redirect("/signin?callbackUrl=/client/profile");
   }
 
   const reports = await prisma.discoveryReport.findMany({

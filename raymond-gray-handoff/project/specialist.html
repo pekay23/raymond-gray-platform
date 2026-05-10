@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specialist &amp; Bespoke — Raymond Gray</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..900,0..100;1,9..144,200..900,0..100&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/service.css">
+<style>
+  /* BUILD MY HOME FOR ME® special identity */
+  .bmhfm {
+    background: var(--invert-bg); color: var(--invert-ink);
+    padding: clamp(80px, 12vw, 200px) var(--pad-x);
+    position: relative; overflow: hidden;
+  }
+  .bmhfm .mark-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: clamp(40px, 6vw, 80px); flex-wrap: wrap; gap: 16px;
+  }
+  .bmhfm .mark {
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: clamp(56px, 10vw, 180px); line-height: 0.9; letter-spacing: -0.02em;
+    color: rgba(255,255,255,0.95); margin: 0;
+    font-weight: 300;
+  }
+  .bmhfm .mark sup {
+    font-family: var(--font-mono); font-style: normal;
+    font-size: 14px; vertical-align: super; color: var(--accent);
+    margin-left: 8px; letter-spacing: 0.08em;
+  }
+  .bmhfm .mark-line { color: var(--accent); font-style: normal; font-family: "Cormorant Garamond", serif; }
+  .bmhfm .lede {
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 300;
+    font-size: clamp(22px, 2.6vw, 36px); line-height: 1.3;
+    color: rgba(255,255,255,0.88); max-width: 28ch; margin-bottom: 60px;
+  }
+  .bmhfm .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px);
+  }
+  @media (max-width: 900px) { .bmhfm .grid { grid-template-columns: 1fr; } }
+  .bmhfm h3 {
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 44px); line-height: 1; margin: 0 0 20px;
+    color: var(--invert-ink);
+  }
+  .bmhfm p { color: rgba(255,255,255,0.78); }
+  .bmhfm .signature {
+    margin-top: 80px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.15);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .bmhfm .signature em { color: var(--accent); font-style: normal; }
+
+  .bmhfm-cta {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 28px; border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px; color: var(--invert-ink); text-decoration: none;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 240ms ease; margin-top: 32px;
+  }
+  .bmhfm-cta:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="rg-tweaks-root"></div>
+
+<main>
+  <section class="page-hero" data-screen-label="Specialist / Hero">
+    <div class="eyebrow-row r-fade">
+      <span class="eyebrow"><span class="num">07</span>Specialist &amp; Bespoke</span>
+      <span class="eyebrow">— By Invitation, By Design</span>
+    </div>
+    <h1>
+      <span class="r-line"><span>For the briefs</span></span><br>
+      <span class="r-line" style="--rd:120ms"><span>that <em>don&rsquo;t fit</em></span></span><br>
+      <span class="r-line" style="--rd:240ms"><span>a category.</span></span>
+    </h1>
+    <div class="page-hero-bottom">
+      <p class="lede r-fade" style="--rd:400ms">
+        Some commissions live outside the standard service catalogue.
+        Heritage residences. Diplomatic estates. Privately commissioned homes.
+        Sensitive, high-trust assets that require a different way of working.
+        We accept a small number of these every year.
+      </p>
+    </div>
+  </section>
+
+  <section class="bmhfm" data-screen-label="Specialist / BUILD MY HOME FOR ME">
+    <div class="mark-row r-fade">
+      <span class="eyebrow" style="color: rgba(255,255,255,0.5);"><span class="num accent">A</span>Flagship Programme</span>
+      <span class="eyebrow" style="color: rgba(255,255,255,0.5);">— By Invitation</span>
+    </div>
+    <h2 class="mark r-fade">
+      <span class="mark-line">Build</span><br>
+      <span class="mark-line">My Home</span><br>
+      <span>For Me<sup>®</sup></span>
+    </h2>
+    <p class="lede r-fade" style="--rd:200ms; margin-top: clamp(40px, 6vw, 80px);">
+      A complete, end-to-end home delivery for the client who wants the
+      result without managing the process.
+    </p>
+
+    <div class="grid">
+      <div class="r-fade">
+        <h3>The premise.</h3>
+        <p style="margin-bottom: 24px;">
+          You have a vision and a site. You don&rsquo;t have eighteen months
+          to manage architects, contractors, suppliers, planning consultants,
+          and the dozens of decisions that come with each.
+        </p>
+        <p>
+          BUILD MY HOME FOR ME<sup style="font-family: var(--font-mono); font-size: 10px;">®</sup>
+          is a single, accountable partnership covering everything from the
+          first sketch to the day you arrive with your suitcases. One contract,
+          one team, one promise.
+        </p>
+      </div>
+      <div class="r-fade" style="--rd:160ms">
+        <h3>What it includes.</h3>
+        <ol class="numlist" style="border-color: rgba(255,255,255,0.15);">
+          <li style="border-color: rgba(255,255,255,0.15);"><span class="n" style="color: rgba(255,255,255,0.5);">01</span><div><h4 class="ti" style="color: var(--invert-ink);">Brief, site, &amp; feasibility.</h4></div></li>
+          <li style="border-color: rgba(255,255,255,0.15);"><span class="n" style="color: rgba(255,255,255,0.5);">02</span><div><h4 class="ti" style="color: var(--invert-ink);">Architectural design &amp; planning.</h4></div></li>
+          <li style="border-color: rgba(255,255,255,0.15);"><span class="n" style="color: rgba(255,255,255,0.5);">03</span><div><h4 class="ti" style="color: var(--invert-ink);">Construction &amp; engineering.</h4></div></li>
+          <li style="border-color: rgba(255,255,255,0.15);"><span class="n" style="color: rgba(255,255,255,0.5);">04</span><div><h4 class="ti" style="color: var(--invert-ink);">Interiors, FF&amp;E, art curation.</h4></div></li>
+          <li style="border-color: rgba(255,255,255,0.15);"><span class="n" style="color: rgba(255,255,255,0.5);">05</span><div><h4 class="ti" style="color: var(--invert-ink);">Smart-home &amp; technology integration.</h4></div></li>
+          <li style="border-color: rgba(255,255,255,0.15); border-bottom: 1px solid rgba(255,255,255,0.15);"><span class="n" style="color: rgba(255,255,255,0.5);">06</span><div><h4 class="ti" style="color: var(--invert-ink);">Handover, ongoing care, &amp; estate management.</h4></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <a href="pre-mobilisation.html" class="bmhfm-cta r-fade" style="--rd:320ms"><span>Enquire about the programme</span><span>→</span></a>
+
+    <p class="signature r-fade" style="--rd:400ms">
+      Build My Home For Me<em>®</em> &nbsp;·&nbsp; Limited annual intake &nbsp;·&nbsp; UK &amp; Ghana
+    </p>
+  </section>
+
+  <section class="section" data-screen-label="Specialist / Other Bespoke">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="num">B</span>Other Bespoke Engagements</span>
+      <h2 class="display-lg r-fade">Beyond the programme.</h2>
+    </div>
+
+    <div class="disc">
+      <div class="left r-fade">
+        <span class="eyebrow"><span class="num">i.</span>Engagement 01</span>
+        <h2>Heritage &amp; <em>diplomatic</em> properties.</h2>
+        <p class="lede">High-trust environments that demand discretion, regulatory awareness, and long-term stewardship.</p>
+      </div>
+      <div class="right r-fade" style="--rd:120ms">
+        <ul>
+          <li>Conservation-aware maintenance</li>
+          <li>Security and access protocols</li>
+          <li>Specialist building fabric expertise</li>
+          <li>Long-tenure, low-turnover team assignments</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disc">
+      <div class="left r-fade">
+        <span class="eyebrow"><span class="num">ii.</span>Engagement 02</span>
+        <h2>Private estates &amp; <em>residences</em>.</h2>
+        <p class="lede">Whole-of-estate operations for principals who want a single point of contact for every property concern.</p>
+      </div>
+      <div class="right r-fade" style="--rd:120ms">
+        <ul>
+          <li>Estate management and household coordination</li>
+          <li>Discreet maintenance and improvement works</li>
+          <li>Travel-period readiness and absentee programmes</li>
+          <li>Confidential vendor and contractor governance</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disc">
+      <div class="left r-fade">
+        <span class="eyebrow"><span class="num">iii.</span>Engagement 03</span>
+        <h2>One-off <em>technical</em> commissions.</h2>
+        <p class="lede">Complex, time-bound projects requiring multi-disciplinary engineering and design.</p>
+      </div>
+      <div class="right r-fade" style="--rd:120ms">
+        <ul>
+          <li>Major refurbishment programmes</li>
+          <li>Building systems retrofits</li>
+          <li>Sustainability &amp; ESG-led upgrades</li>
+          <li>Project rescue and stabilisation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell" data-screen-label="Specialist / Note">
+    <div class="cta-strip">
+      <h2 class="r-fade">By <em>conversation</em>, not catalogue.</h2>
+      <p class="body r-fade" style="--rd:160ms; max-width: 50ch;">
+        Specialist engagements begin with a private conversation, not a
+        proposal template. If your brief belongs here, the right way to start
+        is a direct introduction.
+      </p>
+    </div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="assets/rg-tweaks.jsx"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

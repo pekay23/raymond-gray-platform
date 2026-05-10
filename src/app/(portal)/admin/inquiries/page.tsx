@@ -15,8 +15,17 @@ interface Inquiry {
   id: number;
   name: string;
   email: string;
+  phone?: string | null;
+  status?: string | null;
   message: string;
   createdAt: string;
+}
+
+interface PaginatedInquiriesResponse {
+  data: Inquiry[];
+  total: number;
+  page: number;
+  limit: number;
 }
 
 export default function InquiriesPage() {
@@ -31,8 +40,8 @@ export default function InquiriesPage() {
       try {
         const res = await fetch("/api/admin/inquiries");
         if (res.ok) {
-          const data = await res.json();
-          setInquiries(Array.isArray(data) ? data : []);
+          const payload = (await res.json()) as PaginatedInquiriesResponse | Inquiry[];
+          setInquiries(Array.isArray(payload) ? payload : payload.data);
         } else {
           setInquiries([]);
         }
@@ -50,8 +59,8 @@ export default function InquiriesPage() {
     try {
       const res = await fetch("/api/admin/inquiries");
       if (res.ok) {
-        const data = await res.json();
-        setInquiries(Array.isArray(data) ? data : []);
+        const payload = (await res.json()) as PaginatedInquiriesResponse | Inquiry[];
+        setInquiries(Array.isArray(payload) ? payload : payload.data);
       }
     } catch {
       // silently handle

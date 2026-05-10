@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { useSession } from "next-auth/react";
+import type { CSSProperties } from "react";
 import type { PortalConfig } from "./portal-config";
 import { PortalSidebar } from "./PortalSidebar";
 import { PortalHeader } from "./PortalHeader";
 import { MobileSheet } from "./MobileSheet";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
 
 interface PortalShellProps {
   config: PortalConfig;
@@ -41,14 +41,22 @@ export function PortalShell({ config, children }: PortalShellProps) {
 
   const userName = session?.user?.name || "User";
   const userRole = (session?.user?.role as string) || "";
+  const shellStyle = {
+    "--portal-accent": config.accentColor,
+    "--portal-image": `url(${config.portalImage})`,
+  } as CSSProperties;
 
   return (
     <>
       <a href="#main-content" className="skip-to-main">Skip to main content</a>
-      <div className="min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary">
+      <div
+        className={`rg-portal rg-portal--${config.portalSlug} min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary`}
+        style={shellStyle}
+      >
+        <div className="portal-atmosphere" aria-hidden="true" />
         {/* Desktop Sidebar */}
         <aside
-          className={`hidden lg:flex lg:flex-col fixed top-0 left-0 bottom-0 z-40 bg-sidebar border-r border-sidebar-border/50 transition-all duration-300 ease-in-out shadow-sm
+          className={`hidden lg:flex lg:flex-col fixed top-0 left-0 bottom-0 z-40 bg-sidebar border-r border-sidebar-border/50 transition-all duration-300 ease-in-out shadow-sm portal-sidebar-frame
             ${isCollapsed ? "w-20" : "w-64"}
           `}
         >
@@ -77,9 +85,15 @@ export function PortalShell({ config, children }: PortalShellProps) {
         <div className={`flex-1 flex flex-col min-h-screen overflow-x-hidden transition-all duration-300 ease-in-out ${isCollapsed ? "lg:ml-20" : "lg:ml-64"}`}>
           <PortalHeader
             onMenuClick={() => setIsMobileOpen(true)}
-            userName={userName}
-            accentColor={config.accentColor}
+            config={config}
           />
+          <section className="portal-context-bar" aria-label={`${config.portalName} portal context`}>
+            <div>
+              <span className="portal-eyebrow"><span>{config.portalIndex}</span>{config.portalKicker}</span>
+              <p>{config.portalTagline}</p>
+            </div>
+            <div className="portal-context-image" aria-hidden="true" />
+          </section>
           <main id="main-content" className="flex-1 p-4 lg:px-6 lg:py-8 w-full">
             {children}
           </main>

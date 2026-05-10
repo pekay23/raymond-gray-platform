@@ -8,11 +8,11 @@ import { format } from "date-fns";
 import { useRouter, usePathname } from "next/navigation";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
+import type { PortalConfig } from "./portal-config";
 
 interface PortalHeaderProps {
   onMenuClick: () => void;
-  userName: string;
-  accentColor: string;
+  config: PortalConfig;
 }
 
 interface Notification {
@@ -25,7 +25,7 @@ interface Notification {
   createdAt: string;
 }
 
-export function PortalHeader({ onMenuClick }: PortalHeaderProps) {
+export function PortalHeader({ onMenuClick, config }: PortalHeaderProps) {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
@@ -112,7 +112,7 @@ export function PortalHeader({ onMenuClick }: PortalHeaderProps) {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-background/80 backdrop-blur-md border-b border-border flex items-center justify-between px-4 lg:px-8">
+    <header className="sticky top-0 z-30 h-16 bg-background/80 backdrop-blur-md border-b border-border flex items-center justify-between px-4 lg:px-8 portal-header">
       {/* Left: Mobile menu + Breadcrumbs */}
       <div className="flex items-center gap-4 min-w-0 overflow-hidden">
         <button
@@ -122,6 +122,9 @@ export function PortalHeader({ onMenuClick }: PortalHeaderProps) {
         >
           <Menu className="w-5 h-5" />
         </button>
+        <div className="portal-mobile-mark lg:hidden">
+          <span>{config.portalName}</span>
+        </div>
         <Breadcrumbs />
       </div>
 

@@ -9,8 +9,11 @@ export async function PATCH(
 ) {
   const session = await auth();
 
-  if (session?.user?.role !== "TECHNICIAN") {
-    return NextResponse.json({ error: "Unauthorized: Technicians only" }, { status: 401 });
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (session.user?.role !== "TECHNICIAN") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   const { id } = await params;
@@ -32,10 +35,15 @@ export async function PATCH(
         return NextResponse.json({ error: "Unauthorized: Job assigned to another tech" }, { status: 403 });
     }
 
-    const updatedBooking = await prisma.vehicleBooking.update({
-      where: { id },
+    const updateResult = await prisma.vehicleBooking.updateMany({
+      where: { id, technicianId: session.user.id },
       data: { status },
     });
+    if (updateResult.count !== 1) {
+      return NextResponse.json({ error: "Booking state changed. Please refresh and try again." }, { status: 409 });
+    }
+
+    const updatedBooking = await prisma.vehicleBooking.findUnique({ where: { id } });
 
     return NextResponse.json(updatedBooking);
   } catch (error) {

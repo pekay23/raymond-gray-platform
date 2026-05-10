@@ -5,7 +5,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 
@@ -18,9 +17,10 @@ model Inquiry {
   message   String
   address   String?
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   // JOB TRACKING FIELDS
-  status       String    @default("PENDING") // PENDING, ASSIGNED, IN_PROGRESS, RESOLVED
+  status       InquiryStatus @default(PENDING)
 
   // Assignment Relation
   technicianId String?
@@ -54,6 +54,24 @@ enum Role {
   ADMIN
   TECHNICIAN
   CLIENT
+}
+
+enum InquiryStatus {
+  PENDING
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+}
+
+enum VehicleBookingStatus {
+  NEW
+  BOOKED
+  QUOTED
+  APPROVED
+  IN_PROGRESS
+  COMPLETED
+  INVOICED
+  PAID
 }
 
 model User {
@@ -241,7 +259,7 @@ model VehicleBooking {
   photoUrls     String[] // Optional uploaded photos
 
   // Workflow
-  status        String   @default("NEW")
+  status        VehicleBookingStatus @default(NEW)
   // NEW → BOOKED → QUOTED → APPROVED → IN_PROGRESS → COMPLETED → INVOICED → PAID
 
   technicianId  String?

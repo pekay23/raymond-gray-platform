@@ -14,8 +14,11 @@ function generateSecureCode(): string {
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
 
-  if (session?.user?.role !== "ADMIN") {
+  if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (session.user?.role !== "ADMIN") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   const { id } = await params;
@@ -33,33 +36,48 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
   const { technicianId } = result.data;
 
-  // Verify technician exists and has the right role
-  const technician = await prisma.user.findUnique({ where: { id: technicianId } });
-  if (!technician || technician.role !== "TECHNICIAN") {
-    return NextResponse.json({ error: "Invalid technician" }, { status: 400 });
-  }
-
   const startCode = generateSecureCode();
   const endCode = generateSecureCode();
 
   try {
-    const inquiry = await prisma.inquiry.findUnique({ where: { id: inquiryId } });
-    if (!inquiry) {
-      return NextResponse.json({ error: "Inquiry not found" }, { status: 404 });
-    }
+    await prisma.$transaction(async (tx) => {
+      const [technician, inquiry] = await Promise.all([
+        tx.user.findUnique({
+          where: { id: technicianId },
+          select: { id: true, role: true },
+        }),
+        tx.inquiry.findUnique({
+          where: { id: inquiryId },
+          select: { id: true },
+        }),
+      ]);
 
-    await prisma.inquiry.update({
-      where: { id: inquiryId },
-      data: {
-        technicianId,
-        status: "ASSIGNED",
-        startCode,
-        endCode,
+      if (!technician || technician.role !== "TECHNICIAN") {
+        throw new Error("INVALID_TECHNICIAN");
       }
+      if (!inquiry) {
+        throw new Error("INQUIRY_NOT_FOUND");
+      }
+
+      await tx.inquiry.update({
+        where: { id: inquiryId },
+        data: {
+          technicianId,
+          status: "ASSIGNED",
+          startCode,
+          endCode,
+        },
+      });
     });
 
     return NextResponse.json({ success: true });
   } catch (error) {
+    if (error instanceof Error && error.message === "INVALID_TECHNICIAN") {
+      return NextResponse.json({ error: "Invalid technician" }, { status: 400 });
+    }
+    if (error instanceof Error && error.message === "INQUIRY_NOT_FOUND") {
+      return NextResponse.json({ error: "Inquiry not found" }, { status: 404 });
+    }
     console.error("[Assign Technician]", error);
     return NextResponse.json({ error: "Failed to assign" }, { status: 500 });
   }

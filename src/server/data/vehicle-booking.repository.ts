@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import type { VehicleBooking } from "@/generated/prisma/client";
-import { Prisma } from "@/generated/prisma/client";
+import { Prisma, VehicleBookingStatus } from "@/generated/prisma/client";
 
 /**
  * Vehicle Booking Repository
@@ -12,11 +12,11 @@ export class VehicleBookingRepository {
    * Find all vehicle bookings
    */
   async findAll(options?: {
-    status?: string;
+    status?: VehicleBookingStatus;
     technicianId?: string;
     orderBy?: { [key: string]: "asc" | "desc" };
   }): Promise<VehicleBooking[]> {
-    const where: { status?: string; technicianId?: string | null } = {};
+    const where: { status?: VehicleBookingStatus; technicianId?: string | null } = {};
     
     if (options?.status) {
       where.status = options.status;
@@ -128,7 +128,7 @@ export class VehicleBookingRepository {
    */
   async updateStatus(
     id: string, 
-    status: string,
+    status: VehicleBookingStatus,
     additionalData?: {
       quotedAmount?: number;
       approvedAmount?: number;

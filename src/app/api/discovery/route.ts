@@ -93,40 +93,70 @@ export async function POST(req: Request) {
     }
 }
 
-export async function GET() {
+export async function GET(req: Request) {
     try {
         const session = await auth();
-
         if (!session || !session.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        const { user } = session;
-        let whereClause = {};
+        const { searchParams } = new URL(req.url);
+        const searchTerm = searchParams.get("search") || "";
+        const page = parseInt(searchParams.get("page") || "1", 10);
+        const pageSize = 25;
+        const skip = (page - 1) * pageSize;
 
-        // Role-based filtering
-        if (user.role === "ADMIN") {
-            whereClause = {};
-        } else if (user.role === "TECHNICIAN") {
-            whereClause = { authorId: user.id };
-        } else {
-            whereClause = { clientId: user.id };
+        const { user } = session;
+        
+        // Base access clause
+        let accessClause: Prisma.DiscoveryReportWhereInput = {};
+        if (user.role === "TECHNICIAN") {
+            accessClause = { authorId: user.id };
+        } else if (user.role !== "ADMIN") {
+            accessClause = { clientId: user.id };
         }
 
-        const reports = await prisma.discoveryReport.findMany({
-            where: whereClause,
-            include: {
-                author: {
-                    select: { name: true, email: true },
-                },
-                client: {
-                    select: { name: true, email: true },
-                },
-            },
-            orderBy: { createdAt: "desc" },
-        });
+        // Construct compound query
+        const whereClause: Prisma.DiscoveryReportWhereInput = {
+            AND: [
+                accessClause,
+                searchTerm ? {
+                    OR: [
+                        { contactPerson: { contains: searchTerm, mode: 'insensitive' } },
+                        { opportunityType: { contains: searchTerm, mode: 'insensitive' } },
+                        { author: { name: { contains: searchTerm, mode: 'insensitive' } } }
+                    ]
+                } : {}
+            ]
+        };
 
-        return NextResponse.json(reports);
+        const [reports, total] = await Promise.all([
+            prisma.discoveryReport.findMany({
+                where: whereClause,
+                include: {
+                    author: {
+                        select: { name: true, email: true },
+                    },
+                    client: {
+                        select: { name: true, email: true },
+                    },
+                },
+                orderBy: { createdAt: "desc" },
+                take: pageSize,
+                skip: skip
+            }),
+            prisma.discoveryReport.count({ where: whereClause })
+        ]);
+
+        return NextResponse.json({
+            data: reports,
+            meta: {
+                total,
+                page,
+                pageSize,
+                totalPages: Math.ceil(total / pageSize)
+            }
+        });
     } catch (error) {
         console.error("[Discovery GET]", error);
         return NextResponse.json(

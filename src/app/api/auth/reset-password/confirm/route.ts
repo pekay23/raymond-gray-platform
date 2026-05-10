@@ -3,6 +3,7 @@ import { hash } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { resetPasswordSchema } from "@/lib/validations";
 import { rateLimit } from "@/lib/rate-limit";
+import crypto from "crypto";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim()
@@ -22,17 +23,18 @@ export async function POST(req: Request) {
     }
 
     const { token, password } = result.data;
+    const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
 
     // Use a transaction for atomicity
     const reset = await prisma.$transaction(async (tx) => {
       const record = await tx.passwordResetToken.findUnique({
-        where: { token },
+        where: { token: hashedToken },
       });
 
       if (!record) return null;
 
       if (new Date() > record.expires) {
-        await tx.passwordResetToken.delete({ where: { token } });
+        await tx.passwordResetToken.delete({ where: { token: hashedToken } });
         return null;
       }
 
@@ -43,7 +45,7 @@ export async function POST(req: Request) {
         data: { password: hashedPassword },
       });
 
-      await tx.passwordResetToken.delete({ where: { token } });
+      await tx.passwordResetToken.delete({ where: { token: hashedToken } });
 
       return true;
     });

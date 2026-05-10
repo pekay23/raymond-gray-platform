@@ -219,97 +219,166 @@ export default function AdminUsersPage() {
 
       {/* USERS TABLE */}
       <Card className="overflow-hidden">
-        <Table className="min-w-[800px]">
-          <TableHeader>
-            <TableRow className="border-b border-border/50 bg-muted/30 hover:bg-muted/30">
-              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Name</TableHead>
-              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Email</TableHead>
-              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Role</TableHead>
-              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Verification</TableHead>
-              <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {isLoading ? (
-              <TableRow><TableCell colSpan={5} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
-            ) : filteredUsers.length === 0 ? (
-              <TableRow><TableCell colSpan={5} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
-            ) : (
-              <TooltipProvider delayDuration={200}>
-              {paginatedUsers.map(user => (
-                <TableRow key={user.id} className="group hover:bg-muted/30">
-                  <TableCell className="p-5">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20">
-                        {user.name ? user.name[0].toUpperCase() : "U"}
-                      </div>
-                      <span className="font-bold text-foreground text-sm">{user.name || "No Name Provided"}</span>
+        {/* Desktop View */}
+        <div className="hidden md:block">
+          <Table className="min-w-[800px]">
+            <TableHeader>
+              <TableRow className="border-b border-border/50 bg-muted/30 hover:bg-muted/30">
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Name</TableHead>
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Email</TableHead>
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Role</TableHead>
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Verification</TableHead>
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {isLoading ? (
+                <TableRow><TableCell colSpan={5} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
+              ) : filteredUsers.length === 0 ? (
+                <TableRow><TableCell colSpan={5} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
+              ) : (
+                <TooltipProvider delayDuration={200}>
+                  {paginatedUsers.map(user => (
+                    <TableRow key={user.id} className="group hover:bg-muted/30">
+                      <TableCell className="p-5">
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20">
+                            {user.name ? user.name[0].toUpperCase() : "U"}
+                          </div>
+                          <span className="font-bold text-foreground text-sm">{user.name || "No Name Provided"}</span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="p-5">
+                        <span className="text-sm font-medium text-muted-foreground">{user.email}</span>
+                      </TableCell>
+                      <TableCell className="p-5">
+                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border ${roleBadgeClasses(user.role)}`}>
+                          {user.role === 'ADMIN' && <Shield className="w-3 h-3" />}
+                          {user.role === 'TECHNICIAN' && <Wrench className="w-3 h-3" />}
+                          {user.role === 'CLIENT' && <User className="w-3 h-3" />}
+                          {user.role}
+                        </span>
+                      </TableCell>
+                      <TableCell className="p-5">
+                        {user.emailVerified
+                          ? <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Verified</span>
+                          : <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md">Pending</span>
+                        }
+                      </TableCell>
+                      <TableCell className="p-5">
+                        <div className="flex justify-end gap-1.5">
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => openEditModal(user)}
+                                className="rounded-xl hover:text-primary hover:bg-primary/10"
+                                aria-label={`Edit user ${user.name}`}
+                              >
+                                <Edit2 className="w-4 h-4" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>Edit user</TooltipContent>
+                          </Tooltip>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => setDeleteTarget(user.id)}
+                                className="rounded-xl hover:text-destructive hover:bg-destructive/10"
+                                aria-label={`Delete user ${user.name}`}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>Delete user</TooltipContent>
+                          </Tooltip>
+                          <ConfirmModal
+                            isOpen={deleteTarget === user.id}
+                            title="Verify Deletion"
+                            message={`This will permanently remove ${user.name} from the platform. Access will be revoked immediately.`}
+                            variant="danger"
+                            confirmText="Confirm Delete"
+                            onConfirm={() => handleDelete(user.id)}
+                            onCancel={() => setDeleteTarget(null)}
+                          />
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TooltipProvider>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+
+        {/* Mobile View */}
+        <div className="md:hidden p-4 space-y-4">
+          {isLoading ? (
+            <div className="p-12 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></div>
+          ) : filteredUsers.length === 0 ? (
+            <div className="p-12 text-center text-muted-foreground text-sm italic">No matches found for &quot;{searchTerm}&quot;</div>
+          ) : (
+            paginatedUsers.map(user => (
+              <div key={user.id} className="p-4 rounded-2xl bg-muted/20 border border-border/50 relative overflow-hidden">
+                <div className="flex justify-between items-start mb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-sm border border-primary/20">
+                      {user.name ? user.name[0].toUpperCase() : "U"}
                     </div>
-                  </TableCell>
-                  <TableCell className="p-5">
-                    <span className="text-sm font-medium text-muted-foreground">{user.email}</span>
-                  </TableCell>
-                  <TableCell className="p-5">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border ${roleBadgeClasses(user.role)}`}>
-                      {user.role === 'ADMIN' && <Shield className="w-3 h-3" />}
-                      {user.role === 'TECHNICIAN' && <Wrench className="w-3 h-3" />}
-                      {user.role === 'CLIENT' && <User className="w-3 h-3" />}
-                      {user.role}
-                    </span>
-                  </TableCell>
-                  <TableCell className="p-5">
-                    {user.emailVerified
-                      ? <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Verified</span>
-                      : <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md">Pending</span>
-                    }
-                  </TableCell>
-                  <TableCell className="p-5">
-                    <div className="flex justify-end gap-1.5">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => openEditModal(user)}
-                            className="rounded-xl hover:text-primary hover:bg-primary/10"
-                            aria-label={`Edit user ${user.name}`}
-                          >
-                            <Edit2 className="w-4 h-4" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>Edit user</TooltipContent>
-                      </Tooltip>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => setDeleteTarget(user.id)}
-                            className="rounded-xl hover:text-destructive hover:bg-destructive/10"
-                            aria-label={`Delete user ${user.name}`}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>Delete user</TooltipContent>
-                      </Tooltip>
-                      <ConfirmModal
-                        isOpen={deleteTarget === user.id}
-                        title="Verify Deletion"
-                        message={`This will permanently remove ${user.name} from the platform. Access will be revoked immediately.`}
-                        variant="danger"
-                        confirmText="Confirm Delete"
-                        onConfirm={() => handleDelete(user.id)}
-                        onCancel={() => setDeleteTarget(null)}
-                      />
+                    <div>
+                      <p className="font-bold text-foreground text-sm">{user.name || "No Name Provided"}</p>
+                      <p className="text-xs text-muted-foreground">{user.email}</p>
                     </div>
-                  </TableCell>
-                </TableRow>
-              ))}
-              </TooltipProvider>
-            )}
-          </TableBody>
-        </Table>
+                  </div>
+                  <div className="flex gap-1">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => openEditModal(user)}
+                      className="w-8 h-8 rounded-lg"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => setDeleteTarget(user.id)}
+                      className="w-8 h-8 rounded-lg text-destructive"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-border/50 mt-3">
+                  <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold border uppercase tracking-widest ${roleBadgeClasses(user.role)}`}>
+                    {user.role === 'ADMIN' && <Shield className="w-3 h-3" />}
+                    {user.role === 'TECHNICIAN' && <Wrench className="w-3 h-3" />}
+                    {user.role === 'CLIENT' && <User className="w-3 h-3" />}
+                    {user.role}
+                  </span>
+                  {user.emailVerified
+                    ? <span className="inline-flex items-center text-[10px] font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-md uppercase tracking-widest border border-primary/20">Verified</span>
+                    : <span className="inline-flex items-center text-[10px] font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md uppercase tracking-widest border border-amber-500/20">Pending</span>
+                  }
+                </div>
+                
+                <ConfirmModal
+                  isOpen={deleteTarget === user.id}
+                  title="Verify Deletion"
+                  message={`Permanently remove ${user.name}?`}
+                  variant="danger"
+                  confirmText="Delete"
+                  onConfirm={() => handleDelete(user.id)}
+                  onCancel={() => setDeleteTarget(null)}
+                />
+              </div>
+            ))
+          )}
+        </div>
 
         {/* Pagination */}
         {totalPages > 1 && (

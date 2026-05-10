@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrated Facility Management — Raymond Gray</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..900,0..100;1,9..144,200..900,0..100&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  .page-hero { padding: 160px var(--pad-x) clamp(60px, 8vw, 120px); border-bottom: 1px solid var(--line); }
+  .page-hero .eyebrow-row { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 60px; flex-wrap: wrap; }
+  .page-hero h1 {
+    font-family: var(--font-display); font-weight: 200;
+    font-size: clamp(48px, 9vw, 160px); line-height: 0.92;
+    letter-spacing: -0.04em; margin: 0 0 48px;
+    font-variation-settings: "opsz" 144, "SOFT" 0;
+  }
+  .page-hero h1 em { color: var(--accent); font-style: italic; font-variation-settings: "opsz" 144, "SOFT" 100; }
+  .page-hero-bottom {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 4vw, 80px); align-items: end;
+  }
+  @media (max-width: 800px) { .page-hero-bottom { grid-template-columns: 1fr; } }
+
+  /* Advantage grid */
+  .adv {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 900px) { .adv { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .adv { grid-template-columns: 1fr; } }
+  .adv > div {
+    padding: clamp(24px, 3vw, 40px); border-right: 1px solid var(--line);
+    min-height: 260px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .adv > div:last-child { border-right: 0; }
+  .adv h3 { font-family: var(--font-display); font-weight: 300; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.05; letter-spacing: -0.015em; margin: 24px 0 16px; font-variation-settings: "opsz" 36; }
+  .adv p { font-size: 14px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+
+  /* Pillar deep cards */
+  .pillar-deep {
+    display: grid; grid-template-columns: 280px 1fr; gap: clamp(24px, 4vw, 80px);
+    padding: clamp(40px, 6vw, 80px) 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  @media (max-width: 900px) { .pillar-deep { grid-template-columns: 1fr; } }
+  .pillar-deep .left h2 {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: clamp(28px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.02em;
+    margin: 16px 0 16px; font-variation-settings: "opsz" 100;
+  }
+  .pillar-deep .left h2 em { color: var(--accent); font-style: italic; font-variation-settings: "opsz" 100, "SOFT" 100; }
+  .pillar-deep .left .label { display: block; margin-bottom: 8px; }
+  .pillar-deep .right ul {
+    list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 32px;
+    font-size: 15px; color: var(--ink-soft); line-height: 1.7;
+  }
+  @media (max-width: 700px) { .pillar-deep .right ul { columns: 1; } }
+  .pillar-deep .right ul li {
+    padding: 6px 0 6px 18px; position: relative; break-inside: avoid;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .pillar-deep .right ul li::before {
+    content: ""; position: absolute; left: 0; top: 16px;
+    width: 8px; height: 1px; background: var(--ink-mute);
+  }
+
+  /* Engagement timeline */
+  .timeline { position: relative; padding-left: 64px; }
+  .timeline::before {
+    content: ""; position: absolute; top: 8px; bottom: 8px; left: 28px;
+    width: 1px; background: var(--line);
+  }
+  .timeline > li {
+    list-style: none; padding: 24px 0; position: relative;
+  }
+  .timeline > li::before {
+    content: ""; position: absolute; left: -44px; top: 32px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--accent); box-shadow: 0 0 0 4px var(--bg);
+  }
+  .timeline .step-num {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
+    color: var(--accent); margin-bottom: 8px; display: block;
+  }
+  .timeline h4 {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1;
+    letter-spacing: -0.015em; margin: 0 0 12px;
+    font-variation-settings: "opsz" 36;
+  }
+  .timeline p { font-size: 15px; color: var(--ink-soft); margin: 0; max-width: 70ch; line-height: 1.55; }
+
+  /* Assessment box */
+  .assess {
+    background: var(--invert-bg); color: var(--invert-ink);
+    padding: clamp(60px, 8vw, 120px) var(--pad-x);
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: center;
+  }
+  @media (max-width: 900px) { .assess { grid-template-columns: 1fr; } }
+  .assess h2 {
+    font-family: var(--font-display); font-weight: 200;
+    font-size: clamp(32px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em;
+    margin: 0 0 32px; font-variation-settings: "opsz" 144;
+  }
+  .assess h2 em { color: var(--accent); font-style: italic; font-variation-settings: "opsz" 144, "SOFT" 100; }
+  .assess .check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .assess .check-list li { display: flex; gap: 14px; align-items: baseline; font-size: 15px; color: rgba(255,255,255,0.85); }
+  .assess .check-list li::before { content: "+"; color: var(--accent); font-family: var(--font-mono); font-size: 18px; }
+</style>
+</head>
+<body>
+<div id="rg-tweaks-root"></div>
+
+<main>
+  <section class="page-hero" data-screen-label="IFM / Hero">
+    <div class="eyebrow-row r-fade">
+      <span class="eyebrow"><span class="num">02</span>Integrated Facility Management</span>
+      <span class="eyebrow">— One Point of Contact. One Standard. One Invoice.</span>
+    </div>
+    <h1>
+      <span class="r-line"><span>One <em>partner</em></span></span><br>
+      <span class="r-line" style="--rd:120ms"><span>for your entire</span></span><br>
+      <span class="r-line" style="--rd:240ms"><span>facility.</span></span>
+    </h1>
+    <div class="page-hero-bottom">
+      <p class="lede r-fade" style="--rd:400ms">
+        Facility management shouldn&rsquo;t turn you into a full-time vendor coordinator.
+        Raymond Gray consolidates Technical Services, Workplace Support, and
+        Hospitality &amp; Housekeeping under one accountable partner. Every
+        building system, every workplace service, and every hospitality
+        standard — managed as one integrated programme.
+      </p>
+      <div class="cluster r-fade" style="--rd:520ms; justify-content: flex-end;">
+        <a href="pre-mobilisation.html" class="btn btn--filled"><span>Pre-Mobilisation Form</span><span class="arrow">→</span></a>
+        <a href="about.html#contact" class="btn btn--outline"><span>Schedule Assessment</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-screen-label="IFM / Advantage">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="num">A</span>The IFM Advantage</span>
+      <h2 class="display-lg r-fade">When everything is <em>connected</em>, everything is accountable.</h2>
+    </div>
+    <div class="adv">
+      <div class="r-fade">
+        <span class="eyebrow"><span class="num">01</span></span>
+        <div><h3>Single Accountability.</h3><p>One manager owns performance across all three pillars — no gaps, no ambiguity.</p></div>
+      </div>
+      <div class="r-fade" style="--rd:120ms">
+        <span class="eyebrow"><span class="num">02</span></span>
+        <div><h3>Service Synergy.</h3><p>Teams share one helpdesk — issues are logged, routed, and resolved together.</p></div>
+      </div>
+      <div class="r-fade" style="--rd:240ms">
+        <span class="eyebrow"><span class="num">03</span></span>
+        <div><h3>Governance &amp; Reporting.</h3><p>Audit trails, compliance schedules, and board-ready monthly reporting.</p></div>
+      </div>
+      <div class="r-fade" style="--rd:360ms">
+        <span class="eyebrow"><span class="num">04</span></span>
+        <div><h3>Consistent Standards.</h3><p>The same UK-trained discipline applied across engineering, housekeeping, and hospitality.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;" data-screen-label="IFM / Three Pillars">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="num">B</span>Our Three IFM Service Pillars</span>
+      <h2 class="display-lg r-fade">A service catalogue, <em>integrated</em>.</h2>
+    </div>
+
+    <div class="pillar-deep">
+      <div class="left r-fade">
+        <span class="eyebrow"><span class="num">i.</span>Pillar 01</span>
+        <h2>Technical <em>Services</em>.</h2>
+        <a href="technical.html" class="link-arrow"><span>03 — Open</span><span class="arrow">→</span></a>
+      </div>
+      <div class="right r-fade" style="--rd:120ms">
+        <ul>
+          <li>HVAC, electrical, plumbing, fire safety</li>
+          <li>Generators, UPS, BMS &amp; controls</li>
+          <li>IT &amp; data infrastructure</li>
+          <li>Energy management &amp; optimisation</li>
+          <li>HSE &amp; compliance</li>
+          <li>Fleet &amp; auto engineering</li>
+          <li>Capital projects &amp; lifecycle planning</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pillar-deep">
+      <div class="left r-fade">
+        <span class="eyebrow"><span class="num">ii.</span>Pillar 02</span>
+        <h2>Workplace <em>Support</em>.</h2>
+        <a href="workplace.html" class="link-arrow"><span>04 — Open</span><span class="arrow">→</span></a>
+      </div>
+      <div class="right r-fade" style="--rd:120ms">
+        <ul>
+          <li>Space planning &amp; utilisation</li>
+          <li>Moves &amp; relocations</li>
+          <li>Concierge &amp; front-of-house</li>
+          <li>Travel management solutions</li>
+          <li>Security systems</li>
+          <li>Décor, fit-out &amp; furniture</li>
+          <li>Wellbeing &amp; workplace experience</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pillar-deep" style="border-bottom: 1px solid var(--line);">
+      <div class="left r-fade">
+        <span class="eyebrow"><span class="num">iii.</span>Pillar 03</span>
+        <h2>Hospitality &amp; <em>Housekeeping</em>.</h2>
+        <a href="hospitality.html" class="link-arrow"><span>05 — Open</span><span class="arrow">→</span></a>
+      </div>
+      <div class="right r-fade" style="--rd:120ms">
+        <ul>
+          <li>Cleaning &amp; janitorial programmes</li>
+          <li>Washroom hygiene</li>
+          <li>Canteen &amp; catering operations</li>
+          <li>Waste &amp; recycling management</li>
+          <li>Boardroom &amp; meeting support</li>
+          <li>Events &amp; client hosting</li>
+          <li>Landscaping &amp; grounds</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-screen-label="IFM / Engagement">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="num">C</span>How Engagement Works</span>
+      <h2 class="display-lg r-fade">From assessment to <em>continuous improvement</em>.</h2>
+    </div>
+    <ul class="timeline">
+      <li class="r-fade">
+        <span class="step-num">PHASE 01</span>
+        <h4>Discovery &amp; Site Assessment</h4>
+        <p>Confirming assets, areas, operating hours, and service volumes.</p>
+      </li>
+      <li class="r-fade" style="--rd:120ms">
+        <span class="step-num">PHASE 02</span>
+        <h4>Customised Proposal</h4>
+        <p>Staffing matrix, SLA parameters, scope definition, and transparent pricing.</p>
+      </li>
+      <li class="r-fade" style="--rd:240ms">
+        <span class="step-num">PHASE 03</span>
+        <h4>Structured Mobilisation</h4>
+        <p>Asset audits, team inductions, and systems setup for seamless go-live.</p>
+      </li>
+      <li class="r-fade" style="--rd:360ms">
+        <span class="step-num">PHASE 04</span>
+        <h4>Integrated Delivery</h4>
+        <p>Live operations under one SLA, one helpdesk, one governance model.</p>
+      </li>
+      <li class="r-fade" style="--rd:480ms">
+        <span class="step-num">PHASE 05</span>
+        <h4>Monthly Reporting &amp; Continuous Improvement</h4>
+        <p>Performance data, compliance status, capital outlook.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="assess" data-screen-label="IFM / Assessment">
+    <div>
+      <span class="eyebrow" style="color: rgba(255,255,255,0.5); margin-bottom: 24px; display: block;"><span class="num" style="color: var(--accent);">D</span>Site Assessment First</span>
+      <h2 class="r-fade">Equipment Assessment <em>first</em>. Pricing tailored to your building — never templated.</h2>
+      <p class="lede r-fade" style="--rd:160ms; color: rgba(255,255,255,0.75);">
+        All IFM engagements begin with a short on-site assessment.
+      </p>
+      <div class="cluster" style="margin-top: 40px;">
+        <a href="pre-mobilisation.html" class="btn btn--ghost-light"><span>Pre-Mobilisation Form</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow" style="color: rgba(255,255,255,0.5); margin-bottom: 20px; display: block;">— What We Confirm</span>
+      <ul class="check-list r-fade" style="--rd:200ms">
+        <li>Asset inventory across HVAC, electrical, plumbing, BMS, IT.</li>
+        <li>Floor areas, finishes, and external footprint.</li>
+        <li>Operating hours, shifts, and staff peak loads.</li>
+        <li>Security, access, and contractor management requirements.</li>
+        <li>Waste profile, segregation, and recycling targets.</li>
+        <li>Catering, canteen, and hospitality service expectations.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="assets/rg-tweaks.jsx"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

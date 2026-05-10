@@ -1,9 +1,12 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const ADMIN_EMAIL = "admin@raymondgray.com";
 const FROM_EMAIL = "Raymond Gray <notifications@raymond-gray.org>";
+
+function getResendClient() {
+  const apiKey = process.env.RESEND_API_KEY;
+  return apiKey ? new Resend(apiKey) : null;
+}
 
 interface BookingNotification {
   jobId: string;
@@ -36,8 +39,9 @@ interface InquiryNotification {
 export async function sendAdminBookingNotification(
   booking: BookingNotification
 ): Promise<void> {
-  if (!process.env.RESEND_API_KEY) {
-    console.log("[Email] RESEND_API_KEY not configured, skipping notification.");
+  const resend = getResendClient();
+  if (!resend) {
+    console.warn("[Email] RESEND_API_KEY not configured, skipping notification.");
     return;
   }
 
@@ -82,7 +86,7 @@ export async function sendAdminBookingNotification(
       `,
     });
 
-    console.log(`[Email] Admin notification sent for ${booking.jobId}`);
+    console.info(`[Email] Admin notification sent for ${booking.jobId}`);
   } catch (error) {
     console.error("[Email] Failed to send admin notification:", error);
   }
@@ -94,7 +98,8 @@ export async function sendAdminBookingNotification(
 export async function sendAdminInquiryNotification(
   inquiry: InquiryNotification
 ): Promise<void> {
-  if (!process.env.RESEND_API_KEY) {
+  const resend = getResendClient();
+  if (!resend) {
     return;
   }
 
@@ -130,7 +135,7 @@ export async function sendAdminInquiryNotification(
       `,
     });
 
-    console.log(`[Email] Admin inquiry notification sent for ${inquiry.name}`);
+    console.info(`[Email] Admin inquiry notification sent for ${inquiry.name}`);
   } catch (error) {
     console.error("[Email] Failed to send admin inquiry notification:", error);
   }
@@ -143,7 +148,8 @@ export async function sendAdminInquiryNotification(
 export async function sendCustomerConfirmation(
   booking: BookingNotification
 ): Promise<void> {
-  if (!process.env.RESEND_API_KEY || !booking.email) {
+  const resend = getResendClient();
+  if (!resend || !booking.email) {
     return;
   }
 
@@ -196,7 +202,7 @@ export async function sendCustomerConfirmation(
       `,
     });
 
-    console.log(`[Email] Customer confirmation sent to ${booking.email} for ${booking.jobId}`);
+    console.info(`[Email] Customer confirmation sent to ${booking.email} for ${booking.jobId}`);
   } catch (error) {
     console.error("[Email] Failed to send customer confirmation:", error);
   }

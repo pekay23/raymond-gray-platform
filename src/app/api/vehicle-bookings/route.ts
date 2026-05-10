@@ -92,7 +92,7 @@ export async function POST(request: Request) {
       invoiceNo: "",
       paymentStatus: "",
       notes: "",
-    }).catch(() => {});
+    }).catch(err => console.error("[Vehicle Booking] Google Sheets sync failed:", err));
 
     // Phase 4: Send email notifications (non-blocking)
     const notificationData = {
@@ -109,47 +109,91 @@ export async function POST(request: Request) {
       description: booking.description,
       preferredDate: booking.preferredDate,
     };
-    sendAdminBookingNotification(notificationData).catch(() => {});
-    sendCustomerConfirmation(notificationData).catch(() => {});
+    sendAdminBookingNotification(notificationData).catch((err) =>
+      console.error("[Vehicle Booking] Admin email notification failed:", err)
+    );
+    sendCustomerConfirmation(notificationData).catch((err) =>
+      console.error("[Vehicle Booking] Customer confirmation email failed:", err)
+    );
 
     return NextResponse.json({
       success: true,
       jobId: booking.jobId,
       message: `Booking received! Your Job ID is ${booking.jobId}. We'll confirm via WhatsApp.`,
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("[Vehicle Booking POST] ERROR:", error);
     return NextResponse.json(
-      { 
-        error: "Failed to create booking", 
-        message: error.message,
-        //@ts-ignore - only for debugging
-        code: error.code 
-      },
+      { error: "Failed to create booking" },
       { status: 500 }
     );
   }
 }
 
-// ADMIN: List all vehicle bookings
-export async function GET() {
+// ADMIN: List all vehicle bookings (paginated)
+export async function GET(req: Request) {
   const session = await auth();
 
-  if (session?.user?.role !== "ADMIN") {
+  if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  if (session.user?.role !== "ADMIN") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  const { searchParams } = new URL(req.url);
+  const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
+  const limit = Math.min(100, Math.max(1, parseInt(searchParams.get("limit") || "50", 10)));
+  const search = searchParams.get("search")?.trim();
+  const status = searchParams.get("status")?.trim();
+  const skip = (page - 1) * limit;
+  const where = {
+    ...(status && status !== "ALL" ? { status: status as never } : {}),
+    ...(search
+      ? {
+          OR: [
+            { jobId: { contains: search, mode: "insensitive" as const } },
+            { fullName: { contains: search, mode: "insensitive" as const } },
+            { email: { contains: search, mode: "insensitive" as const } },
+            { whatsappNumber: { contains: search, mode: "insensitive" as const } },
+            { regNumber: { contains: search, mode: "insensitive" as const } },
+            { vehicleMake: { contains: search, mode: "insensitive" as const } },
+            { vehicleModel: { contains: search, mode: "insensitive" as const } },
+            { serviceType: { contains: search, mode: "insensitive" as const } },
+          ],
+        }
+      : {}),
+  };
 
   try {
-    const bookings = await prisma.vehicleBooking.findMany({
-      orderBy: { createdAt: "desc" },
-      include: {
-        technician: {
-          select: { id: true, name: true, email: true },
+    const [bookings, total] = await Promise.all([
+      prisma.vehicleBooking.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        skip,
+        take: limit,
+        select: {
+          id: true,
+          jobId: true,
+          createdAt: true,
+          fullName: true,
+          whatsappNumber: true,
+          email: true,
+          location: true,
+          vehicleMake: true,
+          vehicleModel: true,
+          regNumber: true,
+          serviceType: true,
+          status: true,
+          technician: {
+            select: { id: true, name: true, email: true },
+          },
         },
-      },
-    });
+      }),
+      prisma.vehicleBooking.count({ where }),
+    ]);
 
-    return NextResponse.json(bookings);
+    return NextResponse.json({ data: bookings, total, page, limit });
   } catch (error) {
     console.error("[Vehicle Bookings GET]", error);
     return NextResponse.json(

@@ -4,15 +4,30 @@
  */
 const requiredEnvVars = [
   "DATABASE_URL",
+] as const;
+
+const recommendedEnvVars = [
   "NEXTAUTH_SECRET",
   "RESEND_API_KEY",
+  "AUTH_URL",
+  "EMAIL_FROM",
 ] as const;
 
 export function validateEnv() {
   const missing = requiredEnvVars.filter((key) => !process.env[key]);
+  const warnings = recommendedEnvVars.filter((key) => !process.env[key]);
+
+  if (warnings.length > 0) {
+    console.warn(
+      `[Env] Missing recommended variables: ${warnings.join(", ")}. ` +
+        "Some features (email, auth) may not work correctly."
+    );
+  }
+
   if (missing.length > 0) {
     throw new Error(
-      `Missing required environment variables: ${missing.join(", ")}`
+      `[Env] Missing required environment variables: ${missing.join(", ")}. ` +
+        "The application cannot start without these."
     );
   }
 }

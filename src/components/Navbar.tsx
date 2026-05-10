@@ -1,115 +1,101 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { User, Menu, X } from "lucide-react";
+
+const navLinks = [
+  { href: "/", label: "Homepage", index: "01" },
+  { href: "/services/ifm", label: "IFM Hub", index: "02" },
+  { href: "/services/engineering", label: "Technical", index: "03" },
+  { href: "/services/workplace", label: "Workplace", index: "04" },
+  { href: "/services/hospitality", label: "Hospitality", index: "05" },
+  { href: "/services/vehicle-repairs", label: "EV & Auto", index: "06" },
+  { href: "/services/construction", label: "Specialist", index: "07" },
+  { href: "/about", label: "About", index: "08" },
+  { href: "/contact", label: "Contact", index: "09" },
+];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/services", label: "Services" },
-    { href: "/contact", label: "Contact" },
-  ];
-
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-[#1E3059]/95 backdrop-blur-md border-b border-white/10 shadow-lg h-20 flex items-center"
-    >
-      <div className="max-w-7xl w-full mx-auto px-6 flex justify-between items-center h-full">
-        
-        {/* LOGO FIX: Huge container with negative margins to crop empty space */}
-        <Link href="/" className="relative block h-40 w-64 -ml-4 shrink-0 hover:opacity-90 transition">
-          <Image 
-            src="/raymond-gray-logo1.svg" 
-            alt="Raymond Gray" 
-            fill 
-            className="object-contain object-left" 
-            priority
-          />
+    <>
+      <nav className="rg-topnav" aria-label="Primary navigation">
+        <Link href="/" className="rg-wordmark" onClick={() => setIsOpen(false)}>
+          Raymond <span>Gray</span>
         </Link>
-
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center space-x-8 text-base font-medium">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`transition ${
-                pathname === link.href 
-                  ? "text-white font-bold" 
-                  : "text-gray-300 hover:text-white"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-          {/* SIGN IN BUTTON */}
-          <Link 
-            href="/signin" 
-            className="flex items-center gap-2 px-5 py-2.5 bg-white text-[#1E3059] rounded-lg text-sm font-bold hover:bg-gray-100 transition shadow-sm"
-          >
-            <User className="w-4 h-4" /> Sign In
+        <div className="rg-nav-actions">
+          <Link href="/signin" className="rg-nav-login">
+            Portal
           </Link>
+          <button
+            type="button"
+            className="rg-menu-btn"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={isOpen}
+          >
+            <span>Menu</span>
+            <span className="rg-lines" aria-hidden="true" />
+          </button>
         </div>
+      </nav>
 
-        {/* Mobile Hamburger */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-white p-2"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isOpen}
-        >
-          {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
-        </button>
-      </div>
-
-      {/* Mobile Dropdown */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-[#1E3059] border-t border-white/10 shadow-xl absolute top-20 left-0 right-0"
+            className="rg-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="px-6 py-6 space-y-4 text-lg font-medium">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className={`block transition ${
-                    pathname === link.href 
-                      ? "text-white font-bold" 
-                      : "text-gray-300 hover:text-white"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              
-              <Link 
-                href="/signin" 
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-white text-[#1E3059] rounded-lg text-base font-bold hover:bg-gray-100 transition"
-              >
-                <User className="w-5 h-5" /> Sign In
+            <div className="rg-overlay-head">
+              <Link href="/" className="rg-wordmark" onClick={() => setIsOpen(false)}>
+                Raymond <span>Gray</span>
               </Link>
+              <button type="button" className="rg-overlay-close" onClick={() => setIsOpen(false)}>
+                <span>Close</span>
+                <span className="rg-x" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="rg-overlay-body">
+              <ol className="rg-overlay-nav">
+                {navLinks.map((link, i) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={() => setIsOpen(false)}
+                        aria-current={isActive ? "page" : undefined}
+                        style={{ "--d": `${i * 70}ms` } as React.CSSProperties}
+                      >
+                        <span>{link.index}</span>
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+              <aside className="rg-overlay-side" aria-label="Raymond Gray contact">
+                <div>
+                  <p className="rg-label">Operating Standard</p>
+                  <p>UK-standard discipline in Ghana. One accountable partner for facility, engineering, and estate support.</p>
+                </div>
+                <div>
+                  <p className="rg-label">Direct Contact</p>
+                  <a href="mailto:contactus@raymond-gray.org">contactus@raymond-gray.org</a>
+                  <a href="tel:+233551010108">+233 551 010 108</a>
+                </div>
+              </aside>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </>
   );
 }

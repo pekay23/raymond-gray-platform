@@ -8,15 +8,19 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import Link from "next/link";
 import { format } from "date-fns";
+import { notFound, redirect } from "next/navigation";
 
 export default async function JobPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await auth();
+  if (!session || session.user.role !== "TECHNICIAN") {
+    redirect(`/signin?callbackUrl=/technician/jobs/${id}`);
+  }
 
   const jobId = parseInt(id);
   const job = await prisma.inquiry.findUnique({ where: { id: jobId } });
 
-  if (!job) return <div className="p-8 text-center font-bold text-destructive">Job Not Found</div>;
+  if (!job) notFound();
 
   if (job.technicianId !== session?.user.id) {
       return (
