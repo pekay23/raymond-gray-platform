@@ -26,8 +26,11 @@ export default auth((req: NextRequest & { auth: Session | null }) => {
     return NextResponse.redirect(new URL(redirectPath, req.url));
   }
 
-  // Unauthenticated — redirect to signin with callback
+  // Unauthenticated — redirect to signin with callback (unless already going to signin)
   if (!session) {
+    if (pathname === "/signin") {
+      return NextResponse.next();
+    }
     const signInUrl = new URL("/signin", req.url);
     signInUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(signInUrl);

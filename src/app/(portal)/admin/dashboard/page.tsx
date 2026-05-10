@@ -297,7 +297,7 @@ export default async function AdminDashboard() {
                               {job.name ? job.name[0].toUpperCase() : "U"}
                             </div>
                             <div className="min-w-0">
-                              <p className="font-medium text-foreground text-sm leading-tight truncate">
+                              <p className="font-semibold text-foreground text-sm leading-tight truncate">
                                 {job.name}
                               </p>
                               <p className="text-[11px] text-muted-foreground">

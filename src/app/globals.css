@@ -397,10 +397,7 @@
   letter-spacing: 0;
 }
 
-.rg-portal h1,
-.rg-portal h2,
-.rg-portal h3,
-.rg-portal [data-slot="card-title"] {
+.rg-portal h1 {
   font-family: var(--portal-display);
   letter-spacing: 0 !important;
 }
@@ -575,8 +572,6 @@
 }
 
 .rg-portal [data-slot="card"] {
-  border-radius: 8px !important;
-  border-color: color-mix(in oklch, var(--border), transparent 8%) !important;
   background:
     linear-gradient(180deg, color-mix(in oklch, var(--card), white 18%), var(--card));
   box-shadow: 0 18px 48px oklch(0.18 0.018 256 / 0.07);
@@ -615,12 +610,6 @@
 
 .rg-portal tbody tr:hover {
   background: color-mix(in oklch, var(--portal-accent), transparent 94%);
-}
-
-.rg-portal .rounded-xl,
-.rg-portal .rounded-2xl,
-.rg-portal .rounded-3xl {
-  border-radius: 8px;
 }
 
 .rg-portal .rounded-full {
