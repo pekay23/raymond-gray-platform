@@ -26,20 +26,23 @@ export default function HospitalityPage() {
         </div>
         <Reveal variant="line" delay={300}>
           <DisplayHeading as="h1" size="xl">
-            The first thing<br />
-            your guests <em>feel</em>.<br />
-            The reason they return.
+            Workplaces are<br />
+            judged by <em>presentation</em>.<br />
           </DisplayHeading>
         </Reveal>
         <div className="rg-page-hero-bottom grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-end">
           <Reveal delay={500}>
-            <p className="rg-lede">
-              A property speaks before anyone says hello. Pristine surfaces. Quiet
-              order. Air that smells of nothing in particular. Raymond Gray builds
-              and operates housekeeping and hospitality programmes that turn
-              environments into experiences — across corporate offices, hotels,
-              hospitals, residences, and everywhere in between.
-            </p>
+            <div className="flex flex-col gap-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-white/70 m-0">
+                Every surface tells your people what your standards are.
+              </p>
+              <p className="rg-lede m-0">
+                Raymond Gray delivers Hospitality &amp; Housekeeping services to consistent, 
+                documented standards — managed as an integrated part of our IFM framework 
+                alongside Technical and Workplace delivery. The result is a facility that always 
+                looks, smells, and feels the way a high-performing workplace should.
+              </p>
+            </div>
           </Reveal>
           <Reveal delay={600} className="flex justify-start lg:justify-end gap-4">
             <Link href="/discovery" className="rg-btn rg-btn-filled">
@@ -51,7 +54,7 @@ export default function HospitalityPage() {
 
       {/* Programmes Section */}
       {/* Hygiene & Standards Section */}
-      <SectionShell className="pt-0 pb-0" data-screen-label="Presentation">
+      <SectionShell className="pt-0 pb-0!" data-screen-label="Presentation">
         {/* Abstract Background Texture */}
         <div className="absolute inset-0 z-0 opacity-[0.15] pointer-events-none">
           <Image 
@@ -74,7 +77,7 @@ export default function HospitalityPage() {
           </div>
 
           <Reveal delay={100} variant="fade">
-            <div className="aspect-21/9 relative overflow-hidden mb-20 lg:mb-32">
+            <div className="aspect-21/9 relative overflow-hidden mb-0!">
               <Image
                 src="/images/sections/hospitality/hygiene-bg.webp"
                 alt="Pristine washroom hygiene standards"
@@ -89,7 +92,7 @@ export default function HospitalityPage() {
       </SectionShell>
 
       {/* Seven Pillars Section */}
-      <SectionShell className="pt-0 pb-0" data-screen-label="Services">
+      <SectionShell className="pt-20 lg:pt-32! pb-0!" data-screen-label="Services">
         <div className="mb-16 text-center">
           <Reveal>
             <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4"></span>
@@ -101,38 +104,38 @@ export default function HospitalityPage() {
 
         {[
           {
-            id: "i.", title: <>Cleaning &amp; <em>Janitorial</em>.</>, lede: "Comprehensive cleaning across all areas — from offices to plant rooms — verified by regular supervisor checks.",
-            items: ["Daily cleaning across all occupied areas", "Periodic deep cleans & treatments", "Post-construction & handover cleans", "Documented auditable standards"],
+            id: "i.", title: <>Cleaning &amp; <em>Janitorial</em>.</>, lede: "Comprehensive cleaning across all areas — from open-plan offices to stairwells, car parks, and plant rooms — verified by regular supervisor checks.",
+            items: ["Daily cleaning across all occupied areas", "Periodic deep cleans and specialist treatments", "Post-construction and building handover cleans", "Cleaning to documented standard — auditable and consistent"],
             img: "/images/sections/hospitality/disciplines-1.webp"
           },
           {
-            id: "ii.", title: <>Washroom <em>Hygiene</em>.</>, lede: "Washroom standards are noticed immediately. We manage consumables, sanitisation, and hygiene monitoring.",
-            items: ["Consumables management — soap, paper, sanitiser", "Sanitisation & hygiene monitoring", "Periodic deep cleans & ceramic treatment", "Compliance with health standards"],
+            id: "ii.", title: <>Washroom <em>Hygiene</em>.</>, lede: "Washroom standards are noticed immediately. We manage consumables, sanitisation schedules, and hygiene monitoring to ensure expectations are met.",
+            items: ["Consumables management — paper, soap, sanitiser", "Sanitisation programme and hygiene monitoring", "Periodic deep cleans and ceramic treatment", "Compliance with hygiene and health standards"],
             img: "/images/sections/hospitality/disciplines-2.webp"
           },
           {
-            id: "iii.", title: <>Canteen &amp; <em>Catering</em>.</>, lede: "Fuel your workforce with fresh, affordable meals. From menu planning to hygiene and cashless payment.",
-            items: ["Daily canteen and cafeteria operations", "Menu planning & food safety (HACCP)", "Cashless payment integration", "Catering for meetings & events"],
+            id: "iii.", title: <>Canteen &amp; <em>Catering Operations</em>.</>, lede: "Fuel your workforce with fresh, affordable meals. From menu planning and daily service to hygiene controls and cashless payment.",
+            items: ["Menu planning aligned to workforce preferences", "Daily canteen and cafeteria operations", "Hygiene controls, HACCP compliance, and food safety", "Cashless payment integration", "Catering for meetings, events, and boardroom hospitality"],
             img: "/images/sections/hospitality/disciplines-3.webp"
           },
           {
-            id: "iv.", title: <>Waste &amp; <em>Recycling</em>.</>, lede: "Keep your facility clean, compliant, and contributing to your sustainability commitments.",
-            items: ["Waste collection, segregation & disposal", "Recycling stream & stream management", "Waste profiling and volume reporting", "Sustainability target alignment"],
+            id: "iv.", title: <>Waste Management &amp; <em>Recycling</em>.</>, lede: "Structured waste management that keeps your facility clean, compliant, and contributing to your sustainability commitments.",
+            items: ["Waste collection, segregation, and disposal", "Recycling programmes and stream management", "Waste profiling and volume reporting", "Alignment with environmental and sustainability targets"],
             img: "/images/sections/hospitality/disciplines-4.webp"
           },
           {
-            id: "v.", title: <>Boardroom &amp; <em>Meeting Rooms</em>.</>, lede: "Every boardroom tells your clients what your standards are. We manage setup and reset between bookings.",
-            items: ["Pre-meeting setup to defined briefs", "AV and technology readiness checks", "Catering coordination for in-room service", "Reset and turnaround between bookings"],
+            id: "v.", title: <>Boardroom &amp; <em>Meeting Management</em>.</>, lede: "Your meeting rooms are often the first impression a partner has of your organisation. We manage setup, standards, and reset.",
+            items: ["Pre-meeting setup to defined brief", "AV and technology readiness check", "Catering coordination for in-room service", "Reset and turnaround between bookings"],
             img: "/images/sections/hospitality/disciplines-5.webp"
           },
           {
-            id: "vi.", title: <>Events &amp; <em>Client Hosting</em>.</>, lede: "Our team is trained to operate at corporate client standards, not commercial event standards.",
-            items: ["Event planning & logistics coordination", "Cocktail & drinks reception management", "VIP hosting — curated arrival experiences", "Full event setup, service, and teardown"],
+            id: "vi.", title: <>Events, Cocktails &amp; <em>Hosting</em>.</>, lede: "End-to-end event management for internal and client-facing functions. Our team operates to high corporate standards.",
+            items: ["Event planning and logistics coordination", "Cocktail and drinks reception management", "Client and VIP hosting — curated arrival and hospitality", "Full event setup, service, and teardown", "Post-event clean and space reset"],
             img: "/images/sections/hospitality/disciplines-6.webp"
           },
           {
-            id: "vii.", title: <>Landscaping &amp; <em>External</em>.</>, lede: "The external environment is the first thing anyone sees. We set the right expectation before guests step inside.",
-            items: ["Grounds & garden maintenance", "External area cleaning & upkeep", "Car park management & line marking", "Seasonal planting & presentation"],
+            id: "vii.", title: <>Landscaping &amp; <em>External</em>.</>, lede: "The external environment is the first thing anyone sees. We maintain grounds to a standard that sets the right expectation.",
+            items: ["Grounds and garden maintenance", "External area cleaning and upkeep", "Car park management and line marking", "Seasonal planting and external presentation"],
             img: "/images/sections/hospitality/disciplines-7.webp"
           }
         ].map((disc, idx) => (
@@ -192,24 +195,29 @@ export default function HospitalityPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 bg-white/5 p-8 lg:p-12 border border-white/10 backdrop-blur-md">
             <div>
               <p className="text-white/85 text-lg leading-relaxed m-0">
-                Because Hospitality is part of our IFM model, teams have full visibility. 
-                A planned engineering shutdown triggers an immediate adjustment to 
-                cleaning schedules. Everything is joined — not separated.
+                Because Hospitality &amp; Housekeeping is delivered as part of our IFM model, our teams 
+                have full visibility of the building&rsquo;s operational state. A planned engineering shutdown 
+                triggers an immediate adjustment to cleaning schedules. 
               </p>
             </div>
-            <ul className="flex flex-col gap-4 list-none p-0 m-0">
-              {[
-                "Engineering-cleaning sync",
-                "VIP-Event helpdesk brief",
-                "Smart schedule adjustments",
-                "Single-point accountability"
-              ].map((point) => (
-                <li key={point} className="flex gap-4 items-baseline text-white/85 text-base font-mono">
-                  <span className="text-rg-accent">+</span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col gap-6">
+              <p className="text-white/85 text-lg leading-relaxed m-0">
+                A high-profile client event triggers a boardroom deep clean and a catering brief from the 
+                same helpdesk. The teams are joined — not separated.
+              </p>
+              <ul className="flex flex-col gap-4 list-none p-0 m-0">
+                {[
+                  "Immediate schedule adjustments",
+                  "High-profile event alignment",
+                  "Unified helpdesk governance",
+                ].map((point) => (
+                  <li key={point} className="flex gap-4 items-baseline text-white/85 text-base font-mono">
+                    <span className="text-rg-accent">+</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -245,48 +253,7 @@ export default function HospitalityPage() {
         </div>
       </section>
 
-      {/* Where We Operate Section */}
-      <SectionShell className="pt-24 pb-24 border-t border-rg-line" data-screen-label="Sectors">
-        <div className="mb-16 text-center">
-          <Reveal>
-            <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4"></span>
-          </Reveal>
-          <Reveal delay={100}>
-            <DisplayHeading as="h2" size="xl" className="m-0">From corporate floors to <em>five-star suites</em>.</DisplayHeading>
-          </Reveal>
-        </div>
 
-        <Reveal delay={100} variant="fade">
-          <div className="aspect-21/7 relative overflow-hidden mb-20">
-            <Image
-              src="/images/sections/hospitality/sectors.webp"
-              alt="Aerial view of luxury hospitality environments"
-              fill
-              sizes="100vw"
-              priority
-              className="object-cover"
-            />
-          </div>
-        </Reveal>
-
-        <div className="max-w-3xl mx-auto">
-          {[
-            { n: "01", t: "Corporate offices" },
-            { n: "02", t: "Hotels & resorts" },
-            { n: "03", t: "Hospitals & healthcare" },
-            { n: "04", t: "Embassies & residences" },
-            { n: "05", t: "Industrial & manufacturing" },
-            { n: "06", t: "Educational institutions" },
-          ].map((step, idx) => (
-            <Reveal key={step.n} delay={idx * 80} variant="fade">
-              <div className="flex flex-col items-center text-center py-10 border-b border-rg-line last:border-0 group">
-                <span className="font-mono text-xs text-rg-accent mb-4 group-hover:scale-110 transition-transform">{step.n}</span>
-                <DisplayHeading as="h4" size="sm" className="m-0 leading-tight">{step.t}</DisplayHeading>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </SectionShell>
       <FinalCtaSection 
         title={<>Discuss Hospitality &amp; <em>Housekeeping</em> Services.</>}
         label="— Start with an Assessment"

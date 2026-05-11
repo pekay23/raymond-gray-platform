@@ -35,7 +35,7 @@ export default function AboutPage() {
         <div className="rg-page-hero-bottom">
           <Reveal delay={500}>
             <p className="rg-lede">
-              Raymond Gray was founded on a powerful principle: property owners and developers in Ghana deserve the same uncompromising standards found in the world&apos;s most demanding markets. We deliver Integrated Facility Management, technical engineering, and bespoke projects to a carefully chosen group of clients with a disciplined, proactive approach that enhances asset value and ensures operational resilience.
+              Raymond Gray was founded on a powerful principle: property owners and developers in Ghana deserve the same uncompromising standards found in the world&apos;s most demanding markets. With UK-trained engineers and finishing specialists, we bring a disciplined, proactive approach to every project — enhancing asset value, ensuring operational resilience, and creating outstanding work and living environments.
             </p>
           </Reveal>
         </div>
@@ -47,21 +47,23 @@ export default function AboutPage() {
       </div>
 
       {/* Origins Banner */}
-      <section className="relative overflow-hidden py-32 lg:py-48 px-(--rg-pad-x) text-rg-ink flex flex-col items-center justify-center text-center bg-[#eef0f1]" data-screen-label="Origins">
+      <section className="relative overflow-hidden w-full aspect-video flex flex-col items-center justify-center px-(--rg-pad-x) bg-[#eef0f1]" data-screen-label="Origins">
+        <div className="absolute inset-0 z-0">
+          <Reveal variant="img" delay={0} className="h-full w-full">
+            <Image
+              src="/images/sections/about/twoculturesonestandard.webp"
+              alt="British engineering standard meets Ghanaian installation"
+              fill
+              sizes="100vw"
+              className="object-cover"
+              priority
+            />
+          </Reveal>
+        </div>
 
-        <Reveal variant="img" delay={0} className="absolute inset-0 z-0 h-full w-full">
-          <Image
-            src="/images/sections/about/twoculturesonestandard.webp"
-            alt="British engineering standard meets Ghanaian installation"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </Reveal>
-
-        <div className="relative z-10 max-w-4xl mx-auto">
+        <div className="relative z-10 max-w-[280px] sm:max-w-4xl mx-auto px-6 text-center">
           <Reveal>
-            <DisplayHeading as="h2" size="xl" className="m-0 text-rg-ink">
+            <DisplayHeading as="h2" className="m-0 text-rg-ink text-[clamp(1.25rem,5.5vw,4.5rem)] leading-tight">
               Two cultures, <em>one standard</em>.
             </DisplayHeading>
           </Reveal>
@@ -77,18 +79,12 @@ export default function AboutPage() {
           <div className="rg-split grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 max-w-5xl mx-auto mb-20 lg:mb-32">
             <div className="space-y-8">
               <p className="text-rg-ink-soft text-xl leading-relaxed">
-                Our roots are in the UK building industry&apos;s rigorous standards. That discipline — precision, accountability, and long-term thinking — shapes how we deliver in Ghana. We were founded on a simple observation: the best facilities operations in the UK have a quiet rigour — clear standards, audited delivery, and full reporting transparency.
-              </p>
-              <p className="text-rg-ink-soft text-xl leading-relaxed">
-                Many West African markets ask for that same standard but rarely receive it from a domestic operator. Raymond Gray closes that gap. With UK-trained engineers and finishing specialists, we bring a disciplined, proactive approach to every project — creating outstanding work and living environments.
+                Our roots are in the UK building industry&apos;s rigorous standards. That discipline — precision, accountability, and long-term thinking — shapes how we deliver in Ghana.
               </p>
             </div>
             <div className="space-y-8">
               <p className="text-rg-ink-soft text-xl leading-relaxed">
-                We combine proven, high-quality execution using international best practice with deep local expertise. Our leadership and operating model are rooted in UK engineering practice. Our delivery teams, supply chains, and field knowledge are local.
-              </p>
-              <p className="text-rg-ink-soft text-xl leading-relaxed">
-                The result is a company that can hold its own against any international FM provider while understanding the context, relationships, and realities of operating in Ghana. The combination is deliberate. The outcome is consistent.
+                We combine proven, high-quality execution using international best practice with deep local expertise. The result is a company that can hold its own against any international FM provider while understanding the context, relationships, and realities of operating in Ghana.
               </p>
             </div>
           </div>
@@ -164,7 +160,7 @@ export default function AboutPage() {
               <div className="space-y-10">
                 <div className="pb-8 border-b border-rg-line">
                   <DisplayHeading as="h3" size="sm" className="mb-4">Specialist & EV Services</DisplayHeading>
-                  <p className="text-rg-ink-soft">By Invitation. By Design. By Exception.</p>
+                  <p className="text-rg-ink-soft">Complementary technical delivery.</p>
                 </div>
                 <ul className="space-y-6">
                   {[
@@ -185,48 +181,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Principles Section (Inverted) */}
-      <section className="relative overflow-hidden py-(--rg-section-y) px-(--rg-pad-x)" data-screen-label="Principles">
-        <Reveal variant="img" delay={0} className="absolute inset-0 z-0 h-full w-full">
-          <Image
-            src="/images/sections/about/rg-standard.webp"
-            alt="Raymond Gray Standard"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </Reveal>
-        <div className="absolute inset-0 bg-slate-900/80 z-1" />
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center mb-20">
-          <Reveal>
-            <span className="font-mono text-lg tracking-widest uppercase text-white block mb-6">The RG Standard</span>
-            <DisplayHeading as="h2" size="lg" className="text-white m-0 max-w-none! mx-auto">Four <em>commitments </em> we will not bend.</DisplayHeading>
-          </Reveal>
-        </div>
-
-        <div className="relative z-10 -mx-(--rg-pad-x) px-(--rg-pad-x) border-t border-white/15">
-          <div className="max-w-5xl mx-auto">
-            {[
-              { id: "01", text: <>Self-deliver wherever <em>quality</em> demands it.</> },
-              { id: "02", text: <>Govern partners to the <em>same</em> rules as ourselves.</> },
-              { id: "03", text: <>Report <em>everything</em>, openly, in writing.</> },
-              { id: "04", text: <>Take on <em>fewer</em> clients, look after them better.</> },
-            ].map((principle, idx) => (
-              <Reveal key={principle.id} delay={idx * 100} variant="fade">
-                <div className="grid grid-cols-[80px_1fr] items-center py-10 border-b border-white/15 hover:px-8 transition-all duration-300 group cursor-default">
-                  <span className="font-mono text-[11px] tracking-widest text-white/50 uppercase">
-                    {principle.id} <span className="text-rg-accent ml-2 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-                  </span>
-                  <DisplayHeading as="h3" size="md" className="text-white m-0 font-light group-hover:text-white/90 transition-colors duration-300">
-                    {principle.text}
-                  </DisplayHeading>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Values & Quality Section */}
       <section className="bg-(--rg-bg) py-24 lg:py-40 px-(--rg-pad-x)" data-screen-label="Values">
@@ -319,7 +274,7 @@ export default function AboutPage() {
           </div>
 
           {/* SVG Curve at the bottom (Transitions Blue to White) */}
-          <div className="absolute bottom-0 left-0 w-full leading-none z-10 translate-y-px">
+          <div className="absolute bottom-0 left-0 w-full leading-none z-10">
             <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto">
               <path d="M0 120H1440V0C1440 0 1100 120 720 120C340 120 0 0 0 0V120Z" fill="var(--rg-bg)" />
             </svg>
@@ -345,7 +300,7 @@ export default function AboutPage() {
               "On agreement, we confirm mobilisation dates and begin the structured onboarding process.",
             ].map((step, idx) => (
               <Reveal key={idx} delay={idx * 100} variant="fade">
-                <div className="flex gap-10 py-10 border-b border-rg-line last:border-0 items-start group hover:px-6 transition-all duration-300 cursor-default">
+                <div className="flex gap-10 py-6 items-start group hover:px-6 transition-all duration-300 cursor-default">
                   <span className="font-mono text-rg-accent font-bold text-xl leading-none pt-1">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
@@ -404,15 +359,15 @@ export default function AboutPage() {
               <Reveal delay={400}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[
-                    { label: "Integrated FM", email: "hello@raymond-gray.com" },
-                    { label: "Building Maintenance", email: "buildmaint@raymond-gray.com" },
-                    { label: "Engineering", email: "engineering@raymond-gray.com" },
-                    { label: "Emergency Repairs", email: "repairs@raymond-gray.com" },
-                    { label: "Interiors & Finishing", email: "interiors@raymond-gray.com" },
-                    { label: "Build My Home For Me®", email: "interiors@raymond-gray.com" },
-                    { label: "Fleet & Auto", email: "auto@raymond-gray.com" },
-                    { label: "EV Services", email: "auto@raymond-gray.com" },
-                    { label: "Real Estate", email: "realestate@raymond-gray.com" },
+                    { label: "Integrated FM", email: "hello@raymond-gray.org" },
+                    { label: "Building Maintenance", email: "buildmaint@raymond-gray.org" },
+                    { label: "Engineering", email: "engineering@raymond-gray.org" },
+                    { label: "Emergency Repairs", email: "repairs@raymond-gray.org" },
+                    { label: "Interiors & Finishing", email: "interiors@raymond-gray.org" },
+                    { label: "Build My Home For Me®", email: "interiors@raymond-gray.org" },
+                    { label: "Fleet & Auto", email: "automechanic@raymond-gray.org" },
+                    { label: "EV Services", email: "automechanic@raymond-gray.org" },
+                    { label: "Real Estate", email: "realestate@raymond-gray.org" },
                   ].map((item, idx) => (
                     <a key={idx} href={`mailto:${item.email}`} className="group flex justify-between items-center p-5 border border-white/10 hover:border-rg-accent/50 transition-all bg-white/3 hover:bg-white/6">
                       <div>

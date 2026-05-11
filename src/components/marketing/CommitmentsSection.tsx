@@ -2,10 +2,10 @@ import Image from "next/image";
 import { DisplayHeading, Reveal } from "@/components/public";
 
 const commitments = [
-  ["I", "UK-Standard Discipline in Ghana.", "Precision, accountability, and long-term thinking applied consistently across Ghana — international best practice with deep local expertise."],
-  ["II", "One partner. One contract. One SLA.", "We don't just supply services. We operate your property as one integrated system — from engineers to canteen to housekeeping to finishing."],
+  ["I", "UK-Standard Discipline in Ghana.", "Our roots are in the UK building industry's rigorous standards — precision, accountability, and long-term thinking. We apply that discipline consistently across Ghana: international best practice with deep local expertise."],
+  ["II", "One partner. One contract. One SLA.", "We don't just supply services — we operate your property as one integrated system. The same quality framework that governs our engineers governs our canteen teams, our housekeeping staff, and our finishing specialists."],
   ["III", "A 60-day workmanship guarantee.", "Every repair and maintenance job carries our 60-day workmanship guarantee. We stand behind the quality of our work, always."],
-  ["IV", "Proactive, not reactive.", "Asset Health Indexes, preventive programmes, and capital expenditure planned years ahead — your building gets better over time."],
+  ["IV", "Proactive, not reactive.", "We build Asset Health Indexes, operate preventive maintenance programmes, and plan capital expenditure years ahead — so your building gets better over time, not just managed."],
 ];
 
 export function CommitmentsSection() {
@@ -32,7 +32,7 @@ export function CommitmentsSection() {
         {/* Header Text Wrapper: Solid padded cell on mobile, Overlay wrapper on desktop */}
         <div className="relative z-10 py-16 px-(--rg-pad-x) bg-rg-bg lg:bg-transparent lg:flex lg:items-center lg:h-full lg:min-h-[460px] lg:absolute lg:inset-0">
           <Reveal>
-            <DisplayHeading size="lg" className="max-w-xl m-0 text-rg-ink">Four <em>commitments</em> we make to every site.</DisplayHeading>
+            <DisplayHeading size="lg" className="max-w-xl m-0 text-rg-ink">The Raymond Gray <em>difference</em>.</DisplayHeading>
           </Reveal>
         </div>
       </div>

@@ -70,7 +70,7 @@ export default function ConstructionPage() {
       </SectionShell>
 
       {/* Track I: Construction Finishing, Furnishing & Interior Décor */}
-      <SectionShell className="py-24 border-t border-rg-line" data-screen-label="Finishing">
+      <SectionShell className="pt-24 pb-0! border-t border-rg-line" data-screen-label="Finishing">
         <div className="max-w-6xl mx-auto">
           <Reveal>
             <div className="mb-20">
@@ -79,13 +79,13 @@ export default function ConstructionPage() {
                 The difference is in the detail. Bringing engineering-grade discipline to interiors, 
                 Raymond Gray transforms building shells into polished, functional, and beautiful 
                 work and living environments. Every step matters: paint lines, flooring, lighting, 
-                joinery, furnishing — all executed to exacting standards.
+                joinery, furnishing — all executed to exacting standards, managed as a complete project from concept to handover.
               </p>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-16 lg:gap-32 items-start border-t border-rg-line-soft pt-20">
-            <Reveal delay={200} variant="fade" className="lg:sticky lg:top-24 flex flex-col gap-8 pb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-16 lg:gap-32 items-start border-t border-rg-line-soft pt-12 lg:pt-20">
+            <Reveal delay={200} variant="fade" className="lg:sticky lg:top-24 flex flex-col gap-0 lg:gap-8 pb-0 lg:pb-20">
               {/* Image 1 */}
               <div className="aspect-4/5 relative overflow-hidden shadow-sm border border-rg-line bg-rg-ink/5">
                 <Image 
@@ -122,26 +122,31 @@ export default function ConstructionPage() {
               </Reveal>
             </Reveal>
 
-            <div className="flex flex-col gap-20">
+            <div className="flex flex-col gap-0">
               {[
                 { 
                   t: "Interior Design & Space Planning", 
                   p: "We work with you to create a cohesive design plan that optimises flow, functionality, and style — ensuring the space works as beautifully as it looks.",
-                  items: ["Private and corporate interior design", "Space planning and optimisation", "Material and finishes selection", "3D visualisation and renderings"]
+                  items: ["Private and corporate interior design", "Space planning and optimisation", "Material and finishes selection with client approval", "3D visualisation and renderings before commitment"]
                 },
                 { 
                   t: "Specialist Finishing Works", 
                   p: "Precision meets the eye. Our specialist teams execute flawless installations that stand the test of time and scrutiny.",
-                  items: ["Luxury vinyl tile (LVT), hardwood, and tiling", "Wall finishes and expert painting", "Acoustic and decorative ceiling features", "Custom joinery, cabinetry, and millwork"]
+                  items: [
+                    "Flooring — luxury vinyl tile (LVT), carpeting, hardwood, laminate, and tiling",
+                    "Wall finishes — expert painting, decorative wallpapers, and feature walls",
+                    "Ceilings — suspended ceilings, acoustic solutions, and decorative features",
+                    "Joinery & millwork — custom fixtures, cabinetry, office furniture, and reception desks"
+                  ]
                 },
                 { 
                   t: "Furnishing, Fixtures & Styling", 
-                  p: "We source, custom-build, and install the elements that complete the space — furniture, lighting, and bathroom fittings.",
-                  items: ["Furniture sourcing and bespoke manufacture", "Lighting fixture specification and installation", "Bathroom and sanitary ware installation", "Artwork and styling coordination"]
+                  p: "We source, custom-build, and install the elements that complete the space — furniture, lighting, bathroom fittings, and finishing touches that elevate the interior experience.",
+                  items: ["Furniture sourcing, bespoke manufacture, and installation", "Lighting fixture specification and installation", "Bathroom and sanitary ware installation", "Artwork, accessory, and styling coordination"]
                 }
               ].map((section, idx) => (
                 <Reveal key={section.t} delay={idx * 150} variant="fade">
-                  <div className="flex flex-col gap-8 pb-16 border-b border-rg-line last:border-0">
+                  <div className="flex flex-col gap-8 py-16 first:pt-0 border-b border-rg-line last:border-0">
                     <span className="font-mono text-rg-accent text-lg">0{idx + 1}</span>
                     <DisplayHeading as="h3" size="md" className="m-0 italic font-serif text-rg-ink">{section.t}</DisplayHeading>
                     <p className="text-rg-ink-soft text-lg leading-relaxed m-0">{section.p}</p>
@@ -168,7 +173,7 @@ export default function ConstructionPage() {
                   {[
                     { t: "Meticulous Craftsmanship", p: "Our finishers are trained specialists. Razor-sharp paint lines, perfectly aligned wallpaper seams, and impeccably laid flooring — every detail is a deliberate act of skill, not luck." },
                     { t: "Project Management Discipline", p: "Even the most aesthetic-driven project runs on our core methodology: clear timelines, rigorous quality checks at each stage, and clean, safe worksites. The finish looks effortless because the process behind it is not." },
-                    { t: "Project Team & Integration", p: "Our finishing team works hand-in-glove with our engineers. Lighting, HVAC vents, and data points are integrated into the final design — never added as an afterthought." }
+                    { t: "Cohesive Integration", p: "Our finishing team works hand-in-glove with our engineers. Lighting, HVAC vents, and data points are integrated into the final design — never added as an afterthought." }
                   ].map(item => (
                     <div key={item.t} className="flex flex-col gap-6">
                       <span className="text-xl font-serif italic text-white! leading-tight">{item.t}</span>
@@ -184,7 +189,7 @@ export default function ConstructionPage() {
 
       {/* Flagship: BUILD MY HOME FOR ME® */}
       {/* Increased base padding to give massive headers breathing room */}
-      <section className="bg-[#0a0f14] text-white pt-48 pb-40 px-(--rg-pad-x) overflow-hidden relative" data-screen-label="BUILD MY HOME FOR ME">
+      <section className="bg-[#0a0f14] text-white pt-32 lg:pt-40! pb-40 px-(--rg-pad-x) overflow-hidden relative" data-screen-label="BUILD MY HOME FOR ME">
         {/* Elevated Contrast Background Stack */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 opacity-60">
@@ -217,10 +222,14 @@ export default function ConstructionPage() {
             <div className="max-w-3xl mb-40">
               <div className="flex flex-col gap-12">
                 {/* Softened scale slightly to yield hierarchy to main heading */}
-                <p className="font-serif italic font-light text-[clamp(22px,2.8vw,38px)] leading-tight text-white/90 max-w-[24ch] m-0">
-                  A complete, end-to-end home delivery for the client who wants the 
-                  result without managing the process.
-                </p>
+                <div className="flex flex-col gap-8 max-w-3xl">
+                  <p className="font-serif italic font-light text-[clamp(22px,2.8vw,38px)] leading-tight text-white/90 m-0">
+                    BUILD MY HOME FOR ME® is Raymond Gray&rsquo;s phased, end-to-end homebuilding delivery product — and a service unlike anything else available in Ghana.
+                  </p>
+                  <p className="text-white/80 text-lg leading-relaxed max-w-2xl m-0">
+                    We plan, budget, procure, build, and coordinate every specialist so you always know the cost, timeline, and deliverables for each stage. You get transparent reporting, milestone sign-offs, and quality inspections at every phase. One point of accountability. One team. A stress-free build.
+                  </p>
+                </div>
                 <div className="p-12 border border-white/15 bg-white/5 backdrop-blur-sm">
                   <span className="font-mono text-rg-accent text-[11px] uppercase tracking-[0.3em] block mb-6 font-bold">The Core Promise</span>
                   <p className="text-white/90 text-xl leading-relaxed m-0 font-light">
@@ -238,28 +247,28 @@ export default function ConstructionPage() {
             {[
               { 
                 n: "1", t: "Planning & Pre-Construction", 
-                s: "Everything before a single shovel breaks ground. Brief development, feasibility, full design development, and permitting.",
+                s: "Everything before a single shovel breaks ground. We develop your brief, conduct feasibility, lead concept and full design development, and manage planning and permitting submissions. We set up the site, establish temporary services, and prepare a Phase 2-ready construction package.",
                 g: "Approved design, permitting plan, mobilisation sign-off, and Notice to Proceed." 
               },
               { 
                 n: "2", t: "Groundworks & Foundations", 
-                s: "Setting-out, excavation, substructure, ground slab, and underground services. Mandatory foundation structural checks.",
-                g: "Foundation inspection sign-off with photographic and structural record." 
+                s: "The invisible work that determines everything. Setting-out, excavation, foundations, substructure, ground slab, and underground services. We carry out mandatory foundation inspections at critical stages before any concrete is poured.",
+                g: "Foundation inspection sign-off with photographic and structural record before proceeding above ground." 
               },
               { 
                 n: "3", t: "Superstructure to Roof", 
-                s: "The weather-tight shell. Frame and walls, upper floors, roof structure, and full waterproofing.",
-                g: "Structural and roof/waterproofing sign-off — the building is sealed against the elements." 
+                s: "Your building takes its shape. Frame and walls, upper floors, roof structure, external openings, and full waterproofing to achieve a weather-tight, structurally complete shell.",
+                g: "Structural and roof/waterproofing sign-off — the building is sealed against the elements and ready for internal works." 
               },
               { 
                 n: "4", t: "First Fix to Finishes", 
-                s: "Internal delivery. MEP and ELV rough-in, plastering, screeds, ceiling structures, and joinery first fix.",
+                s: "The build moves inside. MEP and ELV rough-in (electrical, plumbing, data, smart home conduits), plastering, screeds, ceiling structures, tiling preparation, joinery first fix, and external render as applicable.",
                 g: "First-fix inspections and wet-area waterproofing sign-offs before walls are closed." 
               },
               { 
                 n: "5", t: "Close-Out & Handover", 
-                s: "The build becomes your home. Second fix, final finishes, commissioning, snagging, and deep clean.",
-                g: "Practical completion and client handover sign-off — including 180-day support pack." 
+                s: "The build becomes your home. Second fix, final finishes, commissioning of all systems, snagging and full rectification, deep clean, and complete documentation. You receive a handover pack containing warranties, manuals, commissioning records, and as-built information.",
+                g: "Practical completion and client handover sign-off — followed by 180 days of free call-outs." 
               }
             ].map(phase => (
               <Reveal key={phase.n} variant="fade">
@@ -275,7 +284,7 @@ export default function ConstructionPage() {
                       <p className="text-[15px] text-white/80 leading-relaxed m-0">{phase.s}</p>
                     </div>
                     <div className="flex flex-col gap-4">
-                      <span className="font-mono text-[10px] text-rg-accent uppercase tracking-[0.4em] font-bold">Protocol Gate</span>
+                      <span className="font-mono text-[10px] text-rg-accent uppercase tracking-[0.4em] font-bold">Close-Out Gate</span>
                       <p className="text-[15px] text-white italic font-serif leading-relaxed m-0 border-l border-rg-accent/30 pl-4">{phase.g}</p>
                     </div>
                   </div>
@@ -283,6 +292,42 @@ export default function ConstructionPage() {
               </Reveal>
             ))}
           </div>
+
+          {/* Phase Options Component (Sync from docs) */}
+          <Reveal delay={100}>
+            <div className="mb-32 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16 lg:gap-32 items-start">
+              <div>
+                <DisplayHeading as="h3" size="sm" className="text-white! m-0 italic font-serif mb-6">Phase Options — <br />Built Around Affordability</DisplayHeading>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  Raymond Gray first develops the full project cost estimate, then breaks the works into phase packages so you can select an affordable phase size. The same rigour and quality applies at every phase count.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {[
+                  {
+                    t: "5-Phase Option",
+                    c: ["Ideal for most residential builds", "Larger phase packages with clear milestones", "Each phase is a complete delivery unit", "Fewer payment events — simpler to manage", "All phases include full project management and QA/QC"]
+                  },
+                  {
+                    t: "8 or 12-Phase Option",
+                    c: ["Each phase is a smaller financial commitment", "More frequent milestone sign-offs and progress reviews", "Greater client involvement at each stage", "Suited to clients managing budget in smaller tranches", "Same quality governance and team structure throughout"]
+                  }
+                ].map((opt) => (
+                  <div key={opt.t} className="bg-white/5 border border-white/10 p-8 flex flex-col gap-6">
+                    <span className="font-serif italic text-white! text-xl border-b border-white/10 pb-4">{opt.t}</span>
+                    <ul className="flex flex-col gap-3 list-none p-0 m-0">
+                      {opt.c.map(item => (
+                        <li key={item} className="text-white/80 text-xs flex gap-3 items-start">
+                          <span className="w-1 h-1 rounded-full bg-rg-accent mt-1.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
 
           {/* Policies & Team Split */}
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-16 lg:gap-32">
@@ -294,7 +339,7 @@ export default function ConstructionPage() {
                     "Each phase fully costed and paid 100% in advance",
                     "No next phase begins without close-out sign-off",
                     "All scope changes documented and approved",
-                    "Site security remains continuous during pauses",
+                    "Site security remains payable and continuous, even during pauses between phases",
                     "Clients may pause without future commitment",
                     "Weekly progress updates: Photos, Costs, Risks"
                   ].map(policy => (
@@ -325,6 +370,14 @@ export default function ConstructionPage() {
                       <span className="text-xs text-white font-bold uppercase tracking-widest">{role}</span>
                     </div>
                   ))}
+                </div>
+                
+                {/* Design Policy (Sync from docs) */}
+                <div className="mt-8 p-6 bg-white/5 border border-rg-accent/30 backdrop-blur-sm">
+                  <span className="font-mono text-rg-accent text-[10px] uppercase tracking-widest font-bold block mb-2">Design Included</span>
+                  <p className="text-xs text-white/90 leading-relaxed m-0">
+                    Design is delivered by an Architect/Design Lead retained by Raymond Gray as part of our internal delivery capability. Smart home, ELV systems, and project media content are delivered by an approved technology partner — coordinated and managed by RG at no additional procurement effort from you.
+                  </p>
                 </div>
               </div>
             </Reveal>
@@ -368,32 +421,47 @@ export default function ConstructionPage() {
           <Reveal>
             <div className="mb-20">
               <DisplayHeading as="h2" size="lg" className="m-0 text-rg-ink">Residential Facility <br /><em>Management</em>.</DisplayHeading>
-              <p className="text-rg-ink-soft text-lg lg:text-xl mt-8 max-w-4xl leading-relaxed">
-                Professional care for gated estates, apartment complexes, and private homes. 
-                We apply corporate-grade discipline to the residential environment, providing 
-                reliable partners with clear reporting and proactive care.
-              </p>
+              <div className="flex flex-col gap-6 mt-8 max-w-4xl text-rg-ink-soft text-lg lg:text-xl leading-relaxed">
+                <p className="m-0">
+                  Raymond Gray provides professional facility management for residential developments, gated estates, apartment complexes, and private homes. We apply the same UK-trained discipline, documentation standards, and quality governance we use for corporate clients to the residential environment — because your home deserves the same standard as any corporate HQ.
+                </p>
+                <p className="m-0">
+                  For residents, this means a building that is consistently clean, well-maintained, and professionally managed. For estate committees and property owners, it means a reliable partner with clear reporting, proactive maintenance, and one number to call.
+                </p>
+              </div>
             </div>
           </Reveal>
 
-          <div className="mb-12">
+          <div className="mb-8!">
             <Reveal delay={100}>
               <DisplayHeading as="h3" size="sm" className="m-0 uppercase tracking-[0.3em] text-rg-ink">What We Cover</DisplayHeading>
             </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-16 lg:gap-32 items-start border-t border-rg-line-soft pt-20">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-16 lg:gap-32 items-start border-t border-rg-line-soft pt-12 lg:pt-16!">
             <div className="flex flex-col gap-20">
               {[
                 { 
                   t: "Building & Shared Systems", 
                   p: "PPM for all shared building systems — ensuring reliability for lifts, power, and water infrastructure.",
-                  items: ["PPM for lifts, generator, and pumps", "Common area lighting and power", "Borehole and utility management", "Security systems and access control"]
+                  items: [
+                    "PPM for all shared building systems — lifts, generator, pumps, fire detection",
+                    "Responsive maintenance for common areas — lobbies, corridors, stairwells, car parks",
+                    "Plumbing, electrical, and water systems",
+                    "Generator, borehole, and utility management",
+                    "Security systems and access control"
+                  ]
                 },
                 { 
                   t: "Cleaning & Resident Services", 
                   p: "Daily cleaning and resident support handled to our uncompromising corporate standards.",
-                  items: ["Daily cleaning of lobbies and corridors", "Waste and recycling coordination", "Staffed concierge and parcel management", "24/7 emergency fault reporting"]
+                  items: [
+                    "Daily cleaning of lobbies, lifts, corridors, and stairwells",
+                    "Washroom hygiene and consumables management",
+                    "Waste management and recycling coordination",
+                    "Staffed concierge and parcel management",
+                    "Resident request handling and fault reporting"
+                  ]
                 }
               ].map((section, idx) => (
                 <Reveal key={section.t} delay={idx * 150} variant="fade">
@@ -435,22 +503,7 @@ export default function ConstructionPage() {
         </div>
       </SectionShell>
 
-      {/* Note Section */}
-      <section className="py-24 border-t border-rg-line bg-rg-ink/5" data-screen-label="Contact">
-        <div className="max-w-5xl mx-auto px-(--rg-pad-x)">
-          <div className="max-w-2xl">
-            <Reveal>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-rg-accent block mb-6">— The Pathway</span>
-              <DisplayHeading as="h2" size="md" className="mb-8 text-rg-ink">By <em>conversation</em>, not catalogue.</DisplayHeading>
-              <p className="text-rg-ink-soft text-xl leading-relaxed m-0 italic font-serif">
-                Specialist engagements begin with a private conversation, not a 
-                proposal template. If your brief belongs here, the right way to start 
-                is a direct introduction to our projects team.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+
 
       <FinalCtaSection 
         title={<>Discuss Your <em>Bespoke</em> Project Brief.</>}

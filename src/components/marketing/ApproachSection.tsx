@@ -14,7 +14,7 @@ const pillars = [
   {
     eyebrow: "ii.",
     title: "Workplace Support",
-    text: "Space planning, concierge, travel & employee experience.",
+    text: "Space planning, concierge, travel management & security.",
     img: "/images/heros/hero-workplace.webp",
     href: "/services/workplace",
     items: ["Space planning & utilisation", "Moves, relocations, fit-out", "Concierge & front-of-house", "Travel management solutions"],
@@ -58,8 +58,8 @@ export function ApproachSection() {
               <DisplayHeading size="lg">One provider for your <em>entire facility</em>.</DisplayHeading>
               <p className="rg-lede mt-8 text-rg-ink lg:text-rg-ink-soft">
                 Facility management shouldn&rsquo;t require your leadership team to
-                coordinate multiple vendors. Our IFM model consolidates every building
-                service under one accountable partner.
+                coordinate multiple vendors. Raymond Gray&rsquo;s IFM model consolidates every building
+                service under one accountable partner &mdash; so your team focuses on the core business, not on vendor management.
               </p>
               <Link href="/services/ifm" className="rg-btn rg-btn-filled mt-10 inline-flex">
                 <span>Explore IFM</span><span>→</span>

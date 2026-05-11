@@ -64,6 +64,26 @@ export default function EVPage() {
               </p>
             </div>
           </Reveal>
+
+          {/* Overview Pillars (Sync from docs) */}
+          <Reveal delay={150}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-rg-line border border-rg-line mt-16">
+              {[
+                { t: "EV Sales", p: "Independent vehicle sourcing and procurement — any make, matched to your needs and budget" },
+                { t: "EV Maintenance", p: "Scheduled PPM, battery health, diagnostics, and responsive repair for all electric vehicles" },
+                { t: "ICE Servicing", p: "Traditional vehicle maintenance and repair — heavy and light duty, diagnostics and scheduled servicing" },
+                { t: "Fleet Management", p: "GPS tracking, dispatch optimisation, monthly reporting, and IFM-integrated fleet oversight" }
+              ].map((p) => (
+                <div key={p.t} className="bg-white p-8 flex flex-col gap-4 group hover:bg-rg-ink/2 transition-colors">
+                  <span className="font-bold text-base text-rg-ink border-b border-rg-line pb-2 flex items-center justify-between group-hover:text-rg-accent transition-colors">
+                    {p.t}
+                    <span className="font-mono text-[10px] opacity-40">→</span>
+                  </span>
+                  <p className="text-rg-ink-soft text-xs leading-relaxed m-0">{p.p}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
           <Reveal delay={100} variant="fade" className="mt-12">
             <div className="aspect-21/9 relative overflow-hidden shadow-sm border border-rg-line">
               <Image src="/images/sections/automotive/charging-bg.webp" alt="" fill sizes="100vw" className="object-cover" />
@@ -106,12 +126,14 @@ export default function EVPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 self-start">
               {[
-                { t: "Client Needs Assessment", p: "A deep-dive analysis of your operational requirements — whether for a corporate fleet or personal purchase. We evaluate usage patterns, range needs, charging access, and driver profiles." },
-                { t: "Independent Sourcing", p: "Curated vehicle shortlist with honest, side-by-side comparison. From executive sedans to estate SUVs and corporate pool cars." },
-                { t: "Real-World Range", p: "Actual driving profile analysis — not manufacturer claims, but your specific environmental usage." },
-                { t: "Total Cost of Ownership (TCO)", p: "A comprehensive lifecycle cost analysis beyond the purchase price. We project charging energy, insurance, and maintenance to show the true long-term value of the asset." },
-                { t: "Procurement Support", p: "Negotiation support for pricing, finance options, and available incentives through authorized dealers." },
-                { t: "Delivery & Orientation", p: "Full handover coordination, new-vehicle orientation, and workplace charging setup." }
+                { t: "Needs Assessment", p: "Fleet or personal needs assessment — usage patterns, range, charging access, driver profile." },
+                { t: "Independent Comparison", p: "Curated vehicle shortlist with honest, independent side-by-side comparison." },
+                { t: "Real-World Range Analysis", p: "Real-world range analysis — not manufacturer claims, but your actual driving profile." },
+                { t: "Total Cost of Ownership", p: "Total cost of ownership projection — purchase, charging, servicing, and insurance." },
+                { t: "Procurement & OEM", p: "Procurement through authorised dealers and OEM programmes." },
+                { t: "Price & Incentive Negotiation", p: "Negotiation support for pricing and available incentives." },
+                { t: "Delivery & Orientation", p: "Delivery coordination and new-vehicle orientation." },
+                { t: "Charging Coordination", p: "Home or workplace charging setup coordination." }
               ].map((item, idx) => (
                 <Reveal key={item.t} delay={idx * 50}>
                   <div className="flex flex-col gap-2 group">
@@ -145,56 +167,72 @@ export default function EVPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={100}>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-rg-line border border-rg-line">
-              <div className="bg-white p-10 flex flex-col gap-8">
-                <div className="flex items-center gap-4">
-                  <span className="w-8 h-8 rounded-full bg-rg-accent text-white flex items-center justify-center font-mono text-xs text-center leading-none">S</span>
-                  <DisplayHeading as="h4" size="xs" className="m-0 uppercase tracking-widest text-rg-ink">Scheduled PPM</DisplayHeading>
+          <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-12 lg:gap-16 items-start">
+            <Reveal delay={100}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-rg-line border border-rg-line">
+                <div className="bg-white p-10 flex flex-col gap-8">
+                  <div className="flex items-center gap-4">
+                    <span className="w-8 h-8 rounded-full bg-rg-accent text-white flex items-center justify-center font-mono text-xs text-center leading-none">S</span>
+                    <DisplayHeading as="h4" size="xs" className="m-0 uppercase tracking-widest text-rg-ink">Scheduled PPM</DisplayHeading>
+                  </div>
+                  <ul className="flex flex-col gap-3 list-none p-0 m-0">
+                    {[
+                      "Manufacturer-aligned service intervals",
+                      "Battery health check and capacity diagnostic",
+                      "Tyre condition, pressure, rotation, and alignment",
+                      "Brake inspection — pads, discs, regenerative system",
+                      "Charging port and connector integrity check",
+                      "Fluid checks — brake fluid, coolant, screen wash",
+                      "Software and firmware update coordination",
+                      "Annual comprehensive system diagnostic"
+                    ].map(item => (
+                      <li key={item} className="text-rg-ink-soft text-xs font-mono py-2 border-b border-rg-line-soft last:border-0 flex justify-between group cursor-default">
+                        <span>{item}</span>
+                        <span className="text-rg-accent opacity-0 group-hover:opacity-100 tracking-tighter transition-opacity">[OK]</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="flex flex-col gap-3 list-none p-0 m-0">
-                  {[
-                    "Manufacturer-aligned service intervals",
-                    "Battery health & capacity diagnostics",
-                    "Regenerative brake system inspection",
-                    "Charging port & connector integrity",
-                    "Tyre rotation, alignment & pressure check",
-                    "Annual comprehensive system diagnostics",
-                    "Fluid level checks: Brake, Coolant, Screen wash",
-                    "Software & firmware update coordination"
-                  ].map(item => (
-                    <li key={item} className="text-rg-ink-soft text-xs font-mono py-2 border-b border-rg-line-soft last:border-0 flex justify-between group cursor-default">
-                      <span>{item}</span>
-                      <span className="text-rg-accent opacity-0 group-hover:opacity-100 tracking-tighter transition-opacity">[OK]</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-white p-10 flex flex-col gap-8">
-                <div className="flex items-center gap-4">
-                  <span className="w-8 h-8 rounded-full bg-rg-ink text-white flex items-center justify-center font-mono text-xs text-center leading-none">R</span>
-                  <DisplayHeading as="h4" size="xs" className="m-0 uppercase tracking-widest text-rg-ink">Responsive Support</DisplayHeading>
+                <div className="bg-white p-10 flex flex-col gap-8">
+                  <div className="flex items-center gap-4">
+                    <span className="w-8 h-8 rounded-full bg-rg-ink text-white flex items-center justify-center font-mono text-xs text-center leading-none">R</span>
+                    <DisplayHeading as="h4" size="xs" className="m-0 uppercase tracking-widest text-rg-ink">Responsive Support</DisplayHeading>
+                  </div>
+                  <ul className="flex flex-col gap-3 list-none p-0 m-0">
+                    {[
+                      "Fault diagnosis and repair",
+                      "Warning light investigation and resolution",
+                      "Roadside support coordination",
+                      "Pre-sale inspection and full service documentation",
+                      "Seasonal preparation and long-term storage servicing",
+                      "Accident damage assessment and repair coordination",
+                      "Vehicle history record maintained per vehicle",
+                      "Monthly fleet health summary for corporate clients"
+                    ].map(item => (
+                      <li key={item} className="text-rg-ink-soft text-xs font-mono py-2 border-b border-rg-line-soft last:border-0 flex justify-between group cursor-default">
+                        <span>{item}</span>
+                        <span className="text-rg-accent opacity-0 group-hover:opacity-100 tracking-tighter transition-opacity">[Active]</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="flex flex-col gap-3 list-none p-0 m-0">
-                  {[
-                    "Fault diagnosis and resolution",
-                    "Warning light investigation & reset",
-                    "Roadside support & recovery coordination",
-                    "Accident damage assessment & reporting",
-                    "Pre-sale inspection & written reports",
-                    "Pre-lease vehicle inspection & reports",
-                    "Seasonal preparation (Summer/Winter)",
-                    "Long-term storage maintenance servicing"
-                  ].map(item => (
-                    <li key={item} className="text-rg-ink-soft text-xs font-mono py-2 border-b border-rg-line-soft last:border-0 flex justify-between group cursor-default">
-                      <span>{item}</span>
-                      <span className="text-rg-accent opacity-0 group-hover:opacity-100 tracking-tighter transition-opacity">[Active]</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            <Reveal delay={200} variant="fade" className="lg:sticky lg:top-32">
+              <div className="flex flex-col gap-6">
+                <div className="aspect-4/5 relative overflow-hidden shadow-sm border border-rg-line">
+                  <Image 
+                    src="/images/sections/automotive/disciplines-2.webp" 
+                    alt="EV Scheduled Maintenance" 
+                    fill 
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover" 
+                  />
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </SectionShell>
 
@@ -236,13 +274,14 @@ export default function EVPage() {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8">
               {[
-                { t: "Scheduled Servicing", p: "Oil, filters, belts, plugs, and full fluid cycles per manufacturer standards." },
-                { t: "Heavy Duty Support", p: "Maintenance for commercial vehicles, vans, and trucks — managed under the same PPM." },
-                { t: "Mechanical & Computerized", p: "Diagnostic and fault investigation for engine, transmission, and drivetrain systems." },
-                { t: "Electrical & Battery", p: "Comprehensive system diagnostics, alternator testing, and battery health investigation." },
-                { t: "Brake & Suspension", p: "Service for pads, discs, calipers, steering components, and suspension geometry." },
-                { t: "Exhaust & Emissions", p: "System diagnostics and servicing to ensure environmental compliance and efficiency." },
-                { t: "Pre-Lease Inspection", p: "Full technical written reports for pre-purchase or pre-lease vehicle conditions." }
+                { t: "Scheduled Servicing", p: "Scheduled servicing — oil, filters, belts, plugs, brake fluid." },
+                { t: "Diagnostics & Faults", p: "Diagnostics and fault investigation — computerised and mechanical." },
+                { t: "Brake System Service", p: "Brake system service — pads, discs, callipers, handbrake." },
+                { t: "Suspension & Steering", p: "Suspension, steering, and drivetrain maintenance." },
+                { t: "Exhaust & Emissions", p: "Exhaust and emissions system servicing." },
+                { t: "Electrical Systems", p: "Electrical and battery system diagnostics." },
+                { t: "Vehicle Inspection", p: "Pre-purchase and pre-lease vehicle inspection with written report." },
+                { t: "Heavy Duty Support", p: "Heavy duty vehicle maintenance — commercial vehicles, vans, trucks." }
               ].map((item, idx) => (
                 <Reveal key={item.t} delay={idx * 50}>
                   <div className="flex flex-col gap-2">
@@ -280,12 +319,14 @@ export default function EVPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
               {[
-                { t: "GPS & Journey Logging", p: "Real-time location, route efficiency analysis, and journey logging for full operational visibility." },
-                { t: "Energy Cost Reporting", p: "Fleet fuel and electricity cost reporting for ICE and EV assets — unified cost reconciliation." },
-                { t: "Dispatch & Utilisation", p: "Operational oversight to optimize vehicle count, utilization, and route planning across all sites." },
-                { t: "Maintenance Scheduling", p: "Predictive PPM calendar management across all vehicles to minimize operational downtime." },
-                { t: "Driver Behavior", p: "Monitoring and reporting protocols to ensure safety, efficiency, and environmental compliance." },
-                { t: "Integrated IFM Reports", p: "Fleet KPIs sitting directly alongside building KPIs in your core monthly reporting pack." }
+                { t: "GPS Tracking", p: "GPS-enabled fleet tracking — real-time location and journey logging." },
+                { t: "Logistics Optimisation", p: "Dispatch and logistics optimisation — route efficiency and vehicle utilisation." },
+                { t: "Maintenance Calendars", p: "Maintenance scheduling and PPM calendar management across all vehicles." },
+                { t: "Infrastructure Ops", p: "Charging infrastructure management for EV fleet." },
+                { t: "Energy Costing", p: "Fleet fuel and energy cost reporting — ICE and EV." },
+                { t: "Driver Behaviour", p: "Driver behaviour monitoring and reporting (where applicable)." },
+                { t: "Monthly Metrics", p: "Monthly fleet management report — utilisation, costs, maintenance status." },
+                { t: "IFM Integration", p: "IFM integration — fleet KPIs included in building management monthly report." }
               ].map((item, idx) => (
                 <Reveal key={item.t} delay={idx * 50}>
                   <div className="flex flex-col gap-2">
@@ -346,21 +387,37 @@ export default function EVPage() {
             </div>
           </Reveal>
 
-          <div className="flex flex-col gap-4">
-            {[
-              { t: "Site Assessment", p: "Comprehensive load analysis, power availability, and parking layout for scaled EV depots." },
-              { t: "Charger Specification", p: "Matching vehicle usage profiles to AC standard or DC rapid charging hardware." },
-              { t: "Smart Charging Design", p: "Designing off-peak scheduling and load management to protect building power and minimize energy costs." },
-              { t: "Certified Installation", p: "End-to-end coordination through accredited charger installation partners." },
-              { t: "Managed Upkeep", p: "Ongoing maintenance and fault management of all on-site charging infrastructure." }
-            ].map((item, idx) => (
-              <Reveal key={item.t} delay={idx * 50}>
-                <div className="grid grid-cols-1 md:grid-cols-[1fr_2.5fr] gap-4 md:gap-12 p-8 bg-rg-ink/2 border border-rg-line hover:bg-white hover:shadow-xl transition-all duration-500 cursor-default group">
-                  <span className="text-rg-ink font-mono text-[10px] uppercase tracking-widest font-bold border-l-2 border-rg-accent pl-4">{item.t}</span>
-                  <span className="text-rg-ink-soft text-sm leading-relaxed group-hover:text-rg-ink transition-colors">{item.p}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 lg:gap-16 items-start">
+            <div className="flex flex-col gap-4">
+              {[
+                { t: "Site Assessment", p: "Site charging assessment — power availability, parking layout, vehicle count." },
+                { t: "Charger Type", p: "Charger type specification — AC standard or DC rapid charging." },
+                { t: "Smart Load Design", p: "Smart charging system design — load management and off-peak scheduling." },
+                { t: "Installation Partners", p: "Installation coordination through accredited charger partners." },
+                { t: "Ongoing Upkeep", p: "Ongoing maintenance and fault management of charging infrastructure." }
+              ].map((item, idx) => (
+                <Reveal key={item.t} delay={idx * 50}>
+                  <div className="grid grid-cols-1 md:grid-cols-[1fr_2.5fr] gap-4 md:gap-12 p-8 bg-rg-ink/2 border border-rg-line hover:bg-white hover:shadow-xl transition-all duration-500 cursor-default group">
+                    <span className="text-rg-ink font-mono text-[10px] uppercase tracking-widest font-bold border-l-2 border-rg-accent pl-4">{item.t}</span>
+                    <span className="text-rg-ink-soft text-sm leading-relaxed group-hover:text-rg-ink transition-colors">{item.p}</span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={200} variant="fade" className="lg:sticky lg:top-32">
+              <div className="flex flex-col gap-6">
+                <div className="aspect-square relative overflow-hidden shadow-sm border border-rg-line">
+                  <Image 
+                    src="/images/sections/automotive/disciplines-4.webp" 
+                    alt="EV Charging Infrastructure Setup" 
+                    fill 
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover" 
+                  />
                 </div>
-              </Reveal>
-            ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </SectionShell>
@@ -371,21 +428,39 @@ export default function EVPage() {
           <Reveal>
             <div className="flex flex-col gap-6">
               <span className="font-mono text-[20px] text-rg-accent font-bold uppercase tracking-widest border-b border-rg-line pb-2 mb-2">— Corporate &amp; Commercial</span>
-              <p className="text-rg-ink-soft text-base lg:text-lg leading-relaxed">
-                Logistics and dispatch operations, IFM integration, and organizations transitioning to electric fleets. 
-                We manage the complexity of mixed fleets, ESG commitments, and scaled infrastructure for organisations 
-                with carbon-reduction targets.
-              </p>
+              <ul className="flex flex-col gap-3 list-none p-0 m-0">
+                {[
+                  "Companies managing mixed ICE and EV fleets",
+                  "Organisations transitioning fleet to electric",
+                  "IFM clients integrating fleet into one management model",
+                  "Logistics and dispatch operations requiring fleet oversight",
+                  "Organisations with ESG and carbon-reduction commitments"
+                ].map(li => (
+                  <li key={li} className="text-rg-ink-soft text-sm flex gap-3 items-start leading-relaxed">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rg-accent/60 mt-1.5" />
+                    <span>{li}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
           <Reveal delay={100}>
             <div className="flex flex-col gap-6">
               <span className="font-mono text-[20px] text-rg-accent font-bold uppercase tracking-widest border-b border-rg-line pb-2 mb-2">— Private &amp; Individual</span>
-              <p className="text-rg-ink-soft text-base lg:text-lg leading-relaxed">
-                Individuals seeking independent advice for their next EV purchase or professional, 
-                documented maintenance for their existing vehicle. From first-time EV buyers to high-net-worth 
-                clients seeking end-to-end vehicle management and expert advice — not a sales pitch.
-              </p>
+              <ul className="flex flex-col gap-3 list-none p-0 m-0">
+                {[
+                  "Individuals purchasing a first or next EV",
+                  "Private clients wanting professional vehicle maintenance",
+                  "High-net-worth clients seeking end-to-end vehicle management",
+                  "Residential estate clients managing shared or security vehicles",
+                  "Anyone who wants expert advice — not a sales pitch"
+                ].map(li => (
+                  <li key={li} className="text-rg-ink-soft text-sm flex gap-3 items-start leading-relaxed">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rg-accent/60 mt-1.5" />
+                    <span>{li}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
         </div>

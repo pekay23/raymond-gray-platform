@@ -1016,9 +1016,56 @@
 }
 
 .rg-page-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--rg-invert-bg);
+  color: #fff;
   min-height: auto;
-  padding-top: 120px;
-  padding-bottom: clamp(40px, 6vw, 80px);
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .rg-page-hero {
+    padding: 0;
+  }
+  .rg-page-hero .rg-hero-media {
+    position: relative !important;
+    height: 40svh;
+    width: 100%;
+    inset: auto !important;
+    order: -1; /* Force it to render first if components are out of order */
+  }
+  /* Eliminate the overlay haze on mobile completely per directive */
+  .rg-page-hero .rg-hero-media::after {
+    display: none !important;
+  }
+  /* Reveal correct image density without darkness */
+  .rg-page-hero .rg-hero-media img {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  .rg-page-hero > *:not(.rg-hero-media) {
+    position: relative;
+    padding-left: var(--rg-pad-x);
+    padding-right: var(--rg-pad-x);
+    margin-top: 32px;
+    z-index: 10;
+  }
+  .rg-page-hero > *:last-child {
+    padding-bottom: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rg-page-hero {
+    display: block;
+    padding: 120px var(--rg-pad-x) clamp(40px, 6vw, 80px);
+  }
+  .rg-page-hero .rg-hero-media {
+    position: absolute;
+    inset: 0;
+  }
 }
 
 .rg-hero-media {

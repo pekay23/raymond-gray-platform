@@ -34,10 +34,11 @@ export default function WorkplacePage() {
         <div className="rg-page-hero-bottom grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-end">
           <Reveal delay={500}>
             <p className="rg-lede">
-              A workplace runs on a thousand small operations no one notices —
-              until they fail. Mailrooms. Front desks. Office services. Warehouses.
-              Document control. We operate the layer that keeps your people moving,
-              your stock flowing, and your space ready for whatever comes next.
+              Workplace effectiveness is a performance lever. The way your space is planned, 
+              managed, and experienced directly affects how productive, engaged, and well your 
+              people feel. Raymond Gray&rsquo;s Workplace Support pillar coordinates the 
+              people-facing side of your facility — from the moment a visitor arrives at 
+              reception to the moment your team completes a cross-floor relocation.
             </p>
           </Reveal>
           <Reveal delay={600} className="flex justify-start lg:justify-end gap-4">
@@ -50,7 +51,7 @@ export default function WorkplacePage() {
 
       {/* Service Lines Section */}
       {/* Space Planning Section */}
-      <SectionShell className="pt-0 pb-0" data-screen-label="Planning">
+      <SectionShell className="pt-0 pb-0!" data-screen-label="Planning">
         {/* Abstract Background Texture */}
         <div className="absolute inset-0 z-0 opacity-[0.15] pointer-events-none">
           <Image 
@@ -73,7 +74,7 @@ export default function WorkplacePage() {
           </div>
 
           <Reveal delay={100} variant="fade">
-            <div className="aspect-21/9 relative overflow-hidden mb-20 lg:mb-32">
+            <div className="aspect-21/9 relative overflow-hidden mb-0!">
               <Image
                 src="/images/sections/workplace/space-planning.webp"
                 alt="Technical space planning overlay"
@@ -88,7 +89,7 @@ export default function WorkplacePage() {
       </SectionShell>
 
       {/* Seven Pillars Section */}
-      <SectionShell className="pt-0 pb-0" data-screen-label="Services">
+      <SectionShell className="pt-20 lg:pt-32! pb-0!" data-screen-label="Services">
         <div className="mb-16 text-center">
           <Reveal>
             <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4"></span>
@@ -100,38 +101,38 @@ export default function WorkplacePage() {
 
         {[
           {
-            id: "i.", title: <>Concierge &amp; <em>Front-of-House</em>.</>, lede: "Make a great first impression, every time. Professional visitor management and VIP hosting.",
-            items: ["Visitor arrival management & sign-in", "Meeting room booking & setup coordination", "Parcel, courier & delivery management", "Concierge and VIP hosting support"],
+            id: "i.", title: <>Space Planning &amp; <em>Utilisation</em>.</>, lede: "Your floor plate is a strategic asset. We assess how it is actually being used and redesign it to work harder — reducing wasted space and improving flow.",
+            items: ["Occupancy analysis and utilisation studies", "Layout optimisation and flow improvement", "Space standards development and implementation", "Future-state planning aligned to workforce strategy"],
             img: "/images/sections/workplace/disciplines-1.webp"
           },
           {
-            id: "ii.", title: <>Moves &amp; <em>Relocations</em>.</>, lede: "Structured, low-disruption moves planned with the same rigour we apply to engineering projects.",
+            id: "ii.", title: <>Moves &amp; <em>Relocations</em>.</>, lede: "Structured, low-disruption moves — whether a single team or a full floor. We plan, schedule, and execute relocations with rigour.",
             items: ["Move planning and project management", "Furniture and equipment coordination", "IT and connectivity handover coordination", "Post-move settling and snagging"],
             img: "/images/sections/workplace/disciplines-2.webp"
           },
           {
-            id: "iii.", title: <>Security &amp; <em>Access</em>.</>, lede: "A safe, well-controlled building integrated with front-of-house and facilities delivery.",
-            items: ["Access control system management", "CCTV monitoring and incident review", "Security patrol coordination", "Visitor access and contractor control"],
+            id: "iii.", title: <>Concierge &amp; <em>Front-of-House</em>.</>, lede: "Our trained reception and concierge team manages arrivals, calls, and bookings with a professional touch that reflects your brand.",
+            items: ["Visitor arrival management and sign-in", "Meeting room booking and setup coordination", "Parcel, courier, and delivery management", "Concierge and VIP hosting support"],
             img: "/images/sections/workplace/disciplines-3.webp"
           },
           {
-            id: "iv.", title: <>Décor, <em>Fit-Out</em> &amp; Furniture.</>, lede: "Transform your spaces with smart design, ergonomic furniture, and high-end finishes.",
-            items: ["Workplace concept and layout design", "Finishes selection and specification", "Bespoke furniture procurement", "Coordinated delivery with technical teams"],
+            id: "iv.", title: <>Travel <em>Management</em> Solutions.</>, lede: "End-to-end travel support for executives and teams — planned, protected, stress-free, and fully aligned with your corporate policy.",
+            items: ["Flight and hotel booking with negotiated corporate rates", "Ground transport, airport pickups, and chauffeur coordination", "Visa management, documentation, and itinerary planning", "Corporate travel policy alignment and compliance", "Simplified approval workflows and post-trip cost reporting", "Real-time itinerary management and in-trip support", "Coordination with site security and reception for arrivals"],
             img: "/images/sections/workplace/disciplines-4.webp"
           },
           {
-            id: "v.", title: <>Travel <em>Management</em> Solutions.</>, lede: "End-to-end travel support for executives and teams — planned, protected, and stress-free.",
-            items: ["Flight & hotel booking (corporate rates)", "Ground transport & airport pickups", "Visa management & documentation", "Logistics coordination with site security"],
+            id: "v.", title: <>Security &amp; <em>Access Management</em>.</>, lede: "A safe, well-controlled building is the foundation of a productive workplace. We install, manage, and monitor your core security infrastructure.",
+            items: ["Access control system installation and management", "CCTV monitoring and incident review", "Security patrol coordination", "Visitor access management and contractor control"],
             img: "/images/sections/workplace/disciplines-5.webp"
           },
           {
-            id: "vi.", title: <>Logistics &amp; <em>Warehousing</em>.</>, lede: "Material and equipment moved efficiently, stored securely, and tracked accurately.",
-            items: ["Inventory & inbound goods management", "Internal distribution & shuttle services", "Asset tagging and audit support", "Stock replenishment & document control"],
+            id: "vi.", title: <>Décor, <em>Fit-Out</em> &amp; Furniture.</>, lede: "Transform your spaces with smart design. We handle layout, finishes, and ergonomic furniture to create functional, beautiful workplaces.",
+            items: ["Workplace concept and layout design", "Finishes selection and specification", "Ergonomic and bespoke furniture procurement and installation", "Coordinated delivery with engineering and technical teams"],
             img: "/images/sections/workplace/disciplines-6.webp"
           },
           {
-            id: "vii.", title: <>Wellbeing &amp; <em>Experience</em>.</>, lede: "Define, implement, and maintain the standards that make your building a place people want to be.",
-            items: ["Workplace experience standards", "Wellbeing programme coordination", "Employee environment monitoring", "Continuous improvement feedback"],
+            id: "vii.", title: <>Wellbeing &amp; <em>Experience</em>.</>, lede: "Define, implement, and maintain the experience standards that make your building a place your team wants to come to.",
+            items: ["Workplace experience standards definition", "Wellbeing programme coordination", "Employee environment quality monitoring", "Feedback collection and continuous improvement"],
             img: "/images/sections/workplace/disciplines-7.webp"
           }
         ].map((disc, idx) => (
@@ -165,12 +166,12 @@ export default function WorkplacePage() {
       </SectionShell>
 
       {/* Travel Logistics Section */}
-      <section className="relative bg-[#0a0a0a] text-white py-(--rg-section-y) px-(--rg-pad-x) overflow-hidden" data-screen-label="Logistics">
-        {/* Abstract Background Texture */}
-        <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
+      <section className="relative flex flex-col lg:block bg-[#0a0a0a] text-white py-0 lg:py-(--rg-section-y) px-0 lg:px-(--rg-pad-x) overflow-hidden" data-screen-label="Logistics">
+        {/* Abstract Background Visual: Relative on mobile, absolute on desktop */}
+        <div className="relative h-[35vh] w-full lg:absolute lg:inset-0 lg:z-0 lg:opacity-40 pointer-events-none">
           <Image 
             src="/images/sections/workplace/travel-logistics.webp" 
-            alt="" 
+            alt="Corporate ground transportation logistics" 
             fill 
             priority
             sizes="100vw"
@@ -178,7 +179,7 @@ export default function WorkplacePage() {
           />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto">
+        <div className="relative z-10 max-w-4xl mx-auto py-16 px-(--rg-pad-x) lg:py-0">
           <div className="mb-16 text-center">
             <Reveal>
               <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4"></span>
@@ -188,7 +189,7 @@ export default function WorkplacePage() {
             </Reveal>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 bg-white/5 p-8 lg:p-12 border border-white/10 backdrop-blur-md">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 bg-white/5 p-8 lg:p-12 border border-white/10 backdrop-blur-none lg:backdrop-blur-md">
             <div>
               <p className="text-white/85 text-lg leading-relaxed m-0">
                 Our logistics desk doesn&rsquo;t just book travel — it coordinates the full journey. 
@@ -199,9 +200,9 @@ export default function WorkplacePage() {
             <ul className="flex flex-col gap-4 list-none p-0 m-0">
               {[
                 "Ground transport confirmed",
-                "Reception briefed & ready",
+                "Reception briefed and ready",
                 "Meeting room setup complete",
-                "VIP protocol activated"
+                "Nothing left to chance"
               ].map((point) => (
                 <li key={point} className="flex gap-4 items-baseline text-white/85 text-base font-mono">
                   <span className="text-rg-accent">+</span>
@@ -244,14 +245,13 @@ export default function WorkplacePage() {
         </div>
       </section>
 
-      {/* Experience & Wellbeing Section */}
-      <SectionShell className="pt-24 pb-24 border-t border-rg-line bg-rg-bg-2" data-screen-label="Experience">
+      <SectionShell className="pt-24 pb-24 border-t border-rg-line bg-rg-bg-2" data-screen-label="Integration">
         <div className="mb-16 text-center">
           <Reveal>
-            <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4"></span>
+            <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4">Single-Accountability Model</span>
           </Reveal>
           <Reveal delay={100}>
-            <DisplayHeading as="h2" size="xl" className="m-0">Tailored to your <em>operating rhythm</em>.</DisplayHeading>
+            <DisplayHeading as="h2" size="xl" className="m-0">Why integrate support <em>with IFM?</em></DisplayHeading>
           </Reveal>
         </div>
 
@@ -259,29 +259,20 @@ export default function WorkplacePage() {
           <Reveal>
             <div className="flex flex-col gap-8">
               <p className="text-rg-ink-soft text-lg leading-relaxed m-0">
-                Programmes are scoped to your headcount, traffic patterns, hours of
-                operation, and risk profile. Onboarding starts with a one-week
-                observation period — we watch how the workplace really runs before we
-                change anything.
+                When Workplace Support is managed separately from Technical Services, the two never truly communicate. 
+                A plant shutdown affects a meeting floor — with no advance notice. A VIP client arrives the same day as 
+                a contractor movement. A boardroom is set up incorrectly because no one flagged the event to engineering.
               </p>
-              <div className="flex flex-col gap-4">
-                <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent">Assessment Pillars:</span>
-                <ul className="grid grid-cols-2 gap-x-8 gap-y-2 list-none p-0 m-0">
-                  {["Headcount Analysis", "Traffic Patterns", "Operational Hours", "Risk Profiling"].map((pill) => (
-                    <li key={pill} className="text-rg-ink-soft text-sm flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-rg-accent" />
-                      {pill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <p className="text-rg-ink font-bold text-lg leading-relaxed m-0 border-l-2 border-rg-accent pl-6">
+                Under Raymond Gray&rsquo;s IFM model, these disconnects disappear. One helpdesk. One team. All aligned.
+              </p>
             </div>
           </Reveal>
           <Reveal delay={200} variant="fade">
             <div className="aspect-video relative overflow-hidden shadow-2xl">
               <Image 
                 src="/images/sections/workplace/experience-bg.webp"
-                alt="Human-centric workplace experience"
+                alt="Integrated Workplace Operations"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"

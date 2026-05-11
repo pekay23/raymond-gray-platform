@@ -32,13 +32,18 @@ export default function IFMPage() {
         </Reveal>
         <div className="rg-page-hero-bottom grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-end">
           <Reveal delay={500}>
-            <p className="rg-lede">
-              Facility management shouldn&rsquo;t turn you into a full-time vendor coordinator.
-              Raymond Gray consolidates Technical Services, Workplace Support, and
-              Hospitality &amp; Housekeeping under one accountable partner. Every
-              building system, every workplace service, and every hospitality
-              standard — managed as one integrated programme.
-            </p>
+            <div className="flex flex-col gap-4">
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/70 m-0">
+                One Point of Contact. One Standard of Excellence. One Invoice.
+              </p>
+              <p className="rg-lede m-0">
+                Facility management shouldn&rsquo;t turn you into a full-time vendor coordinator.
+                Raymond Gray consolidates Technical Services, Workplace Support, and
+                Hospitality &amp; Housekeeping under one accountable partner. Every
+                building system, every workplace service, and every hospitality
+                standard — managed as one integrated programme. One helpdesk. One account manager. One SLA framework. One board-ready monthly report.
+              </p>
+            </div>
           </Reveal>
           <Reveal delay={600} className="flex flex-wrap justify-start lg:justify-end gap-3 md:gap-4">
             <Link href="/discovery" className="rg-btn rg-btn-filled">

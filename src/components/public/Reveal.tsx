@@ -28,7 +28,11 @@ export const Reveal: React.FC<RevealProps> = ({
           setIsRevealed(true);
           if (triggerOnce) observer.unobserve(entry.target);
         } else if (!triggerOnce) {
-          setIsRevealed(false);
+          // Directional logic: Only reset to hidden if it exits BELOW the viewport
+          // If it leaves via the top, boundingClientRect.top will be negative, so we leave it revealed.
+          if (entry.boundingClientRect.top > 0) {
+            setIsRevealed(false);
+          }
         }
       },
       { threshold: 0.1 }

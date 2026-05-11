@@ -20,7 +20,7 @@ const services = [
     id: "ev",
     href: "/services/vehicle-repairs", 
     num: "06 / 03", 
-    title: "EV & Automotive Services", 
+    title: "EV Services", 
     text: "Vehicle sales, fleet maintenance, battery diagnostics & charging infrastructure.", 
     cta: "Explore EV",
     bgImage: "/images/services/ev-portrait.webp"

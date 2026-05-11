@@ -40,9 +40,9 @@ export function HeroSection() {
       <div className="relative z-10 bg-slate-900 text-white px-(--rg-pad-x) py-12 lg:bg-transparent lg:pb-[clamp(40px,6vw,80px)] lg:pt-0">
         <Reveal variant="line" delay={300}>
           <DisplayHeading as="h1" size="xl" className="leading-[0.86] tracking-[-0.045em] m-0">
-            The difference<br />
-            is in the <em className="italic font-light text-white lg:text-inherit">detail</em>.
-            <span className="block text-xl font-light text-white/70 tracking-tight mt-4">Building maintenance &amp; facility support.</span>
+            Building maintenance<br />
+            &amp; facility support <em className="italic font-light text-white lg:text-inherit">services</em>.
+            <span className="block text-xl font-light text-white/70 tracking-tight mt-4">The difference is in the detail.</span>
           </DisplayHeading>
         </Reveal>
 

@@ -9,15 +9,15 @@ import {
 } from "@/components/public";
 
 const serviceEnquiries = [
-  { label: "Integrated FM", email: "hello@raymond-gray.com" },
-  { label: "Building Maintenance", email: "buildmaint@raymond-gray.com" },
-  { label: "Engineering", email: "engineering@raymond-gray.com" },
-  { label: "Emergency Repairs", email: "repairs@raymond-gray.com" },
-  { label: "Interiors & Finishing", email: "interiors@raymond-gray.com" },
-  { label: "Build My Home For Me®", email: "interiors@raymond-gray.com" },
-  { label: "Fleet & Auto", email: "auto@raymond-gray.com" },
-  { label: "EV Services", email: "auto@raymond-gray.com" },
-  { label: "Real Estate", email: "realestate@raymond-gray.com" },
+  { label: "Integrated FM", email: "hello@raymond-gray.org" },
+  { label: "Building Maintenance", email: "buildmaint@raymond-gray.org" },
+  { label: "Engineering", email: "engineering@raymond-gray.org" },
+  { label: "Emergency Repairs", email: "repairs@raymond-gray.org" },
+  { label: "Interiors & Finishing", email: "interiors@raymond-gray.org" },
+  { label: "Build My Home For Me®", email: "interiors@raymond-gray.org" },
+  { label: "Fleet & Auto", email: "automechanic@raymond-gray.org" },
+  { label: "EV Services", email: "automechanic@raymond-gray.org" },
+  { label: "Real Estate", email: "realestate@raymond-gray.org" },
 ];
 
 const contactSteps = [
@@ -72,18 +72,19 @@ export default function ContactPage() {
   return (
     <main className="bg-rg-bg relative">
       {/* Hero Section */}
-      <section className="relative h-[60vh] lg:h-[75vh] flex items-center justify-center text-center overflow-hidden">
-        <Reveal variant="img" className="absolute inset-0 z-0 h-full w-full">
-          <Image
-            src="/images/heros/hero-contact.webp"
-            alt="Contact us"
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover scale-110 transition-transform duration-1000 ease-out brightness-[0.8] contrast-[1.1]"
-          />
-        </Reveal>
-        <div className="absolute inset-0 bg-slate-900/40 z-1" />
+      <section className="rg-page-hero flex flex-col items-center justify-center text-center" data-screen-label="Contact">
+        <div className="rg-hero-media" aria-hidden="true">
+          <Reveal variant="img" className="h-full w-full">
+            <Image
+              src="/images/heros/hero-contact.webp"
+              alt="Contact us"
+              fill
+              sizes="100vw"
+              priority
+              className="object-cover scale-110 transition-transform duration-1000 ease-out brightness-[0.8] contrast-[1.1]"
+            />
+          </Reveal>
+        </div>
         
         <div className="relative z-10 max-w-4xl mx-auto px-(--rg-pad-x)">
           <Reveal>
@@ -131,7 +132,7 @@ export default function ContactPage() {
                  <div className="border-l border-white/15 pl-8">
                    <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 mb-4">Direct Lines</p>
                    <div className="flex flex-col gap-4">
-                     <a href="mailto:hello@raymond-gray.com" className="text-xl hover:text-rg-accent transition-colors">hello@raymond-gray.com</a>
+                     <a href="mailto:hello@raymond-gray.org" className="text-xl hover:text-rg-accent transition-colors">hello@raymond-gray.org</a>
                      <a href="tel:+233551010108" className="text-xl hover:text-rg-accent transition-colors">+233 551 010 108</a>
                    </div>
                  </div>

@@ -26,8 +26,8 @@ export default function TechnicalPage() {
         </div>
         <Reveal variant="line" delay={300}>
           <DisplayHeading as="h1" size="xl">
-            The silent,<br />
-            <em>reliable</em> heartbeat<br />
+            Engineering excellence:<br />
+            the silent, <em>reliable</em> heartbeat<br />
             of your property.
           </DisplayHeading>
         </Reveal>
@@ -50,7 +50,7 @@ export default function TechnicalPage() {
       </section>
 
       {/* Approach Section */}
-      <SectionShell className="pt-0 pb-0" data-screen-label="Approach">
+      <SectionShell className="pt-0 pb-0!" data-screen-label="Approach">
         {/* Abstract Background Texture */}
         <div className="absolute inset-0 z-0 opacity-[0.15] pointer-events-none">
           <Image 
@@ -90,14 +90,31 @@ export default function TechnicalPage() {
             { from: "Reactive maintenance", to: <>Risk-based <em>reliability planning</em>.</> },
             { from: "Isolated faults", to: <>Asset intelligence and <em>trend-driven</em> improvement.</> },
             { from: "Annual budgets", to: <>3–10 year <em>lifecycle</em> forecasting.</> },
-            { from: "Vendor fragmentation", to: <>One <em>governance model</em> &amp; auditable reporting.</> },
+            { from: "Vendor fragmentation", to: <>One <em>governance model</em> and fully auditable reporting.</> },
           ].map((item, idx) => (
             <Reveal key={idx} delay={idx * 100} variant="fade">
-              <div className="grid grid-cols-1 lg:grid-cols-2 py-10 border-b border-rg-line items-center gap-4">
-                <span className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute flex items-center gap-4">
-                  {item.from} <span className="text-rg-accent">→</span>
-                </span>
-                <DisplayHeading as="h3" size="sm" className="m-0">{item.to}</DisplayHeading>
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1.2fr] py-12 border-b border-rg-line items-center gap-6 md:gap-12">
+                <div className="flex flex-col gap-2">
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute/70 font-bold flex items-center gap-2">
+                    <span className="w-1 h-1 rounded-full bg-rg-ink-mute/40" />
+                    From
+                  </span>
+                  <span className="text-lg lg:text-xl text-rg-ink-soft leading-tight">{item.from}</span>
+                </div>
+
+                <div className="hidden md:flex items-center justify-center">
+                  <div className="w-12 h-px bg-rg-accent/40 relative">
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rotate-45 border-t border-r border-rg-accent" />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent font-bold flex items-center gap-2">
+                    <span className="w-1 h-1 rounded-full bg-rg-accent" />
+                    To
+                  </span>
+                  <DisplayHeading as="h3" size="md" className="m-0 text-rg-ink leading-tight">{item.to}</DisplayHeading>
+                </div>
               </div>
             </Reveal>
           ))}
@@ -106,7 +123,7 @@ export default function TechnicalPage() {
     </SectionShell>
 
       {/* Core Disciplines Section */}
-      <SectionShell className="pt-20 pb-0" data-screen-label="Core Disciplines">
+      <SectionShell className="pt-20 lg:pt-32! pb-0!" data-screen-label="Core Disciplines">
         <div className="mb-16 text-center">
           <Reveal>
             <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4">Service Scope</span>
@@ -119,22 +136,22 @@ export default function TechnicalPage() {
         {[
           {
             id: "i.", title: <>HVAC &amp; <em>Mechanical</em>.</>, lede: "Optimal climate, air quality, and energy efficiency for every environment — from open-plan offices to precision data rooms.",
-            items: ["System design and installation", "Precision cooling for data & server rooms", "Planned preventive maintenance programmes", "Energy retrofits and optimisation initiatives"],
+            items: ["System design and installation", "Precision cooling for data rooms and server rooms", "Planned preventive maintenance programmes", "Energy retrofits and optimisation initiatives"],
             img: "/images/sections/technical/disciplines-1.webp"
           },
           {
             id: "ii.", title: <>Electrical &amp; <em>Power</em>.</>, lede: "Uninterrupted, safe electricity — the foundation of reliable operations for any corporate or commercial facility.",
-            items: ["Generator and power-plant installation & maintenance", "Electrical distribution and LV switchgear", "UPS systems and power quality management", "Lighting design and automation"],
+            items: ["Generator and power-plant installation and maintenance", "Electrical distribution and LV switchgear", "UPS systems and power quality management", "Lighting design and automation"],
             img: "/images/sections/technical/disciplines-2.webp"
           },
           {
             id: "iii.", title: <>Plumbing &amp; <em>Fire safety</em>.</>, lede: "Reliable water, sanitation, and life-safety infrastructure maintained to code and compliance requirements.",
-            items: ["Domestic hot and cold water systems", "Sanitary and drainage systems", "Sprinklers, hydrants, and suppression", "Water treatment & Legionella management"],
+            items: ["Domestic hot and cold water systems", "Sanitary and drainage systems", "Firefighting systems — sprinklers, hydrants, and suppression", "Water treatment & Legionella management"],
             img: "/images/sections/technical/disciplines-3.webp"
           },
           {
             id: "iv.", title: <>Building <em>automation</em> &amp; controls.</>, lede: "Central control, monitoring, and optimisation — real-time visibility of your building's performance.",
-            items: ["BMS installation, integration, commissioning", "Sustainable-energy monitoring and reporting", "24/7 remote diagnostics and fault detection", "Setpoint management and trend analysis"],
+            items: ["BMS installation, integration, and commissioning", "Sustainable-energy monitoring and reporting", "24/7 remote diagnostics and fault detection", "Setpoint management and trend analysis"],
             img: "/images/sections/technical/disciplines-4.webp"
           },
           {
@@ -144,7 +161,7 @@ export default function TechnicalPage() {
           },
           {
             id: "vi.", title: <>HSE &amp; <em>compliance</em>.</>, lede: "Keep your site safe, your people protected, and your compliance status current — always.",
-            items: ["Risk assessments and safety policy development", "Staff training and toolbox talks", "Fire compliance, audits, statutory readiness", "Incident reporting and corrective action"],
+            items: ["Risk assessments and safety policy development", "Staff training and toolbox talks", "Fire compliance, audits, and statutory readiness", "Incident reporting and corrective action management"],
             img: "/images/sections/technical/disciplines-6.webp"
           }
         ].map((disc, idx) => (
@@ -196,7 +213,10 @@ export default function TechnicalPage() {
             <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4">Asset Intelligence</span>
           </Reveal>
           <Reveal delay={100}>
-            <DisplayHeading as="h2" size="xl" className="text-white mb-16 text-left">A living picture of your building&rsquo;s <em>asset health</em>.</DisplayHeading>
+            <DisplayHeading as="h2" size="xl" className="text-white mb-8 text-left">We build a living picture of your building&rsquo;s <em>asset health</em>.</DisplayHeading>
+            <p className="text-white/80 text-lg leading-relaxed max-w-xl mb-16">
+              Giving your finance and leadership teams the data they need to plan capital expenditure confidently.
+            </p>
           </Reveal>
         </div>
 
@@ -206,10 +226,10 @@ export default function TechnicalPage() {
               <DisplayHeading as="h3" size="sm" className="text-white mb-8">Asset Health Index <em>(RG)</em></DisplayHeading>
               <ul className="flex flex-col gap-4 list-none p-0 m-0">
                 {[
-                  "Condition scores by system and asset.",
-                  "Prioritisation framework for maintenance decisions.",
-                  "Baseline established at mobilisation.",
-                  "Updated continuously with every technician visit.",
+                  "Condition scores by system and asset",
+                  "Prioritisation framework for maintenance decisions",
+                  "Baseline established at mobilisation",
+                  "Updated continuously with every technician visit",
                 ].map((item) => (
                   <li key={item} className="flex gap-4 items-baseline text-white/85 text-base leading-relaxed">
                     <span className="text-rg-accent font-mono text-xl">+</span>
@@ -225,10 +245,10 @@ export default function TechnicalPage() {
               <DisplayHeading as="h3" size="sm" className="text-white mb-8">3–10 Year <em>Capital Outlook</em></DisplayHeading>
               <ul className="flex flex-col gap-4 list-none p-0 m-0">
                 {[
-                  "Planned replacement schedules per asset.",
-                  "Major works forecasting by system.",
-                  "Board-ready capital planning format.",
-                  "Fewer budget surprises, better long-term control.",
+                  "Planned replacement schedules per asset",
+                  "Major works forecasting by system",
+                  "Board-ready capital planning format",
+                  "Fewer budget surprises, better long-term control",
                 ].map((item) => (
                   <li key={item} className="flex gap-4 items-baseline text-white/85 text-base leading-relaxed">
                     <span className="text-rg-accent font-mono text-xl">+</span>
@@ -260,7 +280,10 @@ export default function TechnicalPage() {
               <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4"></span>
             </Reveal>
             <Reveal delay={100}>
-              <DisplayHeading as="h2" size="xl" className="m-0">Lifecycle upgrades, <em>coordinated</em> with live operations.</DisplayHeading>
+              <DisplayHeading as="h2" size="xl" className="m-0">Capital Projects &amp; <em>Consultancy</em>.</DisplayHeading>
+              <p className="text-rg-ink-soft text-lg leading-relaxed max-w-3xl mx-auto mt-6">
+                Raymond Gray supports lifecycle upgrades, major plant replacements, and building improvement projects — coordinated with live operations to minimise disruption.
+              </p>
             </Reveal>
           </div>
 
@@ -278,11 +301,11 @@ export default function TechnicalPage() {
 
         <div className="max-w-3xl mx-auto">
           {[
-            { n: "01", t: "Lifecycle planning & capital expenditure forecasting." },
-            { n: "02", t: "Design input & technical consultancy." },
-            { n: "03", t: "BIM & digital enablement where applicable." },
-            { n: "04", t: "Project delivery coordinated with operational teams." },
-            { n: "05", t: "Handover documentation & updated asset register on completion." },
+            { n: "01", t: "Lifecycle planning and capital expenditure forecasting" },
+            { n: "02", t: "Design input and technical consultancy" },
+            { n: "03", t: "BIM and digital enablement where applicable" },
+            { n: "04", t: "Project delivery coordinated with operational teams" },
+            { n: "05", t: "Handover documentation and updated asset register on completion" },
           ].map((step, idx) => (
             <Reveal key={step.n} delay={idx * 80} variant="fade">
               <div className="flex flex-col items-center text-center py-10 border-b border-rg-line last:border-0 group">
@@ -312,7 +335,7 @@ export default function TechnicalPage() {
               <p className="text-rg-ink-soft text-lg leading-relaxed m-0">
                 Raymond Gray leads with self-delivery for core technical services. Where
                 specialist trades or certifications are required, we engage a vetted
-                partner network — all operating under our standards, SLAs, permit-to-work
+                partner network — all operating under Raymond Gray&rsquo;s standards, SLAs, permit-to-work
                 systems, and safety rules. <em>One governance model</em>, regardless of who
                 turns the wrench.
               </p>
