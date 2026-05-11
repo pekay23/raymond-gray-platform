@@ -32,10 +32,9 @@ const pillars = [
 export function ApproachSection() {
   return (
     <SectionShell className="pt-0! pb-0!" data-screen-label="Approach">
-      <div className="relative overflow-hidden min-h-[480px] lg:min-h-[540px] mb-20 -mx-(--rg-pad-x)">
-        {/* Background image */}
-        {/* Background image */}
-        <div className="absolute inset-0 z-0 h-full w-full">
+      <div className="relative flex flex-col lg:block overflow-hidden mb-20 -mx-(--rg-pad-x) bg-white">
+        {/* Background image: Relative on mobile, Absolute on desktop */}
+        <div className="relative h-[45vh] w-full lg:absolute lg:inset-0 lg:z-0">
           <Image
             src="/images/sections/home/approach-hero.webp"
             alt="Operations manager briefing technical team in a modern lobby"
@@ -45,14 +44,19 @@ export function ApproachSection() {
             className="object-cover object-right lg:object-[80%_center]"
           />
         </div>
-        {/* Gradient overlay — reduced haze and stopped it earlier so the right side remains clear */}
-        <div className="absolute inset-0 bg-linear-to-r from-white via-white/80 via-35% to-transparent to-60%" />
-        {/* Text content */}
-        <div className="relative z-10 flex items-center h-full min-h-[480px] lg:min-h-[540px] px-(--rg-pad-x)">
+        
+        {/* Gradient overlay — HIDDEN ON MOBILE, ONLY ON DESKTOP */}
+        <div className="hidden lg:block absolute inset-0 bg-linear-to-r lg:from-white lg:via-white/80 lg:via-35% lg:to-transparent lg:to-60%" />
+        
+        {/* Text content: Clean padded box on mobile, Absolute overlay on desktop */}
+        <div className="relative z-10 py-16 px-(--rg-pad-x) lg:py-0 lg:flex lg:items-center lg:h-full lg:min-h-[540px] lg:absolute lg:inset-0">
           <Reveal delay={200}>
             <div className="max-w-xl">
+              <span className="font-mono text-xs tracking-[0.2em] uppercase text-rg-ink-soft mb-8 block">
+                — Our Approach
+              </span>
               <DisplayHeading size="lg">One provider for your <em>entire facility</em>.</DisplayHeading>
-              <p className="rg-lede mt-8 text-rg-ink-soft">
+              <p className="rg-lede mt-8 text-rg-ink lg:text-rg-ink-soft">
                 Facility management shouldn&rsquo;t require your leadership team to
                 coordinate multiple vendors. Our IFM model consolidates every building
                 service under one accountable partner.
@@ -96,22 +100,28 @@ export function ApproachSection() {
         ))}
       </div>
 
-      <div className="relative overflow-hidden min-h-[320px] lg:min-h-[380px] mt-20 -mx-(--rg-pad-x)">
-        <div className="absolute inset-0 z-0 h-full w-full">
+      <div className="relative flex flex-col lg:block overflow-hidden mt-20 -mx-(--rg-pad-x) bg-rg-bg-2 border-t border-b border-rg-line lg:border-0">
+        {/* Bottom image: Relative on mobile, absolute on LG */}
+        <div className="relative h-[40vh] w-full lg:absolute lg:inset-0 lg:z-0">
           <Image
             src="/images/sections/home/sla-agreement-v2.webp"
             alt="Professional businessmen sealing a corporate deal with a handshake"
             fill
+            priority
             sizes="100vw"
             className="object-cover object-right"
           />
         </div>
-       <div className="absolute inset-0 bg-linear-to-r from-white/95 via-white/60 via-30% to-transparent to-55%" />
-        {/* Bottom edge fades slightly dark to match The Difference section below */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-black/40 to-transparent z-1 pointer-events-none" />
-        <div className="relative z-10 flex items-center h-full min-h-[320px] lg:min-h-[380px] px-(--rg-pad-x)">
+
+        {/* Desktop light fade ONLY */}
+        <div className="hidden lg:block absolute inset-0 bg-linear-to-r lg:from-white/95 lg:via-white/60 lg:via-30% lg:to-transparent lg:to-55%" />
+        {/* Bottom dark bridge ONLY on desktop */}
+        <div className="hidden lg:block absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-black/40 to-transparent z-1 pointer-events-none" />
+        
+        {/* Content Block: Clean box on mobile, Absolute overlay on desktop */}
+        <div className="relative z-10 py-12 px-(--rg-pad-x) lg:py-0 lg:flex lg:items-center lg:h-full lg:min-h-[380px] lg:absolute lg:inset-0">
           <Reveal delay={200}>
-            <DisplayHeading as="h3" size="md" className="m-0 max-w-2xl">
+            <DisplayHeading as="h3" size="md" className="m-0 max-w-2xl text-rg-ink">
               One SLA, one helpdesk, one account manager, one monthly report — <em>across everything</em>.
             </DisplayHeading>
           </Reveal>

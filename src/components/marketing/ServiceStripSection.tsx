@@ -68,7 +68,7 @@ export function ServiceStripSection() {
                 <div 
                   className={cn(
                     "absolute inset-0 z-0 transition-opacity duration-1000 ease-out-expo",
-                    hoveredId === item.id ? "opacity-100" : "opacity-0"
+                    hoveredId === item.id ? "opacity-100" : "opacity-100 lg:opacity-0"
                   )}
                 >
                   <Image 
@@ -87,7 +87,7 @@ export function ServiceStripSection() {
                 <div 
                   className={cn(
                     "absolute inset-0 bg-white transition-opacity duration-700 z-0",
-                    hoveredId === item.id ? "opacity-0" : "opacity-100"
+                    hoveredId === item.id ? "opacity-0" : "opacity-0 lg:opacity-100"
                   )}
                 />
 
@@ -97,7 +97,7 @@ export function ServiceStripSection() {
                     size="md" 
                     className={cn(
                       "m-0 leading-tight transition-colors duration-500",
-                      hoveredId === item.id ? "text-white group-hover:text-white" : "text-rg-ink group-hover:text-rg-accent"
+                      hoveredId === item.id ? "text-white" : "text-white lg:text-rg-ink lg:group-hover:text-rg-accent"
                     )}
                   >
                     {item.title}
@@ -106,19 +106,19 @@ export function ServiceStripSection() {
                 
                 <p className={cn(
                   "text-sm leading-relaxed mb-10 max-w-[32ch] transition-colors duration-700 relative z-10",
-                  hoveredId === item.id ? "text-white/90" : "text-rg-ink-soft"
+                  hoveredId === item.id ? "text-white/90" : "text-white/90 lg:text-rg-ink-soft"
                 )}>
                   {item.text}
                 </p>
                 
                 <div className={cn(
                   "mt-auto flex justify-between items-center pt-4 border-t font-mono text-[10px] tracking-widest uppercase transition-all duration-700 relative z-10",
-                  hoveredId === item.id ? "border-white/30 text-white/80" : "border-rg-line-soft text-rg-ink-mute"
+                  hoveredId === item.id ? "border-white/30 text-white/80" : "border-white/30 lg:border-rg-line-soft text-white/80 lg:text-rg-ink-mute"
                 )}>
                   <span>{item.cta}</span>
                   <span className={cn(
                     "transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1",
-                    hoveredId === item.id ? "text-white" : "text-rg-ink"
+                    hoveredId === item.id ? "text-white" : "text-white lg:text-rg-ink"
                   )}>
                     ↗
                   </span>

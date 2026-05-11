@@ -10,7 +10,7 @@ import {
 
 export default function AboutPage() {
   return (
-    <main className="rg-public">
+    <main className="rg-public relative">
       {/* Hero Section */}
       <section className="rg-page-hero" data-screen-label="About">
         <div className="rg-hero-media" aria-hidden="true">

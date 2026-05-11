@@ -40,7 +40,7 @@ export default function IFMPage() {
               standard — managed as one integrated programme.
             </p>
           </Reveal>
-          <Reveal delay={600} className="flex justify-start lg:justify-end gap-4">
+          <Reveal delay={600} className="flex flex-wrap justify-start lg:justify-end gap-3 md:gap-4">
             <Link href="/discovery" className="rg-btn rg-btn-filled">
               <span>Pre-Mobilisation Form</span><span>→</span>
             </Link>
@@ -83,7 +83,7 @@ export default function IFMPage() {
             { id: "04", title: "Consistent Standards.", desc: "The same UK-trained discipline applied across engineering, housekeeping, and hospitality." },
           ].map((item, idx) => (
             <Reveal key={item.id} delay={idx * 100} variant="fade">
-              <div className="p-8 lg:p-10 border-r border-white/20 last:border-r-0 flex flex-col justify-start">
+              <div className="p-8 lg:p-10 border-b last:border-b-0 lg:border-b-0 border-white/20 lg:border-r lg:last:border-r-0 flex flex-col justify-start">
                 <DisplayHeading as="h3" size="sm" className="mb-4 text-white min-h-[3rem]">{item.title}</DisplayHeading>
                 <p className="text-sm text-white/80 leading-relaxed">{item.desc}</p>
               </div>
@@ -135,9 +135,7 @@ export default function IFMPage() {
             <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-20 pt-12 pb-0 border-t border-rg-line last:border-b">
               <div className="flex flex-col gap-4">
                 <DisplayHeading as="h2" size="md" className="m-0">{pillar.title}</DisplayHeading>
-                <Link href={pillar.href} className="text-xs font-mono tracking-widest uppercase text-rg-ink-mute hover:text-rg-accent transition-colors flex items-center gap-2">
-                  <span>{pillar.num} — Open</span><span>→</span>
-                </Link>
+                {/* Link pointer removed per user request to simplify layout */}
               </div>
               <div>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 list-none p-0 m-0">
@@ -154,7 +152,7 @@ export default function IFMPage() {
       </SectionShell>
 
       {/* Engagement Timeline */}
-      <SectionShell className="pt-0! pb-8 lg:pb-12" data-screen-label="Engagement">
+      <SectionShell className="pt-(--rg-section-y) pb-16 lg:pb-24" data-screen-label="Engagement">
         {/* Abstract Background Texture */}
         {/* Abstract Background Texture */}
         <div className="absolute inset-0 z-0 opacity-[0.8] pointer-events-none">
@@ -167,7 +165,7 @@ export default function IFMPage() {
         </div>
 
         <div className="relative z-10">
-          <div className="mb-12 mt-[-2rem] text-center">
+          <div className="mb-16 text-center">
             <Reveal>
               <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-4"></span>
             </Reveal>

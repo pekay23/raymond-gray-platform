@@ -51,7 +51,7 @@ export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => 
     >
       {/* Header — matches handoff .overlay-head */}
       <div className="rg-overlay-head">
-        <div className="rg-wordmark">
+        <div className="rg-wordmark" style={{ color: 'white' }}>
           RAYMOND <span>GRAY</span>
         </div>
         <button

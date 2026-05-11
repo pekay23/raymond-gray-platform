@@ -59,7 +59,7 @@ export default function FAQ() {
   const active = faqData.find((category) => category.category === activeCategory) ?? faqData[0];
 
   return (
-    <main className="rg-public">
+    <main className="rg-public relative">
       <section className="rg-page-hero" data-screen-label="FAQs">
         <div className="rg-hero-media" aria-hidden="true">
           <Reveal variant="img" className="h-full w-full">

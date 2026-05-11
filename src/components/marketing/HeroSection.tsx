@@ -13,9 +13,13 @@ export function HeroSection() {
   const opacity = useTransform(scrollY, [0, 800], [1, 0.2]);
 
   return (
-    <section className="rg-hero relative h-screen flex flex-col justify-end overflow-hidden pt-0" data-screen-label="Overview">
+    <section 
+      className="relative flex flex-col lg:h-screen lg:justify-end overflow-hidden bg-slate-900 pt-0" 
+      data-screen-label="Overview"
+    >
+      {/* Image container: Relative on mobile, Absolute parallax on desktop */}
       <motion.div 
-        className="rg-hero-media absolute inset-0 z-0 origin-top" 
+        className="relative h-[45vh] w-full lg:absolute lg:inset-0 lg:z-0 origin-top" 
         aria-hidden="true"
         style={{ y, opacity }}
       >
@@ -29,11 +33,15 @@ export function HeroSection() {
         />
       </motion.div>
 
-      <div className="relative z-10 px-(--rg-pad-x) pb-[clamp(40px,6vw,80px)]">
+      {/* Desktop shadow overlay ONLY on LG+ */}
+      <div className="hidden lg:block absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent pointer-events-none z-5" />
+
+      {/* Content Wrapper: Solid box on mobile, absolute lower layer on desktop */}
+      <div className="relative z-10 bg-slate-900 text-white px-(--rg-pad-x) py-12 lg:bg-transparent lg:pb-[clamp(40px,6vw,80px)] lg:pt-0">
         <Reveal variant="line" delay={300}>
           <DisplayHeading as="h1" size="xl" className="leading-[0.86] tracking-[-0.045em] m-0">
             The difference<br />
-            is in the <em className="italic font-light">detail</em>.
+            is in the <em className="italic font-light text-white lg:text-inherit">detail</em>.
             <span className="block text-xl font-light text-white/70 tracking-tight mt-4">Building maintenance &amp; facility support.</span>
           </DisplayHeading>
         </Reveal>
@@ -44,20 +52,20 @@ export function HeroSection() {
               One accountable partner. Three coordinated service pillars. One standard of excellence — applied across engineering, workplace operations, and hospitality throughout your entire facility.
             </p>
           </Reveal>
-          <Reveal delay={600} className="flex lg:justify-end gap-4">
+          <Reveal delay={600} className="flex flex-wrap lg:justify-end gap-3 md:gap-4">
             <Link href="/services/ifm" className="rg-btn rg-btn-filled">
               <span>Explore IFM</span><span>→</span>
             </Link>
-            <Link href="/discovery" className="rg-btn rg-btn-outline">
+            <Link href="/discovery" className="rg-btn rg-btn-outline text-white border-white">
               <span>Schedule Assessment</span><span>→</span>
             </Link>
           </Reveal>
         </div>
       </div>
 
-      {/* Hero Marquee */}
+      {/* Hero Marquee — statically follows content below */}
       <Reveal delay={800}>
-        <div className="w-full overflow-hidden border-t border-white/20 border-b mt-10 py-2">
+        <div className="relative z-10 w-full overflow-hidden border-t border-white/20 border-b bg-slate-900 text-white py-2">
           <div className="flex animate-marquee whitespace-nowrap gap-16 items-center w-max">
             {[...Array(2)].map((_, i) => (
               <div key={i} className="flex gap-16 items-center">

@@ -70,7 +70,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="bg-rg-bg">
+    <main className="bg-rg-bg relative">
       {/* Hero Section */}
       <section className="relative h-[60vh] lg:h-[75vh] flex items-center justify-center text-center overflow-hidden">
         <Reveal variant="img" className="absolute inset-0 z-0 h-full w-full">
@@ -102,9 +102,9 @@ export default function ContactPage() {
       <section className="grid grid-cols-1 lg:grid-cols-2">
         {/* Left: The Dark Hub (Contact Info) */}
         <div className="bg-slate-900 text-white p-12 lg:p-24 relative overflow-hidden">
-           <div className="absolute inset-0 opacity-10 pointer-events-none">
-             <Image src="/images/sections/about-rg-standard.webp" alt="" fill className="object-cover grayscale" />
-           </div>
+            <div className="absolute inset-0 opacity-10 pointer-events-none">
+              <Image src="/images/sections/about/rg-standard.webp" alt="" fill className="object-cover grayscale" />
+            </div>
            
            <div className="relative z-10 max-w-lg ml-auto lg:mr-0">
              <Reveal>

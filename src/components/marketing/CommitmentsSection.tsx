@@ -10,23 +10,29 @@ const commitments = [
 
 export function CommitmentsSection() {
   return (
-    <section className="relative overflow-hidden" data-screen-label="Commitments">
-      <div className="relative min-h-[400px] lg:min-h-[460px] mt-0">
-        <div className="absolute inset-0 z-0 h-full w-full">
+    <section className="relative flex flex-col w-full overflow-hidden" data-screen-label="Commitments">
+      <div className="relative flex flex-col lg:block min-h-0 lg:min-h-[460px] mt-0 bg-rg-bg">
+        {/* Image Container: Relative on mobile, absolute on LG */}
+        <div className="relative h-[35vh] w-full lg:absolute lg:inset-0 lg:z-0">
           <Image
             src="/images/sections/home/commitments.webp"
             alt="Modern commercial building exterior at golden hour"
             fill
+            priority
             sizes="100vw"
             className="object-cover object-top"
           />
         </div>
-        <div className="absolute inset-0 bg-linear-to-r from-white via-white/70 via-30% to-transparent" />
-        {/* Top fade — dark transition from the previous section */}
-        <div className="absolute top-0 left-0 right-0 h-32 bg-linear-to-b from-[#0a0a0a] to-transparent z-1 pointer-events-none" />
-        <div className="relative z-10 flex items-center h-full min-h-[400px] lg:min-h-[460px] px-(--rg-pad-x)">
+        
+        {/* Gradient Overlay: Hidden on mobile, ONLY on Desktop */}
+        <div className="hidden lg:block absolute inset-0 bg-linear-to-r from-white via-white/70 via-30% to-transparent" />
+        {/* Top edge fade — HIDDEN ON MOBILE, ONLY ON DESKTOP */}
+        <div className="hidden lg:block absolute top-0 left-0 right-0 h-32 bg-linear-to-b from-[#0a0a0a] to-transparent z-1 pointer-events-none" />
+        
+        {/* Header Text Wrapper: Solid padded cell on mobile, Overlay wrapper on desktop */}
+        <div className="relative z-10 py-16 px-(--rg-pad-x) bg-rg-bg lg:bg-transparent lg:flex lg:items-center lg:h-full lg:min-h-[460px] lg:absolute lg:inset-0">
           <Reveal>
-            <DisplayHeading size="lg" className="max-w-xl">Four <em>commitments</em> we make to every site.</DisplayHeading>
+            <DisplayHeading size="lg" className="max-w-xl m-0 text-rg-ink">Four <em>commitments</em> we make to every site.</DisplayHeading>
           </Reveal>
         </div>
       </div>

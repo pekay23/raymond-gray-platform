@@ -22,11 +22,11 @@ export function FoundationsSection() {
     <section 
       ref={containerRef}
       style={{ position: "relative" }}
-      className="relative w-full py-[clamp(100px,12vw,160px)] overflow-hidden flex items-center justify-center" 
+      className="relative flex flex-col lg:block w-full overflow-hidden" 
       data-screen-label="Foundations"
     >
-      {/* Full Background Image with Reveal and Parallax */}
-      <div className="absolute inset-0 z-0 origin-center pointer-events-none">
+      {/* Image Container: Relative on mobile, Absolute on desktop */}
+      <div className="relative h-[45vh] w-full lg:absolute lg:inset-0 lg:z-0 origin-center pointer-events-none">
         <motion.div style={{ scale, y }} className="relative w-full h-full">
           <Image
             src="/images/sections/home/foundations.webp"
@@ -39,21 +39,23 @@ export function FoundationsSection() {
         </motion.div>
       </div>
 
-      {/* Dark gradient overlay to guarantee text legibility */}
-      <div className="absolute inset-0 bg-linear-to-b from-black/60 via-black/40 to-black/70 z-10" />
+      {/* Dark Cinematic Overlay: HIDDEN ON MOBILE, ONLY ON DESKTOP */}
+      <div className="hidden lg:block absolute inset-0 bg-linear-to-b from-black/60 via-black/40 to-black/70 z-10" />
 
-      {/* Text Content */}
-      <div className="relative z-20 px-(--rg-pad-x) w-full max-w-(--rg-max-w) mx-auto">
-        <div className="max-w-4xl">
-          <Reveal delay={200} variant="fade">
-            <p className="text-[clamp(24px,3vw,40px)] font-light leading-tight text-white tracking-tight drop-shadow-lg">
-              Raymond Gray was founded on a powerful principle: property owners and
-              developers in Ghana deserve the same uncompromising standards found in
-              the world&rsquo;s most demanding markets. With <em className="not-italic text-emerald-400 font-medium drop-shadow-[0_2px_12px_rgba(52,211,153,0.4)] bg-black/80 backdrop-blur-md px-3 py-1 rounded-xl border border-white/10 whitespace-nowrap">UK-trained engineers</em>{" "}
-              and finishing specialists, we bring disciplined, proactive delivery to
-              every site.
-            </p>
-          </Reveal>
+      {/* Content Container: Solid distinct box on mobile, absolute centered overlay on desktop */}
+      <div className="relative z-20 bg-rg-bg py-16 lg:py-0 px-(--rg-pad-x) lg:absolute lg:inset-0 w-full lg:flex lg:items-center lg:justify-center lg:bg-transparent">
+        <div className="w-full max-w-(--rg-max-w) mx-auto">
+          <div className="max-w-4xl">
+            <Reveal delay={200} variant="fade">
+              <p className="text-[clamp(24px,3vw,40px)] font-light leading-tight text-rg-ink lg:text-white tracking-tight drop-shadow-none lg:drop-shadow-lg">
+                Raymond Gray was founded on a powerful principle: property owners and
+                developers in Ghana deserve the same uncompromising standards found in
+                the world&rsquo;s most demanding markets. With <em className="not-italic text-emerald-700 lg:text-emerald-400 font-semibold lg:font-medium">UK-trained engineers</em>{" "}
+                and finishing specialists, we bring disciplined, proactive delivery to
+                every site.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

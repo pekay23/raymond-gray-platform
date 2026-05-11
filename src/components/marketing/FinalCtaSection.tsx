@@ -17,31 +17,38 @@ export function FinalCtaSection({
   secondaryBtn = { label: "About Raymond Gray", href: "/about" }
 }: FinalCtaProps) {
   return (
-    <section className="relative overflow-hidden py-20 lg:py-32 px-(--rg-pad-x) text-center text-white" data-screen-label="Connect">
-      <Reveal variant="img" delay={0} className="absolute inset-0 z-0 h-full w-full">
+    <section 
+      className="relative flex flex-col lg:block overflow-hidden bg-[#0a0a0a] text-white text-center" 
+      data-screen-label="Connect"
+    >
+      {/* Background Visual: Relative on mobile, absolute on LG */}
+      <Reveal variant="img" delay={0} className="relative h-[35vh] w-full lg:absolute lg:inset-0 lg:z-0">
         <Image
           src="/images/sections/home/connect.webp"
           alt="Premium architectural detail"
           fill
           sizes="100vw"
-          className="object-cover brightness-[0.35]"
+          className="object-cover brightness-[0.65] lg:brightness-[0.35]"
         />
       </Reveal>
-      <div className="absolute inset-0 bg-black/50" />
 
-      <div className="relative z-10 flex flex-col items-center">
+      {/* Desktop Static Overlays ONLY */}
+      <div className="hidden lg:block absolute inset-0 bg-black/50 z-5" />
+
+      {/* Final Form Wrapper: Solid dark box on mobile, centered overlay on desktop */}
+      <div className="relative z-10 flex flex-col items-center bg-[#0a0a0a] py-20 px-(--rg-pad-x) lg:py-32 lg:absolute lg:inset-0 lg:justify-center lg:bg-transparent">
         <Reveal delay={0} className="mb-10">
           <span className="font-mono text-[10px] tracking-widest uppercase text-white/70 block text-center">{label}</span>
         </Reveal>
         
         <Reveal delay={120} className="mb-10">
-          <DisplayHeading size="xl" className="max-w-[20ch] mx-auto m-0 text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+          <DisplayHeading size="xl" className="max-w-[20ch] mx-auto m-0 text-white drop-shadow-none lg:drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
             {title}
           </DisplayHeading>
         </Reveal>
         
         <Reveal delay={240} className="mb-24">
-          <p className="rg-lede max-w-[60ch] mx-auto m-0 text-white/95! drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] text-center">
+          <p className="rg-lede max-w-[60ch] mx-auto m-0 text-white/95! drop-shadow-none lg:drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] text-center">
             We&rsquo;ll schedule a short assessment and return a tailored proposal —
             scope, staffing matrix, SLAs, mobilisation, and commercials. Every
             proposal is built around what you actually need.

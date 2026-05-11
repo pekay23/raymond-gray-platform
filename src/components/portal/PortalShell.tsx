@@ -94,7 +94,7 @@ export function PortalShell({ config, children }: PortalShellProps) {
             </div>
             <div className="portal-context-image" aria-hidden="true" />
           </section>
-          <main id="main-content" className="flex-1 p-4 lg:px-6 lg:py-8 w-full">
+          <main id="main-content" className="flex-1 p-4 lg:px-6 lg:py-8 w-full relative">
             {children}
           </main>
           

@@ -65,11 +65,11 @@ export const TopNav: React.FC = () => {
           justifyContent: 'space-between',
           padding: isScrolled ? '12px var(--rg-pad-x)' : '20px var(--rg-pad-x)',
           transition: 'all 500ms cubic-bezier(0.16, 1, 0.3, 1)',
-          background: isScrolled ? 'var(--rg-bg)' : 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 100%)',
-          borderBottom: isScrolled ? '1px solid var(--rg-line)' : 'none',
+          background: isScrolled ? '#ffffff' : 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 100%)',
+          borderBottom: isScrolled ? '1px solid rgba(0,0,0,0.08)' : 'none',
           backdropFilter: isScrolled ? 'blur(12px)' : 'none',
           WebkitBackdropFilter: isScrolled ? 'blur(12px)' : 'none',
-          color: isScrolled ? 'var(--rg-ink)' : '#fff',
+          color: isScrolled ? '#1a1a1a' : '#ffffff',
           pointerEvents: 'none' as const,
           transform: isHidden ? 'translateY(-100%)' : 'translateY(0)',
           opacity: isHidden ? 0 : 1,
@@ -91,8 +91,9 @@ export const TopNav: React.FC = () => {
           RAYMOND GRAY
         </Link>
 
-        {/* Section Title — handoff: mono 10px, tracking 0.15em, accent color */}
+        {/* Section Title — handoff: mono 10px, tracking 0.15em, accent color — Hidden on mobile to prevent wordmark collision */}
         <div
+          className="hidden md:block"
           style={{
             position: 'absolute',
             left: '50%',

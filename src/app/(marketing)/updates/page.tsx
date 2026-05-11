@@ -13,7 +13,7 @@ const updates = [
 
 export default function UpdatesPage() {
   return (
-    <main className="bg-rg-bg min-h-screen">
+    <main className="bg-rg-bg min-h-screen relative">
       {/* Hero Section */}
       <section className="relative h-[60vh] lg:h-[70vh] flex items-center justify-center text-center overflow-hidden">
         <Reveal variant="img" className="absolute inset-0 z-0 h-full w-full">

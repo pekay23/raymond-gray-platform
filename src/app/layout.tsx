@@ -81,7 +81,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(inter.variable, fraunces.variable, mono.variable)}
+      className={cn("relative", inter.variable, fraunces.variable, mono.variable)}
     >
       <body className="min-h-screen relative bg-background font-sans antialiased">
         <a

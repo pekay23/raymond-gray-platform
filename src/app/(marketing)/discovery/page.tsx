@@ -103,7 +103,7 @@ export default function DiscoveryPage() {
   }
 
   return (
-    <main className="rg-public min-h-screen grid grid-cols-1 lg:grid-cols-[1fr_1.4fr]">
+    <main className="rg-public relative min-h-screen grid grid-cols-1 lg:grid-cols-[1fr_1.4fr]">
       {/* Sticky Aside */}
       <section className="relative bg-rg-invert-bg text-rg-invert-ink py-(--rg-section-y) px-(--rg-pad-x) lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between overflow-y-auto border-r border-white/5" data-screen-label="Pre-Mobilisation">
         <div className="absolute inset-0 z-0 opacity-20" aria-hidden="true">
