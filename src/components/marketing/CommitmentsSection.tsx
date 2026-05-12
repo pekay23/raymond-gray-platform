@@ -13,7 +13,7 @@ export function CommitmentsSection() {
     <section className="relative flex flex-col w-full overflow-hidden" data-screen-label="Commitments">
       <div className="relative flex flex-col lg:block min-h-0 lg:min-h-[460px] mt-0 bg-rg-bg">
         {/* Image Container: Relative on mobile, absolute on LG */}
-        <div className="relative h-[35vh] w-full lg:absolute lg:inset-0 lg:z-0">
+        <div className="relative h-[35vh] w-full lg:absolute lg:inset-0 lg:h-full lg:z-0">
           <Image
             src="/images/sections/home/commitments.webp"
             alt="Modern commercial building exterior at golden hour"

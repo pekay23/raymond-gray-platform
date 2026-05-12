@@ -38,8 +38,8 @@ export default function EVPage() {
             </p>
           </Reveal>
           <Reveal delay={600} className="flex justify-start lg:justify-end gap-4">
-            <Link href="/discovery" className="rg-btn rg-btn-filled">
-              <span>Fleet Assessment</span><span>→</span>
+            <Link href="/services/vehicle-repairs/book" className="rg-btn rg-btn-filled">
+              <span>Book a Service</span><span>→</span>
             </Link>
           </Reveal>
         </div>
@@ -504,6 +504,10 @@ export default function EVPage() {
       <FinalCtaSection 
         title={<>Discuss EV &amp; <em>Automotive</em> Services.</>}
         label="— Start with an Assessment"
+        primaryBtn={{
+          label: "Book Automotive Service",
+          href: "/services/vehicle-repairs/book"
+        }}
         secondaryBtn={{
           label: "Email Automotive Team",
           href: "mailto:automechanic@raymond-gray.org"

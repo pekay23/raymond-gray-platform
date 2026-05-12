@@ -141,8 +141,12 @@ export function LocationPicker({ value, onChange, required }: LocationPickerProp
 
   return (
     <div className="space-y-3" ref={containerRef}>
-      <label className="block text-[10px] font-black uppercase tracking-widest text-foreground/70">
-        Location {required && <span className="text-destructive">*</span>}
+      <label 
+        className="font-mono text-[11px] tracking-widest uppercase text-rg-ink-mute transition-colors font-bold gap-x-1.5 leading-none min-h-[12px]"
+        style={{ display: 'flex', alignItems: 'center', whiteSpace: 'nowrap' }}
+      >
+        <span>Location</span>
+        {required && <span className="text-rg-accent font-bold leading-none">*</span>}
       </label>
 
       {/* Search + Use My Location */}
@@ -155,7 +159,8 @@ export function LocationPicker({ value, onChange, required }: LocationPickerProp
             value={query}
             onChange={(e) => handleSearch(e.target.value)}
             onFocus={() => results.length > 0 && setShowResults(true)}
-            className="w-full pl-10 pr-10 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+            className="w-full pr-10 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+            style={{ paddingLeft: '44px' }}
           />
           {(query || isSearching) && (
             <button

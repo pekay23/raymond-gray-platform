@@ -20,7 +20,7 @@ export function HeroSection() {
       >
         {/* Image container: Relative on mobile, Absolute parallax on desktop */}
         <motion.div 
-          className="relative h-[45vh] w-full lg:absolute lg:inset-0 lg:z-0 origin-top" 
+          className="relative h-[45vh] w-full lg:absolute lg:inset-0 lg:h-full lg:z-0 origin-top" 
           aria-hidden="true"
           style={{ y, opacity }}
         >
@@ -34,8 +34,8 @@ export function HeroSection() {
           />
         </motion.div>
 
-        {/* Desktop shadow overlay ONLY on LG+ */}
-        <div className="hidden lg:block absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent pointer-events-none z-5" />
+        {/* Desktop shadow overlay ONLY on LG+ reduced to clear top */}
+        <div className="hidden lg:block absolute bottom-0 top-auto h-[65%] w-full left-0 bg-linear-to-t from-black/90 via-black/40 to-transparent pointer-events-none z-5" />
 
         {/* Content Wrapper: Solid box on mobile, absolute lower layer on desktop */}
         <div className="relative z-10 bg-slate-900 text-white px-(--rg-pad-x) py-12 lg:bg-transparent lg:pb-[clamp(40px,6vw,80px)] lg:pt-0">

@@ -42,8 +42,8 @@ export default function WorkplacePage() {
             </p>
           </Reveal>
           <Reveal delay={600} className="flex justify-start lg:justify-end gap-4">
-            <Link href="/discovery" className="rg-btn rg-btn-filled">
-              <span>Workplace Assessment</span><span>→</span>
+            <Link href="/services/audit" className="rg-btn rg-btn-filled">
+              <span>Request Audit Assessment</span><span>→</span>
             </Link>
           </Reveal>
         </div>
@@ -284,6 +284,10 @@ export default function WorkplacePage() {
       <FinalCtaSection 
         title={<>Discuss Workplace <em>Support</em> Services.</>}
         label="— Start with an Assessment"
+        primaryBtn={{
+          label: "Request Audit Assessment",
+          href: "/services/audit"
+        }}
       />
     </main>
   );

@@ -379,38 +379,38 @@ export default async function AdminDashboard() {
         {/* RIGHT: Mission Critical / Live Monitor (4 columns) */}
         <div className="col-span-12 lg:col-span-4 space-y-6">
           
-          {/* Pillar Awareness Card - The docs specific integration */}
-          <div className="bg-gradient-to-br from-slate-900 to-slate-950 text-white border border-slate-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group">
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 group-hover:scale-110 transition-transform duration-1000" />
+          {/* Pillar Awareness Card - Dynamic Theme Awareness */}
+          <div className="bg-card border border-border/60 rounded-3xl p-6 shadow-sm relative overflow-hidden group">
+            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] dark:opacity-10 group-hover:scale-110 transition-transform duration-1000 invert dark:invert-0" />
             <div className="relative z-10">
-              <h4 className="text-sm font-black uppercase tracking-[0.2em] text-primary mb-6 border-b border-white/10 pb-3">Active Services</h4>
+              <h4 className="text-sm font-black uppercase tracking-[0.2em] text-primary mb-6 border-b border-border/40 pb-3">Active Services</h4>
               
               <div className="space-y-4">
-                <div className="flex items-center justify-between bg-white/5 rounded-xl p-3 border border-white/5 hover:bg-white/10 transition-all">
+                <div className="flex items-center justify-between bg-muted/30 rounded-xl p-3 border border-border/40 hover:bg-muted/50 transition-all">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center"><Briefcase className="w-4 h-4" /></div>
-                    <div className="text-xs"><p className="font-bold">Technical Services</p><p className="text-[10px] text-white/50">HVAC, BMS, Energy</p></div>
+                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center"><Briefcase className="w-4 h-4" /></div>
+                    <div className="text-xs"><p className="font-bold text-foreground">Technical Services</p><p className="text-[10px] text-muted-foreground">HVAC, BMS, Energy</p></div>
                   </div>
-                  <div className="text-emerald-400 text-[10px] font-black bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <div className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse"/> OPTIMAL
+                  <div className="text-emerald-600 dark:text-emerald-400 text-[10px] font-black bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <div className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"/> OPTIMAL
                   </div>
                 </div>
-                <div className="flex items-center justify-between bg-white/5 rounded-xl p-3 border border-white/5 hover:bg-white/10 transition-all">
+                <div className="flex items-center justify-between bg-muted/30 rounded-xl p-3 border border-border/40 hover:bg-muted/50 transition-all">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center"><Compass className="w-4 h-4" /></div>
-                    <div className="text-xs"><p className="font-bold">Workplace Support</p><p className="text-[10px] text-white/50">Concierge, Space, Security</p></div>
+                    <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center"><Compass className="w-4 h-4" /></div>
+                    <div className="text-xs"><p className="font-bold text-foreground">Workplace Support</p><p className="text-[10px] text-muted-foreground">Concierge, Space, Security</p></div>
                   </div>
-                  <div className="text-emerald-400 text-[10px] font-black bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <div className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse"/> ACTIVE
+                  <div className="text-emerald-600 dark:text-emerald-400 text-[10px] font-black bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <div className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"/> ACTIVE
                   </div>
                 </div>
-                <div className="flex items-center justify-between bg-white/5 rounded-xl p-3 border border-white/5 hover:bg-white/10 transition-all">
+                <div className="flex items-center justify-between bg-muted/30 rounded-xl p-3 border border-border/40 hover:bg-muted/50 transition-all">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center"><UsersIcon className="w-4 h-4" /></div>
-                    <div className="text-xs"><p className="font-bold">Hospitality & Soft</p><p className="text-[10px] text-white/50">Cleaning, Waste, Events</p></div>
+                    <div className="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-600 dark:text-pink-400 flex items-center justify-center"><UsersIcon className="w-4 h-4" /></div>
+                    <div className="text-xs"><p className="font-bold text-foreground">Hospitality & Soft</p><p className="text-[10px] text-muted-foreground">Cleaning, Waste, Events</p></div>
                   </div>
-                  <div className="text-emerald-400 text-[10px] font-black bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <div className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse"/> STEADY
+                  <div className="text-emerald-600 dark:text-emerald-400 text-[10px] font-black bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <div className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"/> STEADY
                   </div>
                 </div>
               </div>

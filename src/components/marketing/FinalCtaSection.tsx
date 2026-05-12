@@ -5,6 +5,10 @@ import { DisplayHeading, Reveal } from "@/components/public";
 interface FinalCtaProps {
   title?: string | React.ReactNode;
   label?: string;
+  primaryBtn?: {
+    label: string;
+    href: string;
+  };
   secondaryBtn?: {
     label: string;
     href: string;
@@ -14,6 +18,7 @@ interface FinalCtaProps {
 export function FinalCtaSection({ 
   title = <>Tell us about your <em>building</em>, project, or fleet.</>,
   label = "— Start with an Assessment",
+  primaryBtn = { label: "Pre-Mobilisation Form", href: "/discovery" },
   secondaryBtn = { label: "About Raymond Gray", href: "/about" }
 }: FinalCtaProps) {
   return (
@@ -57,8 +62,8 @@ export function FinalCtaSection({
         
         <Reveal delay={360}>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/discovery" className="rg-btn bg-white! border-white! text-black! hover:bg-(--rg-accent)! hover:border-(--rg-accent)! hover:text-white! font-medium">
-              <span>Pre-Mobilisation Form</span><span className="arrow">→</span>
+            <Link href={primaryBtn.href} className="rg-btn bg-white! border-white! text-black! hover:bg-(--rg-accent)! hover:border-(--rg-accent)! hover:text-white! font-medium">
+              <span>{primaryBtn.label}</span><span className="arrow">→</span>
             </Link>
             <Link href={secondaryBtn.href} className="rg-btn border-white/50! text-white! hover:bg-white! hover:text-black! font-medium">
               <span>{secondaryBtn.label}</span><span className="arrow">→</span>

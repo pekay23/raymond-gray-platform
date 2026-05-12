@@ -50,14 +50,25 @@ export default function DiscoveryPage() {
     setStatus("loading");
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      const response = await fetch("/api/public-discovery", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          services,
+          formLoadedAt: formLoadedAt.current,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Failed to transmit inquiry cluster.");
+
+      const result = await response.json();
       
-      const newRef = 'RG-PM-' + String(Math.floor(Math.random() * 9000) + 1000);
-      setRefId(newRef);
+      setRefId(result.data.ref || `RG-PM-${Math.floor(Math.random() * 10000)}`);
       setStatus("success");
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch {
+    } catch (error) {
+      console.error("Submission fault:", error);
       setStatus("error");
     }
   };
@@ -305,13 +316,18 @@ export default function DiscoveryPage() {
           </div>
 
           <Reveal delay={600}>
-            <div className="pt-12 border-t border-rg-line flex flex-col md:flex-row justify-between items-center gap-8">
-              <p className="text-xs text-rg-ink-mute max-w-[40ch]">
-                By submitting, you consent to Raymond Gray contacting you about your enquiry. We will not share your details with third parties.
-              </p>
-              <button type="submit" disabled={status === "loading"} className="rg-btn rg-btn-filled px-12 h-[60px] w-full md:w-fit justify-center">
-                {status === "loading" ? "Processing..." : "Submit Pre-Mobilisation"} <span>→</span>
-              </button>
+            <div className="pt-12 border-t border-rg-line space-y-6">
+              {status === "error" && (
+                <p className="text-red-500 text-xs font-bold tracking-tight">An unexpected network error blocked submission. Please try again.</p>
+              )}
+              <div className="flex flex-col md:flex-row items-center gap-8 w-full">
+                <p className="text-xs text-rg-ink-mute max-w-[40ch] grow">
+                  By submitting, you consent to Raymond Gray contacting you about your enquiry. We will not share your details with third parties.
+                </p>
+                <button type="submit" disabled={status === "loading"} className="rg-btn rg-btn-filled px-12 h-[60px] w-full md:w-fit justify-center shrink-0">
+                  {status === "loading" ? "Processing..." : "Submit Pre-Mobilisation"} <span>→</span>
+                </button>
+              </div>
             </div>
           </Reveal>
         </form>
