@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
 import { 
-  Megaphone, 
+  Bell, 
   Plus, 
   Search, 
   Loader2, 
@@ -137,7 +137,7 @@ export default function AdminUpdatesPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
           <h1 className="text-3xl font-extrabold text-foreground tracking-tight flex items-center gap-3">
-            <Megaphone className="w-7 h-7 text-rg-accent" />
+            <Bell className="w-7 h-7 text-rg-accent" />
             Command Feed Updates
           </h1>
           <p className="text-muted-foreground font-medium mt-1">Manage public-facing intelligence and platform broadcasts.</p>
@@ -164,7 +164,7 @@ export default function AdminUpdatesPage() {
               <form onSubmit={handleSubmit} className="space-y-6 py-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="title" className="font-bold text-foreground flex items-center gap-2"><Megaphone className="w-3 h-3 opacity-50"/> Announcement Title</Label>
+                    <Label htmlFor="title" className="font-bold text-foreground flex items-center gap-2"><Bell className="w-3 h-3 opacity-50"/> Announcement Title</Label>
                     <Input 
                       id="title" 
                       required 
@@ -250,7 +250,7 @@ export default function AdminUpdatesPage() {
       ) : filtered.length === 0 ? (
         <Card className="p-20 text-center rounded-3xl border-dashed border-2 flex flex-col items-center justify-center">
           <div className="bg-muted w-16 h-16 rounded-2xl flex items-center justify-center mb-4">
-            <Megaphone className="w-8 h-8 text-muted-foreground opacity-30" />
+            <Bell className="w-8 h-8 text-muted-foreground opacity-30" />
           </div>
           <h3 className="text-xl font-bold">Quiet Node</h3>
           <p className="text-muted-foreground mt-1 max-w-xs">Zero records discovered. Initiate a new manual alert sequence above.</p>
