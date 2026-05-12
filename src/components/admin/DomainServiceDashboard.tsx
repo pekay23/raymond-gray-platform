@@ -12,7 +12,7 @@ import {
   CheckCircle,
   AlertCircle,
   Wrench,
-  ThermometerSnowflake,
+  Snowflake,
   Flame,
   Briefcase,
   Coffee,
@@ -70,7 +70,7 @@ const accentMap = {
 
 const iconMap = {
   wrench: Wrench,
-  bms: ThermometerSnowflake,
+  bms: Snowflake,
   zap: Zap,
   flame: Flame,
   briefcase: Briefcase,

@@ -24,7 +24,7 @@ import {
   Droplets,
   Bell,
   Briefcase,
-  ThermometerSnowflake
+  Snowflake
 } from "lucide-react";
 
 export interface NavItem {
@@ -84,7 +84,7 @@ export const adminConfig: PortalConfig = {
       label: "Technical Services",
       items: [
         { href: "/admin/engineering", label: "M&E Engineering", icon: Wrench },
-        { href: "/admin/bms", label: "BMS & HVAC", icon: ThermometerSnowflake },
+        { href: "/admin/bms", label: "BMS & HVAC", icon: Snowflake },
         { href: "/admin/energy", label: "Energy & Power", icon: Zap },
         { href: "/admin/safety", label: "Fire & Safety", icon: Flame },
       ],
