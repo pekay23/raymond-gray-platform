@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { 
   AlertTriangle, CheckCircle2, Search, Plus, 
-  Grid, Loader2, Filter, TrendingUp, Box, DollarSign, MoreHorizontal
+  LayoutGrid, Loader2, Filter, TrendingUp, Box, DollarSign, MoreHorizontal
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -125,7 +125,7 @@ export default function InventoryVaultPage() {
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="p-24 text-center flex flex-col items-center">
-            <Grid className="w-12 h-12 text-muted-foreground/30 mb-4" />
+            <LayoutGrid className="w-12 h-12 text-muted-foreground/30 mb-4" />
             <p className="font-bold text-lg text-foreground">No supply units matched.</p>
             <p className="text-sm text-muted-foreground">Adjust scan filter to verify shelf assets.</p>
           </div>

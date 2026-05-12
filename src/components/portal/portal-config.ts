@@ -159,6 +159,7 @@ export const technicianConfig: PortalConfig = {
   portalName: "Tech Field",
   portalSlug: "technician",
   accentColor: "oklch(0.56 0.128 45)",
+  portalImage: "/images/exploreifm.webp",
   portalKicker: "Work Planner",
   portalTagline: "View and update your daily maintenance tasks.",
   portalIndex: "03",
