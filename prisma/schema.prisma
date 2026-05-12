@@ -309,3 +309,17 @@ model InventoryItem {
   @@index([category])
   @@index([sku])
 }
+
+model NewsUpdate {
+  id        String   @id @default(cuid())
+  date      String   // Display date label: "07.05.2026"
+  kind      String   // Category label: "Project · Live"
+  title     String
+  excerpt   String   @db.Text
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published])
+  @@index([createdAt])
+}

@@ -2,16 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionShell, DisplayHeading, Reveal } from "@/components/public";
 
-const updates = [
-  { date: "07.05.2026", kind: "Project · Live", title: "Cantonments Tower IFM Mobilisation — Phase 2 Complete.", excerpt: "Successful hand-over of integrated facility management systems for the primary tower, covering HVAC automation and 24/7 security concierge integration." },
-  { date: "02.05.2026", kind: "Open Role", title: "Senior BMS Engineer — Accra. Apply by 30 May.", excerpt: "We are seeking an experienced Building Management Systems engineer to lead our technical automation team in Accra. British standards experience required." },
-  { date: "28.04.2026", kind: "Build My Home", title: "Cape Coast Residence — Phase 3 Weather-Tight Close-Out.", excerpt: "Milestone achieved for our specialist residential commission. Structural shell and roofing completed to bespoke engineering tolerances." },
-  { date: "21.04.2026", kind: "Insight", title: "Asset Health Index — What 12 Months of Trend Data Tells Us.", excerpt: "A deep-dive into how predictive maintenance is reducing emergency repair costs by 40% across our primary commercial portfolio." },
-  { date: "14.04.2026", kind: "EV · Fleet", title: "Mixed-Fleet PPM Rollout — First 40 Vehicles Onboarded.", excerpt: "Launch of our comprehensive planned preventative maintenance programme for electric and hybrid corporate fleets." },
-  { date: "05.04.2026", kind: "Announcement", title: "Raymond Gray Achieves ISO 41001 Certification.", excerpt: "Formal recognition of our commitment to international facility management standards in the West African market." },
-];
+import { prisma } from "@/lib/prisma";
 
-export default function UpdatesPage() {
+export default async function UpdatesPage() {
+  // Dynamic harvesting of published news updates directly from DB layer
+  const liveUpdates = await prisma.newsUpdate.findMany({
+    where: { published: true },
+    orderBy: { createdAt: "desc" }
+  });
+
   return (
     <main className="bg-rg-bg min-h-screen relative">
       {/* Hero Section */}
@@ -41,7 +40,7 @@ export default function UpdatesPage() {
       <SectionShell className="py-24 lg:py-32">
         <div className="max-w-5xl mx-auto">
           <div className="flex flex-col">
-            {updates.map((item, idx) => (
+            {liveUpdates.map((item, idx) => (
               <Reveal key={idx} delay={idx * 50} variant="fade">
                 <Link 
                   href="/discovery" 

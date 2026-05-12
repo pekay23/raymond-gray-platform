@@ -115,54 +115,61 @@ export default function DiscoveryPage() {
 
   return (
     <main className="rg-public relative min-h-screen grid grid-cols-1 lg:grid-cols-[1fr_1.4fr]">
-      {/* Sticky Aside */}
-      <section className="relative bg-rg-invert-bg text-rg-invert-ink py-(--rg-section-y) px-(--rg-pad-x) lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between overflow-y-auto border-r border-white/5" data-screen-label="Pre-Mobilisation">
-        <div className="absolute inset-0 z-0 opacity-20" aria-hidden="true">
+      {/* Left Column Stretch Wrapper (carries background/image and covers full grid height) */}
+      <section className="relative bg-rg-invert-bg text-rg-invert-ink border-r border-white/5" data-screen-label="Pre-Mobilisation">
+        {/* Background image stays fixed relative to container top, or scrolls naturally but covers whole height */}
+        <div className="absolute inset-0 z-0 opacity-20 overflow-hidden" aria-hidden="true">
           <Image 
             src="/images/heros/hero-discovery.webp" 
             alt="" 
             fill 
+            sizes="(max-width: 1024px) 100vw, 42vw"
             className="object-cover"
+            priority
           />
         </div>
-        <div className="relative z-10">
-          <Reveal>
-            <DisplayHeading as="h1" size="lg" className="mt-8 text-white leading-[0.96] tracking-tight">
-              A <em>structured</em> way to begin a conversation.
-            </DisplayHeading>
-            <p className="text-white/70 text-lg mt-8 max-w-[38ch]">
-              Tell us about the property, the brief, and the timeline. A senior
-              team member will respond within two business days with next steps.
-            </p>
-          </Reveal>
-
-          <Reveal delay={300}>
-            <div className="mt-16 border-t border-white/15">
-              <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 py-6">
-                <span className="text-rg-accent mr-2">→</span>What happens next
-              </p>
-              <div className="flex flex-col gap-0">
-                {processSteps.map((step, idx) => (
-                  <div key={idx} className="grid grid-cols-[30px_1fr] gap-4 py-4 border-b border-white/10 last:border-0">
-                    <span className="font-mono text-[11px] text-rg-accent leading-6">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-sm text-white/80 leading-relaxed">
-                      {step}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
         
-        <div className="relative z-10">
-          <Reveal delay={600}>
-            <p className="font-mono text-[10px] tracking-widest uppercase text-white/30 mt-12">
-              All information is treated in confidence.
-            </p>
-          </Reveal>
+        {/* Inner Sticky Contents - this element will FLOAT down the screen as user scrolls form */}
+        <div className="relative z-10 lg:sticky lg:top-0 lg:h-screen py-(--rg-section-y) px-(--rg-pad-x) flex flex-col justify-between overflow-y-auto">
+          <div>
+            <Reveal>
+              <DisplayHeading as="h1" size="lg" className="mt-8 text-white leading-[0.96] tracking-tight">
+                A <em>structured</em> way to begin a conversation.
+              </DisplayHeading>
+              <p className="text-white/70 text-lg mt-8 max-w-[38ch]">
+                Tell us about the property, the brief, and the timeline. A senior
+                team member will respond within two business days with next steps.
+              </p>
+            </Reveal>
+
+            <Reveal delay={300}>
+              <div className="mt-16 border-t border-white/15">
+                <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 py-6">
+                  <span className="text-rg-accent mr-2">→</span>What happens next
+                </p>
+                <div className="flex flex-col gap-0">
+                  {processSteps.map((step, idx) => (
+                    <div key={idx} className="grid grid-cols-[30px_1fr] gap-4 py-4 border-b border-white/10 last:border-0">
+                      <span className="font-mono text-[11px] text-rg-accent leading-6">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-sm text-white/80 leading-relaxed">
+                        {step}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+          
+          <div className="mt-12">
+            <Reveal delay={600}>
+              <p className="font-mono text-[10px] tracking-widest uppercase text-white/30">
+                All information is treated in confidence.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 

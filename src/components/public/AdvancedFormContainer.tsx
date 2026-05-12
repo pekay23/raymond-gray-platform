@@ -112,12 +112,6 @@ export function AdvancedFormContainer({
                 )}
               </button>
               
-              <div className="text-center mt-2">
-                <span className="font-mono text-[9px] text-rg-ink-mute uppercase tracking-wider flex items-center justify-center gap-2">
-                  <svg viewBox="0 0 24 24" className="w-3 h-3 fill-current" aria-hidden="true"><path d="M12 2C9.243 2 7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5zm-3 5c0-1.654 1.346-3 3-3s3 1.346 3 3v3H9V7zm8 13H7a1 1 0 01-1-1v-6a1 1 0 011-1h10a1 1 0 011 1v6a1 1 0 01-1 1z"/></svg>
-                  End-to-End Encrypted Transmission
-                </span>
-              </div>
             </div>
           </form>
         )}

@@ -135,7 +135,7 @@ export default function SignIn() {
       
       {/* Left Side - Image/Brand */}
       <div className="hidden lg:flex w-1/2 relative bg-rg-invert-bg overflow-hidden items-center justify-center">
-        <Reveal variant="img" className="absolute inset-0">
+        <Reveal variant="img" className="absolute inset-0 z-0">
           <Image 
             src="/images/heros/hero-signin.webp" 
             alt="Raymond Gray Office" 
@@ -145,6 +145,9 @@ export default function SignIn() {
             priority
           />
         </Reveal>
+        
+        {/* Added Dark Overlay for Contrast Legibility */}
+        <div className="absolute inset-0 bg-slate-900/50 z-[1]" />
         
         <div className="relative z-10 text-white p-20 max-w-2xl">
           <Reveal>

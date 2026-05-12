@@ -102,43 +102,47 @@ export default function ContactPage() {
       {/* Discovery Hub Section (Split Dark/Light) */}
       <section className="grid grid-cols-1 lg:grid-cols-2">
         {/* Left: The Dark Hub (Contact Info) */}
-        <div className="bg-slate-900 text-white p-12 lg:p-24 relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10 pointer-events-none">
-              <Image src="/images/sections/about/rg-standard.webp" alt="" fill className="object-cover grayscale" />
+        {/* Stretch Container (Full grid height, static background) */}
+        <div className="bg-slate-900 text-white relative overflow-hidden">
+          <div className="absolute inset-0 opacity-10 pointer-events-none">
+            <Image src="/images/sections/about/rg-standard.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover grayscale" />
+          </div>
+          
+          {/* Sticky Container (Floats within the container depth) */}
+          <div className="lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-center p-12 lg:p-24 relative z-10">
+            <div className="max-w-lg ml-auto lg:mr-0">
+              <Reveal>
+                <DisplayHeading as="h2" size="md" className="text-white mb-16">Speak to a <em>senior</em> team member.</DisplayHeading>
+              </Reveal>
+
+              <div className="flex flex-col gap-12">
+                <Reveal delay={200}>
+                  <div className="border-l border-white/15 pl-8">
+                    <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 mb-4">Headquarters — Accra</p>
+                    <p className="text-xl text-white leading-relaxed">
+                      Raymond Gray Facilities<br />& Engineering<br />
+                      [Address line one]<br />
+                      Accra, Ghana
+                    </p>
+                    <div className="mt-8 flex items-center gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-rg-accent animate-pulse" />
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-rg-accent">Live: 08:00 — 17:00 GMT</span>
+                    </div>
+                  </div>
+                </Reveal>
+
+                <Reveal delay={400}>
+                  <div className="border-l border-white/15 pl-8">
+                    <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 mb-4">Direct Lines</p>
+                    <div className="flex flex-col gap-4">
+                      <a href="mailto:hello@raymond-gray.org" className="text-xl hover:text-rg-accent transition-colors">hello@raymond-gray.org</a>
+                      <a href="tel:+233551010108" className="text-xl hover:text-rg-accent transition-colors">+233 551 010 108</a>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
             </div>
-           
-           <div className="relative z-10 max-w-lg ml-auto lg:mr-0">
-             <Reveal>
-               <DisplayHeading as="h2" size="md" className="text-white mb-16">Speak to a <em>senior</em> team member.</DisplayHeading>
-             </Reveal>
-
-             <div className="flex flex-col gap-12">
-               <Reveal delay={200}>
-                 <div className="border-l border-white/15 pl-8">
-                   <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 mb-4">Headquarters — Accra</p>
-                   <p className="text-xl text-white leading-relaxed">
-                     Raymond Gray Facilities<br />& Engineering<br />
-                     [Address line one]<br />
-                     Accra, Ghana
-                   </p>
-                   <div className="mt-8 flex items-center gap-3">
-                     <div className="w-1.5 h-1.5 rounded-full bg-rg-accent animate-pulse" />
-                     <span className="font-mono text-[10px] uppercase tracking-widest text-rg-accent">Live: 08:00 — 17:00 GMT</span>
-                   </div>
-                 </div>
-               </Reveal>
-
-               <Reveal delay={400}>
-                 <div className="border-l border-white/15 pl-8">
-                   <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 mb-4">Direct Lines</p>
-                   <div className="flex flex-col gap-4">
-                     <a href="mailto:hello@raymond-gray.org" className="text-xl hover:text-rg-accent transition-colors">hello@raymond-gray.org</a>
-                     <a href="tel:+233551010108" className="text-xl hover:text-rg-accent transition-colors">+233 551 010 108</a>
-                   </div>
-                 </div>
-               </Reveal>
-             </div>
-           </div>
+          </div>
         </div>
 
         {/* Right: The Discovery Form (Light) */}

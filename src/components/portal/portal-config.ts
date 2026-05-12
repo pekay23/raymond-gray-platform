@@ -18,6 +18,7 @@ import {
   ClipboardCheck,
   Zap,
   Flame,
+  Megaphone,
   BarChart3,
   HardHat,
   Grid,
@@ -78,6 +79,7 @@ export const adminConfig: PortalConfig = {
         { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
         { href: "/admin/technician-monitor", label: "Live Tracker", icon: Activity },
         { href: "/admin/inquiries", label: "Support Requests", icon: MessageSquare },
+        { href: "/admin/updates", label: "Public Broadcasts", icon: Megaphone },
       ],
     },
     {
