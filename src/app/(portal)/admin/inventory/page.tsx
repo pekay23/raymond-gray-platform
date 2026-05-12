@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { 
-  Package, AlertTriangle, CheckCircle2, Search, Plus, 
+  AlertTriangle, CheckCircle2, Search, Plus, 
   Grid, Loader2, Filter, TrendingUp, Box, DollarSign, MoreHorizontal
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -61,7 +61,7 @@ export default function InventoryVaultPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-border/40 pb-6">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 shadow-sm">
-            <Package className="w-7 h-7" />
+            <Box className="w-7 h-7" />
           </div>
           <div>
             <span className="text-[10px] font-black tracking-[0.2em] uppercase text-primary">Supply Chain</span>
