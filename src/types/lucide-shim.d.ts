@@ -16,4 +16,6 @@ declare module 'lucide-react' {
   export const Wallet: LucideIcon;
   export const BarChart3: LucideIcon;
   export const Grid: LucideIcon;
+  export const Tag: LucideIcon;
+  export const AlignLeft: LucideIcon;
 }

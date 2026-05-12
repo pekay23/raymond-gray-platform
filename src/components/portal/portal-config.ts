@@ -23,7 +23,6 @@ import {
   HardHat,
   Grid,
   Droplets,
-  Bell,
   Briefcase,
   Snowflake
 } from "lucide-react";

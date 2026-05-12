@@ -11,7 +11,7 @@ import {
   RefreshCcw, 
   Eye, 
   EyeOff, 
-  CalendarDays,
+  Calendar,
   Tag,
   AlignLeft,
   LayoutGrid
@@ -186,7 +186,7 @@ export default function AdminUpdatesPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="date" className="font-bold text-foreground flex items-center gap-2"><CalendarDays className="w-3 h-3 opacity-50"/> Display Date Signature</Label>
+                    <Label htmlFor="date" className="font-bold text-foreground flex items-center gap-2"><Calendar className="w-3 h-3 opacity-50"/> Display Date Signature</Label>
                     <Input 
                       id="date" 
                       required 
