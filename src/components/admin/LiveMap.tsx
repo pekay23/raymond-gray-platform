@@ -5,7 +5,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Card } from "@/components/ui/card";
-import { Building2, Car, MapPin, Navigation } from "lucide-react";
+import { Building, Car, MapPin, Navigation } from "lucide-react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 // Standardizing visual icons across map space
@@ -25,7 +25,7 @@ function createLucideIcon(lucideComponent: React.ReactNode, colorClass: string) 
 }
 
 const icons = {
-  FACILITY: createLucideIcon(<Building2 className="w-4 h-4" />, "bg-emerald-600"),
+  FACILITY: createLucideIcon(<Building className="w-4 h-4" />, "bg-emerald-600"),
   VEHICLE: createLucideIcon(<Car className="w-4 h-4" />, "bg-indigo-600"),
   TECH_LOCATION: createLucideIcon(<Navigation className="w-4 h-4 rotate-45" />, "bg-red-500"),
   DEFAULT: createLucideIcon(<MapPin className="w-4 h-4" />, "bg-slate-600")

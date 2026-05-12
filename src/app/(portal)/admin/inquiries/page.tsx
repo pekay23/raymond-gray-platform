@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
-import { Search, Loader2, RefreshCcw, Eye, ClipboardList, Filter, Building2, Car } from "lucide-react";
+import { Search, Loader2, RefreshCcw, Eye, ClipboardList, Filter, Building, Car } from "lucide-react";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -159,7 +159,7 @@ export default function MasterLedgerPage() {
                           ? "bg-indigo-500/10 text-indigo-500 border-indigo-500/20" 
                           : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
                       }`}>
-                        {item.type === "Vehicle Service" ? <Car className="w-3 h-3" /> : <Building2 className="w-3 h-3" />}
+                        {item.type === "Vehicle Service" ? <Car className="w-3 h-3" /> : <Building className="w-3 h-3" />}
                         {item.type}
                       </span>
                     </TableCell>
