@@ -3,17 +3,19 @@
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import type { CSSProperties } from "react";
-import type { PortalConfig } from "./portal-config";
+import { type PortalType, portalConfigs } from "./portal-config";
 import { PortalSidebar } from "./PortalSidebar";
 import { PortalHeader } from "./PortalHeader";
 import { MobileSheet } from "./MobileSheet";
 
 interface PortalShellProps {
-  config: PortalConfig;
+  portalType: PortalType;
   children: React.ReactNode;
 }
 
-export function PortalShell({ config, children }: PortalShellProps) {
+export function PortalShell({ portalType, children }: PortalShellProps) {
+  const config = portalConfigs[portalType];
+  
   const { data: session, status } = useSession();
   const [isCollapsed, setIsCollapsed] = useState(() => {
     if (typeof window !== "undefined") {
@@ -53,7 +55,13 @@ export function PortalShell({ config, children }: PortalShellProps) {
         className={`rg-portal rg-portal--${config.portalSlug} min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary`}
         style={shellStyle}
       >
-        <div className="portal-atmosphere" aria-hidden="true" />
+        <div 
+          className="portal-atmosphere" 
+          aria-hidden="true" 
+          style={{ 
+            background: 'radial-gradient(circle at 82% 10%, color-mix(in oklch, var(--portal-accent), transparent 84%), transparent 28%), linear-gradient(to bottom, transparent 0 62%, color-mix(in oklch, var(--portal-accent), transparent 92%) 100%)' 
+          }} 
+        />
         {/* Desktop Sidebar */}
         <aside
           className={`hidden lg:flex lg:flex-col fixed top-0 left-0 bottom-0 z-40 bg-sidebar border-r border-sidebar-border/50 transition-all duration-300 ease-in-out shadow-sm portal-sidebar-frame
@@ -87,13 +95,6 @@ export function PortalShell({ config, children }: PortalShellProps) {
             onMenuClick={() => setIsMobileOpen(true)}
             config={config}
           />
-          <section className="portal-context-bar" aria-label={`${config.portalName} portal context`}>
-            <div>
-              <span className="portal-eyebrow"><span>{config.portalIndex}</span>{config.portalKicker}</span>
-              <p>{config.portalTagline}</p>
-            </div>
-            <div className="portal-context-image" aria-hidden="true" />
-          </section>
           <main id="main-content" className="flex-1 p-4 lg:px-6 lg:py-8 w-full relative">
             {children}
           </main>

@@ -6,6 +6,7 @@ import { ArrowLeft, Calendar, Mail, Phone, Car, MapPin, ClipboardList, PenTool }
 import { format } from "date-fns";
 import { VehicleStatusDropdown } from "@/components/admin/VehicleStatusDropdown";
 import { AssignTech } from "@/components/admin/AssignTech";
+import { FiscalControls } from "@/components/admin/FiscalControls";
 
 export default async function VehicleBookingDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -23,46 +24,46 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
   if (!booking) return notFound();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500 pb-20">
       {/* TOP NAVIGATION */}
       <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <Link href="/admin/dashboard" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition mb-2">
-            <ArrowLeft className="w-4 h-4" /> Back to List
+          <Link href="/admin/dashboard" className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition mb-2 group">
+            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" /> Back to Ledger
           </Link>
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">Booking: {booking.jobId}</h1>
+          <h1 className="text-3xl font-black text-foreground tracking-tight">Ref: {booking.jobId}</h1>
         </div>
 
-        <div className="self-start md:self-auto flex items-center gap-3 bg-card p-2 rounded-xl shadow-sm border border-border">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider pl-2">Status</span>
+        <div className="self-start md:self-auto flex items-center gap-3 bg-card p-2 px-4 rounded-xl shadow-sm border border-border/60">
+          <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest pl-2 opacity-60">Workflow Status</span>
           <VehicleStatusDropdown id={booking.id} initialStatus={booking.status || "NEW"} />
         </div>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid lg:grid-cols-3 gap-8">
 
         {/* LEFT COLUMN: Main Info */}
-        <div className="md:col-span-2 space-y-6">
-          <div className="bg-card rounded-2xl shadow-sm border border-border overflow-hidden">
-            <div className="bg-muted/50 p-6 border-b border-border flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center shrink-0">
-                  <Car className="w-6 h-6" />
+        <div className="lg:col-span-2 space-y-8">
+          <div className="bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden">
+            <div className="bg-muted/10 p-8 border-b border-border/50 flex flex-col sm:flex-row justify-between sm:items-center gap-6">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center shrink-0 shadow-inner border border-primary/20">
+                  <Car className="w-7 h-7" />
                 </div>
                 <div className="overflow-hidden">
-                  <h2 className="text-lg font-bold text-foreground truncate">{booking.fullName}</h2>
-                  <p className="text-sm text-primary font-bold">{booking.serviceType}</p>
+                  <h2 className="text-xl font-black text-foreground tracking-tight truncate leading-none mb-1">{booking.fullName}</h2>
+                  <p className="text-xs text-primary font-black uppercase tracking-widest">{booking.serviceType}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
-                <Calendar className="w-4 h-4" />
+              <div className="flex items-center gap-2 text-muted-foreground text-[11px] font-black uppercase tracking-widest bg-background/50 px-3 py-1.5 rounded-lg border border-border/30">
+                <Calendar className="w-3.5 h-3.5" />
                 {format(new Date(booking.createdAt), "PPP")}
               </div>
             </div>
 
-            <div className="p-6 grid gap-6">
+            <div className="p-8 grid gap-8">
               {/* Data Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-muted/30 p-4 rounded-xl border border-border/50">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 p-6 rounded-2xl border border-border/50 bg-muted/20">
                 <InfoBox icon={<Mail />} label="Email Address" value={booking.email || "N/A"} href={booking.email ? `mailto:${booking.email}` : undefined} />
                 <InfoBox icon={<Phone />} label="WhatsApp" value={booking.whatsappNumber} href={`https://wa.me/${booking.whatsappNumber.replace(/[^0-9]/g, "")}`} isExternal />
                 <InfoBox icon={<MapPin />} label="Location" value={booking.location} />
@@ -71,22 +72,28 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
 
 
               {/* Vehicle Context */}
-              <div className="bg-foreground text-background p-5 rounded-xl flex justify-between items-center shadow-lg">
-                <div>
-                   <h3 className="text-xs font-bold text-background/50 uppercase tracking-wider mb-1">Vehicle Info</h3>
-                   <p className="font-bold text-lg">{booking.vehicleMake} {booking.vehicleModel}</p>
-                   <p className="text-sm text-background/70">Reg: {booking.regNumber} &bull; Odo: {booking.odometer || 'Unknown'}</p>
-                </div>
-                <PenTool className="w-10 h-10 text-background/20" />
+              <div className="bg-slate-900 text-slate-50 p-6 rounded-2xl flex justify-between items-center shadow-2xl relative overflow-hidden group">
+                 <div className="absolute right-0 top-0 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <Car className="w-40 h-40 -mr-10 -mt-10 rotate-12 text-white" />
+                 </div>
+                 <div className="relative z-10">
+                    <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2"><PenTool className="w-3.5 h-3.5" /> Vehicle Asset Data</h3>
+                    <p className="font-black text-2xl tracking-tight">{booking.vehicleMake} {booking.vehicleModel}</p>
+                    <p className="text-sm font-bold text-slate-400 mt-1 flex items-center gap-3">
+                       <span className="bg-slate-800 px-2 py-0.5 rounded font-mono text-white">{booking.regNumber}</span>
+                       <span>&bull;</span>
+                       <span>Odo: {booking.odometer || 'N/A'}</span>
+                    </p>
+                 </div>
               </div>
 
 
               {/* Issue Description */}
-              <div className="bg-muted/50 p-5 rounded-xl border border-border/50 w-full">
-                <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2 flex items-center gap-2">
-                  <ClipboardList className="w-4 h-4" /> Message
+              <div className="space-y-4 border-t border-border/30 pt-4">
+                <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
+                  <ClipboardList className="w-4 h-4 text-primary/50" /> Narrative & Requests
                 </h3>
-                <div className="w-full">
+                <div className="bg-muted/10 p-6 sm:p-8 rounded-3xl border border-border/30 relative overflow-hidden w-full">
                   <MessageDisplay message={booking.description} />
                 </div>
               </div>
@@ -94,24 +101,23 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Job Assignment */}
-        <div className="md:col-span-1">
-          <div className="bg-card p-6 rounded-2xl shadow-sm border border-border sticky top-6">
-            <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4">
-              Assign Technician
+        {/* RIGHT COLUMN: Operations & Finance */}
+        <div className="lg:col-span-1 space-y-8">
+          {/* Section 1: Assignment */}
+          <div className="bg-card p-8 rounded-2xl shadow-sm border border-border/50 sticky top-8">
+            <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-6 opacity-70">
+              Logistics Command
             </h3>
 
-
-
             {booking.technician ? (
-              <div className="bg-success/10 border border-success/20 p-4 rounded-lg mb-4">
-                <p className="text-xs text-success font-bold uppercase mb-1">Technician</p>
-                <p className="text-foreground font-bold">{booking.technician.name}</p>
+              <div className="bg-emerald-500/5 border border-emerald-500/10 p-5 rounded-2xl mb-6">
+                <p className="text-[10px] text-emerald-600 font-black uppercase tracking-widest mb-2">Active Specialist</p>
+                <p className="text-lg font-black text-foreground tracking-tight">{booking.technician.name}</p>
               </div>
             ) : (
-
-
-              <p className="text-sm text-muted-foreground mb-4 italic">No technician assigned yet.</p>
+              <div className="bg-muted/30 border border-dashed border-border/50 p-6 rounded-2xl mb-6 text-center">
+                 <p className="text-xs font-bold text-muted-foreground italic opacity-50">No specialist allocated yet.</p>
+              </div>
             )}
 
             <AssignTech
@@ -121,6 +127,17 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
               apiUrl={`/api/vehicle-bookings/${booking.id}`}
             />
           </div>
+
+          {/* Section 2: Fiscal Controls */}
+          <FiscalControls 
+             apiUrl={`/api/vehicle-bookings/${booking.id}`}
+             initialQuoted={booking.quotedAmount}
+             initialApproved={booking.approvedAmount}
+             initialInvoice={booking.invoiceNo}
+             initialPaymentStatus={booking.paymentStatus}
+             initialNotes={booking.notes}
+          />
+
         </div>
 
       </div>
@@ -138,21 +155,21 @@ interface InfoBoxProps {
 
 function InfoBox({ icon, label, value, href, isExternal }: InfoBoxProps) {
   return (
-    <div className="flex items-start gap-3">
-      <div className="mt-1 text-muted-foreground/60 shrink-0">{icon}</div>
+    <div className="flex items-start gap-4 group">
+      <div className="mt-1 text-primary opacity-60 shrink-0 group-hover:opacity-100 transition-opacity">{icon}</div>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-bold text-muted-foreground/60 uppercase tracking-wider mb-0.5">{label}</p>
+        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1 opacity-70">{label}</p>
         {href ? (
           <a
             href={href}
             target={isExternal ? "_blank" : undefined}
             rel={isExternal ? "noopener noreferrer" : undefined}
-            className="text-sm font-medium text-primary hover:underline block break-all"
+            className="text-sm font-black text-foreground hover:text-primary transition-colors block break-all tracking-tight"
           >
             {value}
           </a>
         ) : (
-          <p className="text-sm font-medium text-foreground wrap-break-word">{value}</p>
+          <p className="text-sm font-black text-foreground wrap-break-word tracking-tight">{value}</p>
         )}
       </div>
     </div>
@@ -162,19 +179,18 @@ function InfoBox({ icon, label, value, href, isExternal }: InfoBoxProps) {
 function MessageDisplay({ message }: { message: string }) {
   const lines = message.split('\n').filter(line => line.trim().length > 0);
   
-  // Detection for structured patterns
   const isStructured = lines.some(line => line.includes(':'));
   
   if (!isStructured) {
     return (
-      <p className="text-foreground/80 text-sm md:text-base leading-relaxed whitespace-pre-wrap wrap-break-word border-l-2 border-primary/30 pl-3 italic">
-        {message}
+      <p className="text-foreground/90 text-lg font-medium italic leading-relaxed whitespace-pre-wrap wrap-break-word border-l-2 border-primary/30 pl-5 relative z-10">
+        &quot;{message}&quot;
       </p>
     );
   }
 
   return (
-    <div className="space-y-4 pt-2">
+    <div className="space-y-6 pt-2 relative z-10">
       {lines.map((line, idx) => {
         if (line.includes(':')) {
           const [key, ...vals] = line.split(':');
@@ -182,18 +198,18 @@ function MessageDisplay({ message }: { message: string }) {
           
           if (line.toUpperCase() === line || line.startsWith('FROM')) {
             return (
-              <div key={idx} className="pb-1 border-b border-primary/10">
-                <p className="text-[10px] font-black text-primary uppercase tracking-widest">{line}</p>
+              <div key={idx} className="pb-2 border-b border-primary/10">
+                <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">{line}</p>
               </div>
             );
           }
 
           return (
-            <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 border-l-2 border-primary/10 pl-3 py-1 group/item hover:border-primary/40 transition-colors">
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest pt-0.5">
+            <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-6 group/item border-l-2 border-transparent hover:border-primary/20 transition-all pl-4">
+              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest pt-1 opacity-60 group-hover/item:opacity-100 transition-opacity">
                 {key.trim()}
               </span>
-              <span className="sm:col-span-2 text-sm font-bold text-foreground tracking-tight">
+              <span className="sm:col-span-2 text-sm font-bold text-foreground tracking-tight leading-snug">
                 {value || "-"}
               </span>
             </div>
@@ -201,7 +217,7 @@ function MessageDisplay({ message }: { message: string }) {
         }
         
         return (
-          <p key={idx} className="text-sm text-foreground/80 font-medium pl-3 italic border-l-2 border-primary/10 opacity-70">
+          <p key={idx} className="text-sm font-medium text-foreground/80 italic pl-6 border-l-2 border-primary/10 opacity-80">
             {line}
           </p>
         );

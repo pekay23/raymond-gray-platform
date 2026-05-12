@@ -69,8 +69,8 @@ export default function DiscoveryReportsPage() {
             {/* HEADER SECTION */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
-                    <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Reports</h1>
-                    <p className="text-muted-foreground font-medium mt-1">View and manage discovery reports.</p>
+                    <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Compliance & Audit Vault</h1>
+                    <p className="text-muted-foreground font-medium mt-1">Secure operational archive covering systemic infrastructure intelligence and validation audits.</p>
                 </div>
                 <Button asChild size="lg" className="w-full md:w-auto gap-3 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 active:scale-[0.98]">
                     <Link href="/admin/discovery/new">

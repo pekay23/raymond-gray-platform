@@ -82,7 +82,7 @@ export function ServiceRequestPage({
 
   return (
     <main className="rg-public">
-      <section className="rg-page-hero" data-screen-label={`${serviceType} / Hero`}>
+      <section className="rg-page-hero">
         <div className="rg-hero-media" aria-hidden="true">
           <Reveal variant="img" className="h-full w-full">
             <Image src={image} alt="" fill priority className="object-cover opacity-25 saturate-[0.85]" />

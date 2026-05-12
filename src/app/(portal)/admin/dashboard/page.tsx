@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
-import { FileText, AlertCircle, CheckCircle, Clock, TrendingUp, Users as UsersIcon, ArrowRight } from "lucide-react";
+import { FileText, AlertCircle, CheckCircle, Clock, TrendingUp, Users as UsersIcon, ArrowRight, Briefcase, Compass } from "lucide-react";
 import { AnalyticsCharts } from "@/components/admin/AnalyticsCharts";
 import { ActiveJobsList } from "@/components/admin/ActiveJobsList";
 import { format, subDays } from "date-fns";
@@ -180,230 +180,246 @@ export default async function AdminDashboard() {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500 pb-12">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-extrabold text-foreground tracking-tight">
-          System Overview
-        </h1>
-        <p className="text-muted-foreground text-sm mt-1">
-          Welcome back, {session.user.name}. {growthText}.
-        </p>
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-16">
+      {/* Sophisticated High-Tech Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border/40 pb-8">
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
+            <span className="text-[10px] font-black tracking-[0.2em] uppercase text-muted-foreground/80">System Active</span>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-foreground bg-clip-text">
+            System <span className="text-primary/90">Overview.</span>
+          </h1>
+          <p className="text-muted-foreground font-medium mt-2 max-w-xl leading-relaxed">
+            Welcome back, {session.user.name}. Request volume is {growthRate > 0 ? 'up' : 'stable'} {growthText}.
+          </p>
+        </div>
+        <div className="flex items-center gap-4 bg-muted/30 border border-border/50 px-5 py-3 rounded-2xl backdrop-blur-md">
+          <div className="flex -space-x-2">
+            {[...Array(Math.min(activeTechsCount, 3))].map((_, i) => (
+              <div key={i} className="w-8 h-8 rounded-full border-2 border-background bg-primary/20 flex items-center justify-center text-[10px] font-bold text-primary ring-1 ring-primary/20">
+                T{i + 1}
+              </div>
+            ))}
+            {activeTechsCount > 3 && (
+              <div className="w-8 h-8 rounded-full border-2 border-background bg-muted text-muted-foreground flex items-center justify-center text-[10px] font-black">
+                +{activeTechsCount - 3}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="p-5 flex items-center gap-4">
-            <div className="w-11 h-11 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 border border-primary/20">
-              <FileText className="w-5 h-5 text-primary" />
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">Total</p>
-              <p className="text-2xl font-extrabold text-foreground tabular-nums">
-                {stats.total}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-5 flex items-center gap-4">
-            <div className="w-11 h-11 bg-destructive/10 rounded-xl flex items-center justify-center shrink-0 border border-destructive/20">
-              <AlertCircle className="w-5 h-5 text-destructive" />
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">Emergency</p>
-              <p className="text-2xl font-extrabold text-foreground tabular-nums">
-                {stats.emergency}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-5 flex items-center gap-4">
-            <div className="w-11 h-11 bg-amber-500/10 rounded-xl flex items-center justify-center shrink-0 border border-amber-500/20">
-              <Clock className="w-5 h-5 text-amber-500" />
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">In Progress</p>
-              <p className="text-2xl font-extrabold text-foreground tabular-nums">
-                {stats.active}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-5 flex items-center gap-4">
-            <div className="w-11 h-11 bg-emerald-500/10 rounded-xl flex items-center justify-center shrink-0 border border-emerald-500/20">
-              <CheckCircle className="w-5 h-5 text-emerald-500" />
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">Technicians</p>
-              <p className="text-2xl font-extrabold text-foreground tabular-nums">
-                {totalTechs}
-              </p>
-              <p className="text-[10px] text-muted-foreground">
-                {activeTechsCount} active now
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Charts + Live Ops */}
-      <div className="grid lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
-          <Card>
-            <CardContent className="pt-6">
-              <AnalyticsCharts timelineData={timelineData} serviceData={serviceData} />
-            </CardContent>
-          </Card>
-
-          {/* Pipeline Table */}
-          <Card>
-            <CardHeader className="pb-0">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-base font-bold">Recent Requests</CardTitle>
-                <Link
-                  href="/admin/inquiries"
-                  className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
-                >
-                  View All <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </CardHeader>
-            <CardContent className="pt-4">
-              {/* Desktop */}
-              <div className="hidden md:block">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Date</TableHead>
-                      <TableHead>Client</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead className="w-full">Summary</TableHead>
-                      <TableHead className="text-right" />
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {allJobs.slice(0, 10).map((job) => (
-                      <TableRow key={job.id}>
-                        <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
-                          {format(new Date(job.createdAt), "MMM dd, HH:mm")}
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20 shrink-0">
-                              {job.name ? job.name[0].toUpperCase() : "U"}
-                            </div>
-                            <div className="min-w-0">
-                              <p className="font-semibold text-foreground text-sm leading-tight truncate">
-                                {job.name}
-                              </p>
-                              <p className="text-[11px] text-muted-foreground">
-                                {job.phone || "—"}
-                              </p>
-                            </div>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <span
-                            className={`inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(job.status)}`}
-                          >
-                            {statusLabel(job.status)}
-                          </span>
-                        </TableCell>
-                        <TableCell className="text-muted-foreground text-xs italic max-w-xs">
-                          <span className="line-clamp-1" title={job.message}>
-                            {job.message}
-                          </span>
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <Link
-                            href={job.detailLink}
-                            className="inline-flex items-center justify-center h-8 w-8 bg-muted text-muted-foreground rounded-lg hover:bg-primary hover:text-primary-foreground transition-all"
-                            aria-label={`View ${job.id}`}
-                          >
-                            <TrendingUp className="w-4 h-4" />
-                          </Link>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-
-              {/* Mobile */}
-              <div className="md:hidden space-y-3">
-                {allJobs.slice(0, 10).map((job) => (
-                  <Link
-                    key={job.id}
-                    href={job.detailLink}
-                    className="block p-4 bg-muted/20 rounded-xl border border-border hover:border-primary/30 transition-colors"
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(job.status)}`}
-                      >
-                        {statusLabel(job.status)}
-                      </span>
-                      <span className="text-[11px] text-muted-foreground">
-                        {format(new Date(job.createdAt), "MMM dd")}
-                      </span>
-                    </div>
-                    <p className="font-semibold text-foreground text-sm">{job.name}</p>
-                    <p className="text-xs text-muted-foreground line-clamp-1 mt-1">
-                      {job.message}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+      {/* Primary Density Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="group relative bg-card hover:bg-accent/5 transition-all duration-500 border border-border/60 rounded-2xl p-6 shadow-sm hover:shadow-md overflow-hidden">
+          <div className="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
+            <FileText className="w-24 h-24 rotate-12" />
+          </div>
+          <p className="text-xs font-black uppercase tracking-widest text-muted-foreground opacity-70 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Total Requests
+          </p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <h2 className="text-4xl font-black tracking-tight tabular-nums">{stats.total}</h2>
+            <span className="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">ALL TIME</span>
+          </div>
+          <p className="text-[11px] text-muted-foreground font-medium mt-2">Total life time requests handled.</p>
         </div>
 
-        {/* Right: Live Operations */}
-        <div className="lg:col-span-1">
-          <div className="sticky top-8 space-y-6">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-bold flex items-center gap-2">
-                  <UsersIcon className="w-4 h-4 text-muted-foreground" />
-                  Technician Fleet
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-3xl font-extrabold text-foreground tabular-nums">
-                      {totalTechs}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {activeTechsCount} currently active
-                    </p>
+        <div className="group relative bg-card hover:bg-accent/5 transition-all duration-500 border border-border/60 rounded-2xl p-6 shadow-sm hover:shadow-md overflow-hidden">
+          <div className="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
+            <AlertCircle className="w-24 h-24 rotate-12 text-destructive" />
+          </div>
+          <p className="text-xs font-black uppercase tracking-widest text-destructive opacity-70 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" /> Emergencies
+          </p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <h2 className="text-4xl font-black tracking-tight tabular-nums text-destructive">{stats.emergency}</h2>
+            <span className="text-xs font-bold text-destructive bg-destructive/10 px-2 py-0.5 rounded-full">URGENT</span>
+          </div>
+          <p className="text-[11px] text-muted-foreground font-medium mt-2">Requests marked as urgent.</p>
+        </div>
+
+        <div className="group relative bg-card hover:bg-accent/5 transition-all duration-500 border border-border/60 rounded-2xl p-6 shadow-sm hover:shadow-md overflow-hidden">
+          <div className="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
+            <Clock className="w-24 h-24 rotate-12 text-amber-500" />
+          </div>
+          <p className="text-xs font-black uppercase tracking-widest text-amber-600 opacity-70 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-spin-slow" /> In Progress
+          </p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <h2 className="text-4xl font-black tracking-tight tabular-nums text-amber-600">{stats.active}</h2>
+            <span className="text-xs font-bold text-amber-600 bg-amber-600/10 px-2 py-0.5 rounded-full">ACTIVE</span>
+          </div>
+          <p className="text-[11px] text-muted-foreground font-medium mt-2">Total jobs currently being worked on.</p>
+        </div>
+
+        <div className="group relative bg-gradient-to-br from-primary/[0.03] to-transparent bg-card hover:bg-accent/5 transition-all duration-500 border border-primary/20 rounded-2xl p-6 shadow-sm hover:shadow-md overflow-hidden">
+          <div className="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
+            <UsersIcon className="w-24 h-24 rotate-12" />
+          </div>
+          <p className="text-xs font-black uppercase tracking-widest text-primary flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" /> Total Staff
+          </p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <h2 className="text-4xl font-black tracking-tight tabular-nums">{totalTechs}</h2>
+            <span className="text-[10px] font-black text-primary bg-primary/10 px-2 py-0.5 rounded-lg uppercase">{activeTechsCount} ACTIVE</span>
+          </div>
+          <p className="text-[11px] text-muted-foreground font-medium mt-2">Total technicians in the system.</p>
+        </div>
+      </div>
+
+      {/* Intelligence Layout Grid */}
+      <div className="grid grid-cols-12 gap-8">
+        
+        {/* LEFT: Operation Ticker and Tables (8 columns) */}
+        <div className="col-span-12 lg:col-span-8 space-y-8">
+          
+          {/* Sophisticated Chart Complex */}
+          <div className="bg-card border border-border/50 rounded-3xl shadow-sm p-8 overflow-hidden relative">
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+            <div className="flex justify-between items-center mb-8">
+              <div>
+                <h3 className="text-xl font-black tracking-tight">Work Summary</h3>
+                <p className="text-xs text-muted-foreground font-medium">Total work counts broken down by category.</p>
+              </div>
+              <div className="flex gap-2">
+                <div className="h-2 w-2 rounded-full bg-blue-500" />
+                <div className="h-2 w-2 rounded-full bg-purple-500" />
+                <div className="h-2 w-2 rounded-full bg-emerald-500" />
+              </div>
+            </div>
+            <AnalyticsCharts timelineData={timelineData} serviceData={serviceData} />
+          </div>
+
+          {/* Enterprise Queue */}
+          <div className="bg-card border border-border/50 rounded-3xl shadow-sm overflow-hidden">
+            <div className="px-8 py-6 border-b border-border/40 flex items-center justify-between bg-muted/10">
+              <div>
+                <h3 className="text-lg font-extrabold tracking-tight">Recent Requests</h3>
+                <p className="text-xs text-muted-foreground font-medium">Latest help and maintenance requests received.</p>
+              </div>
+              <Link href="/admin/inquiries" className="text-xs font-black uppercase tracking-widest text-primary hover:opacity-70 transition-opacity flex items-center gap-1.5 bg-primary/5 px-4 py-2 rounded-full border border-primary/10">
+                Full Log <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow className="hover:bg-transparent border-b border-border/30">
+                    <TableHead className="pl-8 text-[10px] font-black uppercase tracking-widest">Date</TableHead>
+                    <TableHead className="text-[10px] font-black uppercase tracking-widest">Client Name</TableHead>
+                    <TableHead className="text-[10px] font-black uppercase tracking-widest">Status</TableHead>
+                    <TableHead className="text-[10px] font-black uppercase tracking-widest w-full">Request Details</TableHead>
+                    <TableHead className="pr-8" />
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {allJobs.slice(0, 8).map((job) => (
+                    <TableRow key={job.id} className="group hover:bg-muted/20 transition-colors border-b border-border/20 last:border-0">
+                      <TableCell className="pl-8 text-muted-foreground font-mono text-[11px] whitespace-nowrap">
+                        {format(new Date(job.createdAt), "MMM dd · HH:mm")}
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-3 py-1">
+                          <div className="w-8 h-8 rounded-xl bg-muted border border-border/50 flex items-center justify-center text-foreground font-black text-xs group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
+                            {job.name ? job.name[0].toUpperCase() : "?"}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-bold text-sm text-foreground tracking-tight truncate max-w-[140px]">
+                              {job.name}
+                            </p>
+                            <p className="text-[10px] font-medium text-muted-foreground/70 tracking-tighter">
+                              {job.phone || "NO DATA"}
+                            </p>
+                          </div>
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <span className={`inline-flex items-center text-[9px] font-black px-2.5 py-0.5 rounded-md tracking-widest border ${statusBadgeClasses(job.status)} shadow-sm`}>
+                          {statusLabel(job.status)}
+                        </span>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground text-xs max-w-md">
+                        <p className="line-clamp-1 font-medium italic group-hover:text-foreground transition-colors pr-4" title={job.message}>
+                          &quot;{job.message}&quot;
+                        </p>
+                      </TableCell>
+                      <TableCell className="pr-8 text-right">
+                        <Link href={job.detailLink} className="inline-flex items-center justify-center h-8 w-8 rounded-xl bg-muted/50 border border-border/50 text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
+                          <TrendingUp className="w-3.5 h-3.5" />
+                        </Link>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+
+            {/* Clean Mobile Listing */}
+            <div className="md:hidden divide-y divide-border/30">
+              {allJobs.slice(0, 6).map((job) => (
+                <Link key={job.id} href={job.detailLink} className="block p-6 hover:bg-muted/30 transition-colors">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className={`text-[9px] font-black px-2.5 py-0.5 rounded-md border ${statusBadgeClasses(job.status)}`}>
+                      {statusLabel(job.status)}
+                    </span>
+                    <span className="text-[10px] font-mono text-muted-foreground">{format(new Date(job.createdAt), "MMM dd, HH:mm")}</span>
                   </div>
-                  <div className="flex -space-x-2">
-                    {[...Array(Math.min(activeTechsCount, 4))].map((_, i) => (
-                      <div
-                        key={i}
-                        className="w-8 h-8 rounded-full border-2 border-background bg-primary flex items-center justify-center text-[10px] font-bold text-primary-foreground"
-                      >
-                        {i + 1}
-                      </div>
-                    ))}
-                    {activeTechsCount > 4 && (
-                      <div className="w-8 h-8 rounded-full border-2 border-background bg-muted text-foreground flex items-center justify-center text-[10px] font-bold">
-                        +{activeTechsCount - 4}
-                      </div>
-                    )}
+                  <h4 className="font-bold text-sm mb-1">{job.name}</h4>
+                  <p className="text-xs text-muted-foreground line-clamp-2 italic leading-relaxed">&quot;{job.message}&quot;</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT: Mission Critical / Live Monitor (4 columns) */}
+        <div className="col-span-12 lg:col-span-4 space-y-6">
+          
+          {/* Pillar Awareness Card - The docs specific integration */}
+          <div className="bg-gradient-to-br from-slate-900 to-slate-950 text-white border border-slate-800 rounded-3xl p-6 shadow-xl relative overflow-hidden group">
+            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 group-hover:scale-110 transition-transform duration-1000" />
+            <div className="relative z-10">
+              <h4 className="text-sm font-black uppercase tracking-[0.2em] text-primary mb-6 border-b border-white/10 pb-3">Active Services</h4>
+              
+              <div className="space-y-4">
+                <div className="flex items-center justify-between bg-white/5 rounded-xl p-3 border border-white/5 hover:bg-white/10 transition-all">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center"><Briefcase className="w-4 h-4" /></div>
+                    <div className="text-xs"><p className="font-bold">Technical Services</p><p className="text-[10px] text-white/50">HVAC, BMS, Energy</p></div>
+                  </div>
+                  <div className="text-emerald-400 text-[10px] font-black bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <div className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse"/> OPTIMAL
                   </div>
                 </div>
-              </CardContent>
-            </Card>
+                <div className="flex items-center justify-between bg-white/5 rounded-xl p-3 border border-white/5 hover:bg-white/10 transition-all">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center"><Compass className="w-4 h-4" /></div>
+                    <div className="text-xs"><p className="font-bold">Workplace Support</p><p className="text-[10px] text-white/50">Concierge, Space, Security</p></div>
+                  </div>
+                  <div className="text-emerald-400 text-[10px] font-black bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <div className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse"/> ACTIVE
+                  </div>
+                </div>
+                <div className="flex items-center justify-between bg-white/5 rounded-xl p-3 border border-white/5 hover:bg-white/10 transition-all">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center"><UsersIcon className="w-4 h-4" /></div>
+                    <div className="text-xs"><p className="font-bold">Hospitality & Soft</p><p className="text-[10px] text-white/50">Cleaning, Waste, Events</p></div>
+                  </div>
+                  <div className="text-emerald-400 text-[10px] font-black bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <div className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse"/> STEADY
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-            <Card className="p-0 overflow-hidden">
-              <ActiveJobsList jobs={activeJobs} />
-            </Card>
+          {/* High Priority Alert Console / Live Monitor */}
+          <div className="sticky top-6">
+            <ActiveJobsList jobs={activeJobs} />
           </div>
         </div>
       </div>

@@ -19,6 +19,8 @@ export async function GET() {
         name: true, 
         email: true, 
         role: true, 
+        status: true,
+        specialty: true,
         emailVerified: true,
         _count: {
           select: {
@@ -62,7 +64,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Validation failed", details: result.error.format() }, { status: 400 });
     }
 
-    const { name, email, password, role } = result.data;
+    const { name, email, password, role, status, specialty } = result.data;
 
     // Check if user already exists
     const existing = await prisma.user.findUnique({ where: { email } });
@@ -73,8 +75,16 @@ export async function POST(req: Request) {
     const hashedPassword = await hash(password, 12);
 
     const newUser = await prisma.user.create({
-      data: { name, email, password: hashedPassword, role, emailVerified: new Date() },
-      select: { id: true, name: true, email: true, role: true, emailVerified: true },
+      data: { 
+        name, 
+        email, 
+        password: hashedPassword, 
+        role, 
+        status: (status as any) || "APPROVED", // New admins start as approved if designated by admin
+        specialty,
+        emailVerified: new Date() 
+      },
+      select: { id: true, name: true, email: true, role: true, status: true, specialty: true, emailVerified: true },
     });
 
     return NextResponse.json(newUser);
@@ -99,7 +109,7 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: "Validation failed", details: result.error.format() }, { status: 400 });
     }
 
-    const { id, name, email, password, role, image } = result.data;
+    const { id, name, email, password, role, image, status, specialty } = result.data;
 
     // Verify user exists
     const existingUser = await prisma.user.findUnique({ where: { id } });
@@ -111,6 +121,8 @@ export async function PATCH(req: Request) {
     if (name) updateData.name = name;
     if (email) updateData.email = email;
     if (role) updateData.role = role;
+    if (status) updateData.status = status;
+    if (specialty !== undefined) updateData.specialty = specialty;
     if (image !== undefined) updateData.image = image;
     if (password) {
       updateData.password = await hash(password, 12);
@@ -118,8 +130,8 @@ export async function PATCH(req: Request) {
 
     const updatedUser = await prisma.user.update({
       where: { id },
-      data: updateData,
-      select: { id: true, name: true, email: true, role: true, emailVerified: true, image: true },
+      data: updateData as any,
+      select: { id: true, name: true, email: true, role: true, status: true, specialty: true, emailVerified: true, image: true },
     });
 
     return NextResponse.json(updatedUser);

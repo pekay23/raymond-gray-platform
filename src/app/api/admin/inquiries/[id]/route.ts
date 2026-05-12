@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { inquiryStatusSchema } from "@/lib/validations";
+import { inquiryUpdateSchema } from "@/lib/validations";
 
 export async function PATCH(
   req: Request,
@@ -22,14 +22,13 @@ export async function PATCH(
     return NextResponse.json({ error: "Invalid inquiry ID" }, { status: 400 });
   }
 
-  const body = await req.json();
-
-  const result = inquiryStatusSchema.safeParse(body);
-  if (!result.success) {
-    return NextResponse.json({ error: "Invalid status value", details: result.error.format() }, { status: 400 });
-  }
-
   try {
+    const body = await req.json();
+    const result = inquiryUpdateSchema.safeParse(body);
+    if (!result.success) {
+      return NextResponse.json({ error: "Validation failed", details: result.error.format() }, { status: 400 });
+    }
+
     const inquiry = await prisma.inquiry.findUnique({ where: { id: inquiryId } });
     if (!inquiry) {
       return NextResponse.json({ error: "Inquiry not found" }, { status: 404 });
@@ -37,7 +36,7 @@ export async function PATCH(
 
     const updatedInquiry = await prisma.inquiry.update({
       where: { id: inquiryId },
-      data: { status: result.data.status },
+      data: result.data as any,
     });
 
     return NextResponse.json(updatedInquiry);

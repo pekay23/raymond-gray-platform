@@ -63,7 +63,8 @@ export default function FAQ() {
       <section className="rg-page-hero" data-screen-label="FAQs">
         <div className="rg-hero-media" aria-hidden="true">
           <Reveal variant="img" className="h-full w-full">
-            <Image src="/images/heros/hero-faqs.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-25" />
+            <Image src="/images/heros/hero-faqs.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-35 saturate-[0.85]" />
+            <div className="absolute inset-0 bg-linear-to-b from-black/30 via-black/50 to-[#0a0a0a]" />
           </Reveal>
         </div>
         <Reveal variant="line" delay={300}>
@@ -78,27 +79,42 @@ export default function FAQ() {
         </div>
       </section>
 
-      <SectionShell className="py-(--rg-section-y)" data-screen-label="Questions">
-        <div className="rg-sec-head mb-16">
+      <SectionShell className="py-(--rg-section-y)!" data-screen-label="Questions">
+        <div className="max-w-4xl mx-auto">
           <Reveal>
-            <DisplayHeading as="h2" size="lg">Choose a topic and expand the <em>detail</em>.</DisplayHeading>
-          </Reveal>
-        </div>
-
-        <div className="flex flex-col gap-16">
-          <Reveal delay={200}>
-            <div className="border-b border-rg-line pb-8 overflow-x-auto no-scrollbar">
-              <MotionTabs 
-                tabs={faqData.map(c => ({ id: c.category, label: c.category }))}
-                activeTab={activeCategory}
-                onChange={setActiveCategory}
-              />
+            <div className="mb-16">
+              <DisplayHeading as="h2" size="lg" className="m-0">Choose a topic &amp; expand the <em>detail</em>.</DisplayHeading>
             </div>
           </Reveal>
 
-          <div ref={contentRef} className="max-w-4xl">
+          {/* Bulletproof Pill Navigation */}
+          <Reveal delay={200}>
+            <div className="mb-16 flex flex-wrap gap-2 items-center justify-start border border-rg-line-soft rounded-full p-1 bg-rg-bg-2 w-max max-w-full overflow-x-auto no-scrollbar">
+              {faqData.map((c) => {
+                const isActive = c.category === activeCategory;
+                return (
+                  <button
+                    key={c.category}
+                    type="button"
+                    onClick={() => setActiveCategory(c.category)}
+                    className={`
+                      relative px-6 py-3 rounded-full font-mono text-[11px] uppercase tracking-[0.15em] font-medium transition-all duration-300
+                      ${isActive 
+                        ? "bg-white text-rg-ink shadow-sm border border-rg-line" 
+                        : "text-rg-ink-soft hover:text-rg-ink hover:bg-black/5"}
+                    `}
+                  >
+                    {c.category}
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+
+          {/* FAQ List Content with zero wasted buffer */}
+          <div ref={contentRef} className="relative">
             <Reveal key={activeCategory} variant="fade">
-              <div className="flex flex-col border-t border-rg-line">
+              <div className="flex flex-col border-t-2 border-rg-ink/10">
                 {active.questions.map(([question, answer]) => (
                   <FAQItem key={question} question={question} answer={answer} />
                 ))}

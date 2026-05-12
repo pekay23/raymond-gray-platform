@@ -24,6 +24,17 @@ import { format } from "date-fns";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
+
+// SSR disable required due to window dependency inside leaflet
+const LiveMap = dynamic(() => import("@/components/admin/LiveMap"), {
+  ssr: false,
+  loading: () => (
+    <Card className="w-full h-[450px] flex items-center justify-center bg-muted/10 rounded-3xl animate-pulse border-border/50">
+       <Loader2 className="w-6 h-6 animate-spin text-muted-foreground opacity-30" />
+    </Card>
+  )
+});
 
 interface TechJob {
   id: string;
@@ -106,6 +117,9 @@ export default function TechnicianMonitorPage() {
           </Button>
         </div>
       </div>
+
+      {/* GEOSPATIAL COMMAND CENTER */}
+      <LiveMap />
 
       {isLoading ? (
         <div className="py-32 text-center">

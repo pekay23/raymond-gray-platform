@@ -11,7 +11,7 @@ export default function EVPage() {
   return (
     <main className="rg-public relative">
       {/* Editorial Hero */}
-      <section className="rg-page-hero" data-screen-label="Hero">
+      <section className="rg-page-hero" >
         <div className="rg-hero-media" aria-hidden="true">
           <Image 
             src="/images/heros/automotive.webp" 

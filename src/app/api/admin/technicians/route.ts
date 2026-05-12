@@ -12,7 +12,21 @@ export async function GET() {
   try {
     const techs = await prisma.user.findMany({
       where: { role: "TECHNICIAN" },
-      select: { id: true, name: true }
+      select: { 
+        id: true, 
+        name: true,
+        specialty: true,
+        _count: {
+          select: {
+            assignedJobs: {
+              where: { status: { in: ["ASSIGNED", "IN_PROGRESS"] } }
+            },
+            vehicleJobs: {
+              where: { status: { in: ["BOOKED", "QUOTED", "APPROVED", "IN_PROGRESS"] } }
+            }
+          }
+        }
+      }
     });
     return NextResponse.json(techs);
   } catch (error) {

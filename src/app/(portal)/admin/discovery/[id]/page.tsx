@@ -155,6 +155,13 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
 
                   <div className="flex items-center gap-3 w-full md:w-auto">
                     <button
+                        onClick={() => window.print()}
+                        className="flex-1 md:flex-none inline-flex items-center justify-center gap-3 bg-muted text-foreground border border-border px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-muted/80 transition-all shadow-sm active:scale-[0.98]"
+                    >
+                        <PenTool className="w-4 h-4 opacity-60" />
+                        Export Statement
+                    </button>
+                    <button
                         onClick={convertToJob}
                         disabled={isCreatingJob}
                         className="flex-1 md:flex-none inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-8 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest hover:opacity-90 transition-all shadow-xl shadow-primary/20 active:scale-[0.98] disabled:opacity-50"
@@ -166,7 +173,28 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                 </div>
 
                 {/* MAIN DOCUMENT CORE */}
-                <div className="bg-card rounded-[2.5rem] shadow-2xl border border-border/50 overflow-hidden">
+                <style dangerouslySetInnerHTML={{ __html: `
+                    @media print {
+                        body * { visibility: hidden !important; }
+                        #printable-discovery-report, #printable-discovery-report * { visibility: visible !important; }
+                        #printable-discovery-report {
+                            position: absolute;
+                            left: 0;
+                            top: 0;
+                            width: 100%;
+                            margin: 0;
+                            padding: 0;
+                            box-shadow: none !important;
+                            border: none !important;
+                            border-radius: 0 !important;
+                            background: white !important;
+                            color: black !important;
+                        }
+                        nav, aside, header, .no-print, #portal-sidebar, #portal-header { display: none !important; }
+                    }
+                ` }} />
+
+                <div id="printable-discovery-report" className="bg-card rounded-[2.5rem] shadow-2xl border border-border/50 overflow-hidden">
                     {/* DOCUMENT HEADER BANNER */}
                     <div className="bg-foreground px-10 py-12 text-background relative overflow-hidden">
                         <div className="absolute -right-10 -bottom-10 opacity-5">

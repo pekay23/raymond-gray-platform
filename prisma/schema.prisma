@@ -34,6 +34,13 @@ model Inquiry {
   startedAt    DateTime?
   completedAt  DateTime?
 
+  // Financial Fields
+  quotedAmount   Float?
+  approvedAmount Float?
+  invoiceNo     String?
+  paymentStatus String? // "UNPAID", "PARTIAL", "PAID"
+  notes         String?
+
   @@index([technicianId])
   @@index([status])
   @@index([email])
@@ -54,6 +61,12 @@ enum Role {
   ADMIN
   TECHNICIAN
   CLIENT
+}
+
+enum UserStatus {
+  PENDING
+  APPROVED
+  SUSPENDED
 }
 
 enum InquiryStatus {
@@ -81,6 +94,8 @@ model User {
   emailVerified DateTime?
   image         String?
   role          Role      @default(CLIENT)
+  status        UserStatus @default(PENDING)
+  specialty     String?   // E.g. "HVAC", "Electrical", "Vehicle", "General"
   password      String?
 
   accounts      Account[]
@@ -276,4 +291,21 @@ model VehicleBooking {
   @@index([technicianId])
   @@index([jobId])
   @@index([createdAt])
+}
+
+model InventoryItem {
+  id          String   @id @default(cuid())
+  name        String
+  sku         String   @unique
+  category    String
+  quantity    Int      @default(0)
+  minQuantity Int      @default(5)
+  unit        String   @default("pcs")
+  location    String?  // Warehouse aisle/bin
+  cost        Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+  @@index([sku])
 }

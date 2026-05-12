@@ -6,6 +6,8 @@ export const adminUserCreateSchema = z.object({
   email: z.string().email("Invalid email address").max(320),
   password: passwordSchema,
   role: z.enum(["CLIENT", "TECHNICIAN", "ADMIN"]),
+  status: z.enum(["PENDING", "APPROVED", "SUSPENDED"]).optional(),
+  specialty: z.string().max(100).nullable().optional(),
 });
 
 export const adminUserUpdateSchema = z.object({
@@ -14,7 +16,9 @@ export const adminUserUpdateSchema = z.object({
   email: z.string().email().optional(),
   password: passwordSchema.optional(),
   role: z.enum(["CLIENT", "TECHNICIAN", "ADMIN"]).optional(),
-  image: z.string().url().nullable().optional(),
+  status: z.enum(["PENDING", "APPROVED", "SUSPENDED"]).optional(),
+  specialty: z.string().max(100).nullable().optional(),
+  image: z.string().url().or(z.literal("")).nullable().optional(),
 });
 
 export type AdminUserCreateInput = z.infer<typeof adminUserCreateSchema>;

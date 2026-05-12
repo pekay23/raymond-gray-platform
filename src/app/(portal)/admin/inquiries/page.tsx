@@ -2,216 +2,200 @@
 
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
-import { Search, Loader2, RefreshCcw, Trash2, Eye, MessageSquare } from "lucide-react";
+import { Search, Loader2, RefreshCcw, Eye, ClipboardList, Filter, Building2, Car } from "lucide-react";
 import Link from "next/link";
-import { toast } from "sonner";
-import { ConfirmModal } from "@/components/ConfirmModal";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import { statusBadgeClasses } from "@/lib/status-colors";
 
-interface Inquiry {
-  id: number;
+interface LedgerItem {
+  id: string;
+  rawId: string;
+  type: "Facility Inquiry" | "Vehicle Service";
   name: string;
   email: string;
-  phone?: string | null;
-  status?: string | null;
-  message: string;
+  summary: string;
+  status: string;
   createdAt: string;
+  technician: string;
+  link: string;
 }
 
-interface PaginatedInquiriesResponse {
-  data: Inquiry[];
-  total: number;
-  page: number;
-  limit: number;
-}
-
-export default function InquiriesPage() {
-  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+export default function MasterLedgerPage() {
+  const [ledger, setLedger] = useState<LedgerItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-  const [deleteTarget, setDeleteTarget] = useState<number | null>(null);
+  const [filterType, setFilterType] = useState<string>("ALL");
 
-  useEffect(() => {
-    const fetchInitialInquiries = async () => {
-      setIsLoading(true);
-      try {
-        const res = await fetch("/api/admin/inquiries");
-        if (res.ok) {
-          const payload = (await res.json()) as PaginatedInquiriesResponse | Inquiry[];
-          setInquiries(Array.isArray(payload) ? payload : payload.data);
-        } else {
-          setInquiries([]);
-        }
-      } catch {
-        // silently handle fetch errors
-      }
-      setIsLoading(false);
-    };
-
-    fetchInitialInquiries();
-  }, []);
-
-  const fetchInquiriesManually = async () => {
+  const fetchLedger = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("/api/admin/inquiries");
+      const res = await fetch("/api/admin/unified-ledger");
       if (res.ok) {
-        const payload = (await res.json()) as PaginatedInquiriesResponse | Inquiry[];
-        setInquiries(Array.isArray(payload) ? payload : payload.data);
+        const data = await res.json();
+        setLedger(data);
       }
     } catch {
-      // silently handle
+      // silences networking issues
     }
     setIsLoading(false);
   };
 
-  const handleDelete = async (id: number) => {
-    try {
-      const res = await fetch(`/api/admin/inquiries/${id}`, { method: "DELETE" });
-      if (res.ok) {
-        toast.success("Enquiry deleted");
+  useEffect(() => {
+    fetchLedger();
+  }, []);
 
-        fetchInquiriesManually();
-      } else {
-        toast.error("Failed to delete");
-      }
-    } catch {
-      toast.error("Network error");
-    }
-    setDeleteTarget(null);
-  };
-
-  const filteredInquiries = inquiries.filter((inq) =>
-    inq.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    inq.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    inq.message.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredLedger = ledger.filter((item) => {
+    const matchesSearch = 
+      item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.summary.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.id.toLowerCase().includes(searchTerm.toLowerCase());
+      
+    const matchesFilter = filterType === "ALL" || item.type === filterType;
+    
+    return matchesSearch && matchesFilter;
+  });
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Enquiries</h1>
-          <p className="text-muted-foreground font-medium mt-1">View and manage customer messages.</p>
+          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Master Ledger</h1>
+          <p className="text-muted-foreground font-medium mt-1">Unified operational view of all facilities and vehicle requests.</p>
         </div>
 
+        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          {/* Filter dropdown */}
+          <div className="relative">
+            <select 
+              className="h-10 pl-4 pr-8 rounded-xl border border-border bg-background text-sm font-bold text-foreground appearance-none cursor-pointer outline-none focus:ring-2 focus:ring-primary/20"
+              value={filterType}
+              onChange={(e) => setFilterType(e.target.value)}
+            >
+              <option value="ALL">All Service Types</option>
+              <option value="Facility Inquiry">Facilities</option>
+              <option value="Vehicle Service">Vehicles</option>
+            </select>
+            <Filter className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
+          </div>
 
-        <div className="flex items-center gap-3 w-full md:w-auto">
           <div className="relative flex-1 md:w-72">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
             <Input
               type="text"
-              placeholder="Search by name or email..."
+              placeholder="Search by keyword or ID..."
               className="pl-10 h-10 rounded-xl"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
-
           </div>
+          
           <Button
             variant="outline"
             size="icon"
-            onClick={fetchInquiriesManually}
+            onClick={fetchLedger}
             disabled={isLoading}
             className="rounded-xl"
-            aria-label="Refresh list"
+            aria-label="Refresh"
           >
             <RefreshCcw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
           </Button>
-
         </div>
       </div>
 
       {isLoading ? (
         <div className="p-24 text-center">
           <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-50 mb-4" />
-          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading messages...</p>
+          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Compiling master record...</p>
         </div>
-
-      ) : filteredInquiries.length === 0 ? (
+      ) : filteredLedger.length === 0 ? (
         <Card className="rounded-3xl p-20 text-center">
           <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <MessageSquare className="w-8 h-8 text-muted-foreground/30" />
+            <ClipboardList className="w-8 h-8 text-muted-foreground/30" />
           </div>
-          <h3 className="text-xl font-bold text-foreground">No Enquiries Found</h3>
-          <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">There are no messages yet or none match your search.</p>
+          <h3 className="text-xl font-bold text-foreground">No Records Found</h3>
+          <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">Adjust filters or search criteria.</p>
         </Card>
-
       ) : (
-        <Card className="p-0 overflow-hidden">
-          <Table className="min-w-[900px]">
-            <TableHeader>
-              <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Date</TableHead>
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Client</TableHead>
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Message</TableHead>
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filteredInquiries.map((inq) => (
-                <TableRow key={inq.id} className="group hover:bg-muted/30">
-                  <TableCell className="p-5 text-xs font-bold text-muted-foreground tabular-nums opacity-60">
-                    {format(new Date(inq.createdAt), 'MMM d, yyyy • HH:mm')}
-                  </TableCell>
-                  <TableCell className="p-5">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20 group-hover:scale-105 transition-transform">
-                        {inq.name ? inq.name[0].toUpperCase() : "U"}
-                      </div>
-                      <div>
-                        <div className="font-bold text-foreground text-sm tracking-tight">{inq.name}</div>
-                        <div className="text-[11px] font-medium text-muted-foreground opacity-70 break-all">{inq.email}</div>
-                      </div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="p-5">
-                    <div className="text-sm text-muted-foreground font-medium italic line-clamp-2 max-w-xl opacity-80 group-hover:opacity-100 transition-opacity">
-                      &quot;{inq.message}&quot;
-                    </div>
-                  </TableCell>
-                  <TableCell className="p-5">
-                    <div className="flex justify-end gap-2">
-                      <Button variant="ghost" size="icon" asChild className="rounded-xl hover:text-primary hover:bg-primary/10">
-                        <Link href={`/admin/inquiries/${inq.id}`} aria-label={`View enquiry from ${inq.name}`}>
-                          <Eye className="w-4 h-4" />
-                        </Link>
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => setDeleteTarget(inq.id)}
-                        className="rounded-xl hover:text-destructive hover:bg-destructive/10"
-                        aria-label={`Delete enquiry from ${inq.name}`}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
+        <Card className="p-0 overflow-hidden shadow-sm border-border/60">
+          <div className="overflow-x-auto">
+            <Table className="min-w-[1000px]">
+              <TableHeader>
+                <TableRow className="border-b border-border/50 bg-muted/30 hover:bg-muted/30">
+                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">ID & Date</TableHead>
+                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Requestor</TableHead>
+                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Category</TableHead>
+                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Operational Summary</TableHead>
+                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Status</TableHead>
+                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Review</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {filteredLedger.map((item) => (
+                  <TableRow key={item.id} className="group hover:bg-muted/30 transition-colors">
+                    <TableCell className="p-5">
+                      <div className="flex flex-col">
+                        <span className="text-sm font-extrabold text-foreground tracking-tight">{item.id}</span>
+                        <span className="text-[10px] font-medium text-muted-foreground/60 tabular-nums">
+                          {format(new Date(item.createdAt), 'MMM d, yyyy')}
+                        </span>
+                      </div>
+                    </TableCell>
+                    
+                    <TableCell className="p-5">
+                      <div className="flex flex-col">
+                        <span className="font-bold text-foreground text-sm leading-tight">{item.name}</span>
+                        <span className="text-[11px] font-medium text-muted-foreground opacity-70">{item.email}</span>
+                      </div>
+                    </TableCell>
+
+                    <TableCell className="p-5">
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold border uppercase tracking-wide ${
+                        item.type === "Vehicle Service" 
+                          ? "bg-indigo-500/10 text-indigo-500 border-indigo-500/20" 
+                          : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                      }`}>
+                        {item.type === "Vehicle Service" ? <Car className="w-3 h-3" /> : <Building2 className="w-3 h-3" />}
+                        {item.type}
+                      </span>
+                    </TableCell>
+
+                    <TableCell className="p-5">
+                      <div className="text-sm text-muted-foreground font-medium italic line-clamp-1 max-w-xs group-hover:text-foreground transition-colors">
+                        &quot;{item.summary}&quot;
+                      </div>
+                      <div className="text-[10px] font-bold text-primary/60 mt-0.5">Tech: {item.technician}</div>
+                    </TableCell>
+
+                    <TableCell className="p-5">
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border tracking-wider ${statusBadgeClasses(item.status)}`}>
+                        {item.status}
+                      </span>
+                    </TableCell>
+
+                    <TableCell className="p-5">
+                      <div className="flex justify-end">
+                        <Button variant="ghost" size="icon" asChild className="rounded-xl hover:bg-primary/10 hover:text-primary transition-all group-hover:translate-x-[-4px]">
+                          <Link href={item.link} aria-label="View Record Details">
+                            <Eye className="w-4 h-4" />
+                          </Link>
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </Card>
       )}
-
-      <ConfirmModal
-        isOpen={deleteTarget !== null}
-        title="Delete Message"
-        message="This will delete the message forever. You cannot undo this."
-        variant="danger"
-        confirmText="Confirm Delete"
-        onConfirm={() => deleteTarget !== null && handleDelete(deleteTarget)}
-        onCancel={() => setDeleteTarget(null)}
-      />
-
       
-      <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">
-        Raymond Gray Inquiries
+      <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 py-6">
+        Consolidated Audit Log
       </p>
     </div>
   );

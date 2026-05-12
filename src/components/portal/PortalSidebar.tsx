@@ -54,15 +54,6 @@ export function PortalSidebar({
           </button>
         </div>
 
-        {!isCollapsed && (
-          <div className="portal-sidebar-visual" aria-hidden="true">
-            <div className="portal-sidebar-photo" />
-            <div className="portal-sidebar-caption">
-              <span>{config.portalIndex}</span>
-              <p>{config.portalKicker}</p>
-            </div>
-          </div>
-        )}
 
         {/* Navigation */}
         <nav className={`flex-1 overflow-y-auto no-scrollbar py-2 ${isCollapsed ? "px-2" : "px-3"}`}>

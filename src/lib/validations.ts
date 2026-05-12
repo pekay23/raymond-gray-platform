@@ -29,6 +29,7 @@ export type {
 export {
   contactSchema,
   inquiryStatusSchema,
+  inquiryUpdateSchema,
   assignTechSchema,
   jobCodeSchema,
   confirmArrivalSchema,
@@ -37,6 +38,7 @@ export {
 export type {
   ContactInput,
   InquiryStatusInput,
+  InquiryUpdateInput,
   AssignTechInput,
   JobCodeInput,
   ConfirmArrivalInput,

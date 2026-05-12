@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Trash2, UserPlus, Shield, User, Wrench, Loader2, Search, Edit2, X, Camera, ChevronLeft, ChevronRight } from "lucide-react";
+import { Trash2, UserPlus, Shield, User, Wrench, Loader2, Search, Edit2, X, Camera, ChevronLeft, ChevronRight, CheckCircle2, Ban } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,13 +11,15 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { roleBadgeClasses } from "@/lib/status-colors";
+import { roleBadgeClasses, statusBadgeClasses } from "@/lib/status-colors";
 
 interface UserRecord {
   id: string;
   name: string | null;
   email: string;
   role: string;
+  status: string;
+  specialty: string | null;
   image: string | null;
   emailVerified: string | null;
   _count?: {
@@ -42,7 +44,7 @@ export default function AdminUsersPage() {
 
   // Edit User State
   const [editingUser, setEditingUser] = useState<UserRecord | null>(null);
-  const [editFormData, setEditFormData] = useState({ name: "", email: "", password: "", role: "", image: "" });
+  const [editFormData, setEditFormData] = useState({ name: "", email: "", password: "", role: "", image: "", status: "", specialty: "" });
 
   const fetchUsers = async () => {
     try {
@@ -83,6 +85,20 @@ export default function AdminUsersPage() {
       toast.error("Failed to delete user");
     }
     setDeleteTarget(null);
+  };
+  
+  const handleApproveUser = async (id: string) => {
+    const res = await fetch("/api/admin/users", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status: "APPROVED" })
+    });
+    if (res.ok) {
+      fetchUsers();
+      toast.success("User approved successfully");
+    } else {
+      toast.error("Failed to approve user");
+    }
   };
 
   const handleCreate = async (e: React.FormEvent) => {
@@ -128,6 +144,8 @@ export default function AdminUsersPage() {
       name: user.name || "",
       email: user.email || "",
       role: user.role || "CLIENT",
+      status: user.status || "PENDING",
+      specialty: user.specialty || "",
       image: user.image || "",
       password: "" // Keep empty unless resetting
     });
@@ -227,7 +245,7 @@ export default function AdminUsersPage() {
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Name</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Email</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Role</TableHead>
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Verification</TableHead>
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Account Status</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -260,13 +278,31 @@ export default function AdminUsersPage() {
                         </span>
                       </TableCell>
                       <TableCell className="p-5">
-                        {user.emailVerified
-                          ? <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">Verified</span>
-                          : <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-md">Pending</span>
-                        }
+                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border ${statusBadgeClasses(user.status)}`}>
+                          {user.status === "PENDING" && <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />}
+                          {user.status === "APPROVED" && <CheckCircle2 className="w-3 h-3" />}
+                          {user.status === "SUSPENDED" && <Ban className="w-3 h-3" />}
+                          {user.status}
+                        </span>
                       </TableCell>
                       <TableCell className="p-5">
                         <div className="flex justify-end gap-1.5">
+                          {user.status === "PENDING" && (
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => handleApproveUser(user.id)}
+                                  className="rounded-xl text-green-600 hover:bg-green-50"
+                                  aria-label={`Approve ${user.name}`}
+                                >
+                                  <CheckCircle2 className="w-4 h-4" />
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>Approve Account</TooltipContent>
+                            </Tooltip>
+                          )}
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
@@ -360,10 +396,9 @@ export default function AdminUsersPage() {
                     {user.role === 'CLIENT' && <User className="w-3 h-3" />}
                     {user.role}
                   </span>
-                  {user.emailVerified
-                    ? <span className="inline-flex items-center text-[10px] font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-md uppercase tracking-widest border border-primary/20">Verified</span>
-                    : <span className="inline-flex items-center text-[10px] font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-md uppercase tracking-widest border border-amber-500/20">Pending</span>
-                  }
+                  <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold border uppercase tracking-widest ${statusBadgeClasses(user.status)}`}>
+                    {user.status}
+                  </span>
                 </div>
                 
                 <ConfirmModal
@@ -479,6 +514,37 @@ export default function AdminUsersPage() {
               </div>
 
               <div className="col-span-1">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Account Status</Label>
+                <select
+                  className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
+                  value={editFormData.status}
+                  onChange={e => setEditFormData({ ...editFormData, status: e.target.value })}
+                >
+                  <option value="PENDING">Pending Approval</option>
+                  <option value="APPROVED">Approved / Active</option>
+                  <option value="SUSPENDED">Suspended</option>
+                </select>
+              </div>
+
+              {editFormData.role === "TECHNICIAN" && (
+                <div className="col-span-2">
+                  <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Technician Specialization</Label>
+                  <select
+                    className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
+                    value={editFormData.specialty || ""}
+                    onChange={e => setEditFormData({ ...editFormData, specialty: e.target.value })}
+                  >
+                    <option value="">General Maintenance</option>
+                    <option value="HVAC">BMS / HVAC Systems</option>
+                    <option value="ELECTRICAL">Electrical / Power Systems</option>
+                    <option value="PLUMBING">Plumbing & Pipework</option>
+                    <option value="VEHICLE">Fleet / Vehicle Diagnostics</option>
+                    <option value="SAFETY">Fire & Life Safety</option>
+                  </select>
+                </div>
+              )}
+
+              <div className="col-span-2">
                 <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Password Reset</Label>
                 <Input
                   type="password"

@@ -17,6 +17,7 @@ const footerLinks = [
     links: [
       { href: "/", label: "Homepage" },
       { href: "/about", label: "About" },
+      { href: "/portfolio", label: "Portfolio" },
       { href: "/faqs", label: "FAQs" },
       { href: "/contact", label: "Contact" },
     ],

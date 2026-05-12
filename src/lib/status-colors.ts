@@ -33,6 +33,9 @@ const STATUS_MAP: Record<string, StatusStyle> = {
   // Billing
   INVOICED:    { bg: "bg-orange-500/10",  text: "text-orange-500",  border: "border-orange-500/30",  dot: "bg-orange-400" },
   PAID:        { bg: "bg-green-500/10",   text: "text-green-500",   border: "border-green-500/30",   dot: "bg-green-400" },
+
+  // User Life cycle specific overrides
+  SUSPENDED:   { bg: "bg-red-500/10",     text: "text-red-500",     border: "border-red-500/30",     dot: "bg-red-500" },
 };
 
 const FALLBACK: StatusStyle = {

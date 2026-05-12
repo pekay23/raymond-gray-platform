@@ -81,6 +81,20 @@
   --shadow-offset-x: 0px;
   --shadow-offset-y: 2px;
   --letter-spacing: -0.01em;
+
+  /* Raymond Gray Design Tokens */
+  --rg-bg: oklch(0.985 0.003 250);
+  --rg-bg-2: oklch(0.965 0.004 250);
+  --rg-ink: oklch(0.18 0.018 256);
+  --rg-ink-soft: oklch(0.34 0.022 256);
+  --rg-ink-mute: oklch(0.55 0.02 256);
+  --rg-line: oklch(0.88 0.01 256);
+  --rg-line-soft: oklch(0.93 0.008 256);
+  --rg-accent: oklch(0.46 0.090 160);
+  --rg-accent-ink: oklch(0.985 0.003 250);
+  --rg-invert-bg: oklch(0.16 0.018 256);
+  --rg-invert-ink: oklch(0.97 0.003 250);
+  --rg-invert-line: oklch(0.28 0.018 256);
 }
 
 .dark {
@@ -421,7 +435,6 @@
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, transparent 0 calc(100% - 1px), oklch(0.82 0.01 256 / 0.55) calc(100% - 1px)) 0 0 / 12.5% 100%,
     radial-gradient(circle at 82% 10%, color-mix(in oklch, var(--portal-accent), transparent 84%), transparent 28%),
     linear-gradient(to bottom, transparent 0 62%, color-mix(in oklch, var(--portal-accent), transparent 92%) 100%);
   opacity: 0.7;
@@ -674,18 +687,6 @@
 
 /* Raymond Gray public editorial site, translated from the handoff bundle. */
 .rg-public {
-  --rg-bg: oklch(0.985 0.003 250);
-  --rg-bg-2: oklch(0.965 0.004 250);
-  --rg-ink: oklch(0.18 0.018 256);
-  --rg-ink-soft: oklch(0.34 0.022 256);
-  --rg-ink-mute: oklch(0.55 0.02 256);
-  --rg-line: oklch(0.88 0.01 256);
-  --rg-line-soft: oklch(0.93 0.008 256);
-  --rg-accent: oklch(0.46 0.090 160);
-  --rg-accent-ink: oklch(0.985 0.003 250);
-  --rg-invert-bg: oklch(0.16 0.018 256);
-  --rg-invert-ink: oklch(0.97 0.003 250);
-  --rg-invert-line: oklch(0.28 0.018 256);
   --rg-pad-x: clamp(20px, 4vw, 64px);
   --rg-section-y: clamp(80px, 12vw, 180px);
   --rg-gap: clamp(16px, 2vw, 32px);

@@ -11,7 +11,7 @@ export default function ConstructionPage() {
   return (
     <main className="rg-public relative">
       {/* Editorial Hero */}
-      <section className="rg-page-hero" data-screen-label="Hero">
+      <section className="rg-page-hero" >
         <div className="rg-hero-media" aria-hidden="true">
           <Image 
             src="/images/heros/hero-specialist.webp" 
@@ -190,8 +190,8 @@ export default function ConstructionPage() {
       {/* Flagship: BUILD MY HOME FOR ME® */}
       {/* Increased base padding to give massive headers breathing room */}
       <section className="bg-[#0a0f14] text-white pt-32 lg:pt-40! pb-40 px-(--rg-pad-x) overflow-hidden relative" data-screen-label="BUILD MY HOME FOR ME">
-        {/* Elevated Contrast Background Stack */}
-        <div className="absolute inset-0 z-0">
+        {/* Constrained Background Stack prevents image upscaling stretching on large content pages */}
+        <div className="absolute top-0 left-0 w-full h-[90vh] lg:h-[120vh] min-h-[700px] z-0 overflow-hidden pointer-events-none">
           <div className="absolute inset-0 opacity-60">
              <Image 
                src="/images/sections/construction/bmhfm.webp" 
@@ -202,8 +202,8 @@ export default function ConstructionPage() {
                priority
              />
           </div>
-          {/* Transition gradient that starts softer at top to reveal the image, then fades to black for text contrast */}
-          <div className="absolute inset-0 bg-linear-to-b from-[#0a0f14]/40 via-[#0a0f14]/80 to-[#0a0f14]" />
+          {/* Transition gradient guarantees absolute fade to solid at the bottom edge to merge seamlessly with pure bg */}
+          <div className="absolute inset-0 bg-linear-to-b from-[#0a0f14]/30 via-[#0a0f14]/70 to-[#0a0f14]" />
         </div>
 
         <div className="max-w-6xl mx-auto relative z-10 text-white!">

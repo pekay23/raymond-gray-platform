@@ -13,7 +13,7 @@ export default function TechnicalPage() {
   return (
     <main className="rg-public relative">
       {/* Hero Section */}
-      <section className="rg-page-hero" data-screen-label="Technical / Hero">
+      <section className="rg-page-hero" >
         <div className="rg-hero-media" aria-hidden="true">
           <Image 
             src="/images/heros/technical.webp" 

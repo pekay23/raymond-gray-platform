@@ -12,6 +12,19 @@ import {
   User,
   Compass,
   Activity,
+  Wrench,
+  Shield,
+  Coffee,
+  ClipboardCheck,
+  Zap,
+  Flame,
+  BarChart3,
+  HardHat,
+  Grid,
+  Droplets,
+  Bell,
+  Briefcase,
+  ThermometerSnowflake
 } from "lucide-react";
 
 export interface NavItem {
@@ -49,39 +62,69 @@ export interface PortalConfig {
 }
 
 export const adminConfig: PortalConfig = {
-  portalName: "Admin",
+  portalName: "Admin Hub",
   portalSlug: "admin",
   accentColor: "oklch(0.44 0.048 256)",
   portalImage: "/images/heros/hero-engineering.webp",
-  portalKicker: "Control room",
-  portalTagline: "One SLA, one helpdesk, one monthly report.",
+  portalKicker: "Management Hub",
+  portalTagline: "Manage everyday facilities and technical maintenance.",
   portalIndex: "01",
   dashboardPath: "/admin/dashboard",
   allowedRoles: ["ADMIN"],
   navSections: [
     {
+      label: "Dashboard",
       items: [
-        { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
-        { href: "/admin/technician-monitor", label: "Tech Monitor", icon: Activity },
+        { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
+        { href: "/admin/technician-monitor", label: "Live Tracker", icon: Activity },
+        { href: "/admin/inquiries", label: "Support Requests", icon: MessageSquare },
+      ],
+    },
+    {
+      label: "Technical Services",
+      items: [
+        { href: "/admin/engineering", label: "M&E Engineering", icon: Wrench },
+        { href: "/admin/bms", label: "BMS & HVAC", icon: ThermometerSnowflake },
+        { href: "/admin/energy", label: "Energy & Power", icon: Zap },
+        { href: "/admin/safety", label: "Fire & Safety", icon: Flame },
+      ],
+    },
+    {
+      label: "Facilities & Help",
+      items: [
+        { href: "/admin/workplace", label: "Workplace", icon: Briefcase },
+        { href: "/admin/hospitality", label: "Hospitality", icon: Coffee },
+        { href: "/admin/security", label: "Security", icon: Shield },
+      ],
+    },
+    {
+      label: "Fleet & Inventory",
+      items: [
+        { href: "/admin/vehicle-bookings", label: "Vehicles", icon: Car },
+        { href: "/admin/inventory", label: "Supplies", icon: Grid },
+        { href: "/admin/discovery", label: "Audits", icon: Compass },
+      ],
+    },
+    {
+      label: "System Control",
+      items: [
         { href: "/admin/users", label: "Users", icon: Users },
-        { href: "/admin/inquiries", label: "Inquiries", icon: MessageSquare },
-        { href: "/admin/vehicle-bookings", label: "Vehicle Bookings", icon: Car },
-        { href: "/admin/discovery", label: "Discovery", icon: Compass },
+        { href: "/admin/reports", label: "Reports", icon: BarChart3 },
         { href: "/admin/settings", label: "Settings", icon: Settings },
       ],
     },
   ],
-  websiteLink: { href: "/", label: "Website", icon: Home, exact: true },
+  websiteLink: { href: "/", label: "Corporate Website", icon: Home, exact: true },
   settingsPath: "/admin/settings",
 };
 
 export const clientConfig: PortalConfig = {
-  portalName: "Client",
+  portalName: "Client Desk",
   portalSlug: "client",
   accentColor: "oklch(0.48 0.092 160)",
   portalImage: "/images/exploreifm.webp",
-  portalKicker: "Service desk",
-  portalTagline: "Track every request from assessment to resolution.",
+  portalKicker: "Account Overview",
+  portalTagline: "View your requests and maintenance schedule.",
   portalIndex: "02",
   dashboardPath: "/client/dashboard",
   allowedRoles: ["CLIENT", "ADMIN"],
@@ -92,38 +135,60 @@ export const clientConfig: PortalConfig = {
   },
   navSections: [
     {
+      label: "Workspace",
       items: [
         { href: "/client/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
-        { href: "/client/requests", label: "Requests", icon: FileText },
-        { href: "/client/profile", label: "Profile", icon: User },
+        { href: "/client/requests", label: "Request History", icon: FileText },
+        { href: "/client/facilities", label: "My Facilities", icon: Grid },
+      ],
+    },
+    {
+      label: "Accounting",
+      items: [
+        { href: "/client/reports", label: "Reports", icon: BarChart3 },
+        { href: "/client/billing", label: "Invoices", icon: ClipboardCheck },
+        { href: "/client/profile", label: "My Profile", icon: User },
       ],
     },
   ],
-  websiteLink: { href: "/", label: "Website", icon: Home, exact: true },
+  websiteLink: { href: "/", label: "Public Portal", icon: Home, exact: true },
   settingsPath: "/client/profile",
 };
 
 export const technicianConfig: PortalConfig = {
-  portalName: "Technician",
+  portalName: "Tech Field",
   portalSlug: "technician",
   accentColor: "oklch(0.56 0.128 45)",
-  portalImage: "/images/hardhat.webp",
-  portalKicker: "Field operations",
-  portalTagline: "Assigned work, site evidence, and close-out discipline.",
+  portalKicker: "Work Planner",
+  portalTagline: "View and update your daily maintenance tasks.",
   portalIndex: "03",
   dashboardPath: "/technician/dashboard",
   allowedRoles: ["TECHNICIAN"],
   navSections: [
     {
+      label: "Tasks",
       items: [
-        { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
-        { href: "/technician/jobs", label: "Jobs", icon: CheckSquare },
-        { href: "/technician/vehicle-jobs", label: "Vehicle Jobs", icon: Car },
-        { href: "/technician/discovery", label: "History", icon: FileText },
+        { href: "/technician/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
+        { href: "/technician/jobs", label: "Building Jobs", icon: CheckSquare },
+        { href: "/technician/vehicle-jobs", label: "Car Jobs", icon: Car },
+      ],
+    },
+    {
+      label: "Paperwork",
+      items: [
+        { href: "/technician/hse", label: "Safety Form", icon: HardHat },
+        { href: "/technician/discovery", label: "Reports", icon: FileText },
         { href: "/technician/profile", label: "Profile", icon: User },
       ],
     },
   ],
-  websiteLink: { href: "/", label: "Website", icon: Home, exact: true },
+  websiteLink: { href: "/", label: "Main System", icon: Home, exact: true },
   settingsPath: "/technician/profile",
 };
+export const portalConfigs = {
+  admin: adminConfig,
+  client: clientConfig,
+  technician: technicianConfig,
+} as const;
+
+export type PortalType = keyof typeof portalConfigs;

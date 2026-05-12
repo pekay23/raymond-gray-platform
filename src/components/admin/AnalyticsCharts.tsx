@@ -30,7 +30,7 @@ export function AnalyticsCharts({ timelineData, serviceData }: { timelineData: T
       <div className="bg-card text-card-foreground p-6 rounded-xl shadow-sm border border-border">
         <h3 className="text-lg font-bold mb-6">Inquiry Volume (Last 7 Days)</h3>
         {/* Fixed height container */}
-        <div style={{ width: '100%', height: 300 }}>
+        <div className="w-full min-w-0" style={{ height: 300 }}>
           <ResponsiveContainer>
             <BarChart data={timelineData}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -50,7 +50,7 @@ export function AnalyticsCharts({ timelineData, serviceData }: { timelineData: T
       <div className="bg-card text-card-foreground p-6 rounded-xl shadow-sm border border-border flex flex-col">
         <h3 className="text-lg font-bold mb-6">Service Type Distribution</h3>
         {/* Fixed height container */}
-        <div className="flex-1 w-full" style={{ height: 350 }}>
+        <div className="flex-1 w-full min-w-0" style={{ height: 350 }}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
