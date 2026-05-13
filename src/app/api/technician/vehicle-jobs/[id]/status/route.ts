@@ -12,7 +12,7 @@ export async function PATCH(
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  if (session.user?.role !== "TECHNICIAN") {
+  if (session.user?.role !== "TECHNICIAN" || session.user?.status !== "APPROVED") {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 

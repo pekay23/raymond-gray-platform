@@ -1,13 +1,17 @@
-
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  SectionShell, 
-  DisplayHeading, 
+import {
+  SectionShell,
+  DisplayHeading,
   Reveal,
   FinalCtaSection
 } from "@/components/public";
+
+export const metadata: Metadata = {
+  title: "Hospitality Services | Raymond Gray",
+  description: "Professional hospitality and housekeeping services including cleaning, washroom hygiene, catering, waste management, and event hosting to consistent documented standards.",
+};
 
 export default function HospitalityPage() {
   return (

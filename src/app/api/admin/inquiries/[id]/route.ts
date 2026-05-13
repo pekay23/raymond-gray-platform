@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { inquiryUpdateSchema } from "@/lib/validations";
+import { inquiryUpdateSchema } from "@/lib/validations/inquiries";
 
 export async function PATCH(
   req: Request,
@@ -36,7 +36,7 @@ export async function PATCH(
 
     const updatedInquiry = await prisma.inquiry.update({
       where: { id: inquiryId },
-      data: result.data as any,
+      data: result.data,
     });
 
     return NextResponse.json(updatedInquiry);

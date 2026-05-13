@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { rateLimit } from "@/lib/rate-limit";
-import { verifyTokenSchema } from "@/lib/validations";
+import { verifyTokenSchema } from "@/lib/validations/auth";
 import crypto from "crypto";
 
 export async function POST(req: Request) {

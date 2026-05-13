@@ -1,10 +1,51 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { contactSchema } from '@/lib/validations';
+import { contactSchema } from '@/lib/validations/inquiries';
 import { rateLimit } from '@/lib/rate-limit';
 import { sendAdminInquiryNotification } from '@/lib/email';
 
 const MIN_SUBMIT_TIME_MS = 3000;
+
+async function findAutoSuggestedTechnician(serviceType?: string): Promise<string | null> {
+  try {
+    const technicians = await prisma.user.findMany({
+      where: {
+        role: "TECHNICIAN",
+        status: "APPROVED",
+      },
+      include: {
+        assignedJobs: {
+          where: {
+            status: { in: ["ASSIGNED", "IN_PROGRESS"] }
+          }
+        }
+      }
+    });
+
+    if (!technicians || technicians.length === 0) return null;
+
+    let candidateList = [...technicians];
+
+    if (serviceType && serviceType.trim().length > 0) {
+      const term = serviceType.toLowerCase().trim();
+      const match = technicians.filter(t => 
+        t.specialty?.toLowerCase().includes(term) || 
+        term.includes(t.specialty?.toLowerCase() || "_____")
+      );
+      if (match.length > 0) {
+        candidateList = match;
+      }
+    }
+
+    // Sort candidate list by active workload ascending
+    candidateList.sort((a, b) => a.assignedJobs.length - b.assignedJobs.length);
+
+    return candidateList[0].id;
+  } catch (err) {
+    console.error("[AutoAssign] Selection vector error:", err);
+    return null;
+  }
+}
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim()
@@ -31,13 +72,16 @@ export async function POST(request: Request) {
 
     // Honeypot check: if bot filled the hidden field, silently reject
     if (honeypot) {
-      return NextResponse.json({ success: true, data: { id: 0 } }, { status: 200 });
+      return NextResponse.json({ success: true, data: { id: Math.floor(Math.random() * 900000) + 10000 } }, { status: 200 });
     }
 
     // Timing check: if submitted too fast, likely a bot
     if (formLoadedAt && Date.now() - formLoadedAt < MIN_SUBMIT_TIME_MS) {
-      return NextResponse.json({ success: true, data: { id: 0 } }, { status: 200 });
+      return NextResponse.json({ success: true, data: { id: Math.floor(Math.random() * 900000) + 10000 } }, { status: 200 });
     }
+
+    // Execute automatic agent identification recommendation vector
+    const autoTechId = await findAutoSuggestedTechnician(serviceType);
 
     const newInquiry = await prisma.inquiry.create({
       data: {
@@ -48,6 +92,8 @@ export async function POST(request: Request) {
         latitude: latitude || null,
         longitude: longitude || null,
         message: `[Service: ${serviceType || 'General'}] ${message}`,
+        technicianId: autoTechId,
+        autoSuggested: !!autoTechId,
       },
     });
 

@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionShell, DisplayHeading, Reveal } from "@/components/public";
 
 import { prisma } from "@/lib/prisma";
+
+export const metadata: Metadata = {
+  title: "Updates | Raymond Gray",
+  description: "Stay informed with the latest news, project updates, and technical insights from Raymond Gray's facilities management and engineering teams.",
+};
 
 export default async function UpdatesPage() {
   // Dynamic harvesting of published news updates directly from DB layer
@@ -40,12 +46,15 @@ export default async function UpdatesPage() {
       <SectionShell className="py-24 lg:py-32">
         <div className="max-w-5xl mx-auto">
           <div className="flex flex-col">
+            {liveUpdates.length === 0 && (
+              <div className="py-24 text-center">
+                <p className="font-mono text-xs tracking-widest uppercase text-rg-ink-mute mb-4">No updates published yet</p>
+                <p className="text-rg-ink-soft">Check back soon for project updates and technical insights.</p>
+              </div>
+            )}
             {liveUpdates.map((item, idx) => (
               <Reveal key={idx} delay={idx * 50} variant="fade">
-                <Link 
-                  href="/discovery" 
-                  className="group grid grid-cols-1 lg:grid-cols-[140px_1fr] gap-x-12 py-12 border-b border-rg-line last:border-0 hover:px-6 transition-all duration-500"
-                >
+                <article className="grid grid-cols-1 lg:grid-cols-[140px_1fr] gap-x-12 py-12 border-b border-rg-line last:border-0">
                   {/* Date/Kind Column */}
                   <div className="flex flex-col gap-2 mb-4 lg:mb-0">
                     <span className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">{item.date}</span>
@@ -54,17 +63,14 @@ export default async function UpdatesPage() {
 
                   {/* Title/Excerpt Column */}
                   <div className="flex flex-col gap-4">
-                    <div className="flex justify-between items-start gap-8">
-                      <DisplayHeading as="h3" size="sm" className="m-0 leading-tight group-hover:text-rg-accent transition-colors duration-300">
-                        {item.title}
-                      </DisplayHeading>
-                      <span className="text-2xl text-rg-ink-mute group-hover:text-rg-accent group-hover:translate-x-1 transition-all duration-300">→</span>
-                    </div>
+                    <DisplayHeading as="h3" size="sm" className="m-0 leading-tight">
+                      {item.title}
+                    </DisplayHeading>
                     <p className="text-rg-ink-soft leading-relaxed max-w-[65ch]">
                       {item.excerpt}
                     </p>
                   </div>
-                </Link>
+                </article>
               </Reveal>
             ))}
           </div>

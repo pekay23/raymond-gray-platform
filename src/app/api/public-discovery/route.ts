@@ -2,8 +2,30 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { rateLimit } from '@/lib/rate-limit';
 import { sendAdminInquiryNotification } from '@/lib/email';
+import { z } from 'zod';
 
 const MIN_SUBMIT_TIME_MS = 2000; // Safety throttling
+
+const publicDiscoverySchema = z.object({
+  name: z.string().min(1).max(200),
+  email: z.string().email(),
+  phone: z.string().optional(),
+  message: z.string().max(5000).optional(),
+  companyName: z.string().optional(),
+  services: z.union([z.string(), z.array(z.string())]).optional(),
+  // Pass through additional fields used by the composite message builder
+  role: z.string().optional(),
+  org: z.string().min(1).max(500),
+  sector: z.string().optional(),
+  location: z.string().min(1).max(500),
+  prop_type: z.string().optional(),
+  area: z.string().optional(),
+  headcount: z.string().optional(),
+  brief: z.string().optional(),
+  target_date: z.string().optional(),
+  urgency: z.string().optional(),
+  formLoadedAt: z.number().optional(),
+});
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim()
@@ -17,18 +39,21 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    
-    const { 
+
+    const parseResult = publicDiscoverySchema.safeParse(body);
+    if (!parseResult.success) {
+      return NextResponse.json(
+        { error: "Validation failed", details: parseResult.error.format() },
+        { status: 400 }
+      );
+    }
+
+    const {
       name, email, phone, role, org, sector,
       location, prop_type, area, headcount,
       services, brief, target_date, urgency,
-      formLoadedAt 
-    } = body;
-
-    // Basic validation for critical fields
-    if (!name || !email || !location || !org) {
-      return NextResponse.json({ error: "Missing required fields: name, email, org, or location" }, { status: 400 });
-    }
+      formLoadedAt
+    } = parseResult.data;
 
     // Timing check: prevent instant bot spam
     const loadedAt = Number(formLoadedAt);

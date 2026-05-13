@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { resend } from "@/lib/resend";
 import crypto from "crypto";
 import { rateLimit } from "@/lib/rate-limit";
-import { signupSchema } from "@/lib/validations";
+import { signupSchema } from "@/lib/validations/auth";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim()

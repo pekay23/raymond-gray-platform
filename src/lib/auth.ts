@@ -64,6 +64,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           email: user.email,
           name: user.name,
           role: user.role,
+          status: user.status,
           emailVerified: user.emailVerified,
         };
       },

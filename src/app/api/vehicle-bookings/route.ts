@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
-import { vehicleBookingCreateSchema } from "@/lib/validations";
+import { vehicleBookingCreateSchema } from "@/lib/validations/vehicle-bookings";
 import { generateJobId } from "@/lib/job-id";
 import { rateLimit } from "@/lib/rate-limit";
 import { appendBookingToSheet } from "@/lib/google-sheets";
@@ -39,12 +39,12 @@ export async function POST(request: Request) {
 
     // Honeypot: silently reject bot submissions
     if (data.honeypot) {
-      return NextResponse.json({ success: true, jobId: "RGV-00000" });
+      return NextResponse.json({ success: true, jobId: `RGV-${String(Math.floor(Math.random() * 90000) + 10000).padStart(5, "0")}` });
     }
 
     // Timing check: reject fast submissions
     if (data.formLoadedAt && Date.now() - data.formLoadedAt < MIN_SUBMIT_TIME_MS) {
-      return NextResponse.json({ success: true, jobId: "RGV-00000" });
+      return NextResponse.json({ success: true, jobId: `RGV-${String(Math.floor(Math.random() * 90000) + 10000).padStart(5, "0")}` });
     }
 
     const jobId = await generateJobId();

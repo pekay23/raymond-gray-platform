@@ -21,7 +21,7 @@ export function JobTimer({ startTime }: { startTime: Date }) {
   }, [startTime]);
 
   return (
-    <span className="font-mono font-bold tracking-widest text-[inherit] tabular-nums transition-all duration-300">
+    <span className="font-mono font-bold tracking-widest text-inherit tabular-nums transition-all duration-300">
       {elapsed}
     </span>
   );

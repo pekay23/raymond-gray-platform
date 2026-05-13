@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { hash } from "bcryptjs";
-import { adminUserCreateSchema, adminUserUpdateSchema } from "@/lib/validations";
+import { adminUserCreateSchema, adminUserUpdateSchema } from "@/lib/validations/users";
 
 export async function GET() {
   const session = await auth();
@@ -24,19 +24,8 @@ export async function GET() {
         emailVerified: true,
         _count: {
           select: {
-            vehicleJobs: true // Total jobs
-          }
-        },
-        vehicleJobs: {
-          where: {
-            status: {
-              in: ["BOOKED", "QUOTED", "APPROVED", "IN_PROGRESS"]
-            }
-          },
-          select: {
-            id: true,
-            jobId: true,
-            status: true
+            vehicleJobs: true,
+            assignedJobs: true,
           }
         }
       }
@@ -80,7 +69,7 @@ export async function POST(req: Request) {
         email, 
         password: hashedPassword, 
         role, 
-        status: (status as any) || "APPROVED", // New admins start as approved if designated by admin
+        status: status || "APPROVED",
         specialty,
         emailVerified: new Date() 
       },
@@ -130,7 +119,7 @@ export async function PATCH(req: Request) {
 
     const updatedUser = await prisma.user.update({
       where: { id },
-      data: updateData as any,
+      data: updateData,
       select: { id: true, name: true, email: true, role: true, status: true, specialty: true, emailVerified: true, image: true },
     });
 

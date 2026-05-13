@@ -84,18 +84,18 @@ export const adminConfig: PortalConfig = {
     {
       label: "Technical Services",
       items: [
-        { href: "/admin/engineering", label: "M&E Engineering", icon: Wrench },
-        { href: "/admin/bms", label: "BMS & HVAC", icon: Snowflake },
-        { href: "/admin/energy", label: "Energy & Power", icon: Zap },
-        { href: "/admin/safety", label: "Fire & Safety", icon: Flame },
+        { href: "/admin/domains/engineering", label: "M&E Engineering", icon: Wrench },
+        { href: "/admin/domains/bms", label: "BMS & HVAC", icon: Snowflake },
+        { href: "/admin/domains/energy", label: "Energy & Power", icon: Zap },
+        { href: "/admin/domains/safety", label: "Fire & Safety", icon: Flame },
       ],
     },
     {
       label: "Facilities & Help",
       items: [
-        { href: "/admin/workplace", label: "Workplace", icon: Briefcase },
-        { href: "/admin/hospitality", label: "Hospitality", icon: Coffee },
-        { href: "/admin/security", label: "Security", icon: Shield },
+        { href: "/admin/domains/workplace", label: "Workplace", icon: Briefcase },
+        { href: "/admin/domains/hospitality", label: "Hospitality", icon: Coffee },
+        { href: "/admin/domains/security", label: "Security", icon: Shield },
       ],
     },
     {

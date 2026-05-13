@@ -1,13 +1,17 @@
-
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  SectionShell, 
-  DisplayHeading, 
+import {
+  SectionShell,
+  DisplayHeading,
   Reveal,
   FinalCtaSection
 } from "@/components/public";
+
+export const metadata: Metadata = {
+  title: "Workplace Services | Raymond Gray",
+  description: "Workplace support services including space planning, moves, concierge, travel management, security, and workplace experience delivered as part of our IFM framework.",
+};
 
 export default function WorkplacePage() {
   return (

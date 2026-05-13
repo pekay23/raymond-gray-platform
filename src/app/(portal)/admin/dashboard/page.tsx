@@ -255,7 +255,7 @@ export default async function AdminDashboard() {
           <p className="text-[11px] text-muted-foreground font-medium mt-2">Total jobs currently being worked on.</p>
         </div>
 
-        <div className="group relative bg-gradient-to-br from-primary/[0.03] to-transparent bg-card hover:bg-accent/5 transition-all duration-500 border border-primary/20 rounded-2xl p-6 shadow-sm hover:shadow-md overflow-hidden">
+        <div className="group relative bg-linear-to-br from-primary/3 to-transparent bg-card hover:bg-accent/5 transition-all duration-500 border border-primary/20 rounded-2xl p-6 shadow-sm hover:shadow-md overflow-hidden">
           <div className="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
             <UsersIcon className="w-24 h-24 rotate-12" />
           </div>
@@ -278,7 +278,7 @@ export default async function AdminDashboard() {
           
           {/* Sophisticated Chart Complex */}
           <div className="bg-card border border-border/50 rounded-3xl shadow-sm p-8 overflow-hidden relative">
-            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+            <div className="absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent via-primary/30 to-transparent" />
             <div className="flex justify-between items-center mb-8">
               <div>
                 <h3 className="text-xl font-black tracking-tight">Work Summary</h3>

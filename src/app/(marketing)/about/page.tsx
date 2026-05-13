@@ -1,12 +1,16 @@
-
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  SectionShell, 
-  DisplayHeading, 
-  Reveal 
+import {
+  SectionShell,
+  DisplayHeading,
+  Reveal
 } from "@/components/public";
+
+export const metadata: Metadata = {
+  title: "About Us | Raymond Gray",
+  description: "Learn about Raymond Gray's origins, mission, and commitment to delivering integrated facilities management with UK-trained engineering standards in Ghana.",
+};
 
 export default function AboutPage() {
   return (
@@ -343,8 +347,6 @@ export default function AboutPage() {
                   Raymond Gray Facilities<br />& Engineering
                 </DisplayHeading>
                 <p className="text-lg text-white/70 leading-relaxed max-w-[30ch]">
-                  [Street Address]<br />
-                  [Area/Neighborhood]<br />
                   Accra, Ghana
                 </p>
                 <div className="mt-12 flex items-center gap-3">

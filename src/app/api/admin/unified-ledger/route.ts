@@ -13,6 +13,7 @@ export async function GET() {
     // Fetch generic inquiries
     const inquiries = await prisma.inquiry.findMany({
       orderBy: { createdAt: 'desc' },
+      take: 500,
       include: {
         technician: { select: { name: true } }
       }
@@ -21,6 +22,7 @@ export async function GET() {
     // Fetch vehicle bookings
     const vehicleBookings = await prisma.vehicleBooking.findMany({
       orderBy: { createdAt: 'desc' },
+      take: 500,
       include: {
         technician: { select: { name: true } }
       }

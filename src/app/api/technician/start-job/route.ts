@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
-import { jobCodeSchema } from "@/lib/validations";
+import { jobCodeSchema } from "@/lib/validations/inquiries";
 
 export async function POST(req: Request) {
   const session = await auth();
@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   if (!session || !session.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  if (session.user.role !== "TECHNICIAN") {
+  if (session.user.role !== "TECHNICIAN" || session.user.status !== "APPROVED") {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 

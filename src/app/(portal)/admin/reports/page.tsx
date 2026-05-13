@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Loader2, TrendingUp, Briefcase, Car, DollarSign, Activity, PieChart, CalendarRange } from "lucide-react";
+import { Loader2, TrendingUp, Briefcase, Car, DollarSign, Activity, PieChart, CalendarRange, Download } from "lucide-react";
+import { toast } from "sonner";
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, 
   AreaChart, Area, PieChart as RePie, Pie, Cell, Legend
@@ -57,6 +58,53 @@ export default function ReportsPage() {
       </div>
     );
   }
+
+  const exportCSV = () => {
+    try {
+      const rows: string[] = [];
+
+      // Summary section
+      rows.push("Section,Metric,Value");
+      rows.push(`Summary,Gross Settled Revenue (GHS),${data.overview.totalRevenue}`);
+      rows.push(`Summary,Global Intake Flow,${data.overview.totalOrders}`);
+      rows.push(`Summary,Facilities Pipeline,${data.overview.facilitiesCount}`);
+      rows.push(`Summary,Fleet Operations,${data.overview.vehiclesCount}`);
+      rows.push("");
+
+      // Timeline section
+      rows.push("Month,Facility (GHS),Vehicle (GHS),Total (GHS)");
+      data.timeline.forEach((row) => {
+        rows.push(`${row.month},${row.facility},${row.vehicle},${row.total}`);
+      });
+      rows.push("");
+
+      // Breakdowns
+      rows.push("Facilities Breakdown,Name,Count");
+      data.breakdowns.facilities.forEach((item) => {
+        rows.push(`Facilities,${item.name},${item.value}`);
+      });
+      rows.push("");
+
+      rows.push("Vehicle Breakdown,Name,Count");
+      data.breakdowns.vehicles.forEach((item) => {
+        rows.push(`Vehicles,${item.name},${item.value}`);
+      });
+
+      const csv = rows.join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `raymond-gray-report-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      toast.success("CSV report exported successfully");
+    } catch {
+      toast.error("Failed to export CSV");
+    }
+  };
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">

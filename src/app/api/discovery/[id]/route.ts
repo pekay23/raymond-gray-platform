@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
-import { discoveryReportSchema } from "@/lib/validations";
+import { discoveryReportSchema } from "@/lib/validations/discovery";
 import type { Prisma } from "@/generated/prisma";
 
 export async function GET(

@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/faqs",
     "/discovery",
+    "/portfolio",
+    "/updates",
     "/services",
     "/services/ifm",
     "/services/engineering",
@@ -16,6 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/hospitality",
     "/services/vehicle-repairs",
     "/services/construction",
+    "/services/emergency",
+    "/services/scheduled",
+    "/services/servicing",
+    "/services/audit",
   ];
 
   return staticRoutes.map((route) => ({

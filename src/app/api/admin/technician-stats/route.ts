@@ -23,40 +23,40 @@ export async function GET() {
             vehicleJobs: true,
           }
         },
-        vehicleJobs: {
-          orderBy: { createdAt: "desc" },
-          select: {
-            id: true,
-            jobId: true,
-            status: true,
-            vehicleMake: true,
-            vehicleModel: true,
-            updatedAt: true,
-            createdAt: true,
-          }
-        }
       }
     });
 
-    const stats = technicians.map(tech => {
-      const activeJobs = tech.vehicleJobs.filter(j => 
-        ["BOOKED", "QUOTED", "APPROVED", "IN_PROGRESS"].includes(j.status)
-      );
-      
-      const pendingConfirmation = tech.vehicleJobs.filter(j => 
-        ["BOOKED", "QUOTED", "APPROVED"].includes(j.status)
-      );
+    const stats = await Promise.all(technicians.map(async (tech) => {
+      const activeCount = await prisma.vehicleBooking.count({
+        where: {
+          technicianId: tech.id,
+          status: { in: ["BOOKED", "QUOTED", "APPROVED", "IN_PROGRESS"] },
+        },
+      });
 
-      const completedJobsCount = tech._count.vehicleJobs - activeJobs.length;
+      const pendingConfirmationCount = await prisma.vehicleBooking.count({
+        where: {
+          technicianId: tech.id,
+          status: { in: ["BOOKED", "QUOTED", "APPROVED"] },
+        },
+      });
+
+      const completedCount = tech._count.vehicleJobs - activeCount;
+
+      const lastJob = await prisma.vehicleBooking.findFirst({
+        where: { technicianId: tech.id },
+        orderBy: { updatedAt: 'desc' },
+        select: { updatedAt: true },
+      });
 
       return {
         ...tech,
-        activeCount: activeJobs.length,
-        pendingConfirmationCount: pendingConfirmation.length,
-        completedCount: completedJobsCount,
-        lastActivity: tech.vehicleJobs[0]?.updatedAt || null,
+        activeCount,
+        pendingConfirmationCount,
+        completedCount,
+        lastActivity: lastJob?.updatedAt || null,
       };
-    });
+    }));
 
     return NextResponse.json(stats);
   } catch (error) {

@@ -1,13 +1,17 @@
-
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  SectionShell, 
-  DisplayHeading, 
+import {
+  SectionShell,
+  DisplayHeading,
   Reveal,
   FinalCtaSection
 } from "@/components/public";
+
+export const metadata: Metadata = {
+  title: "Engineering Services | Raymond Gray",
+  description: "Engineering-led maintenance and reliability solutions across HVAC, power, water, fire safety, controls, and IT infrastructure managed to UK standards.",
+};
 
 export default function TechnicalPage() {
   return (

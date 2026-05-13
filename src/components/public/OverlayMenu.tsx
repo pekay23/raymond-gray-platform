@@ -87,11 +87,15 @@ export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => 
           <div className="space-y-12">
             <div>
               <p className="rg-label">Inquiries</p>
-              <a href="mailto:hello@raymond-gray.com">hello@raymond-gray.com</a>
+              <a href="mailto:hello@raymond-gray.org">hello@raymond-gray.org</a>
+            </div>
+            <div>
+              <p className="rg-label">Direct Line</p>
+              <a href="tel:+233551010108">+233 551 010 108</a>
             </div>
             <div>
               <p className="rg-label">Headquarters — Accra</p>
-              <p>[Building Name/Address],<br />Accra, Ghana</p>
+              <p>Accra, Ghana</p>
             </div>
           </div>
 

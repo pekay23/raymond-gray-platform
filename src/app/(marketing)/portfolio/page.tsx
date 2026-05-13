@@ -56,8 +56,8 @@ export default function PortfolioPage() {
                   {/* Leverages native intrinsic ratio parsing for 100% dimensional accuracy */}
                   <img
                     src={src}
-                    alt={`Raymond Gray Delivery Example ${index + 1}`}
-                    loading="lazy"
+                    alt={`Raymond Gray project — construction, finishing, and specialist craftsmanship example ${index + 1} of 38`}
+                    loading={index < 8 ? "eager" : "lazy"}
                     className="w-full h-auto object-contain block grayscale hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105"
                   />
                 </div>

@@ -96,6 +96,23 @@ export default function RootLayout({
           <SpeedInsights />
           <Analytics />
         </Providers>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Raymond Gray",
+              url: "https://www.raymondgray.com",
+              description: "Integrated facilities management, engineering, and vehicle services across Africa.",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Accra",
+                addressCountry: "GH",
+              },
+            }),
+          }}
+        />
       </body>
     </html>
   );

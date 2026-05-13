@@ -1,12 +1,16 @@
-
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  SectionShell, 
-  DisplayHeading, 
-  Reveal 
+import {
+  SectionShell,
+  DisplayHeading,
+  Reveal
 } from "@/components/public";
+
+export const metadata: Metadata = {
+  title: "Services | Raymond Gray",
+  description: "Explore Raymond Gray's full service catalogue including integrated facility management, engineering, workplace support, hospitality, automotive, and specialist construction services.",
+};
 
 const coreServices = [
   ["01", "Integrated Facility Management", "One SLA, one helpdesk, one report across technical, workplace, and hospitality services.", "/images/services/card-ifm.webp", "/services/ifm"],

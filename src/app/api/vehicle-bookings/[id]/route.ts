@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
-import { vehicleBookingUpdateSchema } from "@/lib/validations";
+import { vehicleBookingUpdateSchema } from "@/lib/validations/vehicle-bookings";
 
 // ADMIN: Update a vehicle booking (status, tech assignment, quoting, invoicing)
 export async function PATCH(
@@ -33,6 +33,20 @@ export async function PATCH(
     const booking = await prisma.vehicleBooking.findUnique({ where: { id } });
     if (!booking) {
       return NextResponse.json({ error: "Booking not found" }, { status: 404 });
+    }
+
+    // Verify technician exists and is valid before assignment
+    if (result.data.technicianId) {
+      const technician = await prisma.user.findUnique({
+        where: { id: result.data.technicianId },
+        select: { id: true, role: true, status: true },
+      });
+      if (!technician || technician.role !== "TECHNICIAN" || technician.status !== "APPROVED") {
+        return NextResponse.json(
+          { error: "Invalid technician: user must exist with role TECHNICIAN and status APPROVED" },
+          { status: 400 }
+        );
+      }
     }
 
     const updatedBooking = await prisma.vehicleBooking.update({

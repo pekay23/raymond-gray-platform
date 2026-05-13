@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import { z } from "zod";
+
+const newsUpdateCreateSchema = z.object({
+  title: z.string().min(1).max(200),
+  date: z.string().min(1),
+  kind: z.string().min(1).max(100),
+  excerpt: z.string().min(1).max(5000),
+  published: z.boolean().optional().default(true),
+});
 
 export async function GET() {
   const session = await auth();
@@ -11,6 +20,7 @@ export async function GET() {
   try {
     const updates = await prisma.newsUpdate.findMany({
       orderBy: { createdAt: "desc" },
+      take: 200,
     });
     return NextResponse.json(updates);
   } catch (error) {
@@ -27,19 +37,22 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const { title, date, kind, excerpt } = body;
+    const result = newsUpdateCreateSchema.safeParse(body);
 
-    if (!title || !date || !kind || !excerpt) {
-      return NextResponse.json({ error: "Missing crucial data metrics." }, { status: 400 });
+    if (!result.success) {
+      return NextResponse.json(
+        { error: "Validation failed", details: result.error.format() },
+        { status: 400 }
+      );
     }
 
     const createdUpdate = await prisma.newsUpdate.create({
       data: {
-        title,
-        date,
-        kind,
-        excerpt,
-        published: true,
+        title: result.data.title,
+        date: result.data.date,
+        kind: result.data.kind,
+        excerpt: result.data.excerpt,
+        published: result.data.published,
       },
     });
 

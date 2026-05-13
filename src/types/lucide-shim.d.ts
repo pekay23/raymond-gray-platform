@@ -18,4 +18,5 @@ declare module 'lucide-react' {
   export const Grid: LucideIcon;
   export const Tag: LucideIcon;
   export const AlignLeft: LucideIcon;
+  export const Download: LucideIcon;
 }

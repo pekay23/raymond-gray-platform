@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import crypto from "crypto";
-import { assignTechSchema } from "@/lib/validations";
+import { assignTechSchema } from "@/lib/validations/inquiries";
 
 /**
  * Generate a secure 8-character alphanumeric code.
@@ -44,7 +44,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       const [technician, inquiry] = await Promise.all([
         tx.user.findUnique({
           where: { id: technicianId },
-          select: { id: true, role: true },
+          select: { id: true, role: true, status: true },
         }),
         tx.inquiry.findUnique({
           where: { id: inquiryId },
@@ -52,7 +52,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
         }),
       ]);
 
-      if (!technician || technician.role !== "TECHNICIAN") {
+      if (!technician || technician.role !== "TECHNICIAN" || technician.status !== "APPROVED") {
         throw new Error("INVALID_TECHNICIAN");
       }
       if (!inquiry) {
@@ -66,6 +66,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
           status: "ASSIGNED",
           startCode,
           endCode,
+          autoSuggested: false, // Officially lock manual assignment
         },
       });
     });

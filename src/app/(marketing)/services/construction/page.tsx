@@ -1,11 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  SectionShell, 
-  DisplayHeading, 
+import {
+  SectionShell,
+  DisplayHeading,
   Reveal,
   FinalCtaSection
 } from "@/components/public";
+
+export const metadata: Metadata = {
+  title: "Construction & Finishing | Raymond Gray",
+  description: "Specialist construction finishing, interior decor, the BUILD MY HOME FOR ME phased homebuilding product, and residential facility management services.",
+};
 
 export default function ConstructionPage() {
   return (

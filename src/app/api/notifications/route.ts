@@ -1,6 +1,12 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { z } from "zod";
+
+const notificationPatchSchema = z.object({
+  id: z.string().optional(),
+  read: z.boolean().optional(),
+});
 
 export async function GET() {
   const session = await auth();
@@ -29,8 +35,18 @@ export async function PATCH(req: Request) {
   }
 
   try {
-    const { id, read } = await req.json();
-    
+    const body = await req.json();
+    const result = notificationPatchSchema.safeParse(body);
+
+    if (!result.success) {
+      return NextResponse.json(
+        { error: "Validation failed", details: result.error.format() },
+        { status: 400 }
+      );
+    }
+
+    const { id, read } = result.data;
+
     if (id) {
       await prisma.notification.update({
         where: { id, userId: session.user.id },

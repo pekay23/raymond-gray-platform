@@ -32,7 +32,10 @@ export default auth((req: NextRequest & { auth: Session | null }) => {
       return NextResponse.next();
     }
     const signInUrl = new URL("/signin", req.url);
-    signInUrl.searchParams.set("callbackUrl", pathname);
+    // Only allow known portal paths as callback URLs to prevent open redirects
+    const safePrefixes = ["/admin", "/technician", "/client"];
+    const callbackUrl = safePrefixes.some(p => pathname.startsWith(p)) ? pathname : "/";
+    signInUrl.searchParams.set("callbackUrl", callbackUrl);
     return NextResponse.redirect(signInUrl);
   }
 

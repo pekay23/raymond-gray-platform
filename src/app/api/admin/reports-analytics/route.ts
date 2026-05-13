@@ -11,23 +11,26 @@ export async function GET() {
   }
 
   try {
-    // Use raw SQL queries to fully bypass Prisma schema-caching memory locks!
-    
-    // 1. General Totals
-    const vehicleSum: any[] = await prisma.$queryRaw`SELECT SUM("approvedAmount") as sum, COUNT("id")::int as count FROM "VehicleBooking"`;
-    const facilitySum: any[] = await prisma.$queryRaw`SELECT SUM("approvedAmount") as sum, COUNT("id")::int as count FROM "Inquiry"`;
+    // 1. General Totals using Prisma aggregation API
+    const vehicleAgg = await prisma.vehicleBooking.aggregate({
+      _sum: { approvedAmount: true },
+      _count: { id: true },
+    });
+    const facilityAgg = await prisma.inquiry.aggregate({
+      _sum: { approvedAmount: true },
+      _count: { id: true },
+    });
 
-    const totalRevenue = Number(vehicleSum[0]?.sum || 0) + Number(facilitySum[0]?.sum || 0);
-    const totalOrders = Number(vehicleSum[0]?.count || 0) + Number(facilitySum[0]?.count || 0);
+    const totalRevenue = Number(vehicleAgg._sum.approvedAmount || 0) + Number(facilityAgg._sum.approvedAmount || 0);
+    const totalOrders = vehicleAgg._count.id + facilityAgg._count.id;
 
-    // 2. Group By Status
+    // 2. Group By Status (Prisma can't do arbitrary GROUP BY easily, keep raw SQL)
     const rawFacStats: any[] = await prisma.$queryRaw`SELECT "status", COUNT("id")::int as count FROM "Inquiry" GROUP BY "status"`;
     const rawVehStats: any[] = await prisma.$queryRaw`SELECT "status", COUNT("id")::int as count FROM "VehicleBooking" GROUP BY "status"`;
 
     // 3. Timeline data extraction (Fetch raw PAID records last 6 months)
     const sixMonthsAgo = subMonths(new Date(), 6);
-    
-    // Execute raw selects to avoid schema object validator triggers completely
+
     const facPaidRaw: any[] = await prisma.$queryRaw`SELECT "approvedAmount", "updatedAt" FROM "Inquiry" WHERE "paymentStatus" = 'PAID' AND "updatedAt" >= ${sixMonthsAgo}`;
     const vehPaidRaw: any[] = await prisma.$queryRaw`SELECT "approvedAmount", "updatedAt" FROM "VehicleBooking" WHERE "paymentStatus" = 'PAID' AND "updatedAt" >= ${sixMonthsAgo}`;
 
@@ -61,8 +64,8 @@ export async function GET() {
       overview: {
         totalRevenue,
         totalOrders,
-        facilitiesCount: Number(facilitySum[0]?.count || 0),
-        vehiclesCount: Number(vehicleSum[0]?.count || 0)
+        facilitiesCount: facilityAgg._count.id,
+        vehiclesCount: vehicleAgg._count.id
       },
       timeline: Object.values(monthlyMap),
       breakdowns: {
@@ -72,14 +75,17 @@ export async function GET() {
     };
 
     // ABSOLUTE SAFETY VALVE: Deep Clean payload removing potential hidden BigInt objects from Prisma!
-    const safePayload = JSON.parse(JSON.stringify(payload, (key, value) => 
+    const safePayload = JSON.parse(JSON.stringify(payload, (key, value) =>
       typeof value === 'bigint' ? Number(value) : value
     ));
 
     return NextResponse.json(safePayload);
 
   } catch (error: any) {
-    console.error("[Raw Report SQL Error]", error);
-    return NextResponse.json({ error: "Runtime execution failure", details: error?.message || "Unknown" }, { status: 500 });
+    console.error("[Report Analytics Error]", error);
+    return NextResponse.json(
+      { error: "Runtime execution failure", details: process.env.NODE_ENV !== "production" ? (error as Error).message : undefined },
+      { status: 500 }
+    );
   }
 }

@@ -41,7 +41,7 @@ export function ConstructionGallerySection() {
                   <div className={cn(
                     "relative w-full overflow-hidden",
                     // Random-looking but deterministic variations based on index for visual rhythm
-                    index % 3 === 0 ? "aspect-[3/4]" : index % 3 === 1 ? "aspect-square" : "aspect-[4/5]"
+                    index % 3 === 0 ? "aspect-3/4" : index % 3 === 1 ? "aspect-square" : "aspect-4/5"
                   )}>
                     <Image
                       src={src}
@@ -67,6 +67,7 @@ export function ConstructionGallerySection() {
               <button
                 onClick={() => setIsExpanded(true)}
                 className="rg-btn rg-btn-outline z-20 relative"
+                aria-label="View full gallery"
               >
                 <span>View Full Gallery ({images.length} Images)</span><span>↓</span>
               </button>

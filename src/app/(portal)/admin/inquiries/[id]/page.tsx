@@ -137,8 +137,8 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
 
             <div className="p-8 space-y-8">
               <div className="space-y-4">
-                {inquiry.technician ? (
-                  <div className="bg-primary/5 border border-primary/20 p-5 rounded-2xl relative overflow-hidden group">
+                {inquiry.technician && !inquiry.autoSuggested ? (
+                  <div className="bg-primary/5 border border-primary/20 p-5 rounded-2xl relative overflow-hidden group animate-in fade-in zoom-in-95 duration-300">
                     <div className="absolute -right-2 -bottom-2 opacity-[0.05] group-hover:rotate-12 transition-transform">
                       <ShieldCheck className="w-16 h-16" />
                     </div>
@@ -151,6 +151,18 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
                       </div>
                     )}
                   </div>
+                ) : inquiry.technician && inquiry.autoSuggested ? (
+                  <div className="bg-amber-500/5 border-2 border-dashed border-amber-500/30 p-5 rounded-2xl relative overflow-hidden group animate-pulse duration-2000">
+                    <div className="absolute -right-2 -bottom-2 opacity-10 group-hover:scale-110 transition-transform">
+                      <Activity className="w-16 h-16 text-amber-500/50" />
+                    </div>
+                    <p className="text-[10px] text-amber-600 dark:text-amber-400 font-black uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
+                      Proposed Recommendation
+                    </p>
+                    <p className="text-lg font-black text-foreground tracking-tight">{inquiry.technician.name}</p>
+                    <p className="text-[10px] font-semibold text-muted-foreground mt-2">Selected automatically by category match & active workload capacity.</p>
+                  </div>
                 ) : (
                   <div className="bg-muted/30 border border-dashed border-border p-6 rounded-2xl text-center">
                     <p className="text-xs font-bold text-muted-foreground italic opacity-50">No technician assigned yet.</p>
@@ -162,6 +174,7 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
                 <AssignTech 
                   inquiryId={inquiry.id} 
                   currentTechId={inquiry.technicianId} 
+                  autoSuggested={inquiry.autoSuggested}
                   status={inquiry.status}
                 />
               </div>

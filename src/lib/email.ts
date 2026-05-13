@@ -3,6 +3,16 @@ import { Resend } from "resend";
 const ADMIN_EMAIL = "admin@raymondgray.com";
 const FROM_EMAIL = "Raymond Gray <notifications@raymond-gray.org>";
 
+/** Escape user-provided strings for safe insertion into HTML email templates. */
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 function getResendClient() {
   const apiKey = process.env.RESEND_API_KEY;
   return apiKey ? new Resend(apiKey) : null;
@@ -49,34 +59,34 @@ export async function sendAdminBookingNotification(
     await resend.emails.send({
       from: FROM_EMAIL,
       to: ADMIN_EMAIL,
-      subject: `🚗 New Vehicle Booking: ${booking.jobId} — ${booking.vehicleMake} ${booking.vehicleModel}`,
+      subject: `New Vehicle Booking: ${escapeHtml(booking.jobId)} — ${escapeHtml(booking.vehicleMake)} ${escapeHtml(booking.vehicleModel)}`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: #0f172a; color: white; padding: 24px; border-radius: 12px 12px 0 0;">
-            <h1 style="margin: 0; font-size: 20px;">🚗 New Vehicle Booking</h1>
-            <p style="margin: 8px 0 0; opacity: 0.7; font-size: 14px;">Job ID: <strong>${booking.jobId}</strong></p>
+            <h1 style="margin: 0; font-size: 20px;">New Vehicle Booking</h1>
+            <p style="margin: 8px 0 0; opacity: 0.7; font-size: 14px;">Job ID: <strong>${escapeHtml(booking.jobId)}</strong></p>
           </div>
-          
+
           <div style="background: white; padding: 24px; border: 1px solid #e2e8f0; border-top: none;">
             <h2 style="font-size: 16px; color: #1e293b; margin: 0 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Customer Details</h2>
             <table style="width: 100%; font-size: 14px; border-collapse: collapse;">
-              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${booking.fullName}</td></tr>
-              <tr><td style="padding: 6px 0; color: #64748b;">WhatsApp</td><td style="padding: 6px 0; font-weight: 600;">${booking.whatsappNumber}</td></tr>
-              ${booking.email ? `<tr><td style="padding: 6px 0; color: #64748b;">Email</td><td style="padding: 6px 0;">${booking.email}</td></tr>` : ""}
-              <tr><td style="padding: 6px 0; color: #64748b;">Location</td><td style="padding: 6px 0;">${booking.location}</td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(booking.fullName)}</td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b;">WhatsApp</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(booking.whatsappNumber)}</td></tr>
+              ${booking.email ? `<tr><td style="padding: 6px 0; color: #64748b;">Email</td><td style="padding: 6px 0;">${escapeHtml(booking.email)}</td></tr>` : ""}
+              <tr><td style="padding: 6px 0; color: #64748b;">Location</td><td style="padding: 6px 0;">${escapeHtml(booking.location)}</td></tr>
             </table>
-            
+
             <h2 style="font-size: 16px; color: #1e293b; margin: 24px 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Vehicle Details</h2>
             <table style="width: 100%; font-size: 14px; border-collapse: collapse;">
-              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Vehicle</td><td style="padding: 6px 0; font-weight: 600;">${booking.vehicleMake} ${booking.vehicleModel}</td></tr>
-              <tr><td style="padding: 6px 0; color: #64748b;">Registration</td><td style="padding: 6px 0; font-weight: 600;">${booking.regNumber}</td></tr>
-              ${booking.odometer ? `<tr><td style="padding: 6px 0; color: #64748b;">Odometer</td><td style="padding: 6px 0;">${booking.odometer}</td></tr>` : ""}
-              <tr><td style="padding: 6px 0; color: #64748b;">Service Type</td><td style="padding: 6px 0;"><span style="background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 12px;">${booking.serviceType}</span></td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Vehicle</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(booking.vehicleMake)} ${escapeHtml(booking.vehicleModel)}</td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b;">Registration</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(booking.regNumber)}</td></tr>
+              ${booking.odometer ? `<tr><td style="padding: 6px 0; color: #64748b;">Odometer</td><td style="padding: 6px 0;">${escapeHtml(booking.odometer)}</td></tr>` : ""}
+              <tr><td style="padding: 6px 0; color: #64748b;">Service Type</td><td style="padding: 6px 0;"><span style="background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 12px;">${escapeHtml(booking.serviceType)}</span></td></tr>
             </table>
-            
+
             <h2 style="font-size: 16px; color: #1e293b; margin: 24px 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Request</h2>
-            <p style="font-size: 14px; color: #334155; line-height: 1.6; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">${booking.description}</p>
-            ${booking.preferredDate ? `<p style="font-size: 13px; color: #64748b; margin-top: 8px;">📅 Preferred: ${booking.preferredDate}</p>` : ""}
+            <p style="font-size: 14px; color: #334155; line-height: 1.6; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">${escapeHtml(booking.description)}</p>
+            ${booking.preferredDate ? `<p style="font-size: 13px; color: #64748b; margin-top: 8px;">Preferred: ${escapeHtml(booking.preferredDate)}</p>` : ""}
           </div>
           
           <div style="background: #f8fafc; padding: 16px 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; text-align: center;">
@@ -107,25 +117,25 @@ export async function sendAdminInquiryNotification(
     await resend.emails.send({
       from: FROM_EMAIL,
       to: ADMIN_EMAIL,
-      subject: `🛠️ New Service Request: ${inquiry.serviceType} — ${inquiry.name}`,
+      subject: `New Service Request: ${escapeHtml(inquiry.serviceType)} — ${escapeHtml(inquiry.name)}`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: #0f172a; color: white; padding: 24px; border-radius: 12px 12px 0 0;">
-            <h1 style="margin: 0; font-size: 20px;">🛠️ New Service Request</h1>
-            <p style="margin: 8px 0 0; opacity: 0.7; font-size: 14px;">Type: <strong>${inquiry.serviceType}</strong></p>
+            <h1 style="margin: 0; font-size: 20px;">New Service Request</h1>
+            <p style="margin: 8px 0 0; opacity: 0.7; font-size: 14px;">Type: <strong>${escapeHtml(inquiry.serviceType)}</strong></p>
           </div>
-          
+
           <div style="background: white; padding: 24px; border: 1px solid #e2e8f0; border-top: none;">
             <h2 style="font-size: 16px; color: #1e293b; margin: 0 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Customer Details</h2>
             <table style="width: 100%; font-size: 14px; border-collapse: collapse;">
-              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${inquiry.name}</td></tr>
-              <tr><td style="padding: 6px 0; color: #64748b;">WhatsApp</td><td style="padding: 6px 0; font-weight: 600;">${inquiry.phone}</td></tr>
-              <tr><td style="padding: 6px 0; color: #64748b;">Email</td><td style="padding: 6px 0;">${inquiry.email}</td></tr>
-              ${inquiry.address ? `<tr><td style="padding: 6px 0; color: #64748b;">Address</td><td style="padding: 6px 0;">${inquiry.address}</td></tr>` : ""}
+              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(inquiry.name)}</td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b;">WhatsApp</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(inquiry.phone)}</td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b;">Email</td><td style="padding: 6px 0;">${escapeHtml(inquiry.email)}</td></tr>
+              ${inquiry.address ? `<tr><td style="padding: 6px 0; color: #64748b;">Address</td><td style="padding: 6px 0;">${escapeHtml(inquiry.address)}</td></tr>` : ""}
             </table>
-            
+
             <h2 style="font-size: 16px; color: #1e293b; margin: 24px 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Request Details</h2>
-            <div style="font-size: 14px; color: #334155; line-height: 1.6; background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; white-space: pre-wrap;">${inquiry.message}</div>
+            <div style="font-size: 14px; color: #334155; line-height: 1.6; background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; white-space: pre-wrap;">${escapeHtml(inquiry.message)}</div>
           </div>
           
           <div style="background: #f8fafc; padding: 16px 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; text-align: center;">
@@ -157,27 +167,27 @@ export async function sendCustomerConfirmation(
     await resend.emails.send({
       from: FROM_EMAIL,
       to: booking.email,
-      subject: `Booking Confirmed — ${booking.jobId} | Raymond Gray`,
+      subject: `Booking Confirmed — ${escapeHtml(booking.jobId)} | Raymond Gray`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: #0f172a; color: white; padding: 24px; border-radius: 12px 12px 0 0;">
-            <h1 style="margin: 0; font-size: 20px;">✅ Booking Confirmed</h1>
+            <h1 style="margin: 0; font-size: 20px;">Booking Confirmed</h1>
             <p style="margin: 8px 0 0; opacity: 0.7; font-size: 14px;">Thank you for choosing Raymond Gray</p>
           </div>
-          
+
           <div style="background: white; padding: 24px; border: 1px solid #e2e8f0; border-top: none;">
-            <p style="font-size: 16px; color: #1e293b;">Hi ${booking.fullName},</p>
+            <p style="font-size: 16px; color: #1e293b;">Hi ${escapeHtml(booking.fullName)},</p>
             <p style="font-size: 14px; color: #475569; line-height: 1.6;">Your vehicle service booking has been received. Here are your details:</p>
-            
+
             <div style="background: #f0f9ff; border: 2px dashed #93c5fd; border-radius: 12px; padding: 20px; margin: 20px 0; text-align: center;">
               <p style="margin: 0 0 4px; font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">Your Job ID</p>
-              <p style="margin: 0; font-size: 28px; font-family: monospace; font-weight: 700; color: #1d4ed8;">${booking.jobId}</p>
+              <p style="margin: 0; font-size: 28px; font-family: monospace; font-weight: 700; color: #1d4ed8;">${escapeHtml(booking.jobId)}</p>
               <p style="margin: 8px 0 0; font-size: 12px; color: #64748b;">Use this to track your booking</p>
             </div>
-            
+
             <table style="width: 100%; font-size: 14px; border-collapse: collapse;">
-              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Vehicle</td><td style="padding: 6px 0; font-weight: 600;">${booking.vehicleMake} ${booking.vehicleModel} (${booking.regNumber})</td></tr>
-              <tr><td style="padding: 6px 0; color: #64748b;">Service</td><td style="padding: 6px 0;"><span style="background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 12px;">${booking.serviceType}</span></td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Vehicle</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(booking.vehicleMake)} ${escapeHtml(booking.vehicleModel)} (${escapeHtml(booking.regNumber)})</td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b;">Service</td><td style="padding: 6px 0;"><span style="background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 12px;">${escapeHtml(booking.serviceType)}</span></td></tr>
             </table>
             
             <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0;">

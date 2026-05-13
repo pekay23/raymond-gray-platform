@@ -24,7 +24,8 @@
       "Bash(npm install:*)",
       "Read(//d d:/Projects/**)",
       "Bash(npx prisma:*)",
-      "WebFetch(domain:api.anthropic.com)"
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(npx -p typescript tsc --noEmit)"
     ]
   }
 }

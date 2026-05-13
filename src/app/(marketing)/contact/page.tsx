@@ -121,7 +121,6 @@ export default function ContactPage() {
                     <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 mb-4">Headquarters — Accra</p>
                     <p className="text-xl text-white leading-relaxed">
                       Raymond Gray Facilities<br />& Engineering<br />
-                      [Address line one]<br />
                       Accra, Ghana
                     </p>
                     <div className="mt-8 flex items-center gap-3">

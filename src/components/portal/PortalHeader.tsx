@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Menu, Bell, Search, Calendar, X, CheckCircle, Clock, AlertCircle, TrendingUp, Inbox, Loader2, Car, User, FileText, ChevronRight } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { useRouter, usePathname } from "next/navigation";
@@ -191,6 +191,7 @@ export function PortalHeader({ onMenuClick, config }: PortalHeaderProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-11 pr-10 py-5 rounded-xl border-transparent bg-muted/50 focus-visible:bg-background font-bold text-sm shadow-none"
+                aria-label="Search"
               />
               {isSearching ? (
                 <Loader2 className="absolute right-5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 animate-spin text-primary" />

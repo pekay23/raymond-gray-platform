@@ -1,12 +1,16 @@
-
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  SectionShell, 
-  DisplayHeading, 
-  Reveal 
+import {
+  SectionShell,
+  DisplayHeading,
+  Reveal
 } from "@/components/public";
+
+export const metadata: Metadata = {
+  title: "Integrated Facility Management | Raymond Gray",
+  description: "One partner for your entire facility. Raymond Gray consolidates technical, workplace, and hospitality services under one accountable IFM framework.",
+};
 
 export default function IFMPage() {
   return (

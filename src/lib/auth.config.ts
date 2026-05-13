@@ -16,6 +16,7 @@ export const authConfig = {
     async jwt({ token, user }) {
       if (user) {
         token.role = (user as { role: Role }).role;
+        token.status = (user as { status: string }).status;
         token.emailVerified = (user as { emailVerified: Date | null }).emailVerified;
       }
       return token;
@@ -23,6 +24,7 @@ export const authConfig = {
     async session({ session, token }) {
       if (session.user) {
         session.user.role = token.role as Role;
+        session.user.status = token.status as string;
         session.user.emailVerified = token.emailVerified as Date | null;
         session.user.id = token.sub as string;
       }

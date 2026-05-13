@@ -1,11 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  SectionShell, 
-  DisplayHeading, 
+import {
+  SectionShell,
+  DisplayHeading,
   Reveal,
   FinalCtaSection
 } from "@/components/public";
+
+export const metadata: Metadata = {
+  title: "Vehicle Repairs & Servicing | Raymond Gray",
+  description: "EV sales, electric and ICE vehicle maintenance, fleet management, and charging infrastructure services built on engineering discipline.",
+};
 
 export default function EVPage() {
   return (

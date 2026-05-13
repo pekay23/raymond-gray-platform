@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { auth } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
-import { confirmArrivalSchema } from "@/lib/validations";
+import { confirmArrivalSchema } from "@/lib/validations/inquiries";
 
 export async function POST(request: Request) {
   const session = await auth();
