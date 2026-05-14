@@ -112,14 +112,7 @@ export const TopNav: React.FC = () => {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '32px', pointerEvents: 'auto' }}>
-          {/* Quick contact — phone link */}
-          <a
-            href="tel:+233551010108"
-            className="hidden md:flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase hover:text-rg-accent transition-colors"
-            style={{ fontWeight: 500 }}
-          >
-            +233 551 010 108
-          </a>
+          {/* Phone link removed */}
 
           {/* Menu button — handoff: mono 11px, tracking 0.12em, gap 12px */}
           <button

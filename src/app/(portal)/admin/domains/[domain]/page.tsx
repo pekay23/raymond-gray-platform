@@ -28,7 +28,7 @@ export default async function DomainDashboardPage({
 
   const inquiries = await prisma.inquiry.findMany({
     orderBy: { createdAt: "desc" },
-    take: 100,
+    take: 200,
     select: {
       id: true,
       createdAt: true,
@@ -36,6 +36,9 @@ export default async function DomainDashboardPage({
       message: true,
       status: true,
       phone: true,
+      approvedAmount: true,
+      quotedAmount: true,
+      technician: { select: { name: true } },
     },
   });
 
@@ -45,9 +48,21 @@ export default async function DomainDashboardPage({
       return config.keywords.some((kw) => text.includes(kw));
     })
     .map((j) => ({
-      ...j,
+      id: j.id,
+      createdAt: j.createdAt,
+      name: j.name,
+      message: j.message,
+      status: j.status,
+      phone: j.phone,
       detailLink: `/admin/inquiries/${j.id}`,
     }));
+
+  const revenue = inquiries
+    .filter((job) => {
+      const text = (job.message + " " + (job.name || "")).toLowerCase();
+      return config.keywords.some((kw) => text.includes(kw));
+    })
+    .reduce((sum, j) => sum + (j.approvedAmount ?? j.quotedAmount ?? 0), 0);
 
   const stats = {
     total: domainJobs.length,
@@ -56,6 +71,7 @@ export default async function DomainDashboardPage({
     ).length,
     resolved: domainJobs.filter((j) => j.status === "RESOLVED").length,
     pending: domainJobs.filter((j) => j.status === "PENDING").length,
+    revenue,
   };
 
   const timelineData = [];

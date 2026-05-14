@@ -25,7 +25,26 @@
       "Read(//d d:/Projects/**)",
       "Bash(npx prisma:*)",
       "WebFetch(domain:api.anthropic.com)",
-      "Bash(npx -p typescript tsc --noEmit)"
+      "Bash(npx -p typescript tsc --noEmit)",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); const icons = Object.keys\\(l\\).filter\\(k => k.toLowerCase\\(\\).includes\\('note'\\)\\); console.log\\(icons\\)\")",
+      "Bash(node -e \"console.log\\(require\\('lucide-react/package.json'\\).version\\)\")",
+      "Bash(node -e \"const ts = require\\('typescript'\\); const prog = ts.createProgram\\(['node_modules/lucide-react/dist/lucide-react.d.ts'], {}\\); const src = prog.getSourceFile\\('node_modules/lucide-react/dist/lucide-react.d.ts'\\); const text = src.text; console.log\\(text.includes\\('NotebookPen'\\), text.includes\\('StickyNote'\\), text.includes\\('ClipboardList'\\)\\)\")",
+      "Bash(npx -p typescript tsc --noEmit --traceResolution src/app/\\\\\\(portal\\\\\\)/technician/jobs/\\\\[id\\\\]/page.tsx)",
+      "mcp__codegraph__codegraph_explore",
+      "mcp__codegraph__codegraph_files",
+      "Bash(node -e \"console.log\\(require\\('next/package.json'\\).version\\)\")",
+      "Bash(ls c:/Projects/raymond-gray-platform/node_modules/next/types*.d.ts)",
+      "Bash(ls c:/Projects/raymond-gray-platform/node_modules/next/*.d.ts)",
+      "Bash(ls node_modules/next/dist/types*.d.ts)",
+      "Bash(node -e \"const p=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\);const j=JSON.parse\\(p\\);console.log\\(JSON.stringify\\(j.exports&&j.exports['./image'],null,2\\)\\)\")",
+      "Bash(node -e \"const p=JSON.parse\\(require\\('fs'\\).readFileSync\\('node_modules/next/package.json','utf8'\\)\\);console.log\\(JSON.stringify\\(p.exports['./image'],null,2\\)\\)\")",
+      "Bash(node -e \"const fs=require\\('fs'\\);const p=JSON.parse\\(fs.readFileSync\\('package.json','utf8'\\)\\);console.log\\(p.packageManager||'none'\\)\")",
+      "Bash(bun add:*)",
+      "Bash(npx codegraph:*)"
+    ],
+    "additionalDirectories": [
+      "c:\\Projects\\raymond-gray-platform\\src\\app\\api\\technician\\jobs\\[id]",
+      "c:\\Projects\\raymond-gray-platform\\src\\app\\(portal)\\client"
     ]
   }
 }

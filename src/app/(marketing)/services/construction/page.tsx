@@ -219,10 +219,10 @@ export default function ConstructionPage() {
               <span className="font-mono text-white/50 text-[10px] uppercase tracking-widest">— By Invitation Only</span>
             </div>
             
-            <h2 className="font-serif italic font-light text-[clamp(64px,12vw,160px)] leading-[0.85] tracking-tight text-white! mb-24">
+            <h2 className="font-serif italic font-light text-[clamp(48px,9vw,120px)] leading-[0.85] tracking-tight text-white! mb-24">
               <span className="text-rg-accent not-italic">Build</span><br />
               <span className="text-rg-accent not-italic">My Home</span><br />
-              <span>For Me<sup className="font-mono not-italic text-sm text-rg-accent ml-6 uppercase tracking-[0.2em] relative -top-8">®</sup></span>
+              <span>For Me<sup className="font-mono not-italic text-4xl text-rg-accent ml-4 uppercase tracking-[0.2em] relative -top-12">®</sup></span>
             </h2>
             
             <div className="max-w-3xl mb-40">
@@ -230,7 +230,7 @@ export default function ConstructionPage() {
                 {/* Softened scale slightly to yield hierarchy to main heading */}
                 <div className="flex flex-col gap-8 max-w-3xl">
                   <p className="font-serif italic font-light text-[clamp(22px,2.8vw,38px)] leading-tight text-white/90 m-0">
-                    BUILD MY HOME FOR ME® is Raymond Gray&rsquo;s phased, end-to-end homebuilding delivery product — and a service unlike anything else available in Ghana.
+                    BUILD MY HOME FOR ME is Raymond Gray&rsquo;s phased, end-to-end homebuilding delivery product — and a service unlike anything else available in Ghana.
                   </p>
                   <p className="text-white/80 text-lg leading-relaxed max-w-2xl m-0">
                     We plan, budget, procure, build, and coordinate every specialist so you always know the cost, timeline, and deliverables for each stage. You get transparent reporting, milestone sign-offs, and quality inspections at every phase. One point of accountability. One team. A stress-free build.
@@ -278,20 +278,20 @@ export default function ConstructionPage() {
               }
             ].map(phase => (
               <Reveal key={phase.n} variant="fade">
-                {/* Expanded row padding and stronger contrast logic */}
-                <div className="bg-[#0f151c] py-16 px-12 grid grid-cols-1 lg:grid-cols-[0.6fr_1.5fr_2fr] gap-12 lg:gap-20 group hover:bg-white/5 transition-all border-b border-white/5 last:border-b-0">
-                  <span className="font-mono text-rg-accent text-5xl font-light opacity-80">0{phase.n}</span>
-                  <div className="flex flex-col gap-4 justify-center">
-                    <DisplayHeading as="h4" size="md" className="text-white! m-0 italic font-serif leading-snug">{phase.t}</DisplayHeading>
+                {/* Compact row sizing */}
+                <div className="bg-[#0f151c] py-10 px-8 grid grid-cols-1 lg:grid-cols-[0.5fr_1fr_2.5fr] gap-8 lg:gap-14 group hover:bg-white/5 transition-all border-b border-white/5 last:border-b-0">
+                  <span className="font-mono text-rg-accent text-3xl font-light opacity-80">0{phase.n}</span>
+                  <div className="flex flex-col gap-3 justify-center">
+                    <DisplayHeading as="h4" size="sm" className="text-white! m-0 italic font-serif leading-snug">{phase.t}</DisplayHeading>
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-                    <div className="flex flex-col gap-4">
-                      <span className="font-mono text-[10px] text-white/50 uppercase tracking-[0.4em] font-bold">Scope</span>
-                      <p className="text-[15px] text-white/80 leading-relaxed m-0">{phase.s}</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                    <div className="flex flex-col gap-3">
+                      <span className="font-mono text-[9px] text-white/50 uppercase tracking-[0.4em] font-bold">Scope</span>
+                      <p className="text-[13px] text-white/80 leading-relaxed m-0">{phase.s}</p>
                     </div>
-                    <div className="flex flex-col gap-4">
-                      <span className="font-mono text-[10px] text-rg-accent uppercase tracking-[0.4em] font-bold">Close-Out Gate</span>
-                      <p className="text-[15px] text-white italic font-serif leading-relaxed m-0 border-l border-rg-accent/30 pl-4">{phase.g}</p>
+                    <div className="flex flex-col gap-3">
+                      <span className="font-mono text-[9px] text-rg-accent uppercase tracking-[0.4em] font-bold">Close-Out Gate</span>
+                      <p className="text-[13px] text-white italic font-serif leading-relaxed m-0 border-l border-rg-accent/30 pl-4">{phase.g}</p>
                     </div>
                   </div>
                 </div>

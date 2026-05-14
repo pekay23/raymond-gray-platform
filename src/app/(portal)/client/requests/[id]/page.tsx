@@ -14,6 +14,7 @@ import {
   Wrench,
   FileText,
   Copy,
+  DollarSign,
 } from "lucide-react";
 import Link from "next/link";
 import { format } from "date-fns";
@@ -57,6 +58,9 @@ export default async function ClientRequestDetailPage({
     serviceType?: string;
     jobId?: string;
     quotedAmount?: number | null;
+    approvedAmount?: number | null;
+    invoiceNo?: string | null;
+    paymentStatus?: string | null;
   } | null = null;
 
   if (!isNaN(numericId)) {
@@ -80,6 +84,10 @@ export default async function ClientRequestDetailPage({
         startCode: inquiry.startCode,
         endCode: inquiry.endCode,
         technician: inquiry.technician,
+        quotedAmount: inquiry.quotedAmount,
+        approvedAmount: inquiry.approvedAmount,
+        invoiceNo: inquiry.invoiceNo,
+        paymentStatus: inquiry.paymentStatus,
       };
     }
   }
@@ -112,6 +120,9 @@ export default async function ClientRequestDetailPage({
         serviceType: booking.serviceType,
         jobId: booking.jobId,
         quotedAmount: booking.quotedAmount,
+        approvedAmount: booking.approvedAmount,
+        invoiceNo: booking.invoiceNo,
+        paymentStatus: booking.paymentStatus,
       };
     }
   }
@@ -382,13 +393,69 @@ export default async function ClientRequestDetailPage({
                     </TableCell>
                   </TableRow>
                 )}
-                {requestData.quotedAmount && (
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Financial Details — shown when any cost data exists */}
+      {(requestData.quotedAmount || requestData.approvedAmount || requestData.invoiceNo) && (
+        <Card>
+          <CardHeader className="pb-0">
+            <CardTitle className="text-sm font-bold flex items-center gap-2">
+              <DollarSign className="w-4 h-4 text-muted-foreground" />
+              Cost & Payment
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-4">
+            <Table>
+              <TableBody>
+                {requestData.quotedAmount != null && (
                   <TableRow>
-                    <TableCell className="text-muted-foreground text-xs font-medium pl-0">
-                      Quoted Amount
+                    <TableCell className="text-muted-foreground text-xs font-medium w-32 pl-0">
+                      Quoted
                     </TableCell>
                     <TableCell className="text-sm font-semibold tabular-nums">
                       GHS {requestData.quotedAmount.toLocaleString()}
+                    </TableCell>
+                  </TableRow>
+                )}
+                {requestData.approvedAmount != null && (
+                  <TableRow>
+                    <TableCell className="text-muted-foreground text-xs font-medium pl-0">
+                      Approved
+                    </TableCell>
+                    <TableCell className="text-sm font-semibold tabular-nums">
+                      GHS {requestData.approvedAmount.toLocaleString()}
+                    </TableCell>
+                  </TableRow>
+                )}
+                {requestData.invoiceNo && (
+                  <TableRow>
+                    <TableCell className="text-muted-foreground text-xs font-medium pl-0">
+                      Invoice #
+                    </TableCell>
+                    <TableCell className="text-sm font-mono">
+                      {requestData.invoiceNo}
+                    </TableCell>
+                  </TableRow>
+                )}
+                {requestData.paymentStatus && (
+                  <TableRow>
+                    <TableCell className="text-muted-foreground text-xs font-medium pl-0">
+                      Payment
+                    </TableCell>
+                    <TableCell>
+                      <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest border ${
+                        requestData.paymentStatus === "PAID"
+                          ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/30"
+                          : requestData.paymentStatus === "PARTIAL"
+                          ? "bg-amber-500/10 text-amber-600 border-amber-500/30"
+                          : "bg-red-500/10 text-red-600 border-red-500/30"
+                      }`}>
+                        {requestData.paymentStatus}
+                      </span>
                     </TableCell>
                   </TableRow>
                 )}

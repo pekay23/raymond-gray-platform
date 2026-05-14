@@ -11,3 +11,4 @@
 
 export { CompleteJobForm } from "./CompleteJobForm";
 export { StartJobForm } from "./StartJobForm";
+export { TechnicianNotesForm } from "./TechnicianNotesForm";

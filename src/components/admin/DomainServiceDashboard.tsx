@@ -53,6 +53,7 @@ interface DomainServiceDashboardProps {
     active: number;
     resolved: number;
     pending: number;
+    revenue?: number;
   };
   timelineData: { date: string; count: number }[];
 }
@@ -115,7 +116,7 @@ export function DomainServiceDashboard({
         {[
           { label: "Total Requests", value: stats.total, icon: FileText, color: "text-foreground" },
           { label: "In Progress", value: stats.active, icon: Clock, color: theme.text },
-          { label: "Service Uptime", value: "99.8%", icon: Zap, color: "text-emerald-500" },
+          { label: "Revenue", value: stats.revenue ? `GHS ${stats.revenue.toLocaleString()}` : "—", icon: Zap, color: "text-emerald-500" },
           { label: "Completed", value: stats.resolved, icon: CheckCircle, color: "text-emerald-500" },
         ].map((item, i) => (
           <div key={i} className="bg-card border border-border/60 rounded-xl p-5 shadow-sm flex items-center gap-4">

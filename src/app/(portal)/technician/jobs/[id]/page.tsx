@@ -1,9 +1,10 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
-import { MapPin, Phone, CheckCircle, ArrowLeft, Navigation, ShieldCheck, Clock, User, MessageSquare } from "lucide-react";
+import { MapPin, Phone, CheckCircle, ArrowLeft, Navigation, ShieldCheck, Clock, User, MessageSquare, FileText } from "lucide-react";
 import { StartJobForm } from "@/components/technician/StartJobForm";
 import { CompleteJobForm } from "@/components/technician/CompleteJobForm";
+import { TechnicianNotesForm } from "@/components/technician/TechnicianNotesForm";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import Link from "next/link";
@@ -143,6 +144,29 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
               )}
             </TableBody>
           </Table>
+        </CardContent>
+      </Card>
+
+      {/* Notes Section */}
+      <Card>
+        <CardHeader className="pb-0">
+          <CardTitle className="text-sm font-bold flex items-center gap-2">
+            <FileText className="w-4 h-4 text-muted-foreground" />
+            Job Notes
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="pt-4">
+          {job.notes && (
+            <div className="bg-muted/30 p-4 rounded-lg border border-border/50 mb-4">
+              <p className="text-foreground/90 text-sm leading-relaxed whitespace-pre-wrap">{job.notes}</p>
+            </div>
+          )}
+          {job.status !== "RESOLVED" && (
+            <TechnicianNotesForm jobId={job.id} existingNotes={job.notes || ""} />
+          )}
+          {!job.notes && job.status === "RESOLVED" && (
+            <p className="text-xs text-muted-foreground italic">No notes recorded.</p>
+          )}
         </CardContent>
       </Card>
 
