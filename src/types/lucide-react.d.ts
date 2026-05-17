@@ -95,6 +95,7 @@ declare module "lucide-react" {
   export const Ruler: LucideIcon;
   export const Save: LucideIcon;
   export const Search: LucideIcon;
+  export const Send: LucideIcon;
   export const Settings: LucideIcon;
   export const Shield: LucideIcon;
   export const ShieldAlert: LucideIcon;
