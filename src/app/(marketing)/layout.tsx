@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { TopNav, Footer } from "@/components/public";
+import { PUBLIC_FONT, PUBLIC_BG } from "@/lib/public-theme-config";
 
 /** Revalidate all marketing pages every hour via ISR */
 export const revalidate = 3600;
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative min-h-screen bg-rg-bg rg-public">
+    <div className="relative min-h-screen bg-rg-bg rg-public" data-font={PUBLIC_FONT} data-bg={PUBLIC_BG}>
       <TopNav />
       {children}
       <Footer />

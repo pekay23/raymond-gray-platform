@@ -130,7 +130,7 @@ export default function DiscoveryPage() {
         </div>
         
         {/* Inner Sticky Contents - this element will FLOAT down the screen as user scrolls form */}
-        <div className="relative z-10 lg:sticky lg:top-0 lg:h-screen py-(--rg-section-y) px-(--rg-pad-x) flex flex-col justify-between overflow-y-auto">
+        <div className="relative z-10 lg:sticky lg:top-0 lg:h-screen py-(--rg-section-y) px-(--rg-pad-x) flex flex-col justify-between overflow-y-auto no-scrollbar">
           <div>
             <Reveal>
               <DisplayHeading as="h1" size="lg" className="mt-8 text-white leading-[0.96] tracking-tight">

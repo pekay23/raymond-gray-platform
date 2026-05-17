@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { avenirNext, lato, montserrat, montserratAlt, yuGothic } from "@/lib/fonts";
 
 import "./globals.css";
 import { Providers } from "@/components/Providers";
@@ -81,7 +82,17 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("relative", inter.variable, fraunces.variable, mono.variable)}
+      className={cn(
+        "relative",
+        inter.variable,
+        fraunces.variable,
+        mono.variable,
+        avenirNext.variable,
+        lato.variable,
+        montserrat.variable,
+        montserratAlt.variable,
+        yuGothic.variable,
+      )}
     >
       <body className="min-h-screen relative bg-background font-sans antialiased">
         <a

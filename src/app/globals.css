@@ -17,6 +17,10 @@
   --color-rg-invert-bg: var(--rg-invert-bg);
   --color-rg-invert-ink: var(--rg-invert-ink);
   --color-rg-invert-line: var(--rg-invert-line);
+  --color-rg-secondary: var(--rg-secondary);
+  --color-rg-accent-mid: var(--rg-accent-mid);
+  --color-rg-bg-teal: var(--rg-bg-teal);
+  --color-rg-bg-warm: var(--rg-bg-warm);
 }
 
 :root {
@@ -82,18 +86,25 @@
   --shadow-offset-y: 2px;
   --letter-spacing: -0.01em;
 
-  /* Raymond Gray Design Tokens */
-  --rg-bg: oklch(0.985 0.003 250);
-  --rg-bg-2: oklch(0.965 0.004 250);
-  --rg-ink: oklch(0.18 0.018 256);
-  --rg-ink-soft: oklch(0.34 0.022 256);
-  --rg-ink-mute: oklch(0.55 0.02 256);
-  --rg-line: oklch(0.88 0.01 256);
-  --rg-line-soft: oklch(0.93 0.008 256);
-  --rg-accent: oklch(0.46 0.090 160);
-  --rg-accent-ink: oklch(0.985 0.003 250);
-  --rg-invert-bg: oklch(0.16 0.018 256);
-  --rg-invert-ink: oklch(0.97 0.003 250);
+  /* ── Raymond Gray Brand Palette ─────────────────────────
+     Hex equivalents in comments. data-bg presets on .rg-public
+     override --rg-bg / --rg-bg-2 at the component level.
+     ──────────────────────────────────────────────────────── */
+  --rg-accent:      oklch(0.4229 0.0864 232.8);  /* Teal Primary   #025575 */
+  --rg-accent-ink:  oklch(0.985 0.003 250);       /* White on accent        */
+  --rg-secondary:   oklch(0.5666 0.1509 22.2);   /* Coral          #BF4A4C */
+  --rg-accent-mid:  oklch(0.5383 0.0794 213.6);  /* Teal Mid       #2A7A8A */
+  --rg-bg-teal:     oklch(0.9484 0.0192 205.1);  /* Teal Light     #E0F2F4 */
+  --rg-bg-warm:     oklch(0.9440 0.0208 35.9);   /* Coral Light    #FAE8E3 */
+  --rg-bg:          oklch(0.985 0.003 250);
+  --rg-bg-2:        oklch(0.965 0.004 250);
+  --rg-ink:         oklch(0.18 0.018 256);
+  --rg-ink-soft:    oklch(0.34 0.022 256);
+  --rg-ink-mute:    oklch(0.6735 0.0183 196.9);  /* Slate          #8A9A9A */
+  --rg-line:        oklch(0.88 0.01 256);
+  --rg-line-soft:   oklch(0.93 0.008 256);
+  --rg-invert-bg:   oklch(0.16 0.018 256);
+  --rg-invert-ink:  oklch(0.97 0.003 250);
   --rg-invert-line: oklch(0.28 0.018 256);
 }
 
@@ -690,8 +701,8 @@
   --rg-pad-x: clamp(20px, 4vw, 64px);
   --rg-section-y: clamp(80px, 12vw, 180px);
   --rg-gap: clamp(16px, 2vw, 32px);
-  --rg-display: var(--font-display), Georgia, serif;
-  --rg-sans: var(--font-public-sans), Inter, ui-sans-serif, system-ui, sans-serif;
+  --rg-display: var(--font-avenir), var(--font-lato), "Yu Gothic", sans-serif;
+  --rg-sans: var(--font-avenir), var(--font-lato), "Yu Gothic", sans-serif;
   --rg-mono: var(--font-public-mono), ui-monospace, "SF Mono", Consolas, monospace;
   /* Motion tokens — matches handoff tokens.css lines 33-38 */
   --rg-motion-scale: 1;
@@ -706,6 +717,48 @@
   font-family: var(--rg-sans);
   letter-spacing: 0;
   overflow-x: hidden;
+}
+
+/* ── FONT PRESETS ────────────────────────────────────────
+   Controlled by data-font attribute on .rg-public wrapper.
+   Edit PUBLIC_FONT in src/lib/public-theme-config.ts to switch.
+   ──────────────────────────────────────────────────────── */
+.rg-public[data-font="avenir"] {
+  --rg-display: var(--font-avenir), var(--font-lato), "Yu Gothic", sans-serif;
+  --rg-sans:    var(--font-avenir), var(--font-lato), "Yu Gothic", sans-serif;
+}
+.rg-public[data-font="lato"] {
+  --rg-display: var(--font-lato), "Yu Gothic", sans-serif;
+  --rg-sans:    var(--font-lato), "Yu Gothic", sans-serif;
+}
+.rg-public[data-font="montserrat"] {
+  --rg-display: var(--font-montserrat), var(--font-lato), sans-serif;
+  --rg-sans:    var(--font-montserrat), var(--font-lato), sans-serif;
+}
+.rg-public[data-font="montserrat-alt"] {
+  --rg-display: var(--font-montserrat-alt), var(--font-lato), sans-serif;
+  --rg-sans:    var(--font-montserrat-alt), var(--font-lato), sans-serif;
+}
+
+/* ── BACKGROUND PRESETS ──────────────────────────────────
+   Controlled by data-bg attribute on .rg-public wrapper.
+   Edit PUBLIC_BG in src/lib/public-theme-config.ts to switch.
+   ──────────────────────────────────────────────────────── */
+.rg-public[data-bg="neutral"] {
+  --rg-bg:   oklch(0.985 0.003 250);
+  --rg-bg-2: oklch(0.965 0.004 250);
+}
+.rg-public[data-bg="tinted"] {
+  --rg-bg:   oklch(0.9484 0.0192 205.1);  /* Teal Light #E0F2F4 */
+  --rg-bg-2: oklch(0.965 0.004 250);
+}
+.rg-public[data-bg="warm"] {
+  --rg-bg:   oklch(0.9440 0.0208 35.9);   /* Coral Light #FAE8E3 */
+  --rg-bg-2: oklch(0.965 0.004 250);
+}
+.rg-public[data-bg="both"] {
+  --rg-bg:   oklch(0.9484 0.0192 205.1);  /* Teal Light #E0F2F4 */
+  --rg-bg-2: oklch(0.9440 0.0208 35.9);   /* Coral Light #FAE8E3 */
 }
 
 .rg-public *,
@@ -728,7 +781,7 @@
   color: var(--rg-accent);
   font-family: var(--rg-display);
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 /* Italics inside display headings — handoff tokens line 200 */
@@ -911,7 +964,7 @@
   padding: clamp(6px, 1vw, 12px) 0;
   font-family: var(--rg-display);
   font-size: clamp(30px, 6vw, 84px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: -0.025em;
   font-variation-settings: "opsz" 144;
@@ -924,7 +977,7 @@
 }
 .rg-overlay-nav a:hover {
   font-style: italic;
-  color: var(--rg-accent);
+  color: var(--rg-secondary);
 }
 .rg-overlay-nav a .idx {
   width: 30px;
@@ -1120,9 +1173,9 @@
   color: var(--rg-ink) !important;
 }
 .rg-btn-filled:hover {
-  background: var(--rg-accent);
-  border-color: var(--rg-accent) !important;
-  color: var(--rg-accent-ink) !important;
+  background: var(--rg-secondary);
+  border-color: var(--rg-secondary) !important;
+  color: #fff !important;
 }
 
 .rg-hero-meta,
@@ -1148,7 +1201,7 @@
 
 .rg-eyebrow .num,
 .rg-num {
-  color: var(--rg-accent);
+  color: var(--rg-accent-mid);
   margin-right: 12px;
 }
 
@@ -1160,16 +1213,16 @@
 .rg-display-sm {
   margin: 0;
   font-family: var(--rg-display);
-  font-weight: 300;
-  letter-spacing: -0.035em !important;
+  font-weight: 400;
+  letter-spacing: -0.025em !important;
 }
 
 .rg-hero h1 {
   margin: 0;
   font-size: clamp(56px, 10vw, 160px);
-  font-weight: 200;
+  font-weight: 400;
   line-height: 0.86;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   font-variation-settings: "opsz" 144, "SOFT" 0;
 }
 
@@ -1210,7 +1263,7 @@
 
 .rg-display-xs {
   font-family: var(--rg-display);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(16px, 1.5vw, 20px);
   letter-spacing: -0.012em !important;
   line-height: 1.2;
@@ -1222,7 +1275,7 @@
   display: block;
   color: var(--rg-ink-soft);
   font-size: 0.45em;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .rg-hero-bottom,
@@ -1254,7 +1307,7 @@
 
 .rg-body {
   max-width: 64ch;
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -1277,7 +1330,7 @@
   padding: clamp(10px, 1.5vw, 16px) clamp(16px, 2vw, 24px);
   border: 1px solid currentColor;
   border-radius: 999px;
-  font-size: clamp(12px, 1.2vw, 14px);
+  font-size: clamp(13px, 1.2vw, 15px);
   font-weight: 500;
   letter-spacing: 0.02em;
 }
@@ -1289,14 +1342,14 @@
 }
 
 .rg-btn-filled:hover {
-  border-color: var(--rg-accent) !important;
-  background: var(--rg-accent);
-  color: var(--rg-accent-ink) !important;
+  border-color: var(--rg-secondary) !important;
+  background: var(--rg-secondary);
+  color: #fff !important;
 }
 
 .rg-btn-outline:hover {
-  background: var(--rg-ink);
-  color: var(--rg-bg);
+  background: var(--rg-accent-mid);
+  color: #fff;
 }
 
 .rg-btn-light {
@@ -1316,8 +1369,8 @@
 }
 
 .rg-link-arrow:hover {
-  border-color: var(--rg-accent);
-  color: var(--rg-accent);
+  border-color: var(--rg-secondary);
+  color: var(--rg-secondary);
 }
 
 .rg-service-strip {
@@ -1379,7 +1432,7 @@
 .rg-update-row .ti {
   margin: 16px 0 12px;
   font-family: var(--rg-display);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.015em !important;
   line-height: 1.1;
 }
@@ -1393,8 +1446,8 @@
   max-width: 32ch;
   margin: 0 0 28px;
   color: var(--rg-ink-mute);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .rg-cta-row {
@@ -1537,7 +1590,7 @@
   margin: 0;
   font-family: var(--rg-display);
   font-size: clamp(32px, 5.6vw, 88px);
-  font-weight: 200;
+  font-weight: 400;
   line-height: 1.06;
   letter-spacing: -0.03em !important;
 }
@@ -1570,7 +1623,7 @@
   justify-content: center;
   border: 1px solid var(--rg-line);
   border-radius: 50%;
-  color: var(--rg-accent);
+  color: var(--rg-accent-mid);
   font-family: var(--rg-display);
   font-size: 24px;
   font-style: italic;
@@ -1667,7 +1720,7 @@
 
 .rg-wordmark span {
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   opacity: 0.7;
 }
 
@@ -1715,7 +1768,7 @@
 
 .rg-cta-band {
   padding: clamp(80px, 12vw, 180px) var(--rg-pad-x);
-  background: var(--rg-bg-2);
+  background: var(--rg-bg-warm);
   text-align: center;
 }
 
@@ -1724,9 +1777,9 @@
   margin: 0 auto 40px;
   font-family: var(--rg-display);
   font-size: clamp(40px, 7vw, 110px);
-  font-weight: 200;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.035em !important;
+  letter-spacing: -0.025em !important;
 }
 
 .rg-deep {
@@ -1769,7 +1822,7 @@
   left: 0;
   width: 8px;
   height: 1px;
-  background: var(--rg-ink-mute);
+  background: var(--rg-accent-mid);
 }
 
 .rg-approach > div {
@@ -1797,7 +1850,7 @@
   margin: 0;
   font-family: var(--rg-display);
   font-size: clamp(24px, 3vw, 44px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.02em !important;
 }
@@ -1861,8 +1914,8 @@
 .rg-contact-form input:focus,
 .rg-contact-form select:focus,
 .rg-contact-form textarea:focus {
-  border-color: var(--rg-accent);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--rg-accent), transparent 82%);
+  border-color: var(--rg-accent-mid);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--rg-accent-mid), transparent 82%);
 }
 
 .rg-foot {
@@ -1884,7 +1937,7 @@
   margin: 0 0 28px;
   font-family: var(--rg-display);
   font-size: clamp(28px, 3.5vw, 48px);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.02em !important;
 }
@@ -1910,7 +1963,7 @@
 }
 
 .rg-foot a:hover {
-  color: var(--rg-accent);
+  color: var(--rg-secondary);
 }
 
 .rg-foot-bottom {
