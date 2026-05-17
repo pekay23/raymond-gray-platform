@@ -40,7 +40,14 @@
       "Bash(node -e \"const p=JSON.parse\\(require\\('fs'\\).readFileSync\\('node_modules/next/package.json','utf8'\\)\\);console.log\\(JSON.stringify\\(p.exports['./image'],null,2\\)\\)\")",
       "Bash(node -e \"const fs=require\\('fs'\\);const p=JSON.parse\\(fs.readFileSync\\('package.json','utf8'\\)\\);console.log\\(p.packageManager||'none'\\)\")",
       "Bash(bun add:*)",
-      "Bash(npx codegraph:*)"
+      "Bash(npx codegraph:*)",
+      "mcp__codegraph__codegraph_search",
+      "mcp__codegraph__codegraph_context",
+      "mcp__codegraph__codegraph_callers",
+      "mcp__codegraph__codegraph_callees",
+      "mcp__codegraph__codegraph_impact",
+      "mcp__codegraph__codegraph_node",
+      "mcp__codegraph__codegraph_status"
     ],
     "additionalDirectories": [
       "c:\\Projects\\raymond-gray-platform\\src\\app\\api\\technician\\jobs\\[id]",
