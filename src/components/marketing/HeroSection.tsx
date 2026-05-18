@@ -15,7 +15,7 @@ export function HeroSection() {
   return (
     <>
       <section 
-        className="relative flex flex-col lg:h-screen lg:justify-end overflow-hidden bg-slate-900 pt-0" 
+        className="relative flex flex-col lg:h-screen lg:justify-end overflow-hidden bg-slate-950 pt-0" 
         data-screen-label="Overview"
       >
         {/* Image container: Relative on mobile, Absolute parallax on desktop */}
@@ -38,7 +38,7 @@ export function HeroSection() {
         <div className="hidden lg:block absolute bottom-0 top-auto h-[65%] w-full left-0 bg-linear-to-t from-black/90 via-black/40 to-transparent pointer-events-none z-5" />
 
         {/* Content Wrapper: Solid box on mobile, absolute lower layer on desktop */}
-        <div className="relative z-10 bg-slate-900 text-white px-(--rg-pad-x) py-12 lg:bg-transparent lg:pb-[clamp(40px,6vw,80px)] lg:pt-0">
+        <div className="relative z-10 bg-slate-950 text-white px-(--rg-pad-x) py-12 lg:bg-transparent lg:pb-[clamp(40px,6vw,80px)] lg:pt-0">
           <Reveal variant="line" delay={300}>
             <DisplayHeading as="h1" size="xl" className="leading-[0.86] tracking-[-0.045em] m-0">
               Building maintenance<br />
@@ -67,7 +67,7 @@ export function HeroSection() {
 
       {/* Hero Marquee — MOVED OUTSIDE SECTION TO BYPASS DARK OVERLAY */}
       <Reveal delay={800}>
-        <div className="relative z-20 w-full overflow-hidden border-t border-white/10 border-b bg-slate-900 text-white py-2.5">
+        <div className="relative z-20 w-full overflow-hidden border-t border-white/10 border-b bg-slate-950 text-white py-2.5">
           <div className="flex animate-marquee whitespace-nowrap gap-16 items-center w-max">
             {[...Array(2)].map((_, i) => (
               <div key={i} className="flex gap-16 items-center">
