@@ -1,11 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { format } from "date-fns";
-import { ChevronDown, ChevronRight, Clock, MapPin, Phone, Mail, ArrowRight } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import Link from "next/link";
 
 interface Request {
@@ -22,137 +19,45 @@ interface Request {
 
 function StatusBadge({ status }: { status: string | null }) {
   return (
-    <span className={`inline-flex items-center text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-widest border ${statusBadgeClasses(status)}`}>
+    <span className={`inline-flex items-center text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest border ${statusBadgeClasses(status)}`}>
       {statusLabel(status)}
     </span>
   );
 }
 
-function RequestRow({ req }: { req: Request }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <Collapsible open={open} onOpenChange={setOpen} asChild>
-      <TableBody>
-        <CollapsibleTrigger asChild>
-          <TableRow className="cursor-pointer hover:bg-muted/50 transition-colors">
-            <TableCell className="text-xs text-muted-foreground whitespace-nowrap w-32">
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-3 h-3 shrink-0" />
-                {format(new Date(req.createdAt), "MMM d, yyyy")}
-              </span>
-            </TableCell>
-            <TableCell className="w-32">
-              <StatusBadge status={req.status} />
-            </TableCell>
-            <TableCell className="text-sm text-muted-foreground">
-              <span className="line-clamp-1 italic">&quot;{req.message}&quot;</span>
-            </TableCell>
-            <TableCell className="w-8 text-right">
-              {open ? (
-                <ChevronDown className="w-4 h-4 text-muted-foreground ml-auto" />
-              ) : (
-                <ChevronRight className="w-4 h-4 text-muted-foreground ml-auto" />
-              )}
-            </TableCell>
-          </TableRow>
-        </CollapsibleTrigger>
-
-        <CollapsibleContent asChild>
-          <tr className="bg-muted/10 border-b border-border">
-            <td colSpan={4} className="p-4 md:p-5">
-              <div className="space-y-4">
-                {/* Full message */}
-                <div>
-                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Message</p>
-                  <p className="text-sm text-foreground leading-relaxed italic">&quot;{req.message}&quot;</p>
-                </div>
-
-                {/* Meta info layout */}
-                <div className="flex flex-wrap gap-x-6 gap-y-4 pt-3 border-t border-border/50">
-                  {req.name && (
-                    <div className="min-w-[120px]">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Name</p>
-                      <p className="text-sm font-medium text-foreground">{req.name}</p>
-                    </div>
-                  )}
-
-                  {req.email && (
-                    <div className="min-w-[120px]">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1 flex items-center gap-1">
-                        <Mail className="w-3 h-3" /> Email
-                      </p>
-                      <p className="text-sm font-medium text-foreground">{req.email}</p>
-                    </div>
-                  )}
-
-                  {req.phone && (
-                    <div className="min-w-[120px]">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1 flex items-center gap-1">
-                        <Phone className="w-3 h-3" /> Phone
-                      </p>
-                      <p className="text-sm font-medium text-foreground">{req.phone}</p>
-                    </div>
-                  )}
-
-                  {req.latitude && req.longitude && (
-                    <div className="min-w-[120px]">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1 flex items-center gap-1">
-                        <MapPin className="w-3 h-3" /> Location
-                      </p>
-                      <p className="text-sm font-medium text-foreground">
-                        {req.latitude.toFixed(4)}, {req.longitude.toFixed(4)}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="min-w-[140px]">
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Date Submitted</p>
-                    <p className="text-sm font-medium text-foreground">
-                      {format(new Date(req.createdAt), "PPP 'at' p")}
-                    </p>
-                  </div>
-
-                  <div className="min-w-[120px]">
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Reference ID</p>
-                    <p className="text-xs font-mono text-muted-foreground bg-muted px-1.5 py-0.5 rounded w-fit">{req.id}</p>
-                  </div>
-                </div>
-
-                {/* View full details link */}
-                <div className="pt-3 border-t border-border/50">
-                  <Link
-                    href={`/client/requests/${req.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-                  >
-                    View full details <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </td>
-          </tr>
-        </CollapsibleContent>
-      </TableBody>
-    </Collapsible>
-  );
-}
-
 export function RequestsTable({ requests }: { requests: Request[] }) {
   return (
-    <div className="rounded-xl border border-border overflow-hidden">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-32">Date</TableHead>
-            <TableHead className="w-32">Status</TableHead>
-            <TableHead>Message</TableHead>
-            <TableHead className="w-8" />
-          </TableRow>
-        </TableHeader>
-          {requests.map((req) => (
-            <RequestRow key={req.id} req={req} />
-          ))}
-      </Table>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {requests.map((req) => (
+        <Link
+          key={req.id}
+          href={`/client/requests/${req.id}`}
+          className="group flex flex-col gap-2.5 p-4 rounded-xl border border-border/50 bg-card hover:border-primary/30 hover:bg-muted/20 transition-all shadow-sm overflow-hidden"
+        >
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <div className="min-w-0 shrink">
+              <StatusBadge status={req.status} />
+            </div>
+            <span className="flex items-center gap-1 text-[10px] text-muted-foreground shrink-0 whitespace-nowrap">
+              <Clock className="w-3 h-3" />
+              {format(new Date(req.createdAt), "MMM d")}
+            </span>
+          </div>
+
+          <p className="text-sm text-foreground line-clamp-3 leading-relaxed wrap-break-word overflow-wrap-anywhere">
+            {req.message}
+          </p>
+
+          <div className="flex items-center justify-between mt-1 pt-2 border-t border-border/30 min-w-0">
+            <span className="text-[10px] font-mono text-muted-foreground truncate max-w-[160px]">
+              #{typeof req.id === "number" ? req.id : req.id.slice(-8)}
+            </span>
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-primary group-hover:translate-x-0.5 transition-transform shrink-0">
+              View <ArrowRight className="w-3 h-3" />
+            </span>
+          </div>
+        </Link>
+      ))}
     </div>
   );
 }

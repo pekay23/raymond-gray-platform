@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { DisplayHeading, Reveal, SectionShell, FinalCtaSection } from "@/components/public";
-import { cn } from "@/lib/utils";
+
 
 export default function PortfolioPage() {
   // Load all 38 images from gallery folder
@@ -53,10 +53,11 @@ export default function PortfolioPage() {
             {images.map((src, index) => (
               <Reveal key={src} delay={(index % 5) * 50} variant="fade" className="break-inside-avoid">
                 <div className="group relative overflow-hidden bg-neutral-100 border border-rg-line-soft">
-                  {/* Leverages native intrinsic ratio parsing for 100% dimensional accuracy */}
+                  {/* `next/image` doesn't support CSS columns masonry layout — native <img> preserves intrinsic ratios */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={src}
-                    alt={`Raymond Gray project — construction, finishing, and specialist craftsmanship example ${index + 1} of 38`}
+                    alt={`Raymond Gray project â€” construction, finishing, and specialist craftsmanship example ${index + 1} of 38`}
                     loading={index < 8 ? "eager" : "lazy"}
 className="w-full h-auto object-cover block transition-all duration-700 ease-out group-hover:scale-105"
                   />
@@ -68,8 +69,8 @@ className="w-full h-auto object-cover block transition-all duration-700 ease-out
       </SectionShell>
 
       <FinalCtaSection 
-        title={<>Let’s Build <em>Something</em> Exceptional.</>}
-        label="— Start Your Journey"
+        title={<>Letâ€™s Build <em>Something</em> Exceptional.</>}
+        label="â€” Start Your Journey"
       />
     </main>
   );

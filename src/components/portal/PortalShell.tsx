@@ -40,7 +40,7 @@ export function PortalShell({ portalType, children, userName, userRole }: Portal
     <>
       <a href="#main-content" className="skip-to-main">Skip to main content</a>
       <div
-        className={`rg-portal rg-portal--${config.portalSlug} min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary`}
+        className={`rg-portal rg-portal--${config.portalSlug} h-screen flex bg-background text-foreground selection:bg-primary/20 selection:text-primary`}
         style={shellStyle}
       >
         {/* Desktop Sidebar */}
@@ -70,13 +70,13 @@ export function PortalShell({ portalType, children, userName, userRole }: Portal
           />
         </MobileSheet>
 
-        {/* Main Content Area */}
-        <div className={`flex min-h-screen flex-1 flex-col overflow-x-hidden transition-[margin-left] duration-200 ease-out ${isCollapsed ? "lg:ml-16" : "lg:ml-[17rem]"}`}>
+        {/* Main Content Area — only <main> scrolls, header stays sticky at viewport top */}
+        <div className={`flex flex-1 flex-col h-screen transition-[margin-left] duration-200 ease-out ${isCollapsed ? "lg:ml-16" : "lg:ml-[17rem]"}`}>
           <PortalHeader
             onMenuClick={() => setIsMobileOpen(true)}
             config={config}
           />
-          <main id="main-content" className="relative w-full flex-1 p-4 lg:px-6 lg:py-8">
+          <main id="main-content" className="flex-1 overflow-y-auto overflow-x-clip p-4 lg:px-6 lg:py-8">
             {children}
           </main>
           

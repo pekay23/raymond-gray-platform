@@ -1,8 +1,8 @@
-import { auth } from "@/lib/auth";
+﻿import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
-import { Car, ArrowRight, Clock, CheckCircle, Wrench } from "lucide-react";
+import { Car, ArrowRight, CheckCircle, Wrench } from "lucide-react";
 import { format } from "date-fns";
 import { redirect } from "next/navigation";
 
@@ -60,7 +60,7 @@ export default async function TechVehicleJobsPage() {
       <div>
         <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Vehicle Jobs</h1>
         <p className="text-muted-foreground text-sm mt-1">
-          {activeBookings.length} active · {completedBookings.length} completed
+          {activeBookings.length} active Â· {completedBookings.length} completed
         </p>
       </div>
 

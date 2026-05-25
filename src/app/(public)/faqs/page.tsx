@@ -1,53 +1,52 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  SectionShell, 
-  DisplayHeading, 
-  Reveal,
-  MotionTabs
+import {
+  SectionShell,
+  DisplayHeading,
+  Reveal
 } from "@/components/public";
 
 const faqData = [
   {
     category: "General",
     questions: [
-      ["What does Raymond Gray do?", "We deliver integrated facility management — technical services, workplace support, and hospitality & housekeeping — alongside EV & automotive services and specialist & bespoke work, including construction finishing, BUILD MY HOME FOR ME®, and residential facility management."],
+      ["What does Raymond Gray do?", "We deliver integrated facility management â€” technical services, workplace support, and hospitality & housekeeping â€” alongside EV & automotive services and specialist & bespoke work, including construction finishing, BUILD MY HOME FOR MEÂ®, and residential facility management."],
       ["Where do you operate?", "We operate in Ghana, bringing UK-standard discipline together with deep local expertise."],
-      ["What makes Raymond Gray different?", "We operate your property as one integrated system — one partner, one contract, one SLA — applying the same UK-trained discipline across every service, and standing behind the work with a 60-day workmanship guarantee."],
+      ["What makes Raymond Gray different?", "We operate your property as one integrated system â€” one partner, one contract, one SLA â€” applying the same UK-trained discipline across every service, and standing behind the work with a 60-day workmanship guarantee."],
     ],
   },
   {
     category: "Engagement",
     questions: [
       ["How do we get started?", "Every engagement begins with a short on-site assessment. We confirm your assets, areas, operating hours, and service volumes, then return a tailored proposal covering scope, staffing matrix, SLAs, mobilisation, and commercials."],
-      ["Do you offer standard packages?", "No. Pricing is tailored to your building and never templated — every proposal is built around what you actually need."],
+      ["Do you offer standard packages?", "No. Pricing is tailored to your building and never templated â€” every proposal is built around what you actually need."],
       ["How quickly will you respond to an enquiry?", "We acknowledge every enquiry within one working day, after which a senior team member contacts you to understand your requirements."],
     ],
   },
   {
     category: "Quality & Safety",
     questions: [
-      ["Do you offer a workmanship guarantee?", "Yes. Every repair and maintenance job carries a 60-day workmanship guarantee — we stand behind the quality of our work."],
+      ["Do you offer a workmanship guarantee?", "Yes. Every repair and maintenance job carries a 60-day workmanship guarantee â€” we stand behind the quality of our work."],
       ["How do you manage quality?", "Through a Quality Management System: quality objectives are reviewed across all service areas, and effectiveness is monitored through planned audits and management reviews."],
-      ["How do you approach safety?", "Safety first — a zero-accident culture and compliance-led operations at every site, supported by risk assessments, staff training, and incident reporting."],
+      ["How do you approach safety?", "Safety first â€” a zero-accident culture and compliance-led operations at every site, supported by risk assessments, staff training, and incident reporting."],
     ],
   },
   {
     category: "Fleet & EV",
     questions: [
-      ["Can you manage a mixed ICE and EV fleet?", "Yes. One team manages your entire fleet regardless of fuel type — on the same engineering discipline and preventive-maintenance infrastructure that runs our clients' building systems."],
-      ["Do I have to buy a particular brand of EV?", "No. Our EV sales advice is independent — we're not tied to any manufacturer or dealer, so we recommend the right vehicle for your real usage and total cost of ownership."],
+      ["Can you manage a mixed ICE and EV fleet?", "Yes. One team manages your entire fleet regardless of fuel type â€” on the same engineering discipline and preventive-maintenance infrastructure that runs our clients' building systems."],
+      ["Do I have to buy a particular brand of EV?", "No. Our EV sales advice is independent â€” we're not tied to any manufacturer or dealer, so we recommend the right vehicle for your real usage and total cost of ownership."],
     ],
   },
   {
     category: "Build My Home",
     questions: [
-      ["How does payment work on BUILD MY HOME FOR ME®?", "Every phase is fully costed before it begins and paid 100% in advance before work commences. No phase begins without a close-out inspection and sign-off on the previous one."],
+      ["How does payment work on BUILD MY HOME FOR MEÂ®?", "Every phase is fully costed before it begins and paid 100% in advance before work commences. No phase begins without a close-out inspection and sign-off on the previous one."],
       ["Can I pause between phases?", "Yes. You may pause between phases without committing to future phases. Site security remains payable and continuous during any pause."],
-      ["Is there support after handover?", "Yes. BUILD MY HOME FOR ME® includes 180 days of free repairs and call-outs after handover, covering workmanship defects."],
+      ["Is there support after handover?", "Yes. BUILD MY HOME FOR MEÂ® includes 180 days of free repairs and call-outs after handover, covering workmanship defects."],
     ],
   },
 ];
@@ -166,3 +165,5 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
     </div>
   );
 }
+
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { FileText, Save, ArrowLeft } from "lucide-react";
+import { Save, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export default function TechnicianDiscoveryNewPage() {
@@ -141,8 +141,8 @@ export default function TechnicianDiscoveryNewPage() {
                   <SelectValue placeholder="Select type" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="IFM">IFM — Integrated Facility Management</SelectItem>
-                  <SelectItem value="M&E">M&E — Mechanical & Electrical</SelectItem>
+                  <SelectItem value="IFM">IFM â€” Integrated Facility Management</SelectItem>
+                  <SelectItem value="M&E">M&E â€” Mechanical & Electrical</SelectItem>
                   <SelectItem value="HVAC">HVAC</SelectItem>
                   <SelectItem value="Workplace">Workplace Services</SelectItem>
                   <SelectItem value="Hospitality">Hospitality</SelectItem>

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { KeyRound, ShieldCheck, Loader2, Trash2 } from "lucide-react";
+import { KeyRound, ShieldCheck, Loader2, Trash2, Info } from "lucide-react";
 
 interface PasskeyCredential {
   id: string;
@@ -12,13 +12,20 @@ interface PasskeyCredential {
   createdAt?: string;
 }
 
+const isWebAuthnSupported =
+  typeof window !== "undefined" && typeof window.PublicKeyCredential !== "undefined";
+
 export function PasskeySecurityCard() {
   const [credentials, setCredentials] = useState<PasskeyCredential[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isWebAuthnSupported);
   const [adding, setAdding] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const fetchedRef = useRef(false);
 
   useEffect(() => {
+    if (!isWebAuthnSupported || fetchedRef.current) return;
+    fetchedRef.current = true;
+
     let cancelled = false;
     (async () => {
       try {
@@ -28,7 +35,7 @@ export function PasskeySecurityCard() {
           setCredentials(data.credentials || []);
         }
       } catch {
-        // Silently fail — passkey listing is optional
+        // Silently fail
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -115,7 +122,17 @@ export function PasskeySecurityCard() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        {loading ? (
+        {!isWebAuthnSupported ? (
+          <div className="py-4 px-3 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-start gap-3">
+            <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm font-semibold text-foreground">Passkeys not supported</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Your browser or device does not support WebAuthn passkeys. Use a modern browser (Chrome 109+, Safari 16+, Edge 109+) on a device with a compatible security chip to enable this feature.
+              </p>
+            </div>
+          </div>
+        ) : loading ? (
           <div className="flex items-center gap-2 py-4">
             <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
             <span className="text-sm text-muted-foreground">Loading credentials...</span>
@@ -159,15 +176,17 @@ export function PasskeySecurityCard() {
           </div>
         )}
 
-        <Button
-          variant="outline"
-          className="w-full gap-2"
-          onClick={handleAddPasskey}
-          disabled={adding}
-        >
-          <KeyRound className="w-4 h-4" />
-          {adding ? "Adding Passkey..." : "Add Passkey"}
-        </Button>
+        {isWebAuthnSupported && (
+          <Button
+            variant="outline"
+            className="w-full gap-2"
+            onClick={handleAddPasskey}
+            disabled={adding}
+          >
+            <KeyRound className="w-4 h-4" />
+            {adding ? "Adding Passkey..." : "Add Passkey"}
+          </Button>
+        )}
       </CardContent>
     </Card>
   );
