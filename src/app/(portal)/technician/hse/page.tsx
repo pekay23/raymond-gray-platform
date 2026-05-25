@@ -75,8 +75,9 @@ export default function TechnicianHSEPage() {
 
       setSubmitted(true);
       toast.success("HSE checklist submitted successfully");
-    } catch (err: any) {
-      toast.error(err.message || "Failed to submit checklist");
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to submit checklist";
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }
@@ -123,7 +124,7 @@ export default function TechnicianHSEPage() {
       </div>
 
       {/* Progress Bar */}
-      <div className="sticky top-16 z-20 -mx-4 px-4 py-2 mb-4 bg-background/95 backdrop-blur border-b border-border/50 shadow-sm supports-backdrop-filter:bg-background/60">
+      <div className="sticky top-0 z-40 -mx-4 px-4 py-2 mb-4 bg-background/95 backdrop-blur border-b border-border/50 shadow-sm supports-backdrop-filter:bg-background/60">
         <div className="flex items-center justify-between mb-1.5">
           <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
             Progress

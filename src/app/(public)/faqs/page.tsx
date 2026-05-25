@@ -98,7 +98,7 @@ export default function FAQ() {
                     type="button"
                     onClick={() => setActiveCategory(c.category)}
                     className={`
-                      relative px-6 py-3 rounded-full font-mono text-[11px] uppercase tracking-[0.15em] font-medium transition-all duration-300
+                      relative px-3 py-1.5 sm:px-6 sm:py-3 rounded-full font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.15em] font-medium transition-all duration-300
                       ${isActive 
                         ? "bg-white text-rg-ink shadow-sm border border-rg-line" 
                         : "text-rg-ink-soft hover:text-rg-ink hover:bg-black/5"}

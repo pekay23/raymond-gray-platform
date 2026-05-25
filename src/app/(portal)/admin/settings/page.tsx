@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { SectionCard } from "@/components/portal/SectionCard";
+import { PasskeySecurityCard } from "@/components/portal/PasskeySecurityCard";
 
 interface SystemStatus {
   database: { status: string; host: string };
@@ -40,7 +41,7 @@ export default function SettingsPage() {
     };
 
     fetchStatus();
-    const interval = setInterval(fetchStatus, 30000); // Poll every 30s
+    const interval = setInterval(fetchStatus, 30000);
     return () => clearInterval(interval);
   }, []);
 
@@ -115,6 +116,8 @@ export default function SettingsPage() {
               </Button>
             </form>
           </SectionCard>
+
+          <PasskeySecurityCard />
         </div>
 
         <div className="space-y-6">
@@ -160,7 +163,7 @@ export default function SettingsPage() {
   );
 }
 
-function StatusItem({ icon, label, value, host, isLoading }: { icon: React.ReactNode, label: string, value: string, host: string, isLoading?: boolean }) {
+function StatusItem({ icon, label, value, host, isLoading }: { icon: React.ReactNode; label: string; value: string; host: string; isLoading?: boolean }) {
   return (
     <div className="flex flex-col space-y-1.5 p-4 rounded-xl border border-border bg-muted/30">
       <div className="flex items-center gap-2 text-muted-foreground">

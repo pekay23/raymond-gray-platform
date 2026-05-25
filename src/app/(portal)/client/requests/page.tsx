@@ -61,7 +61,7 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
           </p>
         </div>
         <Button asChild size="sm">
-          <Link href="/services">
+          <Link href="/client/requests/new">
             <Plus className="w-4 h-4 mr-1.5" />
             New Request
           </Link>
@@ -76,7 +76,7 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
           <h3 className="text-base font-semibold text-foreground mb-1">No Requests Yet</h3>
           <p className="text-sm text-muted-foreground mb-4">You haven&apos;t submitted any service requests yet.</p>
           <Button asChild variant="outline" size="sm">
-            <Link href="/services">
+            <Link href="/client/requests/new">
               <Plus className="w-4 h-4 mr-1.5" /> Create a Request
             </Link>
           </Button>

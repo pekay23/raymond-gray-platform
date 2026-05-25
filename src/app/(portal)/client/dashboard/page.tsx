@@ -78,7 +78,7 @@ export default async function ClientDashboard() {
     <div className="space-y-6 pb-12">
       <PageHeader title="My Dashboard" subtitle={`Welcome back, ${session.user.name}. Track your service requests here.`}>
         <Button asChild className="gap-2 rounded-xl font-bold">
-          <Link href="/services">
+          <Link href="/client/requests/new">
             <Plus className="h-4 w-4" /> New Request
           </Link>
         </Button>
@@ -103,7 +103,7 @@ export default async function ClientDashboard() {
             <MessageSquare className="mx-auto mb-3 h-10 w-10 text-muted-foreground/30" />
             <p className="mb-4 text-sm text-muted-foreground">You have no requests yet.</p>
             <Button asChild variant="outline" size="sm">
-              <Link href="/services">
+              <Link href="/client/requests/new">
                 <Plus className="mr-2 h-4 w-4" /> Create Request
               </Link>
             </Button>

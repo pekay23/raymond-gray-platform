@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { PortalConfig } from "./portal-config";
 import { PortalNavItem } from "./PortalNavItem";
 import { UserMenu } from "./UserMenu";
@@ -88,23 +88,20 @@ export function PortalSidebar({
                   />
                 </div>
               </Link>
-              <span className="portal-wordmark min-w-0 truncate flex-1 text-center pt-1 text-sm text-muted-foreground">
-                <em>{config.portalName}</em>
-              </span>
             </>
           )}
-          {isCollapsed && (
-            <button
-              onClick={() => {
-                onToggleCollapse();
-                onMobileClose?.();
-              }}
-              className="p-1.5 rounded-lg text-sidebar-foreground/30 hover:text-primary hover:bg-primary/10 transition-colors mb-2"
-              aria-label="Expand sidebar"
-            >
-              <PanelLeftOpen className="size-4" />
-            </button>
-          )}
+
+          {/* Chevron toggle button — always a chevron arrow, never a close icon */}
+          <button
+            onClick={() => {
+              onToggleCollapse();
+              onMobileClose?.();
+            }}
+            className={`p-1.5 rounded-lg text-sidebar-foreground/30 hover:text-primary hover:bg-primary/10 transition-colors ${isCollapsed ? 'mt-2' : 'ml-auto'}`}
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {isCollapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
+          </button>
         </div>
 
         {!isCollapsed && config.quickAction && (
