@@ -8,5 +8,9 @@ export default async function ClientLayout({ children }: { children: React.React
     redirect("/signin?callbackUrl=/client/dashboard");
   }
 
-  return <PortalShell portalType="client">{children}</PortalShell>;
+  return (
+    <PortalShell portalType="client" userName={session.user.name ?? "User"} userRole={session.user.role}>
+      {children}
+    </PortalShell>
+  );
 }

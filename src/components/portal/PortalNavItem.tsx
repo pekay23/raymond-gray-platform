@@ -25,22 +25,22 @@ export function PortalNavItem({ item, isCollapsed, onClick }: PortalNavItemProps
       href={item.href}
       onClick={onClick}
       aria-current={isActive ? "page" : undefined}
-      className={`group relative flex items-center gap-3 rounded-lg transition-all duration-200 font-medium
+      className={`group relative flex min-h-10 items-center gap-3 rounded-md transition-colors duration-150 font-medium
         ${isActive
-          ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
+          ? "bg-sidebar-accent text-sidebar-accent-foreground"
           : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
         }
-        ${isCollapsed ? "justify-center p-2.5" : "px-3 py-2"}
+        ${isCollapsed ? "justify-center px-2.5" : "px-3 py-2"}
       `}
     >
-      <Icon className={`w-4 h-4 shrink-0 transition-colors ${isActive ? "text-primary" : "opacity-70 group-hover:opacity-100"}`} />
+      <Icon className={`size-4 shrink-0 transition-colors ${isActive ? "text-primary" : "opacity-70 group-hover:opacity-100"}`} />
       {!isCollapsed && (
-        <span className="text-[13px] whitespace-nowrap">{item.label}</span>
+        <span className="truncate text-[13px]">{item.label}</span>
       )}
 
       {/* Active Indicator Bar */}
       {isActive && !isCollapsed && (
-        <div className="absolute left-0 top-2 bottom-2 w-1 bg-primary rounded-r-full" />
+        <div className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-primary" />
       )}
     </Link>
   );

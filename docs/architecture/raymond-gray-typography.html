@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Raymond Gray — Typography System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', 'Avenir Next', sans-serif;
+    background: #F4F7F8;
+    color: #012230;
+    line-height: 1.6;
+  }
+
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; color: #025575; margin-bottom: 0.2rem; }
+  .subtitle { font-size: 0.9rem; color: #8A9A9A; margin-bottom: 2.5rem; font-family: monospace; }
+
+  h2 {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #8A9A9A; margin: 2.5rem 0 1rem;
+  }
+
+  hr { border: none; border-top: 1px solid #D2D9D9; margin: 2rem 0; }
+
+  /* Font family sections */
+  .font-section {
+    background: white; border-radius: 12px; border: 1px solid #D2D9D9;
+    overflow: hidden; margin-bottom: 1.5rem;
+  }
+
+  .font-header {
+    background: #025575; padding: 1.25rem 1.75rem;
+    display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  }
+  .font-header.coral { background: #BF4A4C; }
+  .font-header.dark  { background: #012230; }
+
+  .font-name { font-size: 1.4rem; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; }
+  .font-meta { font-size: 0.72rem; color: #B5E4E9; font-family: monospace; }
+  .font-meta.coral-meta { color: #FAE8E3; }
+  .font-meta.dark-meta  { color: #B5E4E9; }
+  .font-stack { font-size: 0.7rem; color: rgba(255,255,255,0.55); font-family: monospace; margin-top: 2px; }
+
+  .font-body { padding: 0; }
+
+  /* Weight rows */
+  .weight-row {
+    display: grid;
+    grid-template-columns: 90px 60px 160px 1fr 200px;
+    align-items: center;
+    padding: 1.1rem 1.75rem;
+    border-bottom: 1px solid #F4F6F6;
+    gap: 1rem;
+  }
+  .weight-row:last-child { border-bottom: none; }
+  .weight-row:hover { background: #F9FAFB; }
+
+  .w-num {
+    font-family: monospace; font-size: 0.8rem; color: #025575; font-weight: 700;
+  }
+  .w-name-tag {
+    font-family: monospace; font-size: 0.7rem;
+    background: #E0F2F4; color: #024462;
+    padding: 2px 8px; border-radius: 4px; display: inline-block;
+    white-space: nowrap;
+  }
+  .w-tailwind {
+    font-family: monospace; font-size: 0.7rem; color: #8A9A9A;
+  }
+  .w-usage { font-size: 0.75rem; color: #8A9A9A; }
+
+  /* Avenir Next font stack */
+  .avenir { font-family: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Trebuchet MS', sans-serif; }
+  .lato    { font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; }
+  .yugothic { font-family: 'Yu Gothic', 'YuGothic', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif; }
+
+  /* Sample text sizes by row */
+  .sample-text { line-height: 1.2; color: #012230; }
+
+  /* Availability badge */
+  .avail { display: inline-flex; align-items: center; gap: 4px; font-size: 0.68rem; }
+  .dot-yes { width: 7px; height: 7px; border-radius: 50%; background: #16A34A; flex-shrink: 0; }
+  .dot-no  { width: 7px; height: 7px; border-radius: 50%; background: #D2D9D9; flex-shrink: 0; }
+  .dot-partial { width: 7px; height: 7px; border-radius: 50%; background: #D97706; flex-shrink: 0; }
+
+  /* Role chips */
+  .role-list { display: flex; flex-wrap: wrap; gap: 4px; }
+  .role-chip {
+    font-size: 0.62rem; padding: 2px 7px; border-radius: 20px;
+    font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
+  }
+  .role-h     { background: #E0F2F4; color: #024462; }
+  .role-body  { background: #E8ECEC; color: #384545; }
+  .role-ui    { background: #FAE8E3; color: #872E30; }
+  .role-label { background: #FFFBEB; color: #B45309; }
+  .role-cap   { background: #F4F6F6; color: #526060; }
+  .role-avoid { background: #FEF2F2; color: #B91C1C; text-decoration: line-through; }
+
+  /* Usage guide table */
+  .usage-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: white; border-radius: 10px; overflow: hidden; border: 1px solid #D2D9D9; margin-bottom: 1.5rem; }
+  .usage-table th { background: #E0F2F4; color: #025575; font-size: 0.67rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; text-align: left; font-weight: 700; border-bottom: 1px solid #B5E4E9; }
+  .usage-table td { padding: 9px 14px; border-bottom: 1px solid #F4F6F6; vertical-align: middle; }
+  .usage-table tr:last-child td { border-bottom: none; }
+  .usage-table tr:hover td { background: #F9FAFB; }
+  .role-label-lg { display: inline-block; min-width: 100px; font-size: 0.72rem; font-weight: 700; color: #025575; }
+  .font-tag { font-family: monospace; font-size: 0.7rem; background: #025575; color: white; padding: 2px 7px; border-radius: 4px; }
+  .font-tag.coral-tag { background: #BF4A4C; }
+  .font-tag.dark-tag  { background: #012230; }
+  .cat-row td { background: #F4F7F8 !important; font-weight: 700; color: #384545; font-size: 0.68rem; letter-spacing: 0.06em; padding: 6px 14px; }
+
+  /* Code block */
+  .code-wrap { background: #012230; border-radius: 10px; padding: 1.5rem; overflow-x: auto; margin-bottom: 1.5rem; }
+  .code-wrap pre { font-family: 'Courier New', monospace; font-size: 0.74rem; color: #E0F2F4; line-height: 1.75; white-space: pre; }
+  .code-label { font-size: 0.65rem; color: #2A7A8A; font-family: monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+
+  /* Notice pill */
+  .notice { display: inline-flex; align-items: center; gap: 6px; background: #FAE8E3; color: #872E30; font-size: 0.72rem; padding: 5px 12px; border-radius: 20px; margin-bottom: 0.75rem; font-weight: 600; }
+
+  /* Section note */
+  .note { font-size: 0.78rem; color: #8A9A9A; margin-bottom: 1rem; line-height: 1.6; }
+  .note strong { color: #384545; }
+
+  /* Live preview */
+  .preview-block { background: white; border: 1px solid #D2D9D9; border-radius: 10px; padding: 2rem; margin-bottom: 1.5rem; }
+  .preview-label { font-size: 0.65rem; color: #A2AEAD; font-family: monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Raymond Gray — Typography System</h1>
+  <p class="subtitle">Font weights · Avenir Next · Lato · Yu Gothic · Tailwind CSS + CSS Variables · v1.0</p>
+
+  <!-- ─────────────────── OVERVIEW ─────────────────── -->
+  <h2>Font Family Overview</h2>
+  <p class="note">
+    Three complementary families cover every surface of the Raymond Gray website and portal.
+    <strong>Avenir Next</strong> leads all display and heading work — refined, geometric, authoritative.
+    <strong>Lato</strong> handles all UI copy, body text, and portal interfaces — clean, legible, web-safe.
+    <strong>Yu Gothic</strong> is the CJK fallback and East Asian content font — modern, neutral weight range.
+  </p>
+
+  <table class="usage-table" style="margin-bottom:2rem">
+    <thead><tr><th>Family</th><th>Role</th><th>Platform</th><th>Loading method</th><th>Fallbacks</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Avenir Next</strong></td>
+        <td>Display, Headings, Hero, Pull quotes</td>
+        <td>macOS / iOS native · Licensed on Windows via web font</td>
+        <td><code style="font-size:0.72rem">@font-face</code> or local()</td>
+        <td><code style="font-size:0.68rem">'Avenir', 'Nunito Sans', 'Trebuchet MS', sans-serif</code></td>
+      </tr>
+      <tr>
+        <td><strong>Lato</strong></td>
+        <td>Body copy, UI, Portal, Navigation, Buttons</td>
+        <td>All platforms — Google Fonts CDN</td>
+        <td>Google Fonts import</td>
+        <td><code style="font-size:0.68rem">'Helvetica Neue', Arial, sans-serif</code></td>
+      </tr>
+      <tr>
+        <td><strong>Yu Gothic</strong></td>
+        <td>CJK / Japanese content, multilingual portal</td>
+        <td>Windows 8.1+ · macOS 10.9+ (system native)</td>
+        <td>system font — no download</td>
+        <td><code style="font-size:0.68rem">'YuGothic', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- ─────────────────────────────────────
+       AVENIR NEXT
+  ─────────────────────────────────────── -->
+  <h2>Avenir Next — Weight Reference</h2>
+  <p class="note"><strong>7 weights available.</strong> Avenir Next ships natively on macOS/iOS. For cross-platform use, license the OTF files and load via <code>@font-face</code>. The Medium (500) and Demi Bold (600) weights are this family's most distinctive — prefer them over plain Regular for subheadings.</p>
+
+  <div class="font-section">
+    <div class="font-header">
+      <div>
+        <div class="font-name avenir">Avenir Next</div>
+        <div class="font-stack">font-family: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Trebuchet MS', sans-serif</div>
+      </div>
+      <div class="font-meta">7 weights · Display / Heading family</div>
+    </div>
+    <div class="font-body">
+
+      <!-- Weight: 100 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">100</div>
+          <div class="w-name-tag">Ultra Light</div>
+        </div>
+        <div class="w-tailwind">font-thin</div>
+        <div class="sample-text avenir" style="font-weight:100;font-size:1.5rem;">Raymond Gray</div>
+        <div class="role-list">
+          <span class="role-chip role-label">Decorative only</span>
+          <span class="role-chip role-cap">Large hero numbers</span>
+          <span class="role-chip role-avoid">Body text</span>
+        </div>
+        <div class="w-usage">Use sparingly — large display sizes (60px+) only. Invisible at small sizes.</div>
+      </div>
+
+      <!-- Weight: 300 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">300</div>
+          <div class="w-name-tag">Light</div>
+        </div>
+        <div class="w-tailwind">font-light</div>
+        <div class="sample-text avenir" style="font-weight:300;font-size:1.3rem;">Raymond Gray</div>
+        <div class="role-list">
+          <span class="role-chip role-h">Hero subtitle</span>
+          <span class="role-chip role-cap">Pull quote</span>
+          <span class="role-chip role-cap">Large intro text</span>
+        </div>
+        <div class="w-usage">Elegant intro paragraphs, testimonials, and hero subheadings above 22px.</div>
+      </div>
+
+      <!-- Weight: 400 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">400</div>
+          <div class="w-name-tag">Regular</div>
+        </div>
+        <div class="w-tailwind">font-normal</div>
+        <div class="sample-text avenir" style="font-weight:400;font-size:1.2rem;">Raymond Gray</div>
+        <div class="role-list">
+          <span class="role-chip role-h">H4 · H5</span>
+          <span class="role-chip role-body">Heading body</span>
+          <span class="role-chip role-cap">Caption headings</span>
+        </div>
+        <div class="w-usage">Mid-level headings. Avoid for body text — use Lato instead.</div>
+      </div>
+
+      <!-- Weight: 500 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">500</div>
+          <div class="w-name-tag">Medium</div>
+        </div>
+        <div class="w-tailwind">font-medium</div>
+        <div class="sample-text avenir" style="font-weight:500;font-size:1.25rem;">Raymond Gray</div>
+        <div class="role-list">
+          <span class="role-chip role-h">H3 · H4</span>
+          <span class="role-chip role-ui">Nav headings</span>
+          <span class="role-chip role-label">Card titles</span>
+        </div>
+        <div class="w-usage">Workhorse for section headings and card titles. Clean authority without heaviness.</div>
+      </div>
+
+      <!-- Weight: 600 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">600</div>
+          <div class="w-name-tag">Demi Bold</div>
+        </div>
+        <div class="w-tailwind">font-semibold</div>
+        <div class="sample-text avenir" style="font-weight:600;font-size:1.3rem;">Raymond Gray</div>
+        <div class="role-list">
+          <span class="role-chip role-h">H2 · H3</span>
+          <span class="role-chip role-ui">Section titles</span>
+          <span class="role-chip role-label">Feature labels</span>
+        </div>
+        <div class="w-usage">Primary heading weight. Distinct from Bold — more refined. Use for H2 and H3.</div>
+      </div>
+
+      <!-- Weight: 700 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">700</div>
+          <div class="w-name-tag">Bold</div>
+        </div>
+        <div class="w-tailwind">font-bold</div>
+        <div class="sample-text avenir" style="font-weight:700;font-size:1.4rem;">Raymond Gray</div>
+        <div class="role-list">
+          <span class="role-chip role-h">H1 · H2</span>
+          <span class="role-chip role-ui">Hero heading</span>
+          <span class="role-chip role-label">Page titles</span>
+        </div>
+        <div class="w-usage">Primary H1 weight. Strong page identity. Use for hero and top-level page headings.</div>
+      </div>
+
+      <!-- Weight: 800 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">800</div>
+          <div class="w-name-tag">Heavy</div>
+        </div>
+        <div class="w-tailwind">font-extrabold</div>
+        <div class="sample-text avenir" style="font-weight:800;font-size:1.5rem;">Raymond Gray</div>
+        <div class="role-list">
+          <span class="role-chip role-h">Display</span>
+          <span class="role-chip role-label">Hero numbers</span>
+          <span class="role-chip role-cap">Statistics</span>
+        </div>
+        <div class="w-usage">Large display numerals, impact stats, hero callouts. Use at 36px+ only.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────
+       LATO
+  ─────────────────────────────────────── -->
+  <h2>Lato — Weight Reference</h2>
+  <div class="notice">⚠ Lato has no 500 (Medium) or 600 (Semi-Bold) weight. Jump from 400 → 700. Plan hierarchy accordingly.</div>
+  <p class="note"><strong>5 weights available</strong> (100, 300, 400, 700, 900). Loaded via Google Fonts. The gap between 400 and 700 is large — use <strong>Lato 400</strong> for body, <strong>Lato 700</strong> for UI labels and buttons, and <strong>Lato 300</strong> for supporting text. Never use 100 or 900 for UI copy.</p>
+
+  <div class="font-section">
+    <div class="font-header coral">
+      <div>
+        <div class="font-name lato">Lato</div>
+        <div class="font-stack">font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif</div>
+      </div>
+      <div class="font-meta coral-meta">5 weights · Body / UI / Portal family · Google Fonts</div>
+    </div>
+    <div class="font-body">
+
+      <!-- Weight: 100 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">100</div>
+          <div class="w-name-tag">Thin</div>
+        </div>
+        <div class="w-tailwind">font-thin</div>
+        <div class="sample-text lato" style="font-weight:100;font-size:1.5rem;">Raymond Gray</div>
+        <div class="role-list">
+          <span class="role-chip role-cap">Decorative only</span>
+          <span class="role-chip role-avoid">UI text</span>
+          <span class="role-chip role-avoid">Body</span>
+        </div>
+        <div class="w-usage">Avoid in UI. Use only for very large display numbers or decorative graphic text.</div>
+      </div>
+
+      <!-- Weight: 300 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">300</div>
+          <div class="w-name-tag">Light</div>
+        </div>
+        <div class="w-tailwind">font-light</div>
+        <div class="sample-text lato" style="font-weight:300;font-size:1.1rem;">Raymond Gray — professional services &amp; consulting</div>
+        <div class="role-list">
+          <span class="role-chip role-cap">Intro text</span>
+          <span class="role-chip role-label">Footnotes</span>
+          <span class="role-chip role-cap">Timestamps</span>
+        </div>
+        <div class="w-usage">Supporting body text, hero lead paragraph, metadata, and timestamps.</div>
+      </div>
+
+      <!-- Weight: 400 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">400</div>
+          <div class="w-name-tag">Regular</div>
+        </div>
+        <div class="w-tailwind">font-normal</div>
+        <div class="sample-text lato" style="font-weight:400;font-size:1rem;">Raymond Gray — professional services &amp; consulting for modern organisations.</div>
+        <div class="role-list">
+          <span class="role-chip role-body">Body copy</span>
+          <span class="role-chip role-ui">Nav links</span>
+          <span class="role-chip role-label">Form labels</span>
+          <span class="role-chip role-cap">Table cells</span>
+        </div>
+        <div class="w-usage">Default for all body copy, paragraphs, table data, nav links, and form fields.</div>
+      </div>
+
+      <!-- Weight: 700 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">700</div>
+          <div class="w-name-tag">Bold</div>
+        </div>
+        <div class="w-tailwind">font-bold</div>
+        <div class="sample-text lato" style="font-weight:700;font-size:1rem;">Raymond Gray — UI labels, buttons &amp; emphasis</div>
+        <div class="role-list">
+          <span class="role-chip role-ui">Buttons</span>
+          <span class="role-chip role-label">Table headers</span>
+          <span class="role-chip role-ui">Nav active</span>
+          <span class="role-chip role-h">Sub-headings</span>
+          <span class="role-chip role-body">Inline emphasis</span>
+        </div>
+        <div class="w-usage">All interactive UI: buttons, nav active state, table headers, badge labels, form section heads.</div>
+      </div>
+
+      <!-- Weight: 900 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">900</div>
+          <div class="w-name-tag">Black</div>
+        </div>
+        <div class="w-tailwind">font-black</div>
+        <div class="sample-text lato" style="font-weight:900;font-size:1.1rem;">Raymond Gray — impact</div>
+        <div class="role-list">
+          <span class="role-chip role-h">Display</span>
+          <span class="role-chip role-label">Stat callouts</span>
+          <span class="role-chip role-avoid">Body</span>
+          <span class="role-chip role-avoid">UI labels</span>
+        </div>
+        <div class="w-usage">Only for very large hero statistics, impact numbers, or banner callouts at 40px+.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Italic note for Lato -->
+  <p class="note" style="margin-top:-0.75rem;margin-bottom:1.5rem;">
+    <strong>Lato Italic variants</strong> are available for all 5 weights (100i, 300i, 400i, 700i, 900i). Use <strong>400 italic</strong> for blockquotes and testimonials, <strong>300 italic</strong> for captions and asides.
+  </p>
+
+  <!-- ─────────────────────────────────────
+       YU GOTHIC
+  ─────────────────────────────────────── -->
+  <h2>Yu Gothic — Weight Reference</h2>
+  <div class="notice">⚠ Yu Gothic has only 4 weights. On Windows, use font-weight: 500 to access the Medium variant — 400 may render as Light on some systems.</div>
+  <p class="note"><strong>4 weights available</strong> (300, 400, 500, 700). A system font on Windows 8.1+ and macOS 10.9+. No CDN loading required. <strong>Always pair with Lato</strong> as fallback — Yu Gothic is Latin-capable but optimised for CJK glyphs. Use Lato for Latin text even in mixed-language contexts.</p>
+
+  <div class="font-section">
+    <div class="font-header dark">
+      <div>
+        <div class="font-name yugothic">Yu Gothic</div>
+        <div class="font-stack">font-family: 'Yu Gothic', 'YuGothic', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif</div>
+      </div>
+      <div class="font-meta dark-meta">4 weights · CJK / Japanese · System font</div>
+    </div>
+    <div class="font-body">
+
+      <!-- Weight: 300 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">300</div>
+          <div class="w-name-tag">Light</div>
+        </div>
+        <div class="w-tailwind">font-light</div>
+        <div class="sample-text yugothic" style="font-weight:300;font-size:1.1rem;">Raymond Gray — professional services</div>
+        <div class="role-list">
+          <span class="role-chip role-cap">CJK captions</span>
+          <span class="role-chip role-cap">Metadata</span>
+        </div>
+        <div class="w-usage">CJK supporting text, footnotes, timestamps. Avoid for primary body copy.</div>
+      </div>
+
+      <!-- Weight: 400 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">400</div>
+          <div class="w-name-tag">Regular</div>
+        </div>
+        <div class="w-tailwind">font-normal</div>
+        <div class="sample-text yugothic" style="font-weight:400;font-size:1rem;">Raymond Gray — professional services &amp; consulting</div>
+        <div class="role-list">
+          <span class="role-chip role-body">CJK body</span>
+          <span class="role-chip role-ui">CJK nav</span>
+          <span class="role-chip role-label">Form labels</span>
+        </div>
+        <div class="w-usage">Default CJK body and UI text. Note: on Windows, 400 may render lighter — use 500 for reliable regular weight.</div>
+      </div>
+
+      <!-- Weight: 500 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">500</div>
+          <div class="w-name-tag">Medium</div>
+        </div>
+        <div class="w-tailwind">font-medium</div>
+        <div class="sample-text yugothic" style="font-weight:500;font-size:1rem;">Raymond Gray — professional services &amp; consulting</div>
+        <div class="role-list">
+          <span class="role-chip role-body">CJK body (Windows)</span>
+          <span class="role-chip role-ui">CJK nav</span>
+          <span class="role-chip role-h">Sub-headings</span>
+        </div>
+        <div class="w-usage">Recommended as the de-facto "regular" on Windows — renders crisply at body sizes. Use for all standard CJK UI text.</div>
+      </div>
+
+      <!-- Weight: 700 -->
+      <div class="weight-row">
+        <div>
+          <div class="w-num">700</div>
+          <div class="w-name-tag">Bold</div>
+        </div>
+        <div class="w-tailwind">font-bold</div>
+        <div class="sample-text yugothic" style="font-weight:700;font-size:1.1rem;">Raymond Gray — headings &amp; emphasis</div>
+        <div class="role-list">
+          <span class="role-chip role-h">CJK headings</span>
+          <span class="role-chip role-ui">Buttons</span>
+          <span class="role-chip role-label">Table headers</span>
+        </div>
+        <div class="w-usage">All CJK heading and label emphasis. Equivalent to Lato 700 in the UI system.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ─────────────────────────────────────
+       USAGE ASSIGNMENT TABLE
+  ─────────────────────────────────────── -->
+  <h2>Usage Assignment by Element</h2>
+  <p class="note">The agent should apply these assignments consistently across all website and portal pages.</p>
+
+  <table class="usage-table">
+    <thead><tr><th>Element</th><th>Family</th><th>Weight</th><th>Size (rem)</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr class="cat-row"><td colspan="5">▸ HEADINGS</td></tr>
+      <tr>
+        <td><span class="role-label-lg">H1 — Page</span></td>
+        <td><span class="font-tag">Avenir Next</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>2.5 – 3rem</td>
+        <td>Hero and page-level titles</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">H2 — Section</span></td>
+        <td><span class="font-tag">Avenir Next</span></td>
+        <td><code>600 · Demi Bold</code></td>
+        <td>1.75 – 2rem</td>
+        <td>Major section headings</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">H3 — Sub-section</span></td>
+        <td><span class="font-tag">Avenir Next</span></td>
+        <td><code>500 – 600</code></td>
+        <td>1.35 – 1.5rem</td>
+        <td>Panel and card headings</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">H4 · H5 · H6</span></td>
+        <td><span class="font-tag">Avenir Next</span></td>
+        <td><code>500 · Medium</code></td>
+        <td>1 – 1.2rem</td>
+        <td>Minor headings, widget titles</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Display hero</span></td>
+        <td><span class="font-tag">Avenir Next</span></td>
+        <td><code>800 · Heavy</code></td>
+        <td>3.5 – 5rem</td>
+        <td>Large stat callouts, hero numbers</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Hero subtitle</span></td>
+        <td><span class="font-tag">Avenir Next</span></td>
+        <td><code>300 · Light</code></td>
+        <td>1.25 – 1.5rem</td>
+        <td>Tagline beneath H1</td>
+      </tr>
+      <tr class="cat-row"><td colspan="5">▸ BODY & CONTENT</td></tr>
+      <tr>
+        <td><span class="role-label-lg">Body copy</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>400 · Regular</code></td>
+        <td>1rem (16px)</td>
+        <td>All paragraph text</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Lead paragraph</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>300 · Light</code></td>
+        <td>1.125rem (18px)</td>
+        <td>First paragraph intro, larger size</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Inline emphasis</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>inherit</td>
+        <td>Bold within body paragraphs</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Blockquote</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>400i · Italic</code></td>
+        <td>1.1rem</td>
+        <td>Testimonials, pull quotes</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Caption / meta</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>300 – 400</code></td>
+        <td>0.75 – 0.85rem</td>
+        <td>Image captions, timestamps, bylines</td>
+      </tr>
+      <tr class="cat-row"><td colspan="5">▸ NAVIGATION</td></tr>
+      <tr>
+        <td><span class="role-label-lg">Top nav links</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>400 · Regular</code></td>
+        <td>0.875rem</td>
+        <td>Normal state</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Nav active</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.875rem</td>
+        <td>Active/current page</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Sidebar nav</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>400 · Regular</code></td>
+        <td>0.875rem</td>
+        <td>Portal sidebar items</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Sidebar active</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.875rem</td>
+        <td>Highlighted sidebar item</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Nav section label</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.65rem</td>
+        <td>Uppercase category grouping in sidebar</td>
+      </tr>
+      <tr class="cat-row"><td colspan="5">▸ UI COMPONENTS</td></tr>
+      <tr>
+        <td><span class="role-label-lg">Button — primary</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.875rem</td>
+        <td>All button variants</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Form label</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.8rem</td>
+        <td>Input field labels</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Form input</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>400 · Regular</code></td>
+        <td>0.875rem</td>
+        <td>Input value text</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Form helper</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>300 · Light</code></td>
+        <td>0.75rem</td>
+        <td>Hint / helper / error text below inputs</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Badge / Tag</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.65 – 0.7rem</td>
+        <td>All badge and status tag text</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Tooltip</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>400 · Regular</code></td>
+        <td>0.75rem</td>
+        <td>Tooltip body</td>
+      </tr>
+      <tr class="cat-row"><td colspan="5">▸ TABLES</td></tr>
+      <tr>
+        <td><span class="role-label-lg">Table header</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.75rem</td>
+        <td>Uppercase column headers</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Table cell</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>400 · Regular</code></td>
+        <td>0.875rem</td>
+        <td>Default data cell text</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Table emphasis</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.875rem</td>
+        <td>Primary column, totals, key values</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Table footer</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.8rem</td>
+        <td>Summary / aggregation row</td>
+      </tr>
+      <tr class="cat-row"><td colspan="5">▸ PORTAL DASHBOARD</td></tr>
+      <tr>
+        <td><span class="role-label-lg">Metric number</span></td>
+        <td><span class="font-tag">Avenir Next</span></td>
+        <td><code>700 – 800</code></td>
+        <td>1.75 – 2.5rem</td>
+        <td>KPI cards, stat displays</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Metric label</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>0.7rem</td>
+        <td>Uppercase label above the number</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Metric delta</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>400 · Regular</code></td>
+        <td>0.8rem</td>
+        <td>Change indicator (e.g. +12%)</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Card title</span></td>
+        <td><span class="font-tag">Avenir Next</span></td>
+        <td><code>500 – 600</code></td>
+        <td>1 – 1.1rem</td>
+        <td>Widget and data card headings</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">Card body</span></td>
+        <td><span class="font-tag coral-tag">Lato</span></td>
+        <td><code>400 · Regular</code></td>
+        <td>0.875rem</td>
+        <td>Card descriptive text</td>
+      </tr>
+      <tr class="cat-row"><td colspan="5">▸ CJK / MULTILINGUAL</td></tr>
+      <tr>
+        <td><span class="role-label-lg">CJK body</span></td>
+        <td><span class="font-tag dark-tag">Yu Gothic</span></td>
+        <td><code>500 · Medium</code></td>
+        <td>1rem</td>
+        <td>Use 500 for cross-platform consistency</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">CJK heading</span></td>
+        <td><span class="font-tag dark-tag">Yu Gothic</span></td>
+        <td><code>700 · Bold</code></td>
+        <td>1.1 – 1.5rem</td>
+        <td>Japanese/CJK headings</td>
+      </tr>
+      <tr>
+        <td><span class="role-label-lg">CJK caption</span></td>
+        <td><span class="font-tag dark-tag">Yu Gothic</span></td>
+        <td><code>300 · Light</code></td>
+        <td>0.8rem</td>
+        <td>Meta, dates, footnotes in CJK</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- ─────────────────────────────────────
+       LIVE PREVIEW
+  ─────────────────────────────────────── -->
+  <h2>Live Preview — Hierarchy in Context</h2>
+  <div class="preview-block">
+    <p class="preview-label">Avenir Next · H1 700 + H2 600 + Lato body 400</p>
+    <p class="avenir" style="font-weight:700;font-size:2.5rem;color:#025575;letter-spacing:-0.03em;line-height:1.1;margin-bottom:6px;">Raymond Gray</p>
+    <p class="avenir" style="font-weight:300;font-size:1.2rem;color:#8A9A9A;margin-bottom:1.25rem;">Professional Services &amp; Strategic Consulting</p>
+    <p class="avenir" style="font-weight:600;font-size:1.35rem;color:#012230;margin-bottom:0.5rem;">Our Approach</p>
+    <p class="lato" style="font-weight:400;font-size:1rem;color:#012230;line-height:1.7;margin-bottom:1rem;">We work with organisations to define strategy, align teams, and deliver sustainable growth. Our engagements are built around rigorous analysis and clear communication.</p>
+    <p class="avenir" style="font-weight:500;font-size:1.1rem;color:#012230;margin-bottom:0.35rem;">Proven Track Record</p>
+    <p class="lato" style="font-weight:400;font-size:0.9rem;color:#8A9A9A;">Serving clients across 14 industries since 2008. <span style="color:#BF4A4C;font-weight:700;">Get in touch →</span></p>
+  </div>
+
+  <div class="preview-block" style="background:#012230;">
+    <p class="preview-label" style="color:#B5E4E9;">Portal sidebar · Lato on teal-900</p>
+    <p class="lato" style="font-weight:700;font-size:0.62rem;color:#B5E4E9;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">Navigation</p>
+    <p class="lato" style="font-weight:700;font-size:0.875rem;color:#E0F2F4;margin-bottom:6px;">▪ Dashboard</p>
+    <p class="lato" style="font-weight:400;font-size:0.875rem;color:#B5E4E9;margin-bottom:6px;">Reports</p>
+    <p class="lato" style="font-weight:400;font-size:0.875rem;color:#B5E4E9;margin-bottom:6px;">Clients</p>
+    <p class="lato" style="font-weight:400;font-size:0.875rem;color:#B5E4E9;">Settings</p>
+  </div>
+
+  <hr>
+
+  <!-- ─────────────────────────────────────
+       CODE
+  ─────────────────────────────────────── -->
+  <h2>Google Fonts Import (Lato)</h2>
+  <div class="code-wrap"><pre>/* In your HTML &lt;head&gt; or globals.css */
+
+/* Option 1 — HTML link tag */
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&amp;display=swap" rel="stylesheet"&gt;
+
+/* Option 2 — CSS @import (put at top of globals.css) */
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');</pre></div>
+
+  <h2>CSS Font Stacks &amp; Variables</h2>
+  <p class="code-label">globals.css</p>
+  <div class="code-wrap"><pre>/* ── Font stacks ──────────────────────────────────── */
+:root {
+  --font-display:  'Avenir Next', 'Avenir', 'Nunito Sans', 'Trebuchet MS', sans-serif;
+  --font-body:     'Lato', 'Helvetica Neue', Arial, sans-serif;
+  --font-cjk:      'Yu Gothic', 'YuGothic', 'Hiragino Kaku Gothic ProN',
+                   'Noto Sans JP', 'Meiryo', sans-serif;
+  --font-mono:     'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+/* ── Base element defaults ────────────────────────── */
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+/* ── Heading scale ────────────────────────────────── */
+h1 { font-size: 2.5rem;  font-weight: 700; }   /* Avenir Next Bold      */
+h2 { font-size: 1.875rem; font-weight: 600; }  /* Avenir Next Demi Bold */
+h3 { font-size: 1.375rem; font-weight: 600; }  /* Avenir Next Demi Bold */
+h4 { font-size: 1.125rem; font-weight: 500; }  /* Avenir Next Medium    */
+h5 { font-size: 1rem;     font-weight: 500; }  /* Avenir Next Medium    */
+h6 { font-size: 0.875rem; font-weight: 500; }  /* Avenir Next Medium    */
+
+/* ── Body &amp; UI ──────────────────────────────────── */
+p         { font-family: var(--font-body); font-weight: 400; }
+.lead     { font-family: var(--font-body); font-weight: 300; font-size: 1.125rem; }
+caption,
+.caption  { font-family: var(--font-body); font-weight: 300; font-size: 0.8rem; }
+button,
+.btn      { font-family: var(--font-body); font-weight: 700; }
+label     { font-family: var(--font-body); font-weight: 700; font-size: 0.8rem; }
+input,
+select,
+textarea  { font-family: var(--font-body); font-weight: 400; }
+
+/* ── CJK content ─────────────────────────────────── */
+:lang(ja),
+:lang(zh),
+.cjk-content {
+  font-family: var(--font-cjk);
+  font-weight: 500; /* use 500 as 'regular' for Yu Gothic on Windows */
+}
+
+/* ── Metric / stat displays ──────────────────────── */
+.metric-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+}
+.metric-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── Display / hero callout ──────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+}</pre></div>
+
+  <h2>Tailwind CSS Config — Font Weights &amp; Families</h2>
+  <p class="code-label">tailwind.config.js — extend section</p>
+  <div class="code-wrap"><pre>theme: {
+  extend: {
+
+    fontFamily: {
+      display: ['Avenir Next', 'Avenir', 'Nunito Sans', 'Trebuchet MS', 'sans-serif'],
+      body:    ['Lato', 'Helvetica Neue', 'Arial', 'sans-serif'],
+      cjk:     ['Yu Gothic', 'YuGothic', 'Hiragino Kaku Gothic ProN',
+                 'Noto Sans JP', 'Meiryo', 'sans-serif'],
+      mono:    ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+    },
+
+    fontWeight: {
+      /* Standard Tailwind names — mapped here for agent clarity */
+      thin:       '100',   /* Avenir Next: Ultra Light · Lato: Thin         */
+      light:      '300',   /* Avenir Next: Light       · Lato: Light         */
+                           /* Yu Gothic: Light                               */
+      normal:     '400',   /* Avenir Next: Regular     · Lato: Regular       */
+                           /* Yu Gothic: Regular                             */
+      medium:     '500',   /* Avenir Next: Medium      · Yu Gothic: Medium   */
+                           /* NOTE: Lato has NO 500 — falls back to 400      */
+      semibold:   '600',   /* Avenir Next: Demi Bold                         */
+                           /* NOTE: Lato has NO 600 — falls back to 700      */
+                           /* NOTE: Yu Gothic has NO 600 — falls back to 700 */
+      bold:       '700',   /* Avenir Next: Bold  · Lato: Bold · Yu Gothic: Bold */
+      extrabold:  '800',   /* Avenir Next: Heavy                             */
+                           /* NOTE: Lato has NO 800 — falls back to 900      */
+                           /* NOTE: Yu Gothic has NO 800 — falls back to 700 */
+      black:      '900',   /* Lato: Black                                    */
+                           /* NOTE: Avenir Next has NO 900 — use 800 instead */
+                           /* NOTE: Yu Gothic has NO 900 — use 700 instead   */
+    },
+
+  },
+},
+
+/* Usage examples in Tailwind classes:
+ *
+ *  H1:              font-display font-bold text-4xl
+ *  H2:              font-display font-semibold text-3xl
+ *  H3:              font-display font-semibold text-2xl
+ *  H4–H6:           font-display font-medium text-xl
+ *  Body copy:        font-body font-normal text-base
+ *  Lead paragraph:   font-body font-light text-lg
+ *  Button:           font-body font-bold text-sm
+ *  Form label:       font-body font-bold text-xs uppercase tracking-wider
+ *  Table header:     font-body font-bold text-xs uppercase tracking-wider
+ *  Table cell:       font-body font-normal text-sm
+ *  Badge/tag:        font-body font-bold text-xs
+ *  Metric value:     font-display font-bold text-3xl
+ *  Metric label:     font-body font-bold text-xs uppercase tracking-widest
+ *  CJK body:         font-cjk font-medium text-base
+ *  CJK heading:      font-cjk font-bold text-xl
+ *  Nav link:         font-body font-normal text-sm
+ *  Nav active:       font-body font-bold text-sm
+ */</pre></div>
+
+  <h2>Weight Availability Quick Reference</h2>
+  <div style="background:white;border-radius:10px;border:1px solid #D2D9D9;overflow:hidden;">
+    <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+      <thead>
+        <tr style="background:#E0F2F4;">
+          <th style="padding:10px 14px;text-align:left;color:#025575;font-size:0.67rem;letter-spacing:0.08em;text-transform:uppercase;">Weight</th>
+          <th style="padding:10px 14px;text-align:left;color:#025575;font-size:0.67rem;letter-spacing:0.08em;text-transform:uppercase;">CSS name</th>
+          <th style="padding:10px 14px;text-align:center;color:#025575;font-size:0.67rem;letter-spacing:0.08em;text-transform:uppercase;">Avenir Next</th>
+          <th style="padding:10px 14px;text-align:center;color:#025575;font-size:0.67rem;letter-spacing:0.08em;text-transform:uppercase;">Lato</th>
+          <th style="padding:10px 14px;text-align:center;color:#025575;font-size:0.67rem;letter-spacing:0.08em;text-transform:uppercase;">Yu Gothic</th>
+          <th style="padding:10px 14px;text-align:left;color:#025575;font-size:0.67rem;letter-spacing:0.08em;text-transform:uppercase;">Tailwind class</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #F4F6F6">
+          <td style="padding:9px 14px;font-family:monospace;font-weight:700">100</td>
+          <td style="padding:9px 14px;color:#8A9A9A">Ultra Light / Thin</td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Ultra Light</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Thin</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>—</span></td>
+          <td style="padding:9px 14px;font-family:monospace;font-size:0.72rem">font-thin</td>
+        </tr>
+        <tr style="border-bottom:1px solid #F4F6F6;background:#F9FAFB">
+          <td style="padding:9px 14px;font-family:monospace;font-weight:700">200</td>
+          <td style="padding:9px 14px;color:#8A9A9A">Extra Light</td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-partial"></span>→ 100 or 300</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>—</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>—</span></td>
+          <td style="padding:9px 14px;font-family:monospace;font-size:0.72rem">font-extralight</td>
+        </tr>
+        <tr style="border-bottom:1px solid #F4F6F6">
+          <td style="padding:9px 14px;font-family:monospace;font-weight:700">300</td>
+          <td style="padding:9px 14px;color:#8A9A9A">Light</td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Light</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Light</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Light</span></td>
+          <td style="padding:9px 14px;font-family:monospace;font-size:0.72rem">font-light</td>
+        </tr>
+        <tr style="border-bottom:1px solid #F4F6F6;background:#F9FAFB">
+          <td style="padding:9px 14px;font-family:monospace;font-weight:700">400</td>
+          <td style="padding:9px 14px;color:#8A9A9A">Regular</td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Regular</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Regular</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-partial"></span>Renders thin on Win</span></td>
+          <td style="padding:9px 14px;font-family:monospace;font-size:0.72rem">font-normal</td>
+        </tr>
+        <tr style="border-bottom:1px solid #F4F6F6">
+          <td style="padding:9px 14px;font-family:monospace;font-weight:700">500</td>
+          <td style="padding:9px 14px;color:#8A9A9A">Medium</td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Medium</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>→ 400</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Medium</span></td>
+          <td style="padding:9px 14px;font-family:monospace;font-size:0.72rem">font-medium</td>
+        </tr>
+        <tr style="border-bottom:1px solid #F4F6F6;background:#F9FAFB">
+          <td style="padding:9px 14px;font-family:monospace;font-weight:700">600</td>
+          <td style="padding:9px 14px;color:#8A9A9A">Semi Bold / Demi Bold</td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Demi Bold</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>→ 700</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>→ 700</span></td>
+          <td style="padding:9px 14px;font-family:monospace;font-size:0.72rem">font-semibold</td>
+        </tr>
+        <tr style="border-bottom:1px solid #F4F6F6">
+          <td style="padding:9px 14px;font-family:monospace;font-weight:700">700</td>
+          <td style="padding:9px 14px;color:#8A9A9A">Bold</td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Bold</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Bold</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Bold</span></td>
+          <td style="padding:9px 14px;font-family:monospace;font-size:0.72rem">font-bold</td>
+        </tr>
+        <tr style="border-bottom:1px solid #F4F6F6;background:#F9FAFB">
+          <td style="padding:9px 14px;font-family:monospace;font-weight:700">800</td>
+          <td style="padding:9px 14px;color:#8A9A9A">Extra Bold / Heavy</td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Heavy</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>→ 900</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>→ 700</span></td>
+          <td style="padding:9px 14px;font-family:monospace;font-size:0.72rem">font-extrabold</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 14px;font-family:monospace;font-weight:700">900</td>
+          <td style="padding:9px 14px;color:#8A9A9A">Black</td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>→ 800</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-yes"></span>Black</span></td>
+          <td style="padding:9px 14px;text-align:center"><span class="avail"><span class="dot-no"></span>→ 700</span></td>
+          <td style="padding:9px 14px;font-family:monospace;font-size:0.72rem">font-black</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="padding:10px 14px;background:#FAE8E3;border-top:1px solid #F5CCCA;font-size:0.72rem;color:#872E30;">
+      <strong>Legend:</strong> &nbsp;
+      <span class="avail" style="display:inline-flex;margin-right:12px"><span class="dot-yes"></span> Weight exists natively</span>
+      <span class="avail" style="display:inline-flex;margin-right:12px"><span class="dot-no"></span> Not available — browser substitutes nearest weight</span>
+      <span class="avail" style="display:inline-flex"><span class="dot-partial"></span> Partial / inconsistent across platforms</span>
+    </div>
+  </div>
+
+  <hr>
+  <p style="font-size:0.72rem;color:#A2AEAD;text-align:center;margin-top:1rem;">Raymond Gray Design System · Typography System v1.0 · Avenir Next · Lato · Yu Gothic</p>
+
+</div>
+</body>
+</html>

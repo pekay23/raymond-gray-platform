@@ -89,7 +89,7 @@ function SignInForm() {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="absolute right-0 top-3 text-rg-ink-mute hover:text-rg-accent transition-colors"
-              tabIndex={-1}
+              aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -124,6 +124,11 @@ function SignInForm() {
         <Link href="/" className="inline-flex items-center justify-center gap-2 text-[10px] font-mono tracking-widest uppercase text-rg-ink-mute hover:text-rg-accent transition-colors">
           <ArrowLeft className="w-3 h-3" /> Back to Home
         </Link>
+        <p className="text-[10px] font-mono tracking-widest uppercase text-rg-ink-mute">
+          <Link href="/privacy" className="hover:text-rg-accent transition-colors">Privacy</Link>
+          {" · "}
+          <Link href="/terms" className="hover:text-rg-accent transition-colors">Terms</Link>
+        </p>
       </div>
     </div>
   );
@@ -147,7 +152,7 @@ export default function SignIn() {
         </Reveal>
         
         {/* Added Dark Overlay for Contrast Legibility */}
-        <div className="absolute inset-0 bg-slate-900/50 z-[1]" />
+        <div className="absolute inset-0 bg-slate-900/50 z-1" />
         
         <div className="relative z-10 text-white p-20 max-w-2xl">
           <Reveal>

@@ -8,5 +8,9 @@ export default async function TechnicianLayout({ children }: { children: React.R
     redirect("/signin?callbackUrl=/technician/dashboard");
   }
 
-  return <PortalShell portalType="technician">{children}</PortalShell>;
+  return (
+    <PortalShell portalType="technician" userName={session.user.name ?? "User"} userRole={session.user.role}>
+      {children}
+    </PortalShell>
+  );
 }

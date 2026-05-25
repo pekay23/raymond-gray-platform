@@ -1,18 +1,22 @@
 import { PrismaClient } from "@/generated/prisma/client";
-import { PrismaNeon } from "@prisma/adapter-neon";
+import { PrismaPg } from "@prisma/adapter-pg";
 import "@/lib/env";
 
 const globalForPrisma = global as unknown as {
   prismaFinal: PrismaClient | undefined;
 };
 
-const connectionString = process.env.DATABASE_URL as string;
+// Primary DB is Supabase Postgres (Neon kept as backup). Supabase's pooler
+// presents a cert chain Node doesn't trust by default, and pg now treats
+// sslmode=require as verify-full — so connect over SSL without CA verification.
+function buildAdapter() {
+  const u = new URL(process.env.DATABASE_URL as string);
+  u.searchParams.delete("sslmode");
+  u.searchParams.delete("channel_binding");
+  return new PrismaPg({ connectionString: u.toString(), ssl: { rejectUnauthorized: false } });
+}
 
-const adapter = new PrismaNeon({ connectionString });
-
-export const prisma =
-  globalForPrisma.prismaFinal ??
-  new PrismaClient({ adapter });
+export const prisma = globalForPrisma.prismaFinal ?? new PrismaClient({ adapter: buildAdapter() });
 
 if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prismaFinal = prisma;

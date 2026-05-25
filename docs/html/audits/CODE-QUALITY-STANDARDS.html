@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Code Quality Standards · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/system-overview.html">Architecture</a>
+    <a href="../guides/setup.html">Guides</a>
+    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
+    <a href="../plans/future-plans.html">Plans</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Audits</p>
+  <h1 class="he-title">Code Quality Standards</h1>
+  <p class="he-deck">This document defines the quality bars for all code contributions to the Raymond Gray Platform.</p>
+</header>
+<h3 id="2-hardcoded-values">2. Hardcoded Values</h3><ul>
+<li><strong>Never</strong> hardcode secret keys or API endpoints. Use <code>.env</code>.</li>
+<li>Move business logic constants (e.g., tax rates, service fees, status arrays) to a <code>src/lib/constants.ts</code> or a database-backed <code>SystemSettings</code> table.</li>
+</ul>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#type-safety-validation">🛡️ Type Safety &amp; Validation</a></li>
+    <li class="he-toc__l3"><a href="#1-typescript-strict">1. TypeScript (Strict)</a></li>
+    <li class="he-toc__l3"><a href="#2-api-route-validation-zod">2. API Route Validation (Zod)</a></li>
+    <li class="he-toc__l2"><a href="#component-function-structure">🧩 Component &amp; Function Structure</a></li>
+    <li class="he-toc__l3"><a href="#1-function-length">1. Function Length</a></li>
+    <li class="he-toc__l3"><a href="#2-form-management">2. Form Management</a></li>
+    <li class="he-toc__l3"><a href="#3-shared-logic-extraction">3. Shared Logic Extraction</a></li>
+    <li class="he-toc__l2"><a href="#error-handling">🆘 Error Handling</a></li>
+    <li class="he-toc__l3"><a href="#1-error-boundaries">1. Error Boundaries</a></li>
+    <li class="he-toc__l3"><a href="#2-centralized-error-handlers">2. Centralized Error Handlers</a></li>
+    <li class="he-toc__l2"><a href="#code-cleanliness">🧹 Code Cleanliness</a></li>
+    <li class="he-toc__l3"><a href="#1-dead-code">1. Dead Code</a></li>
+    <li class="he-toc__l3"><a href="#2-hardcoded-values">2. Hardcoded Values</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

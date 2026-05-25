@@ -1,0 +1,25 @@
+import { HeroSection } from "@/components/public/HeroSection";
+import { ServiceStripSection } from "@/components/public/ServiceStripSection";
+import { FoundationsSection } from "@/components/public/FoundationsSection";
+import { ApproachSection } from "@/components/public/ApproachSection";
+import { QuoteSlabSection } from "@/components/public/QuoteSlabSection";
+import { CommitmentsSection } from "@/components/public/CommitmentsSection";
+import { MissionVisionSection } from "@/components/public/MissionVisionSection";
+import { UpdatesSection } from "@/components/public/UpdatesSection";
+import { FinalCtaSection } from "@/components/public/FinalCtaSection";
+
+export default function Home() {
+  return (
+    <main className="relative">
+      <HeroSection />
+      <ServiceStripSection />
+      <FoundationsSection />
+      <ApproachSection />
+      <QuoteSlabSection />
+      <CommitmentsSection />
+      <MissionVisionSection />
+      <UpdatesSection />
+      <FinalCtaSection />
+    </main>
+  );
+}

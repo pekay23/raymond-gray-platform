@@ -11,6 +11,8 @@ const recommendedEnvVars = [
   "RESEND_API_KEY",
   "AUTH_URL",
   "EMAIL_FROM",
+  "NEXT_PUBLIC_SUPABASE_URL",
+  "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
 ] as const;
 
 export function validateEnv() {

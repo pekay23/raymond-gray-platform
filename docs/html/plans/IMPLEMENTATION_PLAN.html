@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Implementation Plan — Handoff → Production Parity · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/system-overview.html">Architecture</a>
+    <a href="../guides/setup.html">Guides</a>
+    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
+    <a href="../plans/future-plans.html">Plans</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Plans</p>
+  <h1 class="he-title">Implementation Plan — Handoff → Production Parity</h1>
+  <p class="he-deck">---…</p>
+</header>
+<blockquote class="he-pull"><p><strong>Source of truth</strong>: <code>raymond-gray-handoff/project/</code> (Claude Design prototypes)
+<strong>Target</strong>: <code>src/app/(marketing)/</code> (Next.js 16 production site)
+<strong>Reference site</strong>: <a href="https://relats.com">relats.com</a> — seamless image + text editorial style</p>
+</blockquote><hr>
+
+<section class="he-section" id="status-key">
+  <div class="he-section__num">01 · Status Key</div>
+  <h2 class="he-section__title">Status Key</h2><ul>
+<li>✅ Done — section matches handoff</li>
+<li>🟡 Partial — structure matches, needs images or minor polish</li>
+<li>🔴 Missing — not implemented or significantly different</li>
+<li>📷 Needs Image — image placeholder exists in handoff, needs generation</li>
+</ul>
+<hr>
+
+<section class="he-section" id="phase-0-pre-work-complete">
+  <div class="he-section__num">02 · Phase 0: Pre-Work (COMPLETE)</div>
+  <h2 class="he-section__title">Phase 0: Pre-Work (COMPLETE)</h2><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Remove all visible section eyebrow labels</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Preserve <code>data-screen-label</code> for TopNav tracking</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Fix <code>SectionShell</code> to pass through HTML attributes</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Fix button text visibility on hero sections</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Fix discovery page JSX tag mismatch</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Favicon integration</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Project documentation (docs/)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Migrate to Bun runtime</td>
+<td>✅</td>
+</tr>
+</tbody></table>
+<hr>
+
+<section class="he-section" id="phase-1-homepage-indexhtml-marketingpagetsx">
+  <div class="he-section__num">03 · Phase 1: Homepage (index.html → (marketing)/page.tsx)</div>
+  <h2 class="he-section__title">Phase 1: Homepage (<code>index.html</code> → <code>(marketing)/page.tsx</code>)</h2><h3 id="section-by-section-comparison">Section-by-Section Comparison</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Handoff Section</th>
+<th>Handoff Label</th>
+<th>Implementation Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hero</td>
+<td><code>Home / Hero</code></td>
+<td>✅</td>
+<td>Structure matches. High-fidelity cinematic asset generated (<code>heros/hero-home.webp</code>).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Service Strip</td>
+<td><code>Home / Service Strip</code></td>
+<td>✅</td>
+<td>Structure matches (3 cols: IFM, EV, Specialist). Correctly text-only.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Foundations</td>
+<td><code>Home / Founded On</code></td>
+<td>✅</td>
+<td>Text matches handoff. Uses <code>display-md</code> equivalent.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Three Pillars</td>
+<td><code>Home / Three Pillars</code></td>
+<td>✅</td>
+<td>Structure matches. High-fidelity cinematic assets generated and categorized (<code>heros/hero-engineering.webp</code>, <code>services/helpdesk.webp</code>, <code>services/canteen.webp</code>).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Quote Slab</td>
+<td><code>Home / Quote</code></td>
+<td>✅</td>
+<td>Dark section, blockquote, citation — all match.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Difference Grid</td>
+<td><code>Home / Difference</code></td>
+<td>✅</td>
+<td>4 commitment cards with roman numeral glyphs, titles, descriptions — all match.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mission &amp; Vision</td>
+<td><code>Home / Values</code></td>
+<td>✅</td>
+<td>2-column layout: heading + mission/vision left, numbered values list right — matches handoff.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Activity Ticker</td>
+<td><code>Home / Updates</code></td>
+<td>✅</td>
+<td>Data matches. Layout simplified.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CTA Band</td>
+<td><code>Home / CTA</code></td>
+<td>✅</td>
+<td>Text, buttons, layout match handoff.</td>
+</tr>
+</tbody></table>
+<h3 id="homepage-image-inventory">Homepage Image Inventory</h3><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Aspect Ratio</th>
+<th>Current Asset</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hero background</td>
+<td>Full-bleed cover</td>
+<td><code>hero-home.webp</code> ✅</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>Pillar 1 (Technical)</td>
+<td>4:3</td>
+<td><code>hero-engineering.webp</code> ✅</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>Pillar 2 (Workplace)</td>
+<td>4:3</td>
+<td><code>helpdesk.webp</code> ✅</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>Pillar 3 (Hospitality)</td>
+<td>4:3</td>
+<td><code>canteen.webp</code> ✅</td>
+<td>Done</td>
+</tr>
+</tbody></table>
+<hr>
+
+<section class="he-section" id="phase-2-service-pages">
+  <div class="he-section__num">04 · Phase 2: Service Pages</div>
+  <h2 class="he-section__title">Phase 2: Service Pages</h2><h3 id="ifm-ifmhtml-servicesifmpagetsx">IFM (<code>ifm.html</code> → <code>services/ifm/page.tsx</code>)</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Handoff Section</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hero</td>
+<td>🟡</td>
+<td>Structure matches. Has hero image.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IFM Advantage</td>
+<td>✅</td>
+<td>Text + 6-card grid match.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Three Pillars</td>
+<td>✅</td>
+<td>Pillar cards with scope lists.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Engagement Model</td>
+<td>✅</td>
+<td>5-step numbered process.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Assessment CTA</td>
+<td>✅</td>
+<td>Dark slab with CTA button.</td>
+</tr>
+</tbody></table>
+<h3 id="technical-engineering-technicalhtml-servicesengineeringpagetsx">Technical / Engineering (<code>technical.html</code> → <code>services/engineering/page.tsx</code>)</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Handoff Section</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hero</td>
+<td>🟡</td>
+<td>Structure matches. Has hero image.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Approach</td>
+<td>✅</td>
+<td>Text matches.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Disciplines</td>
+<td>🟡</td>
+<td>Discipline cards + scope lists match. <strong>📷 Handoff has 2 image placeholders</strong>: <code>chiller plant · technician hand</code> (16:9) and <code>BMS dashboard · screens</code> (16:9) — <strong>need generation</strong>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Asset Intelligence</td>
+<td>✅</td>
+<td>Dark slab with metrics.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Capital Projects</td>
+<td>✅</td>
+<td>Text matches.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>How We Deliver</td>
+<td>✅</td>
+<td>Numbered delivery steps.</td>
+</tr>
+</tbody></table>
+<h3 id="workplace-workplacehtml-servicesworkplacepagetsx">Workplace (<code>workplace.html</code> → <code>services/workplace/page.tsx</code>)</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Handoff Section</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hero</td>
+<td>🟡</td>
+<td>Structure matches. Has hero image.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Disciplines</td>
+<td>🟡</td>
+<td>Discipline blocks match. Handoff has an actual <code>interiordesign.jpg</code> image (16:9) inline — we have this. <strong>📷 Second placeholder</strong>: <code>plants · breakout · daylight</code> (16:9) — <strong>needs generation</strong>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Why It Matters</td>
+<td>✅</td>
+<td>Dark slab with text.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Programmes</td>
+<td>✅</td>
+<td>Programme list.</td>
+</tr>
+</tbody></table>
+<h3 id="hospitality-hospitalityhtml-serviceshospitalitypagetsx">Hospitality (<code>hospitality.html</code> → <code>services/hospitality/page.tsx</code>)</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Handoff Section</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hero</td>
+<td>🟡</td>
+<td>Structure matches. Has hero image.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Disciplines</td>
+<td>🟡</td>
+<td>Discipline blocks match. <strong>📷 2 image placeholders</strong>: <code>housekeeper · folded linen</code> (16:9) and <code>turn-down service · brass key</code> (16:9) — <strong>need generation</strong>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Standard</td>
+<td>✅</td>
+<td>Dark slab.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sectors</td>
+<td>✅</td>
+<td>Sector list.</td>
+</tr>
+</tbody></table>
+<h3 id="ev-automotive-evhtml-servicesvehicle-repairspagetsx">EV &amp; Automotive (<code>ev.html</code> → <code>services/vehicle-repairs/page.tsx</code>)</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Handoff Section</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hero</td>
+<td>🟡</td>
+<td>Structure matches. Has hero image.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pillars</td>
+<td>🟡</td>
+<td>Pillar blocks match. <strong>📷 1 image placeholder</strong>: <code>charging bay · cable detail</code> (16:9) — <strong>needs generation</strong>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Transition</td>
+<td>✅</td>
+<td>Dark slab.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Note</td>
+<td>✅</td>
+<td>Bottom note section.</td>
+</tr>
+</tbody></table>
+<h3 id="specialist-bespoke-specialisthtml-servicesconstructionpagetsx">Specialist &amp; Bespoke (<code>specialist.html</code> → <code>services/construction/page.tsx</code>)</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Handoff Section</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hero</td>
+<td>🟡</td>
+<td>Structure matches. Has hero image.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BUILD MY HOME FOR ME</td>
+<td>✅</td>
+<td>Full-bleed dark section with service cards.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Other Bespoke</td>
+<td>✅</td>
+<td>Additional service cards.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Note</td>
+<td>✅</td>
+<td>Bottom note section.</td>
+</tr>
+</tbody></table>
+<hr>
+
+<section class="he-section" id="phase-3-about-contact-pages">
+  <div class="he-section__num">05 · Phase 3: About &amp; Contact Pages</div>
+  <h2 class="he-section__title">Phase 3: About &amp; Contact Pages</h2><h3 id="about-abouthtml-aboutpagetsx">About (<code>about.html</code> → <code>about/page.tsx</code>)</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Handoff Section</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hero</td>
+<td>🟡</td>
+<td>Structure matches. Has hero image.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Origins</td>
+<td>✅</td>
+<td>Company history text.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Principles</td>
+<td>✅</td>
+<td>Dark slab with operating principles.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>How We Work</td>
+<td>✅</td>
+<td>Numbered process steps.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Contact</td>
+<td>✅</td>
+<td>Contact details (now on separate <code>/contact</code> page).</td>
+</tr>
+</tbody></table>
+<h3 id="pre-mobilisation-discovery-pre-mobilisationhtml-discoverypagetsx">Pre-Mobilisation / Discovery (<code>pre-mobilisation.html</code> → <code>discovery/page.tsx</code>)</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Handoff Section</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Form Aside</td>
+<td>✅</td>
+<td>Split layout with dark aside + form. Process steps.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Form Body</td>
+<td>✅</td>
+<td>Multi-section form with all fields.</td>
+</tr>
+</tbody></table>
+<hr>
+
+<section class="he-section" id="phase-4-image-generation-next-priority">
+  <div class="he-section__num">06 · Phase 4: Image Generation (Next Priority)</div>
+  <h2 class="he-section__title">Phase 4: Image Generation (Next Priority)</h2><h3 id="image-generation-strategy">Image Generation Strategy</h3><p>Following the <strong>relats.com</strong> editorial approach:</p>
+<ul>
+<li>Images should fill sections seamlessly alongside text</li>
+<li>No text burned into images — all text comes from the page markup</li>
+<li>Images should have sufficient negative space / focal-depth blur for text overlays</li>
+<li>Dark gradient overlays on hero images to ensure text readability</li>
+<li>16:9 editorial images should feel cinematic, not stock-photo-like</li>
+</ul>
+<h3 id="image-queue">Image Queue</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Page</th>
+<th>Slot</th>
+<th>Subject</th>
+<th>Aspect Ratio</th>
+<th>Overlay</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Technical</td>
+<td>Discipline block 1</td>
+<td>Chiller plant, technician&#39;s hands working on equipment</td>
+<td>16:9</td>
+<td>None</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Technical</td>
+<td>Discipline block 2</td>
+<td>BMS dashboard screens, control room</td>
+<td>16:9</td>
+<td>None</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Workplace</td>
+<td>Discipline block 2</td>
+<td>Office breakout area, plants, natural daylight</td>
+<td>16:9</td>
+<td>None</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Hospitality</td>
+<td>Discipline block 1</td>
+<td>Housekeeper with folded linen, hotel corridor</td>
+<td>16:9</td>
+<td>None</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hospitality</td>
+<td>Discipline block 2</td>
+<td>Turn-down service detail, brass key on bedside</td>
+<td>16:9</td>
+<td>None</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>EV</td>
+<td>Pillar block</td>
+<td>EV charging bay, cable detail, modern car</td>
+<td>16:9</td>
+<td>None</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>All service pages</td>
+<td>Hero backgrounds</td>
+<td>Page-specific hero images</td>
+<td>Full-bleed</td>
+<td>Dark gradient</td>
+<td>P2 (existing assets work)</td>
+</tr>
+</tbody></table>
+<h3 id="image-generation-rules">Image Generation Rules</h3><ol>
+<li><strong>Resolution</strong>: Generate at 1920×1080 minimum for 16:9 slots, 2560×1440 for hero backgrounds</li>
+<li><strong>Format</strong>: Convert to <code>.webp</code> after generation for production</li>
+<li><strong>Style</strong>: Editorial photography — shallow depth of field, warm lighting, professional but not sterile</li>
+<li><strong>Text safety</strong>: Leave negative space on the left/bottom where text overlays appear</li>
+<li><strong>Color palette</strong>: Warm neutrals, touches of emerald green (brand accent), deep charcoal</li>
+<li><strong>No text in images</strong>: All visible text comes from the HTML markup</li>
+</ol>
+<hr>
+
+<section class="he-section" id="phase-5-polish-typography">
+  <div class="he-section__num">07 · Phase 5: Polish &amp; Typography</div>
+  <h2 class="he-section__title">Phase 5: Polish &amp; Typography</h2><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Priority</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Marquee font: align with Gotham display treatment</td>
+<td>P2</td>
+<td>Keep typography aligned with the current self-hosted Gotham brand system</td>
+</tr>
+<tr>
+<td>Service strip CTA text: &quot;Explore IFM&quot; → &quot;02/03 Pillar&quot; style or keep simplified</td>
+<td>P3</td>
+<td>Design decision — current simplified version is cleaner</td>
+</tr>
+<tr>
+<td>Updates ticker left-column layout</td>
+<td>P3</td>
+<td>Handoff has a 200px eyebrow column — could be added back</td>
+</tr>
+<tr>
+<td>Gotham licensing check</td>
+<td>P2</td>
+<td>Confirm commercial web use rights; Montserrat is the approved fallback if needed</td>
+</tr>
+</tbody></table>
+<hr>
+
+<section class="he-section" id="phase-6-pages-not-in-handoff">
+  <div class="he-section__num">08 · Phase 6: Pages Not in Handoff</div>
+  <h2 class="he-section__title">Phase 6: Pages Not in Handoff</h2><p>These pages exist in production but have no handoff equivalent:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Services Index (<code>/services</code>)</td>
+<td>✅ Custom</td>
+<td>Clean service catalogue page — not in handoff but well-structured</td>
+</tr>
+<tr>
+<td>Contact (<code>/contact</code>)</td>
+<td>✅ Custom</td>
+<td>Contact form + departments — handoff had this inside about.html</td>
+</tr>
+<tr>
+<td>FAQs (<code>/faqs</code>)</td>
+<td>✅ Custom</td>
+<td>Accordion FAQ — not in handoff</td>
+</tr>
+<tr>
+<td>Sign In (<code>/signin</code>)</td>
+<td>✅ Custom</td>
+<td>Auth page — not in handoff</td>
+</tr>
+</tbody></table>
+<hr>
+
+<section class="he-section" id="summary">
+  <div class="he-section__num">09 · Summary</div>
+  <h2 class="he-section__title">Summary</h2><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Total</th>
+<th>Done</th>
+<th>Partial</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Homepage sections</td>
+<td>9</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>IFM sections</td>
+<td>5</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Technical sections</td>
+<td>6</td>
+<td>4</td>
+<td>2 (images)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Workplace sections</td>
+<td>4</td>
+<td>2</td>
+<td>2 (images)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Hospitality sections</td>
+<td>4</td>
+<td>2</td>
+<td>2 (images)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>EV sections</td>
+<td>4</td>
+<td>3</td>
+<td>1 (image)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Specialist sections</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>About sections</td>
+<td>5</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Discovery sections</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>43</strong></td>
+<td><strong>32</strong></td>
+<td><strong>11</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody></table>
+<blockquote class="he-pull"><p><strong>The primary gap is images</strong>. All structural markup, text content, and layout patterns match the handoff. The 6 image placeholders in the handoff design are the main remaining work items.</p>
+</blockquote>
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#status-key">Status Key</a></li>
+    <li class="he-toc__l2"><a href="#phase-0-pre-work-complete">Phase 0: Pre-Work (COMPLETE)</a></li>
+    <li class="he-toc__l2"><a href="#phase-1-homepage-indexhtml-marketingpagetsx">Phase 1: Homepage (`index.html` → `(marketing)/page.tsx`)</a></li>
+    <li class="he-toc__l3"><a href="#section-by-section-comparison">Section-by-Section Comparison</a></li>
+    <li class="he-toc__l3"><a href="#homepage-image-inventory">Homepage Image Inventory</a></li>
+    <li class="he-toc__l2"><a href="#phase-2-service-pages">Phase 2: Service Pages</a></li>
+    <li class="he-toc__l3"><a href="#ifm-ifmhtml-servicesifmpagetsx">IFM (`ifm.html` → `services/ifm/page.tsx`)</a></li>
+    <li class="he-toc__l3"><a href="#technical-engineering-technicalhtml-servicesengineeringpagetsx">Technical / Engineering (`technical.html` → `services/engineering/page.tsx`)</a></li>
+    <li class="he-toc__l3"><a href="#workplace-workplacehtml-servicesworkplacepagetsx">Workplace (`workplace.html` → `services/workplace/page.tsx`)</a></li>
+    <li class="he-toc__l3"><a href="#hospitality-hospitalityhtml-serviceshospitalitypagetsx">Hospitality (`hospitality.html` → `services/hospitality/page.tsx`)</a></li>
+    <li class="he-toc__l3"><a href="#ev-automotive-evhtml-servicesvehicle-repairspagetsx">EV &amp; Automotive (`ev.html` → `services/vehicle-repairs/page.tsx`)</a></li>
+    <li class="he-toc__l3"><a href="#specialist-bespoke-specialisthtml-servicesconstructionpagetsx">Specialist &amp; Bespoke (`specialist.html` → `services/construction/page.tsx`)</a></li>
+    <li class="he-toc__l2"><a href="#phase-3-about-contact-pages">Phase 3: About &amp; Contact Pages</a></li>
+    <li class="he-toc__l3"><a href="#about-abouthtml-aboutpagetsx">About (`about.html` → `about/page.tsx`)</a></li>
+    <li class="he-toc__l3"><a href="#pre-mobilisation-discovery-pre-mobilisationhtml-discoverypagetsx">Pre-Mobilisation / Discovery (`pre-mobilisation.html` → `discovery/page.tsx`)</a></li>
+    <li class="he-toc__l2"><a href="#phase-4-image-generation-next-priority">Phase 4: Image Generation (Next Priority)</a></li>
+    <li class="he-toc__l3"><a href="#image-generation-strategy">Image Generation Strategy</a></li>
+    <li class="he-toc__l3"><a href="#image-queue">Image Queue</a></li>
+    <li class="he-toc__l3"><a href="#image-generation-rules">Image Generation Rules</a></li>
+    <li class="he-toc__l2"><a href="#phase-5-polish-typography">Phase 5: Polish &amp; Typography</a></li>
+    <li class="he-toc__l2"><a href="#phase-6-pages-not-in-handoff">Phase 6: Pages Not in Handoff</a></li>
+    <li class="he-toc__l2"><a href="#summary">Summary</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

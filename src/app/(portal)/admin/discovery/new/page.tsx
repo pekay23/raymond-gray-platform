@@ -286,7 +286,7 @@ export default function DiscoveryFormPage() {
                                     )}
                                 />
                                 <CardDescription className="text-[10px] px-1">
-                                    Identify the relationship context for this discovery mission
+                                    Identify the relationship context for this discovery meeting.
                                 </CardDescription>
                             </div>
                         </div>
@@ -589,7 +589,7 @@ export default function DiscoveryFormPage() {
                         {isSubmitting ? (
                             <>
                                 <Loader2 className="animate-spin w-5 h-5 mr-3" />
-                                Saving intelligence...
+                                Saving report...
                             </>
                         ) : (
                             <>

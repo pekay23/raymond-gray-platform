@@ -1,5 +1,6 @@
 "use client";
 
+import React from 'react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, Legend
@@ -18,10 +19,18 @@ interface ServiceData {
 }
 
 export function AnalyticsCharts({ timelineData, serviceData }: { timelineData: TimelineData[], serviceData: ServiceData[] }) {
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   // Guard clause: Don't render if data is empty to prevent crashes
   if (!timelineData || timelineData.length === 0) {
     return <div className="p-4 text-center text-muted-foreground">No analytics data available yet.</div>;
   }
+
+  if (!isMounted) return <div className="grid lg:grid-cols-2 gap-8 mb-8 animate-pulse"><div className="h-[300px] bg-muted/20 rounded-xl"></div><div className="h-[350px] bg-muted/20 rounded-xl"></div></div>;
 
   return (
     <div className="grid lg:grid-cols-2 gap-8 mb-8">
@@ -31,7 +40,7 @@ export function AnalyticsCharts({ timelineData, serviceData }: { timelineData: T
         <h3 className="text-lg font-bold mb-6">Inquiry Volume (Last 7 Days)</h3>
         {/* Fixed height container */}
         <div className="w-full min-w-0" style={{ height: 300 }}>
-          <ResponsiveContainer>
+          <ResponsiveContainer width="100%" height="100%">
             <BarChart data={timelineData}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="date" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />

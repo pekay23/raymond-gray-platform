@@ -26,6 +26,14 @@
   --color-rg-invert-ink: var(--rg-invert-ink);
   --color-rg-invert-ink-soft: var(--rg-invert-ink-soft);
   --color-rg-invert-line: var(--rg-invert-line);
+  --color-rg-accent-2: var(--rg-accent-2);
+  --color-rg-accent-2-light: var(--rg-accent-2-light);
+  --color-rg-accent-2-subtle: var(--rg-accent-2-subtle);
+  --color-rg-accent-2-deep: var(--rg-accent-2-deep);
+  --color-rg-muted: var(--color-teal-50);
+  --color-rg-warm: var(--color-coral-50);
+  --color-rg-navy: var(--color-navy-700);
+  --color-rg-silver: var(--color-silver-200);
 }
 
 :root {
@@ -65,7 +73,7 @@
   --sidebar-accent-foreground: oklch(0.3752 0.0394 256.8467);
   --sidebar-border: oklch(0.9258 0.0132 255.0276);
   --sidebar-ring: oklch(0.3752 0.0394 256.8467);
-  --font-sans: Inter, -apple-system, sans-serif;
+  --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: JetBrains Mono, monospace;
   --radius: 0.5rem;
@@ -91,28 +99,104 @@
   --shadow-offset-y: 2px;
   --letter-spacing: -0.01em;
 
-  /* Raymond Gray Design Tokens */
-  --rg-bg: oklch(0.985 0.003 250);
-  --rg-bg-2: oklch(0.965 0.004 250);
-  --rg-bg-3: oklch(0.948 0.005 250);
-  --rg-surface: oklch(1 0 0);
-  --rg-ink: oklch(0.18 0.018 256);
-  --rg-ink-soft: oklch(0.42 0.02 256);
-  --rg-ink-mute: oklch(0.58 0.016 256);
-  --rg-ink-subtle: oklch(0.73 0.010 256);
-  --rg-line: oklch(0.88 0.010 256);
-  --rg-line-soft: oklch(0.93 0.007 256);
-  --rg-line-strong: oklch(0.80 0.014 256);
-  --rg-accent: oklch(0.46 0.090 160);
-  --rg-accent-light: oklch(0.68 0.14 160);
-  --rg-accent-subtle: oklch(0.93 0.034 160);
-  --rg-accent-deep: oklch(0.34 0.070 160);
-  --rg-accent-ink: oklch(0.985 0.003 250);
-  --rg-invert-bg: oklch(0.16 0.018 256);
-  --rg-invert-bg-2: oklch(0.22 0.018 256);
-  --rg-invert-ink: oklch(0.97 0.003 250);
-  --rg-invert-ink-soft: oklch(0.76 0.008 250);
-  --rg-invert-line: oklch(0.28 0.018 256);
+  /* ============================================================
+     RAYMOND GRAY — BRAND SOURCE OF TRUTH
+     From docs/design plans/Raymond_Gray_Brand_Guidelines_Final.html
+     Teal #025575 (primary) · Coral #C95B55 (accent) · Navy #1B314C
+     (headings / dark) · Slate #5F7081 + Silver #D1D4D8 (neutrals).
+     Ratio: 60% teal/navy/white · 25% grey · 15% coral.
+     ============================================================ */
+  --color-teal-50: #E0F2F4;
+  --color-teal-100: #B5E4E9;
+  --color-teal-200: #87CED7;
+  --color-teal-300: #52B5C3;
+  --color-teal-400: #2A7A8A;
+  --color-teal-500: #136780;
+  --color-teal-600: #025575;
+  --color-teal-700: #024462;
+  --color-teal-800: #013349;
+  --color-teal-900: #012230;
+  --color-teal-950: #010F17;
+
+  /* Coral — accent (anchored at #C95B55) */
+  --color-coral-50: #FBECEB;
+  --color-coral-100: #F6D4D2;
+  --color-coral-200: #ECAEAA;
+  --color-coral-300: #E08983;
+  --color-coral-400: #D66F69;
+  --color-coral-500: #C95B55;
+  --color-coral-600: #B14A44;
+  --color-coral-700: #8E3A35;
+  --color-coral-800: #6B2C28;
+  --color-coral-900: #481D1B;
+  --color-coral-950: #2A100F;
+
+  /* Navy — Deep Navy Charcoal (anchored at #1B314C = navy-700) */
+  --color-navy-50: #ECEFF3;
+  --color-navy-100: #D2DAE2;
+  --color-navy-200: #A9B8C6;
+  --color-navy-300: #7C90A5;
+  --color-navy-400: #506882;
+  --color-navy-500: #324C68;
+  --color-navy-600: #233D58;
+  --color-navy-700: #1B314C;
+  --color-navy-800: #142537;
+  --color-navy-900: #0D1824;
+  --color-navy-950: #070E16;
+
+  /* Slate — neutral (anchored at #5F7081) */
+  --color-slate-50: #F1F3F5;
+  --color-slate-100: #E2E6EA;
+  --color-slate-200: #C6CDD4;
+  --color-slate-300: #A4AFBA;
+  --color-slate-400: #82909E;
+  --color-slate-500: #5F7081;
+  --color-slate-600: #4E5C6A;
+  --color-slate-700: #3D4753;
+  --color-slate-800: #2C343D;
+  --color-slate-900: #1D2329;
+  --color-slate-950: #121519;
+
+  /* Silver — light grey dividers / surfaces */
+  --color-silver-100: #ECEDEF;
+  --color-silver-200: #D1D4D8;
+  --color-silver-300: #B6BAC0;
+
+  --color-neutral-50: #F9FAFB;
+  --color-paper: #FBFCFD;
+
+  /* --- Public semantic aliases (mapped from the brand scales above) --- */
+  --rg-bg: var(--color-paper);
+  --rg-bg-2: var(--color-slate-50);
+  --rg-bg-3: var(--color-slate-100);
+  --rg-surface: #ffffff;
+  --rg-ink: var(--color-navy-700);
+  --rg-ink-soft: var(--color-slate-700);
+  --rg-ink-mute: var(--color-slate-600);
+  --rg-ink-subtle: var(--color-slate-500);
+  --rg-line: var(--color-silver-200);
+  --rg-line-soft: var(--color-silver-100);
+  --rg-line-strong: var(--color-slate-300);
+  --rg-accent: var(--color-teal-600);
+  --rg-accent-light: var(--color-teal-400);
+  --rg-accent-subtle: var(--color-teal-50);
+  --rg-accent-deep: var(--color-teal-800);
+  --rg-accent-ink: #ffffff;
+  /* Coral — accent / CTA */
+  --rg-accent-2: var(--color-coral-500);
+  --rg-accent-2-light: var(--color-coral-400);
+  --rg-accent-2-subtle: var(--color-coral-50);
+  --rg-accent-2-deep: var(--color-coral-700);
+  /* Inverted (dark teal) sections */
+  --rg-invert-bg: var(--color-teal-900);
+  --rg-invert-bg-2: var(--color-teal-800);
+  --rg-invert-ink: #ffffff;
+  --rg-invert-ink-soft: var(--color-teal-100);
+  --rg-invert-line: rgba(255, 255, 255, 0.16);
+  /* Image-scrim overlays (teal-900 based, themeable) */
+  --rg-overlay-strong: rgba(1, 34, 48, 0.78);
+  --rg-overlay-mid: rgba(1, 34, 48, 0.45);
+  --rg-overlay-soft: rgba(1, 34, 48, 0.20);
 }
 
 .dark {
@@ -154,7 +238,7 @@
   --sidebar-accent-foreground: oklch(0.9843 0.0017 247.8393);
   --sidebar-border: oklch(0.2920 0.0224 256.8218);
   --sidebar-ring: oklch(0.8404 0.0181 248.0435);
-  --font-sans: Inter, -apple-system, sans-serif;
+  --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: JetBrains Mono, monospace;
   --radius: 0.5rem;
@@ -218,10 +302,10 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: Inter, -apple-system, sans-serif;
+  --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
   --font-mono: JetBrains Mono, monospace;
   --font-serif: Georgia, serif;
-  --font-display: "Fraunces", var(--font-serif);
+  --font-display: var(--font-display), "Montserrat", "Helvetica Neue", "Arial", sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -361,6 +445,29 @@
 }
 .r-img.is-revealed > * { transform: scale(1); }
 
+/* Accessibility — honour reduced-motion: show content instantly, no animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .r-fade,
+  .r-clip,
+  .r-line > span,
+  .r-img > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
 /* Marquee — matches handoff tokens.css lines 609-641 */
 @keyframes marquee {
   to { transform: translateX(-50%); }
@@ -370,59 +477,77 @@
 }
 
 /* Raymond Gray portal remodel, scoped to admin/client/technician portals only. */
+/* ============================================================
+   PORTAL THEME — brand-aligned, two modes (light + dark).
+   Single unified accent (teal); coral reachable via bg-rg-accent-2.
+   Light: light sidebar + teal accents. Dark: deep-teal everything
+   + brighter teal accent. --portal-accent flips per mode so it
+   stays readable in both the content area and the sidebar.
+   ============================================================ */
 .rg-portal {
-  --portal-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --portal-display: var(--font-display), "Montserrat", "Helvetica Neue", "Arial", sans-serif;
   --portal-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
-  --background: oklch(0.985 0.003 250);
-  --foreground: oklch(0.18 0.018 256);
-  --card: oklch(0.998 0.002 250 / 0.92);
-  --card-foreground: oklch(0.20 0.018 256);
-  --popover: oklch(0.998 0.002 250);
-  --popover-foreground: oklch(0.20 0.018 256);
+  --portal-accent: var(--color-teal-600);
+  --background: #f4f7f8;
+  --foreground: var(--color-teal-900);
+  --card: #ffffff;
+  --card-foreground: var(--color-teal-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-teal-900);
   --primary: var(--portal-accent);
-  --primary-foreground: oklch(0.985 0.003 250);
-  --secondary: oklch(0.955 0.006 250);
-  --secondary-foreground: oklch(0.22 0.018 256);
-  --muted: oklch(0.945 0.006 250);
-  --muted-foreground: oklch(0.48 0.02 256);
-  --accent: oklch(0.938 0.008 250);
-  --accent-foreground: oklch(0.18 0.018 256);
-  --border: oklch(0.86 0.011 256);
-  --input: oklch(0.86 0.011 256);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-slate-100);
+  --secondary-foreground: var(--color-teal-800);
+  --muted: var(--color-slate-50);
+  --muted-foreground: var(--color-slate-600);
+  --accent: var(--color-teal-50);
+  --accent-foreground: var(--color-teal-700);
+  --border: var(--color-slate-200);
+  --input: var(--color-slate-200);
   --ring: var(--portal-accent);
-  --sidebar: oklch(0.155 0.018 256);
-  --sidebar-foreground: oklch(0.94 0.004 250);
-  --sidebar-accent: oklch(0.245 0.02 256);
-  --sidebar-accent-foreground: oklch(0.985 0.003 250);
-  --sidebar-border: oklch(0.285 0.018 256);
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--color-teal-900);
+  --sidebar-primary: var(--color-teal-600);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--color-teal-50);
+  --sidebar-accent-foreground: var(--color-teal-800);
+  --sidebar-border: var(--color-slate-200);
+  --sidebar-ring: var(--color-teal-600);
   --tracking-normal: 0em;
   --tracking-tight: 0em;
   --tracking-tighter: 0em;
   --letter-spacing: 0em;
-  background:
-    linear-gradient(115deg, oklch(0.985 0.003 250) 0%, oklch(0.955 0.006 250) 100%);
+  background: #f4f7f8;
   letter-spacing: 0;
   isolation: isolate;
 }
 
 .dark .rg-portal {
-  --background: oklch(0.145 0.018 256);
-  --foreground: oklch(0.94 0.005 250);
-  --card: oklch(0.19 0.019 256 / 0.92);
-  --card-foreground: oklch(0.94 0.005 250);
-  --popover: oklch(0.18 0.019 256);
-  --popover-foreground: oklch(0.94 0.005 250);
-  --secondary: oklch(0.245 0.02 256);
-  --secondary-foreground: oklch(0.94 0.005 250);
-  --muted: oklch(0.235 0.02 256);
-  --muted-foreground: oklch(0.72 0.014 256);
-  --accent: oklch(0.26 0.02 256);
-  --accent-foreground: oklch(0.94 0.005 250);
-  --border: oklch(0.31 0.02 256);
-  --input: oklch(0.31 0.02 256);
-  --sidebar: oklch(0.105 0.016 256);
-  --sidebar-border: oklch(0.245 0.02 256);
-  background: linear-gradient(115deg, oklch(0.145 0.018 256), oklch(0.18 0.018 256));
+  --portal-accent: var(--color-teal-300);
+  --background: #071a21;
+  --foreground: #e6eef0;
+  --card: #0c2129;
+  --card-foreground: #e6eef0;
+  --popover: #0c2129;
+  --popover-foreground: #e6eef0;
+  --primary-foreground: var(--color-teal-950);
+  --secondary: #13313b;
+  --secondary-foreground: #e6eef0;
+  --muted: #102a32;
+  --muted-foreground: #9fb6ba;
+  --accent: #13313b;
+  --accent-foreground: #e6eef0;
+  --border: rgba(255, 255, 255, 0.10);
+  --input: rgba(255, 255, 255, 0.12);
+  --sidebar: #04141a;
+  --sidebar-foreground: #cfe2e5;
+  --sidebar-primary: var(--color-teal-300);
+  --sidebar-primary-foreground: var(--color-teal-950);
+  --sidebar-accent: #102a32;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: var(--color-teal-300);
+  background: #061015;
 }
 
 .rg-portal * {
@@ -435,8 +560,8 @@
 }
 
 .rg-portal h1 {
-  font-weight: 400 !important;
-  line-height: 1.02;
+  font-weight: 700 !important;
+  line-height: 1.05;
 }
 
 .rg-portal h1 em,
@@ -447,34 +572,29 @@
   font-style: italic;
 }
 
-.portal-atmosphere {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 82% 10%, color-mix(in oklch, var(--portal-accent), transparent 84%), transparent 28%),
-    linear-gradient(to bottom, transparent 0 62%, color-mix(in oklch, var(--portal-accent), transparent 92%) 100%);
-  opacity: 0.7;
-}
-
-.portal-sidebar-frame {
-  box-shadow: 18px 0 60px oklch(0.12 0.02 256 / 0.12);
-}
-
 .portal-wordmark {
   display: grid;
-  gap: 0;
+  gap: 3px;
   color: var(--sidebar-foreground);
   font-family: var(--portal-display);
-  font-size: 18px;
-  line-height: 0.95;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.portal-wordmark span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .portal-wordmark em {
   color: var(--portal-accent);
-  font-style: italic;
-  font-weight: 300;
+  font-family: var(--portal-mono);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
 .portal-sidebar-visual {
@@ -541,7 +661,7 @@
 
 .portal-header {
   border-bottom-color: color-mix(in oklch, var(--border), transparent 10%);
-  box-shadow: 0 1px 0 oklch(1 0 0 / 0.45) inset;
+  box-shadow: none;
 }
 
 .portal-mobile-mark {
@@ -708,8 +828,8 @@
   --rg-pad-x: clamp(20px, 4vw, 64px);
   --rg-section-y: clamp(80px, 12vw, 180px);
   --rg-gap: clamp(16px, 2vw, 32px);
-  --rg-display: var(--font-display), Georgia, serif;
-  --rg-sans: var(--font-public-sans), Inter, ui-sans-serif, system-ui, sans-serif;
+  --rg-display: var(--font-display), "Montserrat", "Helvetica Neue", "Arial", sans-serif;
+  --rg-sans: var(--font-body), "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
   --rg-mono: var(--font-public-mono), ui-monospace, "SF Mono", Consolas, monospace;
   /* Motion tokens — matches handoff tokens.css lines 33-38 */
   --rg-motion-scale: 1;
@@ -719,6 +839,24 @@
   --rg-slow-dur: calc(1400ms * var(--rg-motion-scale));
   --background: var(--rg-bg);
   --foreground: var(--rg-ink);
+  /* Brand-align shadcn/UI controls used on public pages (scoped — portal untouched) */
+  --primary: var(--color-teal-600);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-coral-500);
+  --secondary-foreground: #ffffff;
+  --accent: var(--color-teal-50);
+  --accent-foreground: var(--color-teal-700);
+  --muted: var(--color-slate-50);
+  --muted-foreground: var(--color-slate-600);
+  --card: #ffffff;
+  --card-foreground: var(--color-teal-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-teal-900);
+  --border: var(--color-slate-200);
+  --input: var(--color-slate-200);
+  --ring: var(--color-teal-600);
+  --destructive: var(--color-coral-600);
+  --destructive-foreground: #ffffff;
   background: var(--rg-bg);
   color: var(--rg-ink);
   font-family: var(--rg-sans);
@@ -746,18 +884,19 @@
   color: var(--rg-accent);
   font-family: var(--rg-display);
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
 }
 
-/* Italics inside display headings — handoff tokens line 200 */
+/* Italics inside display headings — accent-coloured emphasis (brand motif) */
 .rg-display-xl em,
 .rg-display-lg em,
 .rg-display-md em {
-  font-variation-settings: "opsz" 144, "SOFT" 100;
   color: var(--rg-accent);
 }
 
 /* em inside dark/inverted sections: use the lighter accent so it reads clearly */
+.rg-page-hero em,
+.rg-hero em,
 .rg-slab em,
 .rg-quote-slab em,
 .rg-assess em,
@@ -1142,15 +1281,17 @@
   background: #fff;
   color: var(--rg-ink);
 }
-.rg-btn-filled {
+.rg-hero .rg-btn-filled,
+.rg-page-hero .rg-btn-filled {
   background: #fff;
   border-color: #fff !important;
-  color: var(--rg-ink) !important;
+  color: var(--color-teal-900) !important;
 }
-.rg-btn-filled:hover {
+.rg-hero .rg-btn-filled:hover,
+.rg-page-hero .rg-btn-filled:hover {
   background: var(--rg-accent);
   border-color: var(--rg-accent) !important;
-  color: var(--rg-accent-ink) !important;
+  color: #fff !important;
 }
 
 .rg-hero-meta,
@@ -1188,61 +1329,56 @@
 .rg-display-sm {
   margin: 0;
   font-family: var(--rg-display);
-  font-weight: 300;
+  font-weight: 600;
   letter-spacing: -0.035em !important;
 }
 
 .rg-hero h1 {
   margin: 0;
   font-size: clamp(56px, 10vw, 160px);
-  font-weight: 200;
+  font-weight: 700;
   line-height: 0.86;
   letter-spacing: -0.045em;
-  font-variation-settings: "opsz" 144, "SOFT" 0;
 }
 
 .rg-page-hero h1 {
   margin-bottom: 32px;
   font-size: clamp(36px, 7vw, 120px);
+  font-weight: 700;
   line-height: 0.92;
-  font-variation-settings: "opsz" 144;
 }
 
 .rg-display-xl {
   font-size: clamp(32px, 5vw, 72px);
+  font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.03em;
-  font-variation-settings: "opsz" 144;
 }
 
 .rg-display-lg {
   font-size: clamp(28px, 4vw, 56px);
   line-height: 1.02;
-  font-variation-settings: "opsz" 100;
 }
 
 .rg-display-md {
   font-size: clamp(22px, 3vw, 40px);
   line-height: 1.08;
   letter-spacing: -0.02em !important;
-  font-variation-settings: "opsz" 36;
 }
 
 .rg-display-sm {
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(18px, 2vw, 28px);
   letter-spacing: -0.01em !important;
   line-height: 1.18;
-  font-variation-settings: "opsz" 24;
 }
 
 .rg-display-xs {
   font-family: var(--rg-display);
-  font-weight: 300;
+  font-weight: 500;
   font-size: clamp(16px, 1.5vw, 20px);
   letter-spacing: -0.012em !important;
   line-height: 1.2;
-  font-variation-settings: "opsz" 24;
   margin: 0;
 }
 
@@ -1250,7 +1386,7 @@
   display: block;
   color: var(--rg-ink-soft);
   font-size: 0.45em;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .rg-hero-bottom,
@@ -1311,15 +1447,27 @@
 }
 
 .rg-btn-filled {
-  border-color: var(--rg-ink) !important;
-  background: var(--rg-ink);
-  color: var(--rg-bg) !important;
+  border-color: var(--rg-accent) !important;
+  background: var(--rg-accent);
+  color: #ffffff !important;
 }
 
 .rg-btn-filled:hover {
-  border-color: var(--rg-accent) !important;
-  background: var(--rg-accent);
-  color: var(--rg-accent-ink) !important;
+  border-color: var(--rg-accent-deep) !important;
+  background: var(--rg-accent-deep);
+  color: #ffffff !important;
+}
+
+.rg-btn-accent {
+  border-color: var(--rg-accent-2) !important;
+  background: var(--rg-accent-2);
+  color: #ffffff !important;
+}
+
+.rg-btn-accent:hover {
+  border-color: var(--rg-accent-2-deep) !important;
+  background: var(--rg-accent-2-deep);
+  color: #ffffff !important;
 }
 
 .rg-btn-outline:hover {
@@ -1894,7 +2042,7 @@
 }
 
 .rg-foot {
-  padding: clamp(60px, 8vw, 120px) var(--rg-pad-x) 32px;
+  padding: clamp(16px, 2vw, 32px) var(--rg-pad-x) 24px;
   background: var(--rg-invert-bg);
   color: var(--rg-invert-ink);
 }
@@ -1902,8 +2050,8 @@
 .rg-foot-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 48px;
-  padding-bottom: 64px;
+  gap: 32px;
+  padding-bottom: 48px;
   border-bottom: 1px solid var(--rg-invert-line);
 }
 

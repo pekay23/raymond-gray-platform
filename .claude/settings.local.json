@@ -21,5 +21,9 @@
       "Bash(cat \"/d/Projects/raymond-gray-platform/src/app/\\(portal\\)/admin/inquiries/page.tsx\")",
       "Bash(head -60 /d/Projects/raymond-gray-platform/src/app/\\\\\\(portal\\\\\\)/admin/settings/page.tsx)"
     ]
-  }
+  },
+  "enabledMcpjsonServers": [
+    "supabase"
+  ],
+  "enableAllProjectMcpServers": true
 }

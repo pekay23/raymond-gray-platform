@@ -6,6 +6,6 @@ export * from "../Footer";
 export * from "./MotionTabs";
 export * from "./OverlayMenu";
 export * from "./ServiceRequestPage";
-export * from "../marketing/FinalCtaSection";
+export * from "./FinalCtaSection";
 export * from "./AdvancedFormContainer";
 export * from "./FormElements";

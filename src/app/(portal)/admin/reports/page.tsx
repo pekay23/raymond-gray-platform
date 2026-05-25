@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Loader2, TrendingUp, Briefcase, Car, DollarSign, Activity, PieChart, CalendarRange, Download } from "lucide-react";
+import { Loader2, TrendingUp, Briefcase, Car, DollarSign, Activity, PieChart, CalendarRange } from "lucide-react";
 import { toast } from "sonner";
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, 
@@ -46,7 +46,7 @@ export default function ReportsPage() {
     return (
       <div className="h-[70vh] w-full flex flex-col items-center justify-center gap-4">
         <Loader2 className="w-10 h-10 animate-spin text-primary opacity-50" />
-        <p className="text-[11px] font-black text-muted-foreground uppercase tracking-widest animate-pulse">Aggregating Tactical Intelligence...</p>
+        <p className="text-[11px] font-black text-muted-foreground uppercase tracking-widest animate-pulse">Loading reports...</p>
       </div>
     );
   }
@@ -54,7 +54,7 @@ export default function ReportsPage() {
   if (!data) {
     return (
       <div className="p-12 text-center bg-destructive/5 rounded-3xl border border-destructive/10">
-        <p className="text-destructive font-black tracking-widest uppercase text-xs">Strategic Dataset Acquisition Fault</p>
+        <p className="text-destructive font-black tracking-widest uppercase text-xs">Could not load report data</p>
       </div>
     );
   }
@@ -66,9 +66,9 @@ export default function ReportsPage() {
       // Summary section
       rows.push("Section,Metric,Value");
       rows.push(`Summary,Gross Settled Revenue (GHS),${data.overview.totalRevenue}`);
-      rows.push(`Summary,Global Intake Flow,${data.overview.totalOrders}`);
-      rows.push(`Summary,Facilities Pipeline,${data.overview.facilitiesCount}`);
-      rows.push(`Summary,Fleet Operations,${data.overview.vehiclesCount}`);
+      rows.push(`Summary,Total Requests,${data.overview.totalOrders}`);
+      rows.push(`Summary,Facility Requests,${data.overview.facilitiesCount}`);
+      rows.push(`Summary,Vehicle Bookings,${data.overview.vehiclesCount}`);
       rows.push("");
 
       // Timeline section
@@ -114,11 +114,11 @@ export default function ReportsPage() {
         <div>
           <div className="flex items-center gap-3 mb-2">
              <span className="bg-primary/10 text-primary text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
-               Executive Intel
+               Reports
              </span>
           </div>
-          <h1 className="text-3xl font-black text-foreground tracking-tight">Operations & Revenue Report</h1>
-          <p className="text-muted-foreground font-medium mt-1">Consolidated health vectors for Raymond Gray platform workflows.</p>
+          <h1 className="text-3xl font-black text-foreground tracking-tight">Reports</h1>
+          <p className="text-muted-foreground font-medium mt-1">A simple overview of requests, revenue, and service activity.</p>
         </div>
 
         <div className="flex items-center gap-2 bg-card p-2 px-4 rounded-xl border border-border/60 shadow-sm">
@@ -136,13 +136,13 @@ export default function ReportsPage() {
           color="emerald" 
         />
         <SummaryCard 
-          title="Global Intake Flow" 
+          title="Total Requests" 
           value={data.overview.totalOrders.toString()} 
           icon={<TrendingUp />} 
           color="blue" 
         />
         <SummaryCard 
-          title="Facilities Pipeline" 
+          title="Facility Requests" 
           value={data.overview.facilitiesCount.toString()} 
           icon={<Briefcase />} 
           color="slate" 
@@ -162,15 +162,15 @@ export default function ReportsPage() {
              <div>
                <CardTitle className="text-base font-black tracking-tight flex items-center gap-2">
                  <Activity className="w-4 h-4 text-primary" />
-                 Consolidated Monthly Cashflow
+                 Monthly Revenue
                </CardTitle>
-               <CardDescription className="text-xs font-medium mt-0.5">Track dynamic realized revenue stream performance across operating segments.</CardDescription>
+               <CardDescription className="text-xs font-medium mt-0.5">Revenue from facility and vehicle work over time.</CardDescription>
              </div>
           </div>
         </CardHeader>
         <CardContent className="p-8">
           <div className="h-[350px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
               <AreaChart data={data.timeline} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorFac" x1="0" y1="0" x2="0" y2="1">
@@ -207,12 +207,12 @@ export default function ReportsPage() {
                 <Briefcase className="w-5 h-5" />
              </div>
              <div>
-               <CardTitle className="text-sm font-black uppercase tracking-widest">Facilities Pipeline Status</CardTitle>
-               <CardDescription className="text-xs">Categorical distribution of physical site inquiries</CardDescription>
+               <CardTitle className="text-sm font-black uppercase tracking-widest">Facility Request Status</CardTitle>
+               <CardDescription className="text-xs">Facility requests grouped by status</CardDescription>
              </div>
           </CardHeader>
           <CardContent className="p-8 h-[300px]">
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
               <BarChart data={data.breakdowns.facilities} layout="vertical" margin={{ left: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} opacity={0.3} />
                 <XAxis type="number" hide />
@@ -232,13 +232,13 @@ export default function ReportsPage() {
                 <PieChart className="w-5 h-5" />
              </div>
              <div>
-               <CardTitle className="text-sm font-black uppercase tracking-widest">Fleet Operations Funnel</CardTitle>
-               <CardDescription className="text-xs">Phase allocation volume of dynamic booking records</CardDescription>
+               <CardTitle className="text-sm font-black uppercase tracking-widest">Vehicle Booking Status</CardTitle>
+               <CardDescription className="text-xs">Vehicle bookings grouped by status</CardDescription>
              </div>
           </CardHeader>
           <CardContent className="p-4 h-[300px] flex items-center justify-center">
             {data.breakdowns.vehicles.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                 <RePie>
                   <Pie
                     data={data.breakdowns.vehicles}
@@ -256,7 +256,7 @@ export default function ReportsPage() {
                 </RePie>
               </ResponsiveContainer>
             ) : (
-               <p className="text-xs text-muted-foreground italic">Insufficient data volume</p>
+               <p className="text-xs text-muted-foreground italic">Not enough data yet</p>
             )}
           </CardContent>
         </Card>

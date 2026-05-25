@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Infrastructure &amp; Deployment · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/system-overview.html">Architecture</a>
+    <a href="../guides/setup.html">Guides</a>
+    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
+    <a href="../plans/future-plans.html">Plans</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Architecture</p>
+  <h1 class="he-title">Infrastructure &amp; Deployment</h1>
+  <p class="he-deck">Key files: - <code>prisma/schema.prisma</code>: application schema.</p>
+</header>
+
+<section class="he-section" id="runtime-package-manager">
+  <div class="he-section__num">01 · Runtime &amp; Package Manager</div>
+  <h2 class="he-section__title">Runtime &amp; Package Manager</h2><ul>
+<li><strong>Bun</strong> is the standard package manager and runtime command wrapper.</li>
+<li>Use <code>bun install</code>, <code>bun run dev</code>, <code>bun run test</code>, <code>bun run lint</code>, and <code>bun run build</code>.</li>
+<li>Do not reintroduce <code>package-lock.json</code>; dependency state is managed by <code>bun.lock</code>.</li>
+</ul>
+
+<section class="he-section" id="database-prisma">
+  <div class="he-section__num">02 · Database &amp; Prisma</div>
+  <h2 class="he-section__title">Database &amp; Prisma</h2><ul>
+<li><strong>Database</strong>: Supabase Postgres.</li>
+<li><strong>Backup connection</strong>: Neon is retained only in <code>NEON_DATABASE_URL</code>.</li>
+<li><strong>ORM</strong>: Prisma 7.</li>
+<li><strong>Adapter</strong>: <code>@prisma/adapter-pg</code>.</li>
+<li><strong>Primary connection</strong>: <code>DATABASE_URL</code> should use the Supabase session pooler and include <code>sslmode=require</code>.</li>
+</ul>
+<p>Key files:</p>
+<ul>
+<li><code>prisma/schema.prisma</code>: application schema.</li>
+<li><code>src/lib/prisma.ts</code>: Prisma singleton using the Postgres adapter. It strips <code>sslmode</code> and sets SSL options for the Supabase pooler.</li>
+<li><code>prisma/enable-rls.ts</code>: enables RLS for app tables. Add new tables here.</li>
+<li><code>prisma/migrate-to-supabase.ts</code>: historical Neon to Supabase copy script.</li>
+<li><code>prisma/import-auth-users.ts</code>: historical app-user to Supabase Auth import script.</li>
+<li><code>prisma/seed.ts</code> and <code>prisma/seed-fm.ts</code>: seed scripts.</li>
+</ul>
+<p>Prisma 7 does not generate the client after <code>db push</code>. Always run:</p>
+<pre><code class="language-bash">bunx prisma generate
+bunx prisma db push
+</code></pre>
+
+<section class="he-section" id="authentication">
+  <div class="he-section__num">03 · Authentication</div>
+  <h2 class="he-section__title">Authentication</h2><ul>
+<li>Supabase Auth is the source of truth for sessions.</li>
+<li><code>src/lib/auth.ts</code> returns a NextAuth-shaped session for existing app code.</li>
+<li><code>User.authId</code> links application users to <code>auth.users.id</code>.</li>
+<li>Role and status are mirrored into Supabase Auth <code>app_metadata</code> for middleware.</li>
+<li><code>src/lib/supabase/admin.ts</code> creates the server-only service-role client.</li>
+</ul>
+<p>Never expose <code>SUPABASE_SERVICE_ROLE_KEY</code> in client code or a <code>NEXT_PUBLIC_</code> environment variable.</p>
+
+<section class="he-section" id="realtime-storage">
+  <div class="he-section__num">04 · Realtime &amp; Storage</div>
+  <h2 class="he-section__title">Realtime &amp; Storage</h2><ul>
+<li>Realtime broadcast helpers live in <code>src/lib/realtime/events.ts</code>.</li>
+<li>Browser hooks live in <code>src/hooks/useRealtimeChannel.ts</code> and <code>src/hooks/usePresence.ts</code>.</li>
+<li>Storage uploads use <code>src/lib/supabase/storage.ts</code>.</li>
+<li>Required buckets: <code>avatars</code>, <code>company-logos</code>, <code>equipment-docs</code>, and <code>job-photos</code>.</li>
+</ul>
+<p>Storage replacement/upsert policies need <code>INSERT</code>, <code>SELECT</code>, and <code>UPDATE</code>.</p>
+
+<section class="he-section" id="row-level-security">
+  <div class="he-section__num">05 · Row Level Security</div>
+  <h2 class="he-section__title">Row Level Security</h2><p>RLS is enabled as a baseline, but granular role/company/assignment policies are Phase 6 work. Prisma server-side access currently masks missing browser-table policies because it connects with a database role that bypasses RLS.</p>
+<p>Before adding client-direct <code>supabase.from(...)</code> reads:</p>
+<ul>
+<li>Add policies with <code>TO authenticated</code> and ownership predicates.</li>
+<li>Prefer <code>(select auth.uid())</code> inside policies.</li>
+<li>Do not authorize from user-editable metadata.</li>
+<li>Confirm whether the table is exposed to Supabase Data/GraphQL APIs and whether grants are needed.</li>
+</ul>
+
+<section class="he-section" id="deployment-strategy">
+  <div class="he-section__num">06 · Deployment Strategy</div>
+  <h2 class="he-section__title">Deployment Strategy</h2><ul>
+<li><strong>Platform</strong>: Vercel.</li>
+<li><strong>Build</strong>: <code>bun run build</code>.</li>
+<li><strong>Start</strong>: <code>bun start</code>.</li>
+</ul>
+<p>Required production configuration:</p>
+<ul>
+<li><code>DATABASE_URL</code></li>
+<li><code>NEXT_PUBLIC_SUPABASE_URL</code></li>
+<li><code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code></li>
+<li><code>SUPABASE_SERVICE_ROLE_KEY</code></li>
+<li><code>AUTH_URL</code></li>
+<li><code>NEXTAUTH_SECRET</code></li>
+<li><code>RESEND_API_KEY</code></li>
+<li><code>EMAIL_FROM</code></li>
+</ul>
+<p>Supabase dashboard owner tasks:</p>
+<ul>
+<li>Configure Auth SMTP through Resend.</li>
+<li>Add <code>/auth/callback</code> to redirect allowlists.</li>
+<li>Enable Google provider if OAuth is required.</li>
+<li>Create storage buckets and policies.</li>
+</ul>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#runtime-package-manager">Runtime &amp; Package Manager</a></li>
+    <li class="he-toc__l2"><a href="#database-prisma">Database &amp; Prisma</a></li>
+    <li class="he-toc__l2"><a href="#authentication">Authentication</a></li>
+    <li class="he-toc__l2"><a href="#realtime-storage">Realtime &amp; Storage</a></li>
+    <li class="he-toc__l2"><a href="#row-level-security">Row Level Security</a></li>
+    <li class="he-toc__l2"><a href="#deployment-strategy">Deployment Strategy</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

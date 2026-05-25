@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const footerLinks = [
   {
@@ -8,17 +9,17 @@ const footerLinks = [
       { href: "/services/engineering", label: "Technical Services" },
       { href: "/services/workplace", label: "Workplace Support" },
       { href: "/services/hospitality", label: "Hospitality & Housekeeping" },
-      { href: "/services/construction", label: "Specialist & Bespoke" },
       { href: "/services/vehicle-repairs", label: "EV & Automotive" },
+      { href: "/services/specialist", label: "Specialist & Bespoke" },
     ],
   },
   {
     title: "Company",
     links: [
-      { href: "/", label: "Homepage" },
       { href: "/about", label: "About" },
+      { href: "/services", label: "All Services" },
       { href: "/portfolio", label: "Portfolio" },
-      { href: "/discovery", label: "Discovery Feed" },
+      { href: "/updates", label: "Updates" },
       { href: "/faqs", label: "FAQs" },
       { href: "/contact", label: "Contact" },
     ],
@@ -35,9 +36,24 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="rg-foot">
+    <footer className="rg-foot relative z-20">
       <div className="rg-foot-grid">
         <div>
+          <div className="flex items-center mb-8" style={{ height: '48px' }}>
+            <Image 
+              src="/images/logos/RaymondgraylogoNoBG.png" 
+              alt="Raymond Gray" 
+              width={300} 
+              height={80} 
+              className="object-contain brightness-0 invert opacity-80"
+              style={{
+                height: '100%',
+                width: 'auto',
+                transform: 'scale(3)', /* ADJUSTMENT: Increase or decrease this value (e.g. 1.5, 2.5) to change the visual size of the logo */
+                transformOrigin: 'left center',
+              }}
+            />
+          </div>
           <p className="rg-foot-big">The difference is in the <em>detail</em>.</p>
           <p className="rg-body">
             Integrated facility management, technical engineering, hospitality, automotive, and bespoke estate support for Ghana and beyond.
@@ -61,6 +77,8 @@ export function Footer() {
       <div className="rg-foot-bottom">
         <span>Raymond Gray Limited</span>
         <span>Accra, Ghana</span>
+        <Link href="/privacy">Privacy Policy</Link>
+        <Link href="/terms">Terms of Service</Link>
         <span>{new Date().getFullYear()} · All rights reserved</span>
       </div>
     </footer>

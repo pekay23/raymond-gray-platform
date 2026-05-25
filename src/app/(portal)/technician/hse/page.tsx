@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { HardHat, CheckCircle, AlertTriangle, Send } from "lucide-react";
+import { HardHat, CheckCircle, AlertTriangle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 
@@ -214,7 +214,7 @@ export default function TechnicianHSEPage() {
           disabled={!allChecked || submitting}
           className="w-full py-3 bg-primary text-primary-foreground rounded-xl font-bold text-sm shadow-lg shadow-primary/20 hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
-          <Send className="w-4 h-4" />
+          <CheckCircle className="w-4 h-4" />
           {submitting ? "Submitting..." : "Submit HSE Checklist"}
         </button>
       </div>

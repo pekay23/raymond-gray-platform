@@ -2,18 +2,9 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { OverlayMenu } from "./OverlayMenu";
-import { MotionTabs } from "./MotionTabs";
-import { cn } from "@/lib/utils";
-
-const NAV_TABS = [
-  { id: "/", label: "Homepage" },
-  { id: "/services/ifm", label: "Integrated" },
-  { id: "/services/engineering", label: "Technical" },
-  { id: "/services/workplace", label: "Workplace" },
-  { id: "/services/hospitality", label: "Hospitality" },
-];
 
 export const TopNav: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,13 +12,14 @@ export const TopNav: React.FC = () => {
   const [isHidden, setIsHidden] = useState(false);
   const [currentSection, setCurrentSection] = useState("");
   const pathname = usePathname();
+  const isLegalPage = pathname === '/privacy' || pathname === '/terms';
 
   const handleScroll = useCallback(() => {
     const scrollY = window.scrollY;
     setIsScrolled(scrollY > 50);
 
     // Hide when footer is in view
-    const footer = document.querySelector("footer");
+    const footer = document.querySelector(".rg-foot");
     if (footer) {
       const footerRect = footer.getBoundingClientRect();
       setIsHidden(footerRect.top < window.innerHeight * 0.5);
@@ -48,8 +40,12 @@ export const TopNav: React.FC = () => {
 
   useEffect(() => {
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    // Move the initial call out of the synchronous render cycle
+    const timeoutId = setTimeout(() => handleScroll(), 0);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(timeoutId);
+    };
   }, [handleScroll]);
 
   return (
@@ -65,30 +61,70 @@ export const TopNav: React.FC = () => {
           justifyContent: 'space-between',
           padding: isScrolled ? '12px var(--rg-pad-x)' : '20px var(--rg-pad-x)',
           transition: 'all 500ms cubic-bezier(0.16, 1, 0.3, 1)',
-          background: isScrolled ? 'var(--rg-bg)' : 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 100%)',
-          borderBottom: isScrolled ? '1px solid var(--rg-line)' : 'none',
-          backdropFilter: isScrolled ? 'blur(12px) saturate(160%)' : 'none',
-          WebkitBackdropFilter: isScrolled ? 'blur(12px) saturate(160%)' : 'none',
-          color: isScrolled ? 'var(--rg-ink)' : '#ffffff',
+          background: isMenuOpen ? 'transparent' : (isScrolled ? 'var(--rg-bg)' : (isLegalPage ? 'transparent' : 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 100%)')),
+          borderBottom: (isScrolled && !isMenuOpen) ? '1px solid var(--rg-line)' : 'none',
+          backdropFilter: (isScrolled && !isMenuOpen) ? 'blur(12px) saturate(160%)' : 'none',
+          WebkitBackdropFilter: (isScrolled && !isMenuOpen) ? 'blur(12px) saturate(160%)' : 'none',
+          color: isMenuOpen ? '#ffffff' : ((isScrolled || isLegalPage) ? 'var(--rg-ink)' : '#ffffff'),
           pointerEvents: 'none' as const,
           transform: isHidden ? 'translateY(-100%)' : 'translateY(0)',
           opacity: isHidden ? 0 : 1,
         }}
       >
-        {/* Wordmark — handoff: font-display 18px tracking -0.02em */}
         <Link
           href="/"
           style={{
-            fontFamily: 'var(--rg-display)',
-            fontWeight: 400,
-            fontSize: '18px',
-            letterSpacing: '-0.02em',
-            lineHeight: 1,
             pointerEvents: 'auto',
             transition: 'color 400ms',
+            display: 'flex',
+            alignItems: 'center',
           }}
         >
-          RAYMOND GRAY
+          {isMenuOpen ? (
+            <div className="flex items-center" style={{ height: '32px', overflow: 'visible' }}>
+              <Image 
+                src="/images/logos/Raymondgraylogo169WhiteNoBG.png" 
+                alt="Raymond Gray" 
+                width={300} 
+                height={80} 
+                className="object-contain transition-opacity duration-300"
+                style={{
+                  height: '100%',
+                  width: 'auto',
+                  transform: 'scale(2.5)',
+                  transformOrigin: 'left center',
+                }}
+                priority
+              />
+            </div>
+          ) : (isScrolled || isLegalPage) ? (
+            <div className="flex items-center" style={{ height: '32px', overflow: 'visible' }}>
+              <Image 
+                src="/images/logos/RaymondgraylogoNoBG.png" 
+                alt="Raymond Gray" 
+                width={300} 
+                height={80} 
+                className="object-contain transition-opacity duration-300"
+                style={{
+                  height: '100%',
+                  width: 'auto',
+                  transform: 'scale(2.5)',
+                  transformOrigin: 'left center',
+                }}
+                priority
+              />
+            </div>
+          ) : (
+            <span style={{
+              fontFamily: 'var(--rg-display)',
+              fontWeight: 400,
+              fontSize: '18px',
+              letterSpacing: '-0.02em',
+              lineHeight: 1,
+            }}>
+              RAYMOND GRAY
+            </span>
+          )}
         </Link>
 
         {/* Section Title — handoff: mono 10px, tracking 0.15em, accent color — Hidden on mobile to prevent wordmark collision */}

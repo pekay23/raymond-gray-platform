@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raymond Gray — Design Color System</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; background: #F4F7F8; color: #012230; line-height: 1.6; }
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; color: #025575; margin-bottom: 0.25rem; }
+  .subtitle { font-size: 0.95rem; color: #8A9A9A; margin-bottom: 2.5rem; font-family: monospace; }
+  h2 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8A9A9A; margin: 2.5rem 0 1rem; }
+  h3 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #546262; margin-bottom: 0.5rem; }
+
+  /* Swatches */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+  .swatch { border-radius: 8px; overflow: hidden; background: white; border: 1px solid rgba(0,0,0,0.07); }
+  .swatch-color { height: 64px; width: 100%; }
+  .swatch-info { padding: 8px 10px; }
+  .swatch-name { font-size: 0.7rem; font-weight: 600; color: #384545; display: block; }
+  .swatch-hex { font-size: 0.7rem; color: #8A9A9A; font-family: monospace; }
+  .swatch-label { font-size: 0.6rem; color: #BF4A4C; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* Scale rows */
+  .scale-row { display: grid; grid-template-columns: 80px repeat(11, 1fr); gap: 3px; margin-bottom: 0.5rem; align-items: center; }
+  .scale-label { font-size: 0.7rem; font-weight: 700; color: #384545; font-family: 'Georgia', serif; }
+  .scale-chip { height: 40px; border-radius: 5px; position: relative; cursor: default; }
+  .scale-chip:hover::after { content: attr(data-hex); position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-size: 9px; color: #384545; font-family: monospace; white-space: nowrap; background: white; padding: 2px 4px; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,0.15); z-index: 10; }
+  .scale-nums { display: grid; grid-template-columns: 80px repeat(11, 1fr); gap: 3px; margin-bottom: 1.5rem; }
+  .scale-num { font-size: 0.58rem; color: #8A9A9A; text-align: center; font-family: monospace; }
+  .scale-num-label { font-size: 0.58rem; color: transparent; }
+
+  /* Token table */
+  .token-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: white; border-radius: 10px; overflow: hidden; border: 1px solid #D2D9D9; margin-bottom: 1.5rem; }
+  .token-table th { background: #E0F2F4; color: #025575; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; text-align: left; font-weight: 700; border-bottom: 1px solid #B5E4E9; }
+  .token-table td { padding: 9px 14px; border-bottom: 1px solid #F4F6F6; vertical-align: middle; }
+  .token-table tr:last-child td { border-bottom: none; }
+  .token-table tr:hover td { background: #F9FAFB; }
+  .token-chip { width: 28px; height: 28px; border-radius: 5px; display: inline-block; border: 1px solid rgba(0,0,0,0.1); vertical-align: middle; margin-right: 8px; flex-shrink: 0; }
+  .token-name { font-family: monospace; font-size: 0.75rem; color: #025575; }
+  .token-value { font-family: monospace; font-size: 0.73rem; color: #546262; }
+  .token-usage { font-size: 0.73rem; color: #8A9A9A; }
+  .td-flex { display: flex; align-items: center; }
+  .cat-row td { background: #F4F7F8 !important; font-weight: 700; color: #384545; font-size: 0.68rem; letter-spacing: 0.06em; padding: 6px 14px; }
+
+  /* Code blocks */
+  .code-wrap { background: #012230; border-radius: 10px; padding: 1.5rem; overflow-x: auto; margin-bottom: 1.5rem; }
+  .code-wrap pre { font-family: 'Courier New', monospace; font-size: 0.75rem; color: #E0F2F4; line-height: 1.7; white-space: pre; }
+  .code-label { font-size: 0.65rem; color: #2A7A8A; font-family: monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+
+  /* On-dark text demo */
+  .demo-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .demo-pill { padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+
+  hr { border: none; border-top: 1px solid #D2D9D9; margin: 2rem 0; }
+
+  /* Brand anchor row */
+  .anchor-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 0.5rem; }
+  .anchor-swatch { border-radius: 10px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); }
+  .anchor-color { height: 80px; }
+  .anchor-info { padding: 10px 12px; background: white; }
+  .anchor-name { font-size: 0.8rem; font-weight: 700; color: #012230; }
+  .anchor-hex { font-family: monospace; font-size: 0.72rem; color: #8A9A9A; }
+  .anchor-role { font-size: 0.65rem; font-weight: 700; color: #BF4A4C; text-transform: uppercase; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Raymond Gray — Color System</h1>
+  <p class="subtitle">Complete design token palette · Tailwind CSS + CSS Variables · v1.0</p>
+
+  <!-- ─────────────────── BRAND ANCHORS ─────────────────── -->
+  <h2>Brand Anchor Colors</h2>
+  <div class="anchor-swatches">
+    <div class="anchor-swatch">
+      <div class="anchor-color" style="background:#025575"></div>
+      <div class="anchor-info"><span class="anchor-name">Teal</span><br><span class="anchor-hex">#025575</span><br><span class="anchor-role">Primary</span></div>
+    </div>
+    <div class="anchor-swatch">
+      <div class="anchor-color" style="background:#BF4A4C"></div>
+      <div class="anchor-info"><span class="anchor-name">Coral</span><br><span class="anchor-hex">#BF4A4C</span><br><span class="anchor-role">Secondary</span></div>
+    </div>
+    <div class="anchor-swatch">
+      <div class="anchor-color" style="background:#2A7A8A"></div>
+      <div class="anchor-info"><span class="anchor-name">Teal Mid</span><br><span class="anchor-hex">#2A7A8A</span><br><span class="anchor-role">Accents</span></div>
+    </div>
+    <div class="anchor-swatch">
+      <div class="anchor-color" style="background:#E0F2F4"></div>
+      <div class="anchor-info"><span class="anchor-name">Teal Light</span><br><span class="anchor-hex">#E0F2F4</span><br><span class="anchor-role">Backgrounds</span></div>
+    </div>
+    <div class="anchor-swatch">
+      <div class="anchor-color" style="background:#FAE8E3"></div>
+      <div class="anchor-info"><span class="anchor-name">Coral Light</span><br><span class="anchor-hex">#FAE8E3</span><br><span class="anchor-role">Warm Backgrounds</span></div>
+    </div>
+    <div class="anchor-swatch">
+      <div class="anchor-color" style="background:#8A9A9A"></div>
+      <div class="anchor-info"><span class="anchor-name">Slate</span><br><span class="anchor-hex">#8A9A9A</span><br><span class="anchor-role">Secondary Text</span></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ─────────────────── FULL SCALES ─────────────────── -->
+  <h2>Full Color Scales</h2>
+  <p style="font-size:0.78rem;color:#8A9A9A;margin-bottom:1.25rem;">Hover each chip to see hex. Anchors are <strong>★</strong> marked.</p>
+
+  <!-- Teal -->
+  <h3>Teal</h3>
+  <div class="scale-row">
+    <span class="scale-label">teal</span>
+    <div class="scale-chip" style="background:#E0F2F4" data-hex="#E0F2F4 ★ teal-50" title="#E0F2F4"></div>
+    <div class="scale-chip" style="background:#B5E4E9" data-hex="#B5E4E9 teal-100" title="#B5E4E9"></div>
+    <div class="scale-chip" style="background:#87CED7" data-hex="#87CED7 teal-200" title="#87CED7"></div>
+    <div class="scale-chip" style="background:#52B5C3" data-hex="#52B5C3 teal-300" title="#52B5C3"></div>
+    <div class="scale-chip" style="background:#2A7A8A" data-hex="#2A7A8A ★ teal-400" title="#2A7A8A" style="outline:2px solid #025575;"></div>
+    <div class="scale-chip" style="background:#136780" data-hex="#136780 teal-500" title="#136780"></div>
+    <div class="scale-chip" style="background:#025575" data-hex="#025575 ★ teal-600" title="#025575"></div>
+    <div class="scale-chip" style="background:#024462" data-hex="#024462 teal-700" title="#024462"></div>
+    <div class="scale-chip" style="background:#013349" data-hex="#013349 teal-800" title="#013349"></div>
+    <div class="scale-chip" style="background:#012230" data-hex="#012230 teal-900" title="#012230"></div>
+    <div class="scale-chip" style="background:#010F17" data-hex="#010F17 teal-950" title="#010F17"></div>
+  </div>
+  <div class="scale-nums">
+    <span class="scale-num-label"></span>
+    <span class="scale-num">50 ★</span><span class="scale-num">100</span><span class="scale-num">200</span><span class="scale-num">300</span>
+    <span class="scale-num">400 ★</span><span class="scale-num">500</span><span class="scale-num">600 ★</span><span class="scale-num">700</span>
+    <span class="scale-num">800</span><span class="scale-num">900</span><span class="scale-num">950</span>
+  </div>
+
+  <!-- Coral -->
+  <h3>Coral</h3>
+  <div class="scale-row">
+    <span class="scale-label">coral</span>
+    <div class="scale-chip" style="background:#FAE8E3" data-hex="#FAE8E3 ★ coral-50"></div>
+    <div class="scale-chip" style="background:#F5CCCA" data-hex="#F5CCCA coral-100"></div>
+    <div class="scale-chip" style="background:#EFA8A9" data-hex="#EFA8A9 coral-200"></div>
+    <div class="scale-chip" style="background:#E07C7D" data-hex="#E07C7D coral-300"></div>
+    <div class="scale-chip" style="background:#CC5B5D" data-hex="#CC5B5D coral-400"></div>
+    <div class="scale-chip" style="background:#BF4A4C" data-hex="#BF4A4C ★ coral-500"></div>
+    <div class="scale-chip" style="background:#A33C3E" data-hex="#A33C3E coral-600"></div>
+    <div class="scale-chip" style="background:#872E30" data-hex="#872E30 coral-700"></div>
+    <div class="scale-chip" style="background:#6B2123" data-hex="#6B2123 coral-800"></div>
+    <div class="scale-chip" style="background:#4E1415" data-hex="#4E1415 coral-900"></div>
+    <div class="scale-chip" style="background:#30090A" data-hex="#30090A coral-950"></div>
+  </div>
+  <div class="scale-nums">
+    <span class="scale-num-label"></span>
+    <span class="scale-num">50 ★</span><span class="scale-num">100</span><span class="scale-num">200</span><span class="scale-num">300</span>
+    <span class="scale-num">400</span><span class="scale-num">500 ★</span><span class="scale-num">600</span><span class="scale-num">700</span>
+    <span class="scale-num">800</span><span class="scale-num">900</span><span class="scale-num">950</span>
+  </div>
+
+  <!-- Slate -->
+  <h3>Slate (Brand Neutral)</h3>
+  <div class="scale-row">
+    <span class="scale-label">slate</span>
+    <div class="scale-chip" style="background:#F4F6F6" data-hex="#F4F6F6 slate-50"></div>
+    <div class="scale-chip" style="background:#E8ECEC" data-hex="#E8ECEC slate-100"></div>
+    <div class="scale-chip" style="background:#D2D9D9" data-hex="#D2D9D9 slate-200"></div>
+    <div class="scale-chip" style="background:#BAC4C4" data-hex="#BAC4C4 slate-300"></div>
+    <div class="scale-chip" style="background:#A2AEAD" data-hex="#A2AEAD slate-400"></div>
+    <div class="scale-chip" style="background:#8A9A9A" data-hex="#8A9A9A ★ slate-500"></div>
+    <div class="scale-chip" style="background:#6D7C7C" data-hex="#6D7C7C slate-600"></div>
+    <div class="scale-chip" style="background:#526060" data-hex="#526060 slate-700"></div>
+    <div class="scale-chip" style="background:#384545" data-hex="#384545 slate-800"></div>
+    <div class="scale-chip" style="background:#222C2C" data-hex="#222C2C slate-900"></div>
+    <div class="scale-chip" style="background:#111717" data-hex="#111717 slate-950"></div>
+  </div>
+  <div class="scale-nums">
+    <span class="scale-num-label"></span>
+    <span class="scale-num">50</span><span class="scale-num">100</span><span class="scale-num">200</span><span class="scale-num">300</span>
+    <span class="scale-num">400</span><span class="scale-num">500 ★</span><span class="scale-num">600</span><span class="scale-num">700</span>
+    <span class="scale-num">800</span><span class="scale-num">900</span><span class="scale-num">950</span>
+  </div>
+
+  <!-- Neutral -->
+  <h3>Neutral (Pure Gray)</h3>
+  <div class="scale-row">
+    <span class="scale-label">neutral</span>
+    <div class="scale-chip" style="background:#FFFFFF;border:1px solid #E8ECEC" data-hex="#FFFFFF white"></div>
+    <div class="scale-chip" style="background:#F9FAFB" data-hex="#F9FAFB neutral-50"></div>
+    <div class="scale-chip" style="background:#F3F4F6" data-hex="#F3F4F6 neutral-100"></div>
+    <div class="scale-chip" style="background:#E5E7EB" data-hex="#E5E7EB neutral-200"></div>
+    <div class="scale-chip" style="background:#9CA3AF" data-hex="#9CA3AF neutral-400"></div>
+    <div class="scale-chip" style="background:#6B7280" data-hex="#6B7280 neutral-500"></div>
+    <div class="scale-chip" style="background:#4B5563" data-hex="#4B5563 neutral-600"></div>
+    <div class="scale-chip" style="background:#374151" data-hex="#374151 neutral-700"></div>
+    <div class="scale-chip" style="background:#1F2937" data-hex="#1F2937 neutral-800"></div>
+    <div class="scale-chip" style="background:#111827" data-hex="#111827 neutral-900"></div>
+    <div class="scale-chip" style="background:#000000" data-hex="#000000 black"></div>
+  </div>
+  <div class="scale-nums">
+    <span class="scale-num-label"></span>
+    <span class="scale-num">white</span><span class="scale-num">50</span><span class="scale-num">100</span><span class="scale-num">200</span>
+    <span class="scale-num">400</span><span class="scale-num">500</span><span class="scale-num">600</span><span class="scale-num">700</span>
+    <span class="scale-num">800</span><span class="scale-num">900</span><span class="scale-num">black</span>
+  </div>
+
+  <!-- Status -->
+  <h3>Status / Semantic</h3>
+  <div class="scale-row">
+    <span class="scale-label" style="font-size:0.6rem">success</span>
+    <div class="scale-chip" style="background:#DCFCE7" data-hex="#DCFCE7 success-50"></div>
+    <div class="scale-chip" style="background:#BBF7D0" data-hex="#BBF7D0 success-100"></div>
+    <div class="scale-chip" style="background:#86EFAC" data-hex="#86EFAC success-200"></div>
+    <div class="scale-chip" style="background:#4ADE80" data-hex="#4ADE80 success-300"></div>
+    <div class="scale-chip" style="background:#22C55E" data-hex="#22C55E success-500"></div>
+    <div class="scale-chip" style="background:#16A34A" data-hex="#16A34A success-600"></div>
+    <div class="scale-chip" style="background:#15803D" data-hex="#15803D success-700"></div>
+    <div class="scale-chip" style="background:#166534" data-hex="#166534 success-800"></div>
+    <div class="scale-chip" style="background:#14532D" data-hex="#14532D success-900"></div>
+    <div class="scale-chip" style="background:#00000000;border:none" data-hex=""></div>
+    <div class="scale-chip" style="background:#00000000;border:none" data-hex=""></div>
+  </div>
+  <div class="scale-row" style="margin-top:3px">
+    <span class="scale-label" style="font-size:0.6rem">warning</span>
+    <div class="scale-chip" style="background:#FFFBEB" data-hex="#FFFBEB warning-50"></div>
+    <div class="scale-chip" style="background:#FEF3C7" data-hex="#FEF3C7 warning-100"></div>
+    <div class="scale-chip" style="background:#FDE68A" data-hex="#FDE68A warning-200"></div>
+    <div class="scale-chip" style="background:#FCD34D" data-hex="#FCD34D warning-300"></div>
+    <div class="scale-chip" style="background:#F59E0B" data-hex="#F59E0B warning-500"></div>
+    <div class="scale-chip" style="background:#D97706" data-hex="#D97706 warning-600"></div>
+    <div class="scale-chip" style="background:#B45309" data-hex="#B45309 warning-700"></div>
+    <div class="scale-chip" style="background:#92400E" data-hex="#92400E warning-800"></div>
+    <div class="scale-chip" style="background:#78350F" data-hex="#78350F warning-900"></div>
+    <div class="scale-chip" style="background:#00000000;border:none"></div>
+    <div class="scale-chip" style="background:#00000000;border:none"></div>
+  </div>
+  <div class="scale-row" style="margin-top:3px">
+    <span class="scale-label" style="font-size:0.6rem">danger</span>
+    <div class="scale-chip" style="background:#FEF2F2" data-hex="#FEF2F2 danger-50"></div>
+    <div class="scale-chip" style="background:#FEE2E2" data-hex="#FEE2E2 danger-100"></div>
+    <div class="scale-chip" style="background:#FECACA" data-hex="#FECACA danger-200"></div>
+    <div class="scale-chip" style="background:#FCA5A5" data-hex="#FCA5A5 danger-300"></div>
+    <div class="scale-chip" style="background:#EF4444" data-hex="#EF4444 danger-500"></div>
+    <div class="scale-chip" style="background:#DC2626" data-hex="#DC2626 danger-600"></div>
+    <div class="scale-chip" style="background:#B91C1C" data-hex="#B91C1C danger-700"></div>
+    <div class="scale-chip" style="background:#991B1B" data-hex="#991B1B danger-800"></div>
+    <div class="scale-chip" style="background:#7F1D1D" data-hex="#7F1D1D danger-900"></div>
+    <div class="scale-chip" style="background:#00000000;border:none"></div>
+    <div class="scale-chip" style="background:#00000000;border:none"></div>
+  </div>
+  <div style="margin-bottom:2rem"></div>
+
+  <hr>
+
+  <!-- ─────────────────── SEMANTIC TOKENS ─────────────────── -->
+  <h2>Semantic Design Tokens</h2>
+
+  <table class="token-table">
+    <thead><tr><th>Token</th><th>Value</th><th>Hex</th><th>Usage</th></tr></thead>
+    <tbody>
+      <!-- Backgrounds -->
+      <tr class="cat-row"><td colspan="4">▸ BACKGROUNDS</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#F9FAFB;border:1px solid #E5E7EB"></span><code class="token-name">bg-page</code></div></td><td class="token-value">neutral-50</td><td class="token-value">#F9FAFB</td><td class="token-usage">Main page / body background</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FFFFFF;border:1px solid #E5E7EB"></span><code class="token-name">bg-surface</code></div></td><td class="token-value">white</td><td class="token-value">#FFFFFF</td><td class="token-usage">Default card / panel surface</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#E0F2F4"></span><code class="token-name">bg-muted</code></div></td><td class="token-value">teal-50</td><td class="token-value">#E0F2F4</td><td class="token-usage">Section backgrounds, info panels</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FAE8E3"></span><code class="token-name">bg-warm</code></div></td><td class="token-value">coral-50</td><td class="token-value">#FAE8E3</td><td class="token-usage">Warm feature sections, callouts</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#F4F6F6"></span><code class="token-name">bg-subtle</code></div></td><td class="token-value">slate-50</td><td class="token-value">#F4F6F6</td><td class="token-usage">Alternating rows, subtle fills</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#025575"></span><code class="token-name">bg-primary</code></div></td><td class="token-value">teal-600</td><td class="token-value">#025575</td><td class="token-usage">Primary buttons, nav active, hero</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#136780"></span><code class="token-name">bg-primary-hover</code></div></td><td class="token-value">teal-500</td><td class="token-value">#136780</td><td class="token-usage">Primary button hover state</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#BF4A4C"></span><code class="token-name">bg-secondary</code></div></td><td class="token-value">coral-500</td><td class="token-value">#BF4A4C</td><td class="token-usage">Secondary buttons, badges, CTAs</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#A33C3E"></span><code class="token-name">bg-secondary-hover</code></div></td><td class="token-value">coral-600</td><td class="token-value">#A33C3E</td><td class="token-usage">Secondary button hover</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#012230"></span><code class="token-name">bg-sidebar</code></div></td><td class="token-value">teal-900</td><td class="token-value">#012230</td><td class="token-usage">Sidebar, portal nav, footer</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#013349"></span><code class="token-name">bg-sidebar-hover</code></div></td><td class="token-value">teal-800</td><td class="token-value">#013349</td><td class="token-usage">Sidebar nav item hover</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#025575"></span><code class="token-name">bg-topbar</code></div></td><td class="token-value">teal-600</td><td class="token-value">#025575</td><td class="token-usage">Top navigation bar</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:rgba(255,255,255,0.08)"></span><code class="token-name">bg-overlay</code></div></td><td class="token-value">white/8%</td><td class="token-value">rgba(255,255,255,0.08)</td><td class="token-usage">Hover state on dark backgrounds</td></tr>
+
+      <!-- Cards -->
+      <tr class="cat-row"><td colspan="4">▸ CARDS & SURFACES</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FFFFFF;border:1px solid #D2D9D9"></span><code class="token-name">card-default</code></div></td><td class="token-value">white</td><td class="token-value">#FFFFFF</td><td class="token-usage">Default card background</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#F4F6F6"></span><code class="token-name">card-muted</code></div></td><td class="token-value">slate-50</td><td class="token-value">#F4F6F6</td><td class="token-usage">Inactive / ghost card</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#E0F2F4"></span><code class="token-name">card-teal</code></div></td><td class="token-value">teal-50</td><td class="token-value">#E0F2F4</td><td class="token-usage">Highlighted / info card</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FAE8E3"></span><code class="token-name">card-warm</code></div></td><td class="token-value">coral-50</td><td class="token-value">#FAE8E3</td><td class="token-usage">Alert / warm feature card</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#B5E4E9"></span><code class="token-name">card-teal-accent</code></div></td><td class="token-value">teal-100</td><td class="token-value">#B5E4E9</td><td class="token-usage">Active/selected card border accent</td></tr>
+
+      <!-- Text -->
+      <tr class="cat-row"><td colspan="4">▸ TEXT</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#012230"></span><code class="token-name">text-primary</code></div></td><td class="token-value">teal-900</td><td class="token-value">#012230</td><td class="token-usage">Body copy, headings</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#8A9A9A"></span><code class="token-name">text-secondary</code></div></td><td class="token-value">slate-500</td><td class="token-value">#8A9A9A</td><td class="token-usage">Secondary labels, captions</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#A2AEAD"></span><code class="token-name">text-muted</code></div></td><td class="token-value">slate-400</td><td class="token-value">#A2AEAD</td><td class="token-usage">Placeholder, hint text</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#D2D9D9"></span><code class="token-name">text-disabled</code></div></td><td class="token-value">slate-200</td><td class="token-value">#D2D9D9</td><td class="token-usage">Disabled field text</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FFFFFF;border:1px solid #E8ECEC"></span><code class="token-name">text-inverse</code></div></td><td class="token-value">white</td><td class="token-value">#FFFFFF</td><td class="token-usage">Text on dark/teal backgrounds</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#2A7A8A"></span><code class="token-name">text-link</code></div></td><td class="token-value">teal-400</td><td class="token-value">#2A7A8A</td><td class="token-usage">Hyperlinks, interactive labels</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#025575"></span><code class="token-name">text-heading</code></div></td><td class="token-value">teal-600</td><td class="token-value">#025575</td><td class="token-usage">Page headings, section titles</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#BF4A4C"></span><code class="token-name">text-accent</code></div></td><td class="token-value">coral-500</td><td class="token-value">#BF4A4C</td><td class="token-usage">Highlighted text, call-to-action labels</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#E0F2F4"></span><code class="token-name">text-on-sidebar</code></div></td><td class="token-value">teal-50</td><td class="token-value">#E0F2F4</td><td class="token-usage">Nav items on dark sidebar</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#B5E4E9"></span><code class="token-name">text-on-sidebar-muted</code></div></td><td class="token-value">teal-100</td><td class="token-value">#B5E4E9</td><td class="token-usage">Sub-labels on dark sidebar</td></tr>
+
+      <!-- Borders -->
+      <tr class="cat-row"><td colspan="4">▸ BORDERS</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#E8ECEC"></span><code class="token-name">border-subtle</code></div></td><td class="token-value">slate-100</td><td class="token-value">#E8ECEC</td><td class="token-usage">Dividers, light separators</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#D2D9D9"></span><code class="token-name">border-default</code></div></td><td class="token-value">slate-200</td><td class="token-value">#D2D9D9</td><td class="token-usage">Cards, inputs, table borders</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#8A9A9A"></span><code class="token-name">border-strong</code></div></td><td class="token-value">slate-500</td><td class="token-value">#8A9A9A</td><td class="token-usage">Focused inputs, emphasized dividers</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#2A7A8A"></span><code class="token-name">border-primary</code></div></td><td class="token-value">teal-400</td><td class="token-value">#2A7A8A</td><td class="token-usage">Selected, active state borders</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#025575"></span><code class="token-name">border-focus</code></div></td><td class="token-value">teal-600</td><td class="token-value">#025575</td><td class="token-usage">Focus ring on form inputs</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#BF4A4C"></span><code class="token-name">border-danger</code></div></td><td class="token-value">coral-500</td><td class="token-value">#BF4A4C</td><td class="token-usage">Error state borders</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#B5E4E9"></span><code class="token-name">border-muted</code></div></td><td class="token-value">teal-100</td><td class="token-value">#B5E4E9</td><td class="token-usage">Teal-tinted panel borders</td></tr>
+
+      <!-- Tables -->
+      <tr class="cat-row"><td colspan="4">▸ TABLES</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#E0F2F4"></span><code class="token-name">table-header-bg</code></div></td><td class="token-value">teal-50</td><td class="token-value">#E0F2F4</td><td class="token-usage">Table header row background</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#025575"></span><code class="token-name">table-header-text</code></div></td><td class="token-value">teal-600</td><td class="token-value">#025575</td><td class="token-usage">Table header text color</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FFFFFF;border:1px solid #E8ECEC"></span><code class="token-name">table-row-default</code></div></td><td class="token-value">white</td><td class="token-value">#FFFFFF</td><td class="token-usage">Default table row</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#F4F6F6"></span><code class="token-name">table-row-alt</code></div></td><td class="token-value">slate-50</td><td class="token-value">#F4F6F6</td><td class="token-usage">Zebra stripe alternate rows</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#E0F2F4"></span><code class="token-name">table-row-hover</code></div></td><td class="token-value">teal-50</td><td class="token-value">#E0F2F4</td><td class="token-usage">Row hover state</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#D2D9D9"></span><code class="token-name">table-border</code></div></td><td class="token-value">slate-200</td><td class="token-value">#D2D9D9</td><td class="token-usage">Cell / row divider lines</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#B5E4E9"></span><code class="token-name">table-accent-col</code></div></td><td class="token-value">teal-100</td><td class="token-value">#B5E4E9</td><td class="token-usage">Highlighted / pinned column</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FAE8E3"></span><code class="token-name">table-row-warn</code></div></td><td class="token-value">coral-50</td><td class="token-value">#FAE8E3</td><td class="token-usage">Warning / flagged row</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#013349"></span><code class="token-name">table-footer-bg</code></div></td><td class="token-value">teal-800</td><td class="token-value">#013349</td><td class="token-usage">Footer / summary row background</td></tr>
+
+      <!-- Status -->
+      <tr class="cat-row"><td colspan="4">▸ STATUS / SEMANTIC</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#DCFCE7"></span><code class="token-name">status-success-bg</code></div></td><td class="token-value">green-100</td><td class="token-value">#DCFCE7</td><td class="token-usage">Success alert / badge background</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#16A34A"></span><code class="token-name">status-success-text</code></div></td><td class="token-value">green-600</td><td class="token-value">#16A34A</td><td class="token-usage">Success text / icon</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FFFBEB"></span><code class="token-name">status-warning-bg</code></div></td><td class="token-value">amber-50</td><td class="token-value">#FFFBEB</td><td class="token-usage">Warning alert background</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#D97706"></span><code class="token-name">status-warning-text</code></div></td><td class="token-value">amber-600</td><td class="token-value">#D97706</td><td class="token-usage">Warning text / icon</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FEF2F2"></span><code class="token-name">status-danger-bg</code></div></td><td class="token-value">red-50</td><td class="token-value">#FEF2F2</td><td class="token-usage">Error / danger alert background</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#DC2626"></span><code class="token-name">status-danger-text</code></div></td><td class="token-value">red-600</td><td class="token-value">#DC2626</td><td class="token-usage">Error text / icon</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#E0F2F4"></span><code class="token-name">status-info-bg</code></div></td><td class="token-value">teal-50</td><td class="token-value">#E0F2F4</td><td class="token-usage">Info alert background</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#2A7A8A"></span><code class="token-name">status-info-text</code></div></td><td class="token-value">teal-400</td><td class="token-value">#2A7A8A</td><td class="token-usage">Info text / icon</td></tr>
+
+      <!-- Forms -->
+      <tr class="cat-row"><td colspan="4">▸ FORMS & INPUTS</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FFFFFF;border:1px solid #D2D9D9"></span><code class="token-name">input-bg</code></div></td><td class="token-value">white</td><td class="token-value">#FFFFFF</td><td class="token-usage">Input field background</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#F4F6F6"></span><code class="token-name">input-bg-disabled</code></div></td><td class="token-value">slate-50</td><td class="token-value">#F4F6F6</td><td class="token-usage">Disabled input background</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#D2D9D9"></span><code class="token-name">input-border</code></div></td><td class="token-value">slate-200</td><td class="token-value">#D2D9D9</td><td class="token-usage">Default input border</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#025575"></span><code class="token-name">input-border-focus</code></div></td><td class="token-value">teal-600</td><td class="token-value">#025575</td><td class="token-usage">Focused input ring</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#BF4A4C"></span><code class="token-name">input-border-error</code></div></td><td class="token-value">coral-500</td><td class="token-value">#BF4A4C</td><td class="token-usage">Validation error border</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#A2AEAD"></span><code class="token-name">input-placeholder</code></div></td><td class="token-value">slate-400</td><td class="token-value">#A2AEAD</td><td class="token-usage">Placeholder text color</td></tr>
+
+      <!-- Badges -->
+      <tr class="cat-row"><td colspan="4">▸ BADGES & TAGS</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#E0F2F4"></span><code class="token-name">badge-teal-bg</code></div></td><td class="token-value">teal-50</td><td class="token-value">#E0F2F4</td><td class="token-usage">Teal badge fill</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#024462"></span><code class="token-name">badge-teal-text</code></div></td><td class="token-value">teal-700</td><td class="token-value">#024462</td><td class="token-usage">Teal badge label</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#FAE8E3"></span><code class="token-name">badge-coral-bg</code></div></td><td class="token-value">coral-50</td><td class="token-value">#FAE8E3</td><td class="token-usage">Coral badge fill</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#872E30"></span><code class="token-name">badge-coral-text</code></div></td><td class="token-value">coral-700</td><td class="token-value">#872E30</td><td class="token-usage">Coral badge label</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#E8ECEC"></span><code class="token-name">badge-neutral-bg</code></div></td><td class="token-value">slate-100</td><td class="token-value">#E8ECEC</td><td class="token-usage">Neutral / gray badge fill</td></tr>
+      <tr><td><div class="td-flex"><span class="token-chip" style="background:#384545"></span><code class="token-name">badge-neutral-text</code></div></td><td class="token-value">slate-800</td><td class="token-value">#384545</td><td class="token-usage">Neutral badge label</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- ─────────────────── TEXT HIERARCHY DEMO ─────────────────── -->
+  <h2>Typography Hierarchy Demo</h2>
+  <div style="background:white;padding:1.5rem 2rem;border-radius:10px;border:1px solid #D2D9D9;margin-bottom:1.5rem;">
+    <p style="font-size:1.75rem;font-weight:700;color:#025575;margin-bottom:4px;">Page Heading (text-heading · #025575)</p>
+    <p style="font-size:1.2rem;font-weight:600;color:#012230;margin-bottom:8px;">Section Title (text-primary · #012230)</p>
+    <p style="font-size:0.95rem;color:#012230;margin-bottom:8px;">Body copy uses text-primary (#012230). Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sagittis ligula ac lorem fermentum.</p>
+    <p style="font-size:0.85rem;color:#8A9A9A;margin-bottom:8px;">Secondary text (text-secondary · #8A9A9A) — captions, meta, form helper text.</p>
+    <p style="font-size:0.8rem;color:#A2AEAD;margin-bottom:8px;">Muted / placeholder text (#A2AEAD) — hints, timestamps.</p>
+    <p style="font-size:0.85rem;margin-bottom:0;"><a href="#" style="color:#2A7A8A;text-decoration:underline;">Link text (text-link · #2A7A8A)</a> &nbsp;·&nbsp; <span style="color:#BF4A4C;font-weight:600;">Accent / CTA (#BF4A4C)</span></p>
+  </div>
+
+  <!-- On-dark text -->
+  <div style="background:#012230;padding:1.5rem 2rem;border-radius:10px;margin-bottom:1.5rem;">
+    <p style="font-size:1.1rem;font-weight:700;color:#FFFFFF;margin-bottom:4px;">On Dark — text-inverse (#FFFFFF)</p>
+    <p style="font-size:0.85rem;color:#E0F2F4;margin-bottom:4px;">On dark secondary (teal-50 · #E0F2F4)</p>
+    <p style="font-size:0.8rem;color:#B5E4E9;">On dark muted (teal-100 · #B5E4E9) — sidebar sub-labels</p>
+  </div>
+
+  <!-- Badge demos -->
+  <div class="demo-bar">
+    <span class="demo-pill" style="background:#E0F2F4;color:#024462">Teal Tag</span>
+    <span class="demo-pill" style="background:#FAE8E3;color:#872E30">Coral Tag</span>
+    <span class="demo-pill" style="background:#E8ECEC;color:#384545">Neutral Tag</span>
+    <span class="demo-pill" style="background:#DCFCE7;color:#15803D">Success</span>
+    <span class="demo-pill" style="background:#FFFBEB;color:#B45309">Warning</span>
+    <span class="demo-pill" style="background:#FEF2F2;color:#B91C1C">Danger</span>
+    <span class="demo-pill" style="background:#025575;color:#FFFFFF">Primary</span>
+    <span class="demo-pill" style="background:#BF4A4C;color:#FFFFFF">Secondary</span>
+  </div>
+
+  <hr>
+
+  <!-- ─────────────────── TAILWIND CONFIG ─────────────────── -->
+  <h2>Tailwind CSS Config</h2>
+  <p class="code-label">tailwind.config.js — colors section</p>
+  <div class="code-wrap"><pre>/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./src/**/*.{js,ts,jsx,tsx,html}'],
+  theme: {
+    extend: {
+      colors: {
+
+        /* ── Brand Teal ────────────────────────────── */
+        teal: {
+          50:  '#E0F2F4',   /* Teal Light – Backgrounds   */
+          100: '#B5E4E9',
+          200: '#87CED7',
+          300: '#52B5C3',
+          400: '#2A7A8A',   /* Teal Mid – Accents         */
+          500: '#136780',
+          600: '#025575',   /* Teal – Primary             */
+          700: '#024462',
+          800: '#013349',
+          900: '#012230',
+          950: '#010F17',
+        },
+
+        /* ── Brand Coral ───────────────────────────── */
+        coral: {
+          50:  '#FAE8E3',   /* Coral Light – Warm bg      */
+          100: '#F5CCCA',
+          200: '#EFA8A9',
+          300: '#E07C7D',
+          400: '#CC5B5D',
+          500: '#BF4A4C',   /* Coral – Secondary          */
+          600: '#A33C3E',
+          700: '#872E30',
+          800: '#6B2123',
+          900: '#4E1415',
+          950: '#30090A',
+        },
+
+        /* ── Brand Slate (tinted neutral) ─────────── */
+        slate: {
+          50:  '#F4F6F6',
+          100: '#E8ECEC',
+          200: '#D2D9D9',
+          300: '#BAC4C4',
+          400: '#A2AEAD',
+          500: '#8A9A9A',   /* Slate – Secondary text     */
+          600: '#6D7C7C',
+          700: '#526060',
+          800: '#384545',
+          900: '#222C2C',
+          950: '#111717',
+        },
+
+        /* ── Pure Neutral ─────────────────────────── */
+        neutral: {
+          50:  '#F9FAFB',
+          100: '#F3F4F6',
+          200: '#E5E7EB',
+          300: '#D1D5DB',
+          400: '#9CA3AF',
+          500: '#6B7280',
+          600: '#4B5563',
+          700: '#374151',
+          800: '#1F2937',
+          900: '#111827',
+          950: '#030712',
+        },
+
+        /* ── Semantic tokens as Tailwind colors ───── */
+        primary:   { DEFAULT: '#025575', hover: '#136780', light: '#E0F2F4' },
+        secondary: { DEFAULT: '#BF4A4C', hover: '#A33C3E', light: '#FAE8E3' },
+        accent:    { DEFAULT: '#2A7A8A' },
+      },
+
+      /* ── Semantic background / text shortcuts ───── */
+      backgroundColor: ({ theme }) => ({
+        ...theme('colors'),
+        page:          theme('colors.neutral.50'),
+        surface:       '#FFFFFF',
+        muted:         theme('colors.teal.50'),
+        warm:          theme('colors.coral.50'),
+        sidebar:       theme('colors.teal.900'),
+        topbar:        theme('colors.teal.600'),
+      }),
+
+      textColor: ({ theme }) => ({
+        ...theme('colors'),
+        base:      theme('colors.teal.900'),
+        secondary: theme('colors.slate.500'),
+        muted:     theme('colors.slate.400'),
+        disabled:  theme('colors.slate.200'),
+        inverse:   '#FFFFFF',
+        link:      theme('colors.teal.400'),
+        heading:   theme('colors.teal.600'),
+        accent:    theme('colors.coral.500'),
+      }),
+
+      borderColor: ({ theme }) => ({
+        ...theme('colors'),
+        subtle:  theme('colors.slate.100'),
+        DEFAULT: theme('colors.slate.200'),
+        strong:  theme('colors.slate.500'),
+        primary: theme('colors.teal.400'),
+        focus:   theme('colors.teal.600'),
+        danger:  theme('colors.coral.500'),
+      }),
+    },
+  },
+  plugins: [],
+};
+</pre></div>
+
+  <!-- ─────────────────── CSS VARIABLES ─────────────────── -->
+  <h2>CSS Custom Properties</h2>
+  <p class="code-label">globals.css — paste into your root stylesheet</p>
+  <div class="code-wrap"><pre>:root {
+  /* ── Teal Scale ────────────────────────────── */
+  --color-teal-50:  #E0F2F4;
+  --color-teal-100: #B5E4E9;
+  --color-teal-200: #87CED7;
+  --color-teal-300: #52B5C3;
+  --color-teal-400: #2A7A8A;
+  --color-teal-500: #136780;
+  --color-teal-600: #025575;
+  --color-teal-700: #024462;
+  --color-teal-800: #013349;
+  --color-teal-900: #012230;
+  --color-teal-950: #010F17;
+
+  /* ── Coral Scale ───────────────────────────── */
+  --color-coral-50:  #FAE8E3;
+  --color-coral-100: #F5CCCA;
+  --color-coral-200: #EFA8A9;
+  --color-coral-300: #E07C7D;
+  --color-coral-400: #CC5B5D;
+  --color-coral-500: #BF4A4C;
+  --color-coral-600: #A33C3E;
+  --color-coral-700: #872E30;
+  --color-coral-800: #6B2123;
+  --color-coral-900: #4E1415;
+
+  /* ── Slate Scale ───────────────────────────── */
+  --color-slate-50:  #F4F6F6;
+  --color-slate-100: #E8ECEC;
+  --color-slate-200: #D2D9D9;
+  --color-slate-300: #BAC4C4;
+  --color-slate-400: #A2AEAD;
+  --color-slate-500: #8A9A9A;
+  --color-slate-600: #6D7C7C;
+  --color-slate-700: #526060;
+  --color-slate-800: #384545;
+  --color-slate-900: #222C2C;
+
+  /* ── Neutral ───────────────────────────────── */
+  --color-white:        #FFFFFF;
+  --color-black:        #000000;
+  --color-neutral-50:   #F9FAFB;
+  --color-neutral-100:  #F3F4F6;
+  --color-neutral-200:  #E5E7EB;
+  --color-neutral-300:  #D1D5DB;
+  --color-neutral-400:  #9CA3AF;
+  --color-neutral-500:  #6B7280;
+  --color-neutral-600:  #4B5563;
+  --color-neutral-700:  #374151;
+  --color-neutral-800:  #1F2937;
+  --color-neutral-900:  #111827;
+
+  /* ── Semantic Background Tokens ────────────── */
+  --bg-page:           var(--color-neutral-50);
+  --bg-surface:        var(--color-white);
+  --bg-muted:          var(--color-teal-50);
+  --bg-warm:           var(--color-coral-50);
+  --bg-subtle:         var(--color-slate-50);
+  --bg-primary:        var(--color-teal-600);
+  --bg-primary-hover:  var(--color-teal-500);
+  --bg-secondary:      var(--color-coral-500);
+  --bg-secondary-hover:var(--color-coral-600);
+  --bg-sidebar:        var(--color-teal-900);
+  --bg-sidebar-hover:  var(--color-teal-800);
+  --bg-topbar:         var(--color-teal-600);
+
+  /* ── Semantic Text Tokens ──────────────────── */
+  --text-primary:          var(--color-teal-900);
+  --text-secondary:        var(--color-slate-500);
+  --text-muted:            var(--color-slate-400);
+  --text-disabled:         var(--color-slate-200);
+  --text-inverse:          var(--color-white);
+  --text-link:             var(--color-teal-400);
+  --text-heading:          var(--color-teal-600);
+  --text-accent:           var(--color-coral-500);
+  --text-on-sidebar:       var(--color-teal-50);
+  --text-on-sidebar-muted: var(--color-teal-100);
+
+  /* ── Semantic Border Tokens ────────────────── */
+  --border-subtle:   var(--color-slate-100);
+  --border-default:  var(--color-slate-200);
+  --border-strong:   var(--color-slate-500);
+  --border-primary:  var(--color-teal-400);
+  --border-focus:    var(--color-teal-600);
+  --border-danger:   var(--color-coral-500);
+  --border-muted:    var(--color-teal-100);
+
+  /* ── Card Tokens ───────────────────────────── */
+  --card-bg:           var(--color-white);
+  --card-bg-muted:     var(--color-slate-50);
+  --card-bg-teal:      var(--color-teal-50);
+  --card-bg-warm:      var(--color-coral-50);
+  --card-border:       var(--color-slate-200);
+  --card-border-teal:  var(--color-teal-100);
+  --card-radius:       0.625rem;
+
+  /* ── Table Tokens ──────────────────────────── */
+  --table-header-bg:   var(--color-teal-50);
+  --table-header-text: var(--color-teal-600);
+  --table-row-default: var(--color-white);
+  --table-row-alt:     var(--color-slate-50);
+  --table-row-hover:   var(--color-teal-50);
+  --table-row-warn:    var(--color-coral-50);
+  --table-border:      var(--color-slate-200);
+  --table-accent-col:  var(--color-teal-100);
+  --table-footer-bg:   var(--color-teal-800);
+
+  /* ── Form / Input Tokens ───────────────────── */
+  --input-bg:           var(--color-white);
+  --input-bg-disabled:  var(--color-slate-50);
+  --input-border:       var(--color-slate-200);
+  --input-border-focus: var(--color-teal-600);
+  --input-border-error: var(--color-coral-500);
+  --input-placeholder:  var(--color-slate-400);
+
+  /* ── Status Tokens ─────────────────────────── */
+  --status-success-bg:   #DCFCE7;
+  --status-success-text: #16A34A;
+  --status-warning-bg:   #FFFBEB;
+  --status-warning-text: #D97706;
+  --status-danger-bg:    #FEF2F2;
+  --status-danger-text:  #DC2626;
+  --status-info-bg:      var(--color-teal-50);
+  --status-info-text:    var(--color-teal-400);
+}
+</pre></div>
+
+  <hr>
+  <p style="font-size:0.72rem;color:#A2AEAD;text-align:center;margin-top:1rem;">Raymond Gray Design System · Color Palette v1.0 · Generated for website & portal build</p>
+
+</div>
+</body>
+</html>

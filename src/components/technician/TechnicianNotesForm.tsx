@@ -26,8 +26,9 @@ export function TechnicianNotesForm({
         throw new Error(data.error || "Failed to save");
       }
       toast.success("Notes saved");
-    } catch (err: any) {
-      toast.error(err.message || "Failed to save notes");
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to save notes";
+      toast.error(errorMessage);
     } finally {
       setSaving(false);
     }

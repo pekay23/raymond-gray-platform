@@ -98,7 +98,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                 body: JSON.stringify({
                   name: report.contactPerson,
                   email: report.clientEmail || "info@client.com",
-                  message: `FROM DISCOVERY REPORT [ID: ${report.id}]:\n\nStrategic Intent: ${report.clientObjectives}\n\nCritical Issues: ${report.painPoints}\n\nRequired Services: ${report.servicesRequired.join(", ")}`,
+                  message: `FROM DISCOVERY REPORT [ID: ${report.id}]:\n\nClient goals: ${report.clientObjectives}\n\nMain issues: ${report.painPoints}\n\nRequired services: ${report.servicesRequired.join(", ")}`,
                   status: "PENDING",
                 }),
             });
@@ -159,7 +159,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                         className="flex-1 md:flex-none inline-flex items-center justify-center gap-3 bg-muted text-foreground border border-border px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-muted/80 transition-all shadow-sm active:scale-[0.98]"
                     >
                         <PenTool className="w-4 h-4 opacity-60" />
-                        Export Statement
+                        Export Report
                     </button>
                     <button
                         onClick={convertToJob}
@@ -167,7 +167,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                         className="flex-1 md:flex-none inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-8 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest hover:opacity-90 transition-all shadow-xl shadow-primary/20 active:scale-[0.98] disabled:opacity-50"
                     >
                         {isCreatingJob ? <Loader2 className="animate-spin w-4 h-4" /> : <Briefcase className="w-4 h-4 fill-current" />}
-                        Deploy Fleet (Create Job)
+                        Create Job
                     </button>
                   </div>
                 </div>
@@ -209,12 +209,12 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
 
                               <div className="flex flex-wrap gap-8 items-center">
                                 <div className="space-y-1">
-                                  <p className="text-[10px] font-black text-background/40 uppercase tracking-widest">Origin Date</p>
+                                  <p className="text-[10px] font-black text-background/40 uppercase tracking-widest">Date</p>
                                   <p className="font-bold text-sm">{format(new Date(report.meetingDate), "PPPP")}</p>
                                 </div>
                                 <div className="w-px h-8 bg-background/10"></div>
                                 <div className="space-y-1">
-                                  <p className="text-[10px] font-black text-background/40 uppercase tracking-widest">Classification</p>
+                                  <p className="text-[10px] font-black text-background/40 uppercase tracking-widest">Type</p>
                                   <p className="font-bold text-sm text-primary uppercase">{report.opportunityType}</p>
                                 </div>
                                 <div className="w-px h-8 bg-background/10"></div>
@@ -231,24 +231,24 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                     {/* DOCUMENT BODY */}
                     <div className="p-10 md:p-14 space-y-20 bg-card">
                         
-                        {/* THE INTEL GRID */}
+                        {/* Report sections */}
                         <div className="grid md:grid-cols-2 gap-10">
                           {/* 1. Meeting Details */}
-                          <DocumentSection title="Executive Summary" icon={<Calendar className="text-primary" />}>
+                          <DocumentSection title="Summary" icon={<Calendar className="text-primary" />}>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                                  <StatItem label="Client/Entity" value={report.contactPerson} />
+                                  <StatItem label="Client" value={report.contactPerson} />
                                   <StatItem label="Client Email" value={report.clientEmail || "UNIDENTIFIED"} />
                                   <StatItem label="RG Attendees" value={report.rgAttendees?.join(", ")} isFullWidth />
-                                  <StatItem label="Sites Investigated" value={report.sitesDiscussed.toString()} />
-                                  <StatItem label="Record Origin" value={report.author.name} />
+                                  <StatItem label="Sites Reviewed" value={report.sitesDiscussed.toString()} />
+                                  <StatItem label="Created By" value={report.author.name} />
                               </div>
                           </DocumentSection>
 
                           {/* 2. Intent & Pain Points */}
-                          <DocumentSection title="Operational Intent" icon={<Users className="text-primary" />}>
+                          <DocumentSection title="Client Goals" icon={<Users className="text-primary" />}>
                               <div className="space-y-8">
-                                  <StatItem label="Strategic Objectives" value={report.clientObjectives} isFullWidth heavy />
-                                  <StatItem label="Critical Challenges (Pain Points)" value={report.painPoints} isFullWidth heavy />
+                                  <StatItem label="Objectives" value={report.clientObjectives} isFullWidth heavy />
+                                  <StatItem label="Main Issues" value={report.painPoints} isFullWidth heavy />
                               </div>
                           </DocumentSection>
                         </div>
@@ -260,8 +260,8 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                                 <table className="w-full text-left min-w-[600px]">
                                     <thead>
                                         <tr className="bg-muted/30 border-b border-border/50">
-                                            <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">Asset Name</th>
-                                            <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">Asset Category</th>
+                                            <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">Site Name</th>
+                                            <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">Site Type</th>
                                             <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">Units</th>
                                             <th className="px-8 py-5 text-[10px] font-black text-muted-foreground uppercase tracking-widest text-right">Occupancy</th>
                                         </tr>
@@ -277,7 +277,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                                             </tr>
                                         ))}
                                         {(!report.portfolioSnapshot || report.portfolioSnapshot.length === 0) && (
-                                            <tr><td colSpan={4} className="px-8 py-12 text-center text-muted-foreground font-medium italic">No assets recorded in this sector.</td></tr>
+                                            <tr><td colSpan={4} className="px-8 py-12 text-center text-muted-foreground font-medium italic">No sites recorded.</td></tr>
                                         )}
 
                                     </tbody>
@@ -289,17 +289,17 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                           {/* 4. Compliance & Protocol */}
                           <DocumentSection title="Compliance & Warranties" icon={<ShieldCheck className="text-primary" />}>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                                  <StatItem label="Handover Protocol" value={report.handoverDocsAvailable ? "VALIDATED" : "PENDING"} isStatus ok={report.handoverDocsAvailable} />
-                                  <StatItem label="DLP Operational Window" value={report.dlpPeriod} />
-                                  <StatItem label="Snag List Integrity" value={report.snagListKnown ? "VERIFIED" : "UNKNOWN"} isStatus ok={report.snagListKnown} />
-                                  <StatItem label="As-built Schematics" value={report.asBuiltDrawings ? "ACCESSIBLE" : "MISSING"} isStatus ok={report.asBuiltDrawings} />
+                                  <StatItem label="Handover Documents" value={report.handoverDocsAvailable ? "Available" : "Pending"} isStatus ok={report.handoverDocsAvailable} />
+                                  <StatItem label="DLP Period" value={report.dlpPeriod} />
+                                  <StatItem label="Snag List" value={report.snagListKnown ? "Known" : "Unknown"} isStatus ok={report.snagListKnown} />
+                                  <StatItem label="As-built Drawings" value={report.asBuiltDrawings ? "Available" : "Missing"} isStatus ok={report.asBuiltDrawings} />
                                   <StatItem label="OEM Warranty Summary" value={report.keyOEMWarranties} isFullWidth />
                                   <StatItem label="Regulatory Requirements" value={report.complianceReqs} isFullWidth />
                               </div>
                           </DocumentSection>
 
                           {/* 5. Required Protocols */}
-                          <DocumentSection title="Service Protocol Requirements" icon={<CheckCircle2 className="text-primary" />}>
+                          <DocumentSection title="Service Requirements" icon={<CheckCircle2 className="text-primary" />}>
                               <div className="space-y-8">
                                 <div className="flex flex-wrap gap-2">
                                     {report.servicesRequired?.map((s) => (
@@ -307,11 +307,11 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                                             {s}
                                         </span>
                                     ))}
-                                    {(!report.servicesRequired || report.servicesRequired.length === 0) && <span className="text-muted-foreground italic text-xs">No specific protocols engaged.</span>}
+                                    {(!report.servicesRequired || report.servicesRequired.length === 0) && <span className="text-muted-foreground italic text-xs">No specific services selected.</span>}
                                 </div>
                                 {report.otherServices && (
                                     <div className="p-6 bg-muted/20 rounded-2xl border border-border/50 relative overflow-hidden group">
-                                        <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-3 opacity-60">Supplemental Requirements</h4>
+                                        <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-3 opacity-60">Other Requirements</h4>
                                         <p className="text-sm text-foreground font-medium italic leading-relaxed">&quot;{report.otherServices}&quot;</p>
                                     </div>
                                 )}
@@ -321,30 +321,30 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
 
                         <div className="grid md:grid-cols-2 gap-10">
                           {/* 6. Performance Indicators */}
-                          <DocumentSection title="Performance SLs & KPIs" icon={<Activity className="text-primary" />}>
+                          <DocumentSection title="Service Levels & KPIs" icon={<Activity className="text-primary" />}>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                   <StatItem label="Response Times" value={report.responseTimes} />
                                   <StatItem label="Reporting Frequency" value={report.reportingFrequency} />
                                   <StatItem label="Key Performance Indicators" value={report.requiredKPIs} isFullWidth />
                                   <StatItem label="Approval Thresholds" value={report.approvalThresholds} isFullWidth />
-                                  <StatItem label="Secure Comm Channels" value={report.communicationChannels} />
+                                  <StatItem label="Communication Channels" value={report.communicationChannels} />
                               </div>
                           </DocumentSection>
 
                           {/* 7. Commercial Architecture */}
-                          <DocumentSection title="Commercial Framework" icon={<Building className="text-primary" />}>
+                          <DocumentSection title="Commercial Details" icon={<Building className="text-primary" />}>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                   <StatItem label="Engagement Model" value={report.preferredModel} />
-                                  <StatItem label="Fiscal Parameters" value={report.budgetConstraints} />
-                                  <StatItem label="Operational Term" value={report.contractTerm} />
-                                  <StatItem label="Deployment Alpha" value={report.startDate} />
-                                  <StatItem label="Decision Horizon" value={report.decisionTimeline} isFullWidth />
+                                  <StatItem label="Budget Notes" value={report.budgetConstraints} />
+                                  <StatItem label="Contract Term" value={report.contractTerm} />
+                                  <StatItem label="Start Date" value={report.startDate} />
+                                  <StatItem label="Decision Timeline" value={report.decisionTimeline} isFullWidth />
                               </div>
                           </DocumentSection>
                         </div>
 
-                        {/* 8. Next Steps - The Execution Board */}
-                        <DocumentSection title="Agreed Execution Roadmap" icon={<Clock className="text-primary" />}>
+                        {/* 8. Next Steps */}
+                        <DocumentSection title="Agreed Next Steps" icon={<Clock className="text-primary" />}>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 {report.nextSteps?.map((step, i) => (
                                     <div key={i} className="flex flex-col p-6 bg-primary/5 rounded-3xl border border-primary/10 shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all group">
@@ -372,7 +372,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                                     </div>
                                 ))}
                                 {(!report.nextSteps || report.nextSteps.length === 0) && (
-                                    <p className="col-span-full text-muted-foreground/50 font-bold italic text-center p-10 border border-dashed border-border rounded-3xl">No actionable tactical units defined.</p>
+                                    <p className="col-span-full text-muted-foreground/50 font-bold italic text-center p-10 border border-dashed border-border rounded-3xl">No next steps recorded.</p>
                                 )}
                             </div>
                         </DocumentSection>
@@ -380,7 +380,7 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
                         {/* 9. Additional Notes */}
                         <DocumentSection title="Notes" icon={<PenTool className="text-primary" />}>
                             <div className="p-10 bg-muted/20 rounded-4xl border border-border/50 relative overflow-hidden">
-                                <p className="text-foreground/80 font-medium text-lg italic leading-relaxed relative z-10">&quot;{report.additionalNotes || "No supplemental notes recorded for this briefing."}&quot;</p>
+                                <p className="text-foreground/80 font-medium text-lg italic leading-relaxed relative z-10">&quot;{report.additionalNotes || "No additional notes recorded."}&quot;</p>
                             </div>
                         </DocumentSection>
 

@@ -109,6 +109,9 @@ declare module "lucide-react" {
   export const Truck: LucideIcon;
   export const Twitter: LucideIcon;
   export const UploadCloud: LucideIcon;
+  export const Upload: LucideIcon;
+  export const Printer: LucideIcon;
+  export const FileImage: LucideIcon;
   export const User: LucideIcon;
   export const UserPlus: LucideIcon;
   export const Users: LucideIcon;

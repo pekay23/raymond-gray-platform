@@ -4,6 +4,16 @@ All notable changes to the Raymond Gray Platform are documented here.
 
 ---
 
+## [Unreleased] - 2026-05-24
+
+### Changed - Supabase, Portal IA, And Documentation
+- Updated docs to reflect the current Supabase-first architecture: Supabase Postgres, Supabase Auth, Realtime, Storage, Prisma 7 with `@prisma/adapter-pg`, and Bun-only package management.
+- Updated setup, architecture, infrastructure, design system, development guidelines, known issues, and roadmap docs after Phase 5 portal IA completion.
+- Documented Phase 6 hardening priorities: granular RLS policies, storage policies, site settings, email verification, and dead-code cleanup.
+- Corrected docs index links after moving source docs into `architecture/`, `guides/`, `audits/`, and `plans/`.
+
+---
+
 ## [Unreleased] — 2026-05-09
 
 ### Added — Homepage Gold Standard

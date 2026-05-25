@@ -1,8 +1,21 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { hash } from "bcryptjs";
 import { adminUserCreateSchema, adminUserUpdateSchema } from "@/lib/validations/users";
+
+async function syncAuthClaims(authId: string | null | undefined, role: string, status: string) {
+  if (!authId) return;
+
+  const { error } = await supabaseAdmin.auth.admin.updateUserById(authId, {
+    app_metadata: { role, status },
+  });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}
 
 export async function GET() {
   const session = await auth();
@@ -21,6 +34,11 @@ export async function GET() {
         role: true, 
         status: true,
         specialty: true,
+        image: true,
+        companyId: true,
+        baseFacilityId: true,
+        company: { select: { id: true, name: true } },
+        baseFacility: { select: { id: true, name: true, companyId: true } },
         emailVerified: true,
         _count: {
           select: {
@@ -98,12 +116,39 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: "Validation failed", details: result.error.format() }, { status: 400 });
     }
 
-    const { id, name, email, password, role, image, status, specialty } = result.data;
+    const { id, name, email, password, role, image, status, specialty, companyId, baseFacilityId } = result.data;
 
     // Verify user exists
-    const existingUser = await prisma.user.findUnique({ where: { id } });
+    const existingUser = await prisma.user.findUnique({
+      where: { id },
+      select: { id: true, authId: true, role: true, status: true },
+    });
     if (!existingUser) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
+    }
+
+    const normalizedCompanyId = companyId === "" ? null : companyId;
+    const normalizedBaseFacilityId = baseFacilityId === "" ? null : baseFacilityId;
+
+    if (normalizedBaseFacilityId) {
+      const facility = await prisma.facility.findUnique({
+        where: { id: normalizedBaseFacilityId },
+        select: { id: true, companyId: true },
+      });
+      if (!facility) {
+        return NextResponse.json({ error: "Base facility not found" }, { status: 404 });
+      }
+      if (normalizedCompanyId && facility.companyId !== normalizedCompanyId) {
+        return NextResponse.json({ error: "Base facility must belong to the selected company" }, { status: 400 });
+      }
+    }
+
+    if (role !== undefined || status !== undefined) {
+      await syncAuthClaims(
+        existingUser.authId,
+        role ?? existingUser.role,
+        status ?? existingUser.status
+      );
     }
 
     const updateData: Record<string, string | null | undefined> = {};
@@ -113,6 +158,8 @@ export async function PATCH(req: Request) {
     if (status) updateData.status = status;
     if (specialty !== undefined) updateData.specialty = specialty;
     if (image !== undefined) updateData.image = image;
+    if (companyId !== undefined) updateData.companyId = normalizedCompanyId;
+    if (baseFacilityId !== undefined) updateData.baseFacilityId = normalizedBaseFacilityId;
     if (password) {
       updateData.password = await hash(password, 12);
     }
@@ -120,7 +167,21 @@ export async function PATCH(req: Request) {
     const updatedUser = await prisma.user.update({
       where: { id },
       data: updateData,
-      select: { id: true, name: true, email: true, role: true, status: true, specialty: true, emailVerified: true, image: true },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        status: true,
+        specialty: true,
+        emailVerified: true,
+        image: true,
+        authId: true,
+        companyId: true,
+        baseFacilityId: true,
+        company: { select: { id: true, name: true } },
+        baseFacility: { select: { id: true, name: true, companyId: true } },
+      },
     });
 
     return NextResponse.json(updatedUser);
@@ -149,9 +210,19 @@ export async function DELETE(req: Request) {
 
   try {
     // Verify user exists
-    const user = await prisma.user.findUnique({ where: { id } });
+    const user = await prisma.user.findUnique({
+      where: { id },
+      select: { id: true, authId: true },
+    });
     if (!user) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
+    }
+
+    if (user.authId) {
+      const { error } = await supabaseAdmin.auth.admin.deleteUser(user.authId);
+      if (error) {
+        return NextResponse.json({ error: "Failed to revoke auth account" }, { status: 502 });
+      }
     }
 
     await prisma.user.delete({ where: { id } });

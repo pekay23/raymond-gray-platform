@@ -92,29 +92,41 @@ enum VehicleBookingStatus {
 
 model User {
   id            String    @id @default(cuid())
+  authId        String?   @unique // Supabase auth.users.id — links this profile to Supabase Auth
   name          String?
   email         String?   @unique
   emailVerified DateTime?
   image         String?
   role          Role      @default(CLIENT)
   status        UserStatus @default(PENDING)
-  specialty     String?   // E.g. "HVAC", "Electrical", "Vehicle", "General"
+  specialty     String?   // legacy free-text; superseded by `skills`
+  phone         String?
   password      String?
+
+  // FM org graph
+  companyId      String?
+  company        Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  baseFacilityId String?
+  baseFacility   Facility? @relation("FacilityTechs", fields: [baseFacilityId], references: [id], onDelete: SetNull)
+  skills         Skill[]   @relation("UserSkills")
 
   accounts      Account[]
   sessions      Session[]
-  
+
   // Relation to jobs assigned to this user (if they are a technician)
   assignedJobs  Inquiry[] @relation("TechJobs")
-  
-  // Vehicle repair jobs assigned to this technician
   vehicleJobs   VehicleBooking[] @relation("VehicleTechJobs")
-  
-  // Discovery Reports
   authoredReports DiscoveryReport[] @relation("ReportAuthor")
   clientReports   DiscoveryReport[] @relation("ReportClient")
-  
   notifications   Notification[]
+
+  // Work orders + rota
+  assignedTasks Task[] @relation("TaskAssignee")
+  createdTasks  Task[] @relation("TaskCreatedBy")
+  shifts        Shift[]
+
+  @@index([companyId])
+  @@index([baseFacilityId])
 }
 
 model Notification {
@@ -329,4 +341,191 @@ model NewsUpdate {
 
   @@index([published])
   @@index([createdAt])
+}
+
+// ============================================================
+// FM platform — companies, facilities, equipment, work orders,
+// skill categories, and shifts (Phases 3-4).
+// ============================================================
+
+enum CompanyStatus {
+  PROSPECT
+  ACTIVE
+  INACTIVE
+}
+
+enum EquipmentStatus {
+  OPERATIONAL
+  NEEDS_ATTENTION
+  DOWN
+  RETIRED
+}
+
+enum TaskType {
+  REACTIVE
+  PLANNED
+  INSPECTION
+  INSTALLATION
+  OTHER
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TaskStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+  CANCELLED
+}
+
+enum ShiftStatus {
+  SCHEDULED
+  ACTIVE
+  COMPLETED
+  MISSED
+}
+
+model Company {
+  id        String        @id @default(cuid())
+  name      String
+  slug      String        @unique
+  logoUrl   String?
+  industry  String?
+  status    CompanyStatus @default(ACTIVE)
+  email     String?
+  phone     String?
+  address   String?
+  notes     String?       @db.Text
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  members    User[]
+  facilities Facility[]
+  equipment  Equipment[]
+  tasks      Task[]
+
+  @@index([status])
+  @@index([name])
+}
+
+model Facility {
+  id        String   @id @default(cuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name      String
+  type      String?
+  address   String?
+  city      String?
+  latitude  Float?
+  longitude Float?
+  notes     String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  equipment      Equipment[]
+  tasks          Task[]
+  shifts         Shift[]
+  stationedTechs User[]      @relation("FacilityTechs")
+
+  @@index([companyId])
+}
+
+model Equipment {
+  id          String          @id @default(cuid())
+  companyId   String?
+  company     Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  facilityId  String?
+  facility    Facility?       @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+  name        String
+  assetTag    String?
+  serial      String?
+  category    String?
+  status      EquipmentStatus @default(OPERATIONAL)
+  condition   String?
+  location    String?
+  installedAt DateTime?
+  warrantyEnd DateTime?
+  docUrls     String[]
+  notes       String?         @db.Text
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  tasks Task[]
+
+  @@index([companyId])
+  @@index([facilityId])
+  @@index([status])
+}
+
+model Task {
+  id          String       @id @default(cuid())
+  ref         String       @unique
+  title       String
+  description String?      @db.Text
+  type        TaskType     @default(REACTIVE)
+  priority    TaskPriority @default(MEDIUM)
+  status      TaskStatus   @default(OPEN)
+
+  companyId   String?
+  company     Company?   @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  facilityId  String?
+  facility    Facility?  @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+  equipmentId String?
+  equipment   Equipment? @relation(fields: [equipmentId], references: [id], onDelete: SetNull)
+
+  assigneeId  String?
+  assignee    User?      @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  createdById String?
+  createdBy   User?      @relation("TaskCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  dueDate     DateTime?
+  startedAt   DateTime?
+  completedAt DateTime?
+  checklist   Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([priority])
+  @@index([assigneeId])
+  @@index([companyId])
+  @@index([facilityId])
+  @@index([dueDate])
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  color       String?
+  description String?
+  createdAt   DateTime @default(now())
+
+  users User[] @relation("UserSkills")
+}
+
+model Shift {
+  id           String      @id @default(cuid())
+  technicianId String
+  technician   User        @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+  facilityId   String?
+  facility     Facility?   @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+  title        String?
+  startAt      DateTime
+  endAt        DateTime
+  status       ShiftStatus @default(SCHEDULED)
+  notes        String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([technicianId])
+  @@index([facilityId])
+  @@index([startAt])
 }

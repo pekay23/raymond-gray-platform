@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portal Architecture Strategies · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/system-overview.html">Architecture</a>
+    <a href="../guides/setup.html">Guides</a>
+    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
+    <a href="../plans/future-plans.html">Plans</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Architecture</p>
+  <h1 class="he-title">Portal Architecture Strategies</h1>
+  <p class="he-deck">This document bridges the high-fidelity UI system defined in <code>PORTAL-UI-SYSTEM.md</code> with the technical architecture strategies optimized for performance, scalability, and maintainability.</p>
+</header>
+
+<section class="he-section" id="evolution-from-aerojet-strategies">
+  <div class="he-section__num">01 · 📈 Evolution from Aerojet Strategies</div>
+  <h2 class="he-section__title">📈 Evolution from Aerojet Strategies</h2><p>While adopting Aerojet&#39;s technical robustness, Raymond Gray maintains its unique aesthetic:</p>
+<ul>
+<li><strong>Aesthetic Priority</strong>: Performance fixes must not degrade the &quot;Glassmorphism&quot; effect (backdrop-blur).</li>
+<li><strong>Branding</strong>: All portal elements use the custom <code>rg-portal</code> scoping to ensure they are unaffected by marketing site styles.</li>
+</ul>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#performance-strategies">🚀 Performance Strategies</a></li>
+    <li class="he-toc__l3"><a href="#1-tabbed-analytics-data-fetching">1. Tabbed Analytics &amp; Data Fetching</a></li>
+    <li class="he-toc__l3"><a href="#2-client-side-hydration">2. Client-Side Hydration</a></li>
+    <li class="he-toc__l2"><a href="#form-validation-patterns">📝 Form &amp; Validation Patterns</a></li>
+    <li class="he-toc__l3"><a href="#1-unified-validation-zod">1. Unified Validation (Zod)</a></li>
+    <li class="he-toc__l3"><a href="#2-multi-step-persistence">2. Multi-Step Persistence</a></li>
+    <li class="he-toc__l2"><a href="#security-authorization">🔒 Security &amp; Authorization</a></li>
+    <li class="he-toc__l3"><a href="#1-role-based-access-control-rbac">1. Role-Based Access Control (RBAC)</a></li>
+    <li class="he-toc__l3"><a href="#2-database-transactions">2. Database Transactions</a></li>
+    <li class="he-toc__l2"><a href="#maintainability">🛠️ Maintainability</a></li>
+    <li class="he-toc__l3"><a href="#1-decoupling-ui-from-logic">1. Decoupling UI from Logic</a></li>
+    <li class="he-toc__l3"><a href="#2-standardized-status-colors">2. Standardized Status Colors</a></li>
+    <li class="he-toc__l2"><a href="#evolution-from-aerojet-strategies">📈 Evolution from Aerojet Strategies</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

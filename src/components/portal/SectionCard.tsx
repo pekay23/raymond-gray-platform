@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+
+export interface SectionCardProps {
+  title?: string;
+  description?: string;
+  action?: { label: string; href: string };
+  className?: string;
+  bodyClassName?: string;
+  children: React.ReactNode;
+}
+
+/** Titled panel wrapper for dashboard/list sections. */
+export function SectionCard({
+  title,
+  description,
+  action,
+  className,
+  bodyClassName,
+  children,
+}: SectionCardProps) {
+  return (
+    <section className={cn("rounded-2xl border border-border bg-card shadow-sm", className)}>
+      {(title || action) && (
+        <header className="flex items-center justify-between gap-4 border-b border-border/60 px-5 py-4">
+          <div className="min-w-0">
+            {title && <h2 className="text-sm font-bold text-foreground">{title}</h2>}
+            {description && (
+              <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
+            )}
+          </div>
+          {action && (
+            <Link
+              href={action.href}
+              className="shrink-0 text-xs font-bold text-primary hover:underline"
+            >
+              {action.label}
+            </Link>
+          )}
+        </header>
+      )}
+      <div className={cn("p-5", bodyClassName)}>{children}</div>
+    </section>
+  );
+}

@@ -65,7 +65,7 @@ export default function AdminUpdatesPage() {
         setUpdates(data);
       }
     } catch (e) {
-      console.error("Fetch logic breach:", e);
+      console.error("Failed to load updates:", e);
     }
     setLoading(false);
   };
@@ -95,7 +95,7 @@ export default function AdminUpdatesPage() {
         fetchUpdates();
       }
     } catch (e) {
-      console.error("Creation sequence defect:", e);
+      console.error("Failed to create update:", e);
     }
     setSubmitting(false);
   };
@@ -109,19 +109,19 @@ export default function AdminUpdatesPage() {
       });
       setUpdates(updates.map(u => u.id === id ? { ...u, published: !current } : u));
     } catch (e) {
-      console.error("Mutation sequence fractured:", e);
+      console.error("Failed to update publish status:", e);
     }
   };
 
   const deleteEntry = async (id: string) => {
-    if (!confirm("Terminate this deployment log? Operational recall is permanent.")) return;
+    if (!confirm("Delete this update? This cannot be undone.")) return;
     try {
       const res = await fetch(`/api/admin/news-updates/${id}`, { method: "DELETE" });
       if (res.ok) {
         setUpdates(updates.filter(u => u.id !== id));
       }
     } catch (e) {
-      console.error("Decommission error:", e);
+      console.error("Failed to delete update:", e);
     }
   };
 
@@ -138,26 +138,26 @@ export default function AdminUpdatesPage() {
         <div>
           <h1 className="text-3xl font-extrabold text-foreground tracking-tight flex items-center gap-3">
             <Bell className="w-7 h-7 text-rg-accent" />
-            Command Feed Updates
+            Public Updates
           </h1>
-          <p className="text-muted-foreground font-medium mt-1">Manage public-facing intelligence and platform broadcasts.</p>
+          <p className="text-muted-foreground font-medium mt-1">Manage public announcements and website updates.</p>
         </div>
 
         <div className="flex items-center gap-3">
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
               <Button className="rounded-xl font-bold shadow-xl hover:shadow-emerald-500/10 transition-all gap-2 bg-emerald-600 hover:bg-emerald-700 text-white">
-                <Plus className="w-4 h-4" /> Deploy New Update
+                <Plus className="w-4 h-4" /> New Update
               </Button>
             </DialogTrigger>
             <DialogContent className="rounded-2xl sm:max-w-[600px] border-2 border-border">
               <DialogHeader>
                 <DialogTitle className="text-2xl font-bold flex items-center gap-2">
                   <LayoutGrid className="w-5 h-5 text-primary" />
-                  New Platform Alert
+                  New Public Update
                 </DialogTitle>
                 <DialogDescription className="font-medium text-muted-foreground">
-                  Input primary data points to sync a new dynamic transmission across global feeds.
+                  Add a title, date, category, and short summary for the website.
                 </DialogDescription>
               </DialogHeader>
               
@@ -168,25 +168,25 @@ export default function AdminUpdatesPage() {
                     <Input 
                       id="title" 
                       required 
-                      placeholder="e.g. Asset Matrix Online..." 
+                      placeholder="e.g. New maintenance service launched" 
                       value={formData.title} 
                       onChange={e => setFormData({...formData, title: e.target.value})}
                       className="rounded-xl bg-muted/30"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="kind" className="font-bold text-foreground flex items-center gap-2"><Tag className="w-3 h-3 opacity-50"/> Intelligence Class</Label>
+                    <Label htmlFor="kind" className="font-bold text-foreground flex items-center gap-2"><Tag className="w-3 h-3 opacity-50"/> Category</Label>
                     <Input 
                       id="kind" 
                       required 
-                      placeholder="e.g. Project · Live, Insight" 
+                      placeholder="e.g. Project, News, Announcement" 
                       value={formData.kind} 
                       onChange={e => setFormData({...formData, kind: e.target.value})}
                       className="rounded-xl bg-muted/30"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="date" className="font-bold text-foreground flex items-center gap-2"><Calendar className="w-3 h-3 opacity-50"/> Display Date Signature</Label>
+                    <Label htmlFor="date" className="font-bold text-foreground flex items-center gap-2"><Calendar className="w-3 h-3 opacity-50"/> Display Date</Label>
                     <Input 
                       id="date" 
                       required 
@@ -199,11 +199,11 @@ export default function AdminUpdatesPage() {
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="excerpt" className="font-bold text-foreground flex items-center gap-2"><AlignLeft className="w-3 h-3 opacity-50"/> Comprehensive Synopsis</Label>
+                  <Label htmlFor="excerpt" className="font-bold text-foreground flex items-center gap-2"><AlignLeft className="w-3 h-3 opacity-50"/> Summary</Label>
                   <Textarea 
                     id="excerpt" 
                     required 
-                    placeholder="Brief summary descriptive layout..." 
+                    placeholder="Brief summary..." 
                     rows={4}
                     value={formData.excerpt} 
                     onChange={e => setFormData({...formData, excerpt: e.target.value})}
@@ -213,7 +213,7 @@ export default function AdminUpdatesPage() {
 
                 <DialogFooter className="pt-4">
                   <Button type="submit" disabled={submitting} className="w-full md:w-auto rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-10 py-6 text-lg shadow-lg">
-                    {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : "Authorize Deployment"}
+                    {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : "Publish update"}
                   </Button>
                 </DialogFooter>
               </form>
@@ -227,7 +227,7 @@ export default function AdminUpdatesPage() {
         <div className="relative w-full md:w-96">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
           <Input 
-            placeholder="Scan feeds for keywords..."
+            placeholder="Search updates..."
             className="pl-10 h-11 bg-background border-0 shadow-xs rounded-xl ring-offset-background"
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
@@ -245,26 +245,26 @@ export default function AdminUpdatesPage() {
           <div className="w-16 h-16 relative flex items-center justify-center">
              <Loader2 className="w-10 h-10 animate-spin text-primary" />
           </div>
-          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Synchronising Node Database...</p>
+          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading updates...</p>
         </div>
       ) : filtered.length === 0 ? (
         <Card className="p-20 text-center rounded-3xl border-dashed border-2 flex flex-col items-center justify-center">
           <div className="bg-muted w-16 h-16 rounded-2xl flex items-center justify-center mb-4">
             <Bell className="w-8 h-8 text-muted-foreground opacity-30" />
           </div>
-          <h3 className="text-xl font-bold">Quiet Node</h3>
-          <p className="text-muted-foreground mt-1 max-w-xs">Zero records discovered. Initiate a new manual alert sequence above.</p>
+          <h3 className="text-xl font-bold">No updates found</h3>
+          <p className="text-muted-foreground mt-1 max-w-xs">Create a new update above.</p>
         </Card>
       ) : (
         <Card className="p-0 overflow-hidden rounded-2xl shadow-sm border-border/60">
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border/50">
-                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider w-[140px]">Dateline</TableHead>
-                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider w-[150px]">Signature</TableHead>
-                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider">Intelligence Subject</TableHead>
+                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider w-[140px]">Date</TableHead>
+                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider w-[150px]">Category</TableHead>
+                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider">Title</TableHead>
                 <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider text-center w-[100px]">State</TableHead>
-                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider text-right w-[120px]">Override</TableHead>
+                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider text-right w-[120px]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -321,7 +321,7 @@ export default function AdminUpdatesPage() {
       )}
       
       <div className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 py-4">
-        Secure Transmission Log • Verified Node
+        Public update log
       </div>
     </div>
   );

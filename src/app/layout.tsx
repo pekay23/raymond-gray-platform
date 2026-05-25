@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 import "./globals.css";
 import { Providers } from "@/components/Providers";
@@ -8,17 +9,37 @@ import { cn } from "@/lib/utils";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-public-sans",
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
+/**
+ * Brand typeface — Gotham (self-hosted woff2), per the Raymond Gray brand
+ * guidelines. Bold/Black for headings & wordmark; Book for body. Gotham ships
+ * weights 300/400/500/700/800 — there is no 600, so don't rely on it.
+ * Montserrat (geometric, the guideline-approved equivalent) is the fallback.
+ */
+const gothamDisplay = localFont({
+  src: [
+    { path: "./fonts/Gotham-Light.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/Gotham-Book.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Gotham-BookItalic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/Gotham-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Gotham-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Gotham-Black.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-display",
   display: "swap",
-  axes: ["opsz", "SOFT"],
+  fallback: ["Montserrat", "Helvetica Neue", "Arial", "sans-serif"],
+});
+
+const gothamBody = localFont({
+  src: [
+    { path: "./fonts/Gotham-Light.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/Gotham-Book.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Gotham-BookItalic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/Gotham-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Gotham-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-body",
+  display: "swap",
+  fallback: ["Montserrat", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
 const mono = JetBrains_Mono({
@@ -46,7 +67,7 @@ export const metadata: Metadata = {
     siteName: "Raymond Gray",
     images: [
       {
-      url: "/images/heros/hero-home.webp",
+      url: "/images/logos/Raymondgraylogo169.png",
         width: 1200,
         height: 630,
         alt: "Raymond Gray Facilities Management",
@@ -57,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Raymond Gray | Integrated Facilities Management",
     description: "Seamless soft and hard facility services for corporate, residential, and institutional clients across Ghana.",
-    images: ["/images/heros/hero-home.webp"],
+    images: ["/images/logos/Raymondgraylogo169.png"],
   },
   icons: {
     icon: [
@@ -81,7 +102,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("relative", inter.variable, fraunces.variable, mono.variable)}
+      className={cn("relative", gothamDisplay.variable, gothamBody.variable, mono.variable)}
     >
       <body className="min-h-screen relative bg-background font-sans antialiased">
         <a

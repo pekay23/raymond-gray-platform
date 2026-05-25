@@ -8,5 +8,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     redirect("/signin?callbackUrl=/admin/dashboard");
   }
 
-  return <PortalShell portalType="admin">{children}</PortalShell>;
+  return (
+    <PortalShell portalType="admin" userName={session.user.name ?? "User"} userRole={session.user.role}>
+      {children}
+    </PortalShell>
+  );
 }

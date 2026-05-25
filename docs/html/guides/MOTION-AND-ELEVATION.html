@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Motion &amp; Elevation Standards · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/system-overview.html">Architecture</a>
+    <a href="../guides/setup.html">Guides</a>
+    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
+    <a href="../plans/future-plans.html">Plans</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Guides</p>
+  <h1 class="he-title">Motion &amp; Elevation Standards</h1>
+  <p class="he-deck">This document defines the implementation patterns for interactive motion and visual elevation (shadows) across the Raymond Gray Platform, drawing from established best practices in premium UI design.</p>
+</header>
+<ol>
+<li><strong>Framer Motion</strong>: Must be installed (<code>bun add framer-motion</code>).</li>
+<li><strong><code>AnimatePresence</code></strong>: Wrap dynamic components to handle exit animations.</li>
+<li><strong>Layout Synchronization</strong>: Always provide a unique <code>layoutId</code> per tab-group to prevent conflicting animations across the page.</li>
+</ol>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#motion-tabs-system">🎞️ Motion Tabs System</a></li>
+    <li class="he-toc__l3"><a href="#1-the-sliding-pill">1. The Sliding Pill</a></li>
+    <li class="he-toc__l3"><a href="#2-hover-highlights">2. Hover Highlights</a></li>
+    <li class="he-toc__l2"><a href="#elevation-shadows">🏗️ Elevation &amp; Shadows</a></li>
+    <li class="he-toc__l3"><a href="#1-standard-shadows">1. Standard Shadows</a></li>
+    <li class="he-toc__l3"><a href="#2-custom-soft-shadow">2. Custom &quot;Soft&quot; Shadow</a></li>
+    <li class="he-toc__l2"><a href="#usage-reference">📍 Usage Reference</a></li>
+    <li class="he-toc__l2"><a href="#implementation-requirements">🛠️ Implementation Requirements</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design Tokens: Raymond Gray Platform · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/system-overview.html">Architecture</a>
+    <a href="../guides/setup.html">Guides</a>
+    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
+    <a href="../plans/future-plans.html">Plans</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Guides</p>
+  <h1 class="he-title">Design Tokens: Raymond Gray Platform</h1>
+  <p class="he-deck"><code>src/app/globals.css</code> is the live source of truth for product and marketing tokens.…</p>
+</header>
+
+<section class="he-section" id="typography">
+  <div class="he-section__num">01 · Typography</div>
+  <h2 class="he-section__title">Typography</h2><ul>
+<li><strong>Brand/UI</strong>: self-hosted Gotham via <code>src/app/fonts/Gotham-*.woff2</code>.</li>
+<li><strong>Display variable</strong>: <code>--portal-display</code>.</li>
+<li><strong>Body variable</strong>: <code>--portal-body</code>.</li>
+<li><strong>Fallback</strong>: Montserrat is the approved free fallback if Gotham licensing changes.</li>
+</ul>
+<p>Gotham has no 600 weight in this project. Use 400, 500, or 700 for brand-critical text; avoid <code>font-semibold</code> where visual fidelity matters.</p>
+
+<section class="he-section" id="brand-palette">
+  <div class="he-section__num">02 · Brand Palette</div>
+  <h2 class="he-section__title">Brand Palette</h2><table>
+<thead>
+<tr>
+<th>Token Role</th>
+<th>Value</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Teal</td>
+<td><code>#025575</code></td>
+<td>Primary brand, links, focus, key actions</td>
+</tr>
+<tr>
+<td>Coral</td>
+<td><code>#C95B55</code></td>
+<td>Warm accent and selected CTA emphasis</td>
+</tr>
+<tr>
+<td>Navy</td>
+<td><code>#1B314C</code></td>
+<td>Deep backgrounds and strong text</td>
+</tr>
+<tr>
+<td>Slate</td>
+<td><code>#5F7081</code></td>
+<td>Secondary text and muted UI</td>
+</tr>
+<tr>
+<td>Silver</td>
+<td><code>#D1D4D8</code></td>
+<td>Borders and quiet surfaces</td>
+</tr>
+</tbody></table>
+<p>The older Avenir/Lato/OKLch handoff palette is historical reference only.</p>
+
+<section class="he-section" id="theme-model">
+  <div class="he-section__num">03 · Theme Model</div>
+  <h2 class="he-section__title">Theme Model</h2><ul>
+<li>Two themes only: light and dark.</li>
+<li>Theme toggle lives in <code>src/components/portal/ThemeToggle.tsx</code>.</li>
+<li>Do not reintroduce multi-preset theme selection.</li>
+</ul>
+
+<section class="he-section" id="motion-transitions">
+  <div class="he-section__num">04 · Motion &amp; Transitions</div>
+  <h2 class="he-section__title">Motion &amp; Transitions</h2><ul>
+<li>Keep reveal animations off LCP-critical hero/background images.</li>
+<li>Use established <code>Reveal</code> patterns for below-fold marketing content.</li>
+<li>Portal motion should stay quiet: short transitions, no decorative animation.</li>
+</ul>
+
+<section class="he-section" id="spacing">
+  <div class="he-section__num">05 · Spacing</div>
+  <h2 class="he-section__title">Spacing</h2><ul>
+<li>Marketing pages use <code>--rg-pad-x</code> and <code>--rg-section-y</code> from <code>globals.css</code>.</li>
+<li>Portal pages use shared primitives: <code>PageHeader</code>, <code>SectionCard</code>, and <code>KpiCard</code>.</li>
+</ul>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#typography">Typography</a></li>
+    <li class="he-toc__l2"><a href="#brand-palette">Brand Palette</a></li>
+    <li class="he-toc__l2"><a href="#theme-model">Theme Model</a></li>
+    <li class="he-toc__l2"><a href="#motion-transitions">Motion &amp; Transitions</a></li>
+    <li class="he-toc__l2"><a href="#spacing">Spacing</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

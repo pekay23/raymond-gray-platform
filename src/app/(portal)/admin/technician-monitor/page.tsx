@@ -16,7 +16,7 @@ import {
   Car,
   Eye
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +25,7 @@ import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
+import { LiveTechnicians } from "@/components/admin/LiveTechnicians";
 
 // SSR disable required due to window dependency inside leaflet
 const LiveMap = dynamic(() => import("@/components/admin/LiveMap"), {
@@ -118,13 +119,14 @@ export default function TechnicianMonitorPage() {
         </div>
       </div>
 
-      {/* GEOSPATIAL COMMAND CENTER */}
+      {/* Live technicians and map */}
+      <LiveTechnicians />
       <LiveMap />
 
       {isLoading ? (
         <div className="py-32 text-center">
           <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-20 mb-4" />
-          <p className="text-xs font-black uppercase tracking-widest text-muted-foreground opacity-40">Synchronizing Data...</p>
+          <p className="text-xs font-black uppercase tracking-widest text-muted-foreground opacity-40">Loading technicians...</p>
         </div>
       ) : filteredTechs.length === 0 ? (
         <Card className="border-dashed bg-transparent py-20 text-center">
@@ -204,7 +206,7 @@ function TechCard({ tech, isExpanded, onToggle }: { tech: TechStats, isExpanded:
                       <Clock className="w-5 h-5 text-muted-foreground" />
                    </div>
                    <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-60">Pending Confirm</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-60">Pending</p>
                       <p className="text-lg font-black text-foreground">{tech.pendingConfirmationCount}</p>
                    </div>
                 </div>
@@ -213,7 +215,7 @@ function TechCard({ tech, isExpanded, onToggle }: { tech: TechStats, isExpanded:
                       <CheckCircle2 className="w-5 h-5 text-emerald-500" />
                    </div>
                    <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-60">Lifetime Done</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-60">Completed</p>
                       <p className="text-lg font-black text-foreground">{tech.completedCount}</p>
                    </div>
                 </div>
@@ -258,7 +260,7 @@ function TechCard({ tech, isExpanded, onToggle }: { tech: TechStats, isExpanded:
                            {isPending && (
                              <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-amber-500/10 border border-amber-500/20 animate-pulse">
                                <AlertCircle className="w-3 h-3 text-amber-500" />
-                               <span className="text-[9px] font-black uppercase tracking-widest text-amber-500">Wait Confirmation</span>
+                               <span className="text-[9px] font-black uppercase tracking-widest text-amber-500">Waiting</span>
                              </div>
                            )}
                            

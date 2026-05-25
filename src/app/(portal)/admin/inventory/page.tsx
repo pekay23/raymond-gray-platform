@@ -276,8 +276,8 @@ export default function InventoryVaultPage() {
             <Box className="w-7 h-7" />
           </div>
           <div>
-            <span className="text-[10px] font-black tracking-[0.2em] uppercase text-primary">Supply Chain</span>
-            <h1 className="text-3xl font-black tracking-tighter text-foreground mt-0.5">Inventory Vault</h1>
+            <span className="text-[10px] font-black tracking-[0.2em] uppercase text-primary">Inventory</span>
+            <h1 className="text-3xl font-black tracking-tighter text-foreground mt-0.5">Stock Items</h1>
           </div>
         </div>
 
@@ -285,7 +285,7 @@ export default function InventoryVaultPage() {
           <div className="relative flex-1 md:w-64">
              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
              <Input
-               placeholder="Scan SKU or Search..."
+               placeholder="Search SKU or item..."
                className="pl-10 h-11 rounded-xl font-bold text-sm"
                value={searchTerm}
                onChange={(e) => setSearchTerm(e.target.value)}
@@ -307,7 +307,7 @@ export default function InventoryVaultPage() {
               <Box className="w-6 h-6 text-primary" />
            </div>
            <div>
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Total SKU Count</p>
+              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Total Items</p>
               <p className="text-2xl font-black tracking-tight">{items.length}</p>
            </div>
         </div>
@@ -316,7 +316,7 @@ export default function InventoryVaultPage() {
               {lowStockCount > 0 ? <AlertTriangle className="w-6 h-6 text-destructive" /> : <CheckCircle2 className="w-6 h-6 text-emerald-500" />}
            </div>
            <div>
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Critical Reorder</p>
+              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Need Reorder</p>
               <p className={`text-2xl font-black tracking-tight ${lowStockCount > 0 ? 'text-destructive' : ''}`}>{lowStockCount} Items</p>
            </div>
         </div>
@@ -325,7 +325,7 @@ export default function InventoryVaultPage() {
               <DollarSign className="w-6 h-6 text-foreground/60" />
            </div>
            <div>
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Estimated Asset Value</p>
+              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Estimated Value</p>
               <p className="text-2xl font-black tracking-tight">GHS {totalValue.toLocaleString()}</p>
            </div>
         </div>
@@ -336,23 +336,23 @@ export default function InventoryVaultPage() {
         {loading ? (
           <div className="p-24 text-center">
             <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-40 mb-4" />
-            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Synchronizing Supply Graph...</p>
+            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Loading inventory...</p>
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="p-24 text-center flex flex-col items-center">
             <LayoutGrid className="w-12 h-12 text-muted-foreground/30 mb-4" />
-            <p className="font-bold text-lg text-foreground">No supply units matched.</p>
-            <p className="text-sm text-muted-foreground">Adjust scan filter to verify shelf assets.</p>
+            <p className="font-bold text-lg text-foreground">No items found.</p>
+            <p className="text-sm text-muted-foreground">Adjust your search or add a new stock item.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent bg-muted/20 border-b border-border/40">
-                  <TableHead className="px-6 py-5 text-[10px] font-black uppercase tracking-widest">SKU / Stock Reference</TableHead>
+                  <TableHead className="px-6 py-5 text-[10px] font-black uppercase tracking-widest">SKU / Item</TableHead>
                   <TableHead className="px-6 text-[10px] font-black uppercase tracking-widest">Category</TableHead>
                   <TableHead className="px-6 text-[10px] font-black uppercase tracking-widest">Current Quantity</TableHead>
-                  <TableHead className="px-6 text-[10px] font-black uppercase tracking-widest">Location Status</TableHead>
+                  <TableHead className="px-6 text-[10px] font-black uppercase tracking-widest">Location</TableHead>
                   <TableHead className="px-6 text-[10px] font-black uppercase tracking-widest text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
@@ -424,7 +424,7 @@ export default function InventoryVaultPage() {
 
         <div className="border-t border-border/40 bg-muted/10 px-6 py-4 flex items-center justify-between">
            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"/> Live Sync Active
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"/> Up to date
            </p>
            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
               {filteredItems.length} Items Displayed
@@ -439,7 +439,7 @@ export default function InventoryVaultPage() {
             <div className="flex justify-between items-center">
               <div>
                 <DialogTitle className="text-xl font-extrabold text-foreground">Add Inventory Item</DialogTitle>
-                <p className="text-sm text-muted-foreground mt-1 font-medium">Register a new stock unit into the supply vault.</p>
+                <p className="text-sm text-muted-foreground mt-1 font-medium">Add a new stock item.</p>
               </div>
               <Button
                 variant="ghost"
@@ -524,7 +524,7 @@ export default function InventoryVaultPage() {
       <ConfirmModal
         isOpen={!!deleteTarget}
         title="Remove Inventory Item"
-        message={`This will permanently delete "${deleteTarget?.name}" (${deleteTarget?.sku}) from the supply vault. This action cannot be undone.`}
+        message={`This will permanently delete "${deleteTarget?.name}" (${deleteTarget?.sku}) from inventory. This action cannot be undone.`}
         variant="danger"
         confirmText="Delete Item"
         onConfirm={handleDelete}

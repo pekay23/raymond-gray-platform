@@ -17,11 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/workplace",
     "/services/hospitality",
     "/services/vehicle-repairs",
+    "/services/specialist",
     "/services/construction",
-    "/services/emergency",
-    "/services/scheduled",
-    "/services/servicing",
-    "/services/audit",
+    "/services/build-my-home",
+    "/services/residential",
+    "/privacy",
+    "/terms",
   ];
 
   return staticRoutes.map((route) => ({

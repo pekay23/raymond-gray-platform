@@ -22,14 +22,32 @@ interface UserRecord {
   specialty: string | null;
   image: string | null;
   emailVerified: string | null;
+  companyId: string | null;
+  baseFacilityId: string | null;
+  company?: { id: string; name: string } | null;
+  baseFacility?: { id: string; name: string; companyId: string } | null;
   _count?: {
     vehicleJobs: number;
   };
   vehicleJobs?: { id: string; jobId: string; status: string }[];
 }
 
+interface CompanyOption {
+  id: string;
+  name: string;
+}
+
+interface FacilityOption {
+  id: string;
+  companyId: string;
+  name: string;
+  company?: { id: string; name: string };
+}
+
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<UserRecord[]>([]);
+  const [companies, setCompanies] = useState<CompanyOption[]>([]);
+  const [facilities, setFacilities] = useState<FacilityOption[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -44,7 +62,17 @@ export default function AdminUsersPage() {
 
   // Edit User State
   const [editingUser, setEditingUser] = useState<UserRecord | null>(null);
-  const [editFormData, setEditFormData] = useState({ name: "", email: "", password: "", role: "", image: "", status: "", specialty: "" });
+  const [editFormData, setEditFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    role: "",
+    image: "",
+    status: "",
+    specialty: "",
+    companyId: "",
+    baseFacilityId: "",
+  });
 
   const fetchUsers = async () => {
     try {
@@ -63,11 +91,17 @@ export default function AdminUsersPage() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/admin/users");
-        if (res.ok && !cancelled) {
-          const data = await res.json();
+        const [usersRes, companiesRes, facilitiesRes] = await Promise.all([
+          fetch("/api/admin/users"),
+          fetch("/api/admin/companies"),
+          fetch("/api/admin/facilities"),
+        ]);
+        if (usersRes.ok && !cancelled) {
+          const data = await usersRes.json();
           setUsers(data);
         }
+        if (companiesRes.ok && !cancelled) setCompanies(await companiesRes.json());
+        if (facilitiesRes.ok && !cancelled) setFacilities(await facilitiesRes.json());
       } catch {
         // silently handle fetch errors
       }
@@ -147,9 +181,15 @@ export default function AdminUsersPage() {
       status: user.status || "PENDING",
       specialty: user.specialty || "",
       image: user.image || "",
+      companyId: user.companyId || "",
+      baseFacilityId: user.baseFacilityId || "",
       password: "" // Keep empty unless resetting
     });
   };
+
+  const availableFacilities = facilities.filter(
+    (facility) => !editFormData.companyId || facility.companyId === editFormData.companyId
+  );
 
   // Filter Logic
   const filteredUsers = users.filter((user) =>
@@ -245,15 +285,16 @@ export default function AdminUsersPage() {
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Name</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Email</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Role</TableHead>
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Company / Base</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Account Status</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow><TableCell colSpan={5} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
               ) : filteredUsers.length === 0 ? (
-                <TableRow><TableCell colSpan={5} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
               ) : (
                 <TooltipProvider delayDuration={200}>
                   {paginatedUsers.map(user => (
@@ -276,6 +317,14 @@ export default function AdminUsersPage() {
                           {user.role === 'CLIENT' && <User className="w-3 h-3" />}
                           {user.role}
                         </span>
+                      </TableCell>
+                      <TableCell className="p-5">
+                        <div className="max-w-52 space-y-1">
+                          <p className="truncate text-sm font-bold text-foreground">{user.company?.name || "Unassigned"}</p>
+                          <p className="truncate text-xs font-medium text-muted-foreground">
+                            {user.baseFacility?.name || (user.role === "TECHNICIAN" ? "No base facility" : "No facility base")}
+                          </p>
+                        </div>
                       </TableCell>
                       <TableCell className="p-5">
                         <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border ${statusBadgeClasses(user.status)}`}>
@@ -374,7 +423,8 @@ export default function AdminUsersPage() {
                       variant="ghost"
                       size="icon"
                       onClick={() => openEditModal(user)}
-                      className="w-8 h-8 rounded-lg"
+                      className="size-8 rounded-lg"
+                      aria-label={`Edit user ${user.name || user.email}`}
                     >
                       <Edit2 className="w-3.5 h-3.5" />
                     </Button>
@@ -382,7 +432,8 @@ export default function AdminUsersPage() {
                       variant="ghost"
                       size="icon"
                       onClick={() => setDeleteTarget(user.id)}
-                      className="w-8 h-8 rounded-lg text-destructive"
+                      className="size-8 rounded-lg text-destructive"
+                      aria-label={`Delete user ${user.name || user.email}`}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </Button>
@@ -428,6 +479,7 @@ export default function AdminUsersPage() {
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage(p => p - 1)}
                 className="rounded-lg"
+                aria-label="Go to previous page"
               >
                 <ChevronLeft className="w-4 h-4" />
               </Button>
@@ -437,7 +489,8 @@ export default function AdminUsersPage() {
                   variant={currentPage === i + 1 ? "default" : "outline"}
                   size="sm"
                   onClick={() => setCurrentPage(i + 1)}
-                  className="rounded-lg w-8 h-8 p-0"
+                  className="size-8 rounded-lg p-0"
+                  aria-label={`Go to page ${i + 1}`}
                 >
                   {i + 1}
                 </Button>
@@ -448,6 +501,7 @@ export default function AdminUsersPage() {
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage(p => p + 1)}
                 className="rounded-lg"
+                aria-label="Go to next page"
               >
                 <ChevronRight className="w-4 h-4" />
               </Button>
@@ -543,6 +597,45 @@ export default function AdminUsersPage() {
                   </select>
                 </div>
               )}
+
+              <div className="col-span-2">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Company Assignment</Label>
+                <select
+                  className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
+                  value={editFormData.companyId}
+                  onChange={e => {
+                    const companyId = e.target.value;
+                    setEditFormData({
+                      ...editFormData,
+                      companyId,
+                      baseFacilityId: facilities.some((facility) => facility.id === editFormData.baseFacilityId && facility.companyId === companyId)
+                        ? editFormData.baseFacilityId
+                        : "",
+                    });
+                  }}
+                >
+                  <option value="">No company</option>
+                  {companies.map((company) => (
+                    <option key={company.id} value={company.id}>{company.name}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="col-span-2">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Base Facility</Label>
+                <select
+                  className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
+                  value={editFormData.baseFacilityId}
+                  onChange={e => setEditFormData({ ...editFormData, baseFacilityId: e.target.value })}
+                >
+                  <option value="">No base facility</option>
+                  {availableFacilities.map((facility) => (
+                    <option key={facility.id} value={facility.id}>
+                      {facility.name}{facility.company?.name ? ` - ${facility.company.name}` : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
               <div className="col-span-2">
                 <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Password Reset</Label>

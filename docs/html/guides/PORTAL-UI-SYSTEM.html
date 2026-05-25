@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portal UI/UX Design System — AI Agent Prompt · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/system-overview.html">Architecture</a>
+    <a href="../guides/setup.html">Guides</a>
+    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
+    <a href="../plans/future-plans.html">Plans</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Guides</p>
+  <h1 class="he-title">Portal UI/UX Design System — AI Agent Prompt</h1>
+  <p class="he-deck">---…</p>
+</header>
+<blockquote class="he-pull"><p><strong>Purpose:</strong> Drop this file into any Next.js + Tailwind CSS + shadcn/ui project and instruct your AI agent to follow it. It will replicate the exact portal shell, layout patterns, component conventions, and responsive behaviors described below. Theme colors are intentionally omitted — define your own palette and the system adapts.</p>
+</blockquote><hr>
+
+<section class="he-section" id="tech-stack-requirements">
+  <div class="he-section__num">01 · Tech Stack Requirements</div>
+  <h2 class="he-section__title">Tech Stack Requirements</h2><ul>
+<li><strong>Framework:</strong> Next.js (App Router, server components by default, <code>&quot;use client&quot;</code> where needed)</li>
+<li><strong>Styling:</strong> Tailwind CSS v4 with CSS custom properties for theming</li>
+<li><strong>Components:</strong> shadcn/ui (Card, Table, Button, Badge, Popover, Sheet, Skeleton, Avatar, DropdownMenu, Tooltip, Input, Dialog)</li>
+<li><strong>Icons:</strong> lucide-react</li>
+<li><strong>Date formatting:</strong> date-fns</li>
+<li><strong>State:</strong> React useState + localStorage for sidebar collapse persistence</li>
+<li><strong>Auth:</strong> Supabase Auth through the project <code>auth()</code> helper, which returns the local NextAuth-shaped session used by portal code</li>
+</ul>
+<hr>
+
+<section class="he-section" id="1-portal-shell-architecture">
+  <div class="he-section__num">02 · 1. Portal Shell Architecture</div>
+  <h2 class="he-section__title">1. Portal Shell Architecture</h2><p>The portal is a full-viewport flex layout with three zones: <strong>fixed sidebar</strong>, <strong>sticky header</strong>, and <strong>scrollable main content</strong>.</p>
+<pre><code>┌──────────┬──────────────────────────────────┐
+│          │  HEADER (sticky, glassmorphism)   │
+│ SIDEBAR  ├──────────────────────────────────┤
+│ (fixed)  │                                  │
+│          │  MAIN CONTENT (scrollable)        │
+│          │                                  │
+│          ├──────────────────────────────────┤
+│          │  FOOTER (subtle)                 │
+└──────────┴──────────────────────────────────┘
+</code></pre>
+<h3 id="outer-container">Outer Container</h3><pre><code>min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary
+</code></pre>
+<h3 id="main-content-wrapper">Main Content Wrapper</h3><pre><code>flex-1 flex flex-col min-h-screen overflow-x-hidden transition-all duration-300 ease-in-out
+</code></pre>
+<ul>
+<li>Margin adjusts based on sidebar: <code>lg:ml-20</code> (collapsed) or <code>lg:ml-64</code> (expanded)</li>
+<li>Main element: <code>flex-1 p-4 lg:px-6 lg:py-8 w-full</code></li>
+<li><strong>No max-width constraint</strong> — content fills available width</li>
+</ul>
+<h3 id="footer">Footer</h3><pre><code>p-6 border-t border-border/50 text-center
+</code></pre>
+<ul>
+<li>Text: <code>text-[11px] font-medium text-muted-foreground uppercase tracking-widest opacity-50</code></li>
+</ul>
+<hr>
+
+<section class="he-section" id="2-sidebar">
+  <div class="he-section__num">03 · 2. Sidebar</div>
+  <h2 class="he-section__title">2. Sidebar</h2><h3 id="dimensions-behavior">Dimensions &amp; Behavior</h3><ul>
+<li><strong>Expanded width:</strong> <code>w-64</code> (256px)</li>
+<li><strong>Collapsed width:</strong> <code>w-20</code> (80px)</li>
+<li><strong>Position:</strong> <code>fixed top-0 left-0 bottom-0 z-40</code></li>
+<li><strong>Visibility:</strong> <code>hidden lg:flex lg:flex-col</code> (desktop only)</li>
+<li><strong>Styling:</strong> <code>bg-sidebar border-r border-sidebar-border/50 shadow-sm</code></li>
+<li><strong>Transition:</strong> <code>transition-all duration-300 ease-in-out</code></li>
+<li><strong>Collapse state:</strong> Persisted to <code>localStorage</code> with key <code>portal-collapsed-{portalSlug}</code></li>
+</ul>
+<h3 id="structure">Structure</h3><pre><code>┌─────────────────────┐
+│  Logo + Collapse Btn │  h-16
+├─────────────────────┤
+│  Navigation Sections │  flex-1, overflow-y-auto no-scrollbar
+│    Section Label     │
+│    Nav Item          │
+│    Nav Item          │
+│    ...               │
+├─────────────────────┤
+│  User Menu           │  mt-auto, border-t border-border
+└─────────────────────┘
+</code></pre>
+<h3 id="navigation-items">Navigation Items</h3><p><strong>Expanded:</strong></p>
+<pre><code>group relative flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200 font-medium
+</code></pre>
+<ul>
+<li><strong>Active:</strong> <code>bg-sidebar-accent text-sidebar-accent-foreground shadow-sm</code> + left indicator bar (<code>absolute left-0 top-2 bottom-2 w-1 bg-primary rounded-r-full</code>)</li>
+<li><strong>Inactive:</strong> <code>text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground</code></li>
+<li><strong>Icon:</strong> <code>w-4 h-4 shrink-0 transition-colors</code> — active: <code>text-primary</code>, inactive: <code>opacity-70 group-hover:opacity-100</code></li>
+</ul>
+<p><strong>Collapsed:</strong></p>
+<ul>
+<li>Same but <code>justify-center p-2.5</code>, label hidden, wrapped in <code>&lt;Tooltip&gt;</code></li>
+</ul>
+<h3 id="section-labels">Section Labels</h3><pre><code>px-3 mb-2.5 text-[10px] font-bold uppercase tracking-[0.1em] text-sidebar-foreground/40
+</code></pre>
+<ul>
+<li>First section: <code>mt-0</code>, subsequent: <code>mt-8</code></li>
+<li>Items within section: <code>space-y-1</code></li>
+</ul>
+<h3 id="user-menu-bottom">User Menu (Bottom)</h3><ul>
+<li><strong>Avatar:</strong> <code>w-8 h-8 rounded-md bg-primary text-[11px] font-bold text-primary-foreground shadow-sm</code> — shows 2-letter initials</li>
+<li><strong>Name:</strong> <code>text-xs font-semibold truncate leading-tight</code></li>
+<li><strong>Role:</strong> <code>text-[10px] opacity-70 truncate font-medium</code></li>
+<li><strong>Dropdown:</strong> Settings, Theme toggle (Light/Dark/System cycle), Website link, Sign out</li>
+</ul>
+<h3 id="mobile-sidebar">Mobile Sidebar</h3><ul>
+<li>Uses shadcn <code>&lt;Sheet&gt;</code> component, <code>side=&quot;left&quot;</code>, <code>w-72</code></li>
+<li>Styling: <code>p-0 bg-sidebar border-sidebar-border/50</code></li>
+<li>Trigger: hamburger menu button in header, visible only <code>lg:hidden</code></li>
+</ul>
+<hr>
+
+<section class="he-section" id="3-header">
+  <div class="he-section__num">04 · 3. Header</div>
+  <h2 class="he-section__title">3. Header</h2><pre><code>sticky top-0 z-30 h-16 bg-background/80 backdrop-blur-md border-b border-border flex items-center justify-between px-4 lg:px-8
+</code></pre>
+<h3 id="left-side">Left Side</h3><pre><code>flex items-center gap-4 min-w-0 overflow-hidden
+</code></pre>
+<ul>
+<li>Mobile menu button: <code>lg:hidden p-2 -ml-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors</code></li>
+<li><code>&lt;Breadcrumbs /&gt;</code> component (auto-generated from pathname)</li>
+</ul>
+<h3 id="right-side">Right Side</h3><pre><code>flex items-center gap-3 shrink-0
+</code></pre>
+<p><strong>Date Display</strong> (hidden below 1100px):</p>
+<pre><code>hidden min-[1100px]:flex items-center gap-2.5 px-3 py-1.5 bg-muted/30 border border-border/50 rounded-xl mr-2
+</code></pre>
+<ul>
+<li>Icon: <code>Calendar w-3.5 h-3.5 text-primary</code></li>
+<li>Text: <code>text-[10px] font-black uppercase tracking-widest text-muted-foreground whitespace-nowrap</code></li>
+<li>Format: <code>EEEE, MMMM do</code> (e.g., &quot;Monday, March 23rd&quot;)</li>
+</ul>
+<p><strong>Search Popover:</strong></p>
+<ul>
+<li>Trigger: <code>p-2 rounded-xl</code> — active: <code>bg-primary text-primary-foreground</code></li>
+<li>Content: <code>w-72 md:w-96 rounded-2xl p-2</code></li>
+<li>Input: <code>pl-10 pr-10 py-2.5 h-10 rounded-xl font-bold</code></li>
+</ul>
+<p><strong>Notifications Popover:</strong></p>
+<ul>
+<li>Trigger: <code>p-2 rounded-xl relative</code></li>
+<li>Unread dot: <code>absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-background animate-pulse</code></li>
+<li>Content: <code>w-80 rounded-2xl p-0 overflow-hidden</code></li>
+<li>Header: <code>p-4 border-b border-border bg-muted/20</code> with <code>text-xs font-black uppercase tracking-widest</code></li>
+<li>List: <code>max-h-96 overflow-y-auto no-scrollbar</code></li>
+<li>Item: <code>w-full p-4 border-b border-border/50 hover:bg-muted/30 flex items-start gap-4</code> — unread: <code>bg-primary/5</code></li>
+<li>Notification icon: <code>w-9 h-9 rounded-xl flex items-center justify-center border border-current shrink-0</code></li>
+</ul>
+<h3 id="breadcrumbs">Breadcrumbs</h3><ul>
+<li>Auto-generated from URL pathname segments</li>
+<li>Separator: <code>ChevronRight w-4 h-4 text-muted-foreground/50</code></li>
+<li>Links: <code>flex items-center gap-1 hover:text-foreground transition-colors</code></li>
+<li>Current page: <code>font-medium text-foreground</code> (not a link)</li>
+<li>Hidden when only one segment (root)</li>
+</ul>
+<hr>
+
+<section class="he-section" id="4-page-patterns">
+  <div class="he-section__num">05 · 4. Page Patterns</div>
+  <h2 class="he-section__title">4. Page Patterns</h2><h3 id="4a-dashboard-page">4a. Dashboard Page</h3><p><strong>Page wrapper:</strong></p>
+<pre><code>space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12
+</code></pre>
+<p><strong>Header section:</strong></p>
+<pre><code class="language-html">&lt;div&gt;
+  &lt;h1 class=&quot;text-2xl font-extrabold text-foreground tracking-tight&quot;&gt;Dashboard Title&lt;/h1&gt;
+  &lt;p class=&quot;text-muted-foreground text-sm mt-1&quot;&gt;Welcome message or subtitle.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p><strong>Stat Cards Grid:</strong></p>
+<pre><code>grid grid-cols-2 lg:grid-cols-3 gap-4
+</code></pre>
+<p>— or <code>grid-cols-3</code> if 3 stats, <code>grid-cols-2 lg:grid-cols-4</code> if 4 stats</p>
+<p>Each stat card:</p>
+<pre><code class="language-html">&lt;Card&gt;
+  &lt;CardContent class=&quot;p-5 flex items-center gap-4&quot;&gt;
+    &lt;div class=&quot;w-11 h-11 bg-{color}-500/10 rounded-xl flex items-center justify-center shrink-0 border border-{color}-500/20&quot;&gt;
+      &lt;Icon class=&quot;w-5 h-5 text-{color}-500&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;text-xs text-muted-foreground font-medium&quot;&gt;Label&lt;/p&gt;
+      &lt;p class=&quot;text-2xl font-extrabold text-foreground tabular-nums&quot;&gt;42&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/CardContent&gt;
+&lt;/Card&gt;
+</code></pre>
+<p><strong>Color assignments for stat icons:</strong></p>
+<ul>
+<li>Active/Pending: amber-500</li>
+<li>Completed/Resolved: emerald-500</li>
+<li>Total/Info: blue-500</li>
+<li>Primary/Status: primary</li>
+</ul>
+<p><strong>Content Section:</strong></p>
+<pre><code class="language-html">&lt;Card&gt;
+  &lt;CardHeader class=&quot;pb-0&quot;&gt;
+    &lt;div class=&quot;flex items-center justify-between&quot;&gt;
+      &lt;CardTitle class=&quot;text-base font-bold flex items-center gap-2&quot;&gt;
+        &lt;Icon class=&quot;w-4 h-4 text-muted-foreground&quot; /&gt; Section Title
+      &lt;/CardTitle&gt;
+      &lt;Button variant=&quot;ghost&quot; size=&quot;sm&quot; asChild&gt;
+        &lt;Link href=&quot;/path&quot;&gt;View All&lt;/Link&gt;
+      &lt;/Button&gt;
+    &lt;/div&gt;
+  &lt;/CardHeader&gt;
+  &lt;CardContent class=&quot;pt-4&quot;&gt;
+    &lt;!-- Desktop table (hidden md:block) + Mobile cards (md:hidden) --&gt;
+  &lt;/CardContent&gt;
+&lt;/Card&gt;
+</code></pre>
+<p><strong>Empty State:</strong></p>
+<pre><code class="language-html">&lt;div class=&quot;py-16 text-center&quot;&gt;
+  &lt;Icon class=&quot;w-10 h-10 text-muted-foreground/20 mx-auto mb-4&quot; /&gt;
+  &lt;p class=&quot;text-sm text-muted-foreground&quot;&gt;No items yet.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<hr>
+<h3 id="4b-list-page">4b. List Page</h3><p><strong>Header:</strong></p>
+<pre><code class="language-html">&lt;div&gt;
+  &lt;h1 class=&quot;text-2xl font-extrabold text-foreground tracking-tight&quot;&gt;Page Title&lt;/h1&gt;
+  &lt;p class=&quot;text-muted-foreground text-sm mt-1&quot;&gt;You have X active items.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p><strong>Desktop Table</strong> (<code>hidden md:block</code>):</p>
+<pre><code class="language-html">&lt;Table&gt;
+  &lt;TableHeader&gt;
+    &lt;TableRow&gt;
+      &lt;TableHead&gt;Name&lt;/TableHead&gt;
+      &lt;TableHead&gt;Type&lt;/TableHead&gt;
+      &lt;TableHead&gt;Status&lt;/TableHead&gt;
+      &lt;TableHead&gt;Date&lt;/TableHead&gt;
+      &lt;TableHead class=&quot;text-right&quot; /&gt;
+    &lt;/TableRow&gt;
+  &lt;/TableHeader&gt;
+  &lt;TableBody&gt;
+    &lt;TableRow class=&quot;group&quot;&gt;
+      &lt;TableCell&gt;
+        &lt;div&gt;
+          &lt;p class=&quot;font-semibold text-foreground text-sm&quot;&gt;Primary text&lt;/p&gt;
+          &lt;p class=&quot;text-xs text-muted-foreground line-clamp-1&quot;&gt;Secondary text&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/TableCell&gt;
+      &lt;TableCell&gt;&lt;!-- Type badge --&gt;&lt;/TableCell&gt;
+      &lt;TableCell&gt;&lt;!-- Status badge --&gt;&lt;/TableCell&gt;
+      &lt;TableCell class=&quot;text-xs text-muted-foreground whitespace-nowrap&quot;&gt;
+        {format(date, &quot;MMM d, h:mm a&quot;)}
+      &lt;/TableCell&gt;
+      &lt;TableCell class=&quot;text-right&quot;&gt;
+        &lt;Link class=&quot;inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline&quot;&gt;
+          View &lt;ArrowRight class=&quot;w-3.5 h-3.5&quot; /&gt;
+        &lt;/Link&gt;
+      &lt;/TableCell&gt;
+    &lt;/TableRow&gt;
+  &lt;/TableBody&gt;
+&lt;/Table&gt;
+</code></pre>
+<p><strong>Mobile Cards</strong> (<code>md:hidden space-y-3</code>):</p>
+<pre><code class="language-html">&lt;Link class=&quot;block p-4 bg-muted/20 rounded-xl border border-border hover:border-primary/30 transition-colors&quot;&gt;
+  &lt;div class=&quot;flex items-center justify-between mb-2&quot;&gt;
+    &lt;div class=&quot;flex items-center gap-2&quot;&gt;
+      &lt;!-- Type badge + Status badge --&gt;
+    &lt;/div&gt;
+    &lt;ArrowRight class=&quot;w-4 h-4 text-muted-foreground&quot; /&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;font-semibold text-foreground text-sm&quot;&gt;Name&lt;/p&gt;
+  &lt;p class=&quot;text-xs text-muted-foreground line-clamp-1 mt-1&quot;&gt;Description&lt;/p&gt;
+  &lt;div class=&quot;flex items-center gap-3 mt-2 text-[11px] text-muted-foreground&quot;&gt;
+    &lt;span class=&quot;flex items-center gap-1&quot;&gt;&lt;Clock class=&quot;w-3 h-3&quot; /&gt; {date}&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/Link&gt;
+</code></pre>
+<hr>
+<h3 id="4c-detail-page">4c. Detail Page</h3><p><strong>Back button:</strong></p>
+<pre><code>inline-flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest hover:text-foreground transition-colors group
+</code></pre>
+<ul>
+<li>Arrow: <code>w-4 h-4 transition-transform group-hover:-translate-x-1</code></li>
+</ul>
+<p><strong>Header:</strong></p>
+<pre><code class="language-html">&lt;div class=&quot;flex flex-col sm:flex-row sm:items-center justify-between gap-4&quot;&gt;
+  &lt;div&gt;
+    &lt;div class=&quot;flex items-center gap-3 mb-2&quot;&gt;
+      &lt;span class=&quot;text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-widest border {statusBadgeClasses}&quot;&gt;
+        {statusLabel}
+      &lt;/span&gt;
+      &lt;span class=&quot;text-muted-foreground text-xs font-medium&quot;&gt;#{id}&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;h1 class=&quot;text-2xl font-extrabold text-foreground tracking-tight&quot;&gt;Title&lt;/h1&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<p><strong>Quick Actions (2-column grid):</strong></p>
+<pre><code class="language-html">&lt;div class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+  &lt;a class=&quot;flex items-center gap-3 bg-card hover:bg-muted/50 p-4 rounded-xl border border-border transition-colors&quot;&gt;
+    &lt;div class=&quot;w-10 h-10 bg-muted rounded-lg flex items-center justify-center shrink-0&quot;&gt;
+      &lt;Icon class=&quot;w-5 h-5 text-foreground/70&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;min-w-0&quot;&gt;
+      &lt;p class=&quot;text-xs font-bold text-foreground&quot;&gt;Action Label&lt;/p&gt;
+      &lt;p class=&quot;text-[11px] text-muted-foreground truncate&quot;&gt;Detail text&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+<p><strong>Info Card with Table:</strong></p>
+<pre><code class="language-html">&lt;Card&gt;
+  &lt;CardHeader class=&quot;pb-0&quot;&gt;
+    &lt;CardTitle class=&quot;text-sm font-bold flex items-center gap-2&quot;&gt;
+      &lt;Icon class=&quot;w-4 h-4 text-muted-foreground&quot; /&gt; Details
+    &lt;/CardTitle&gt;
+  &lt;/CardHeader&gt;
+  &lt;CardContent class=&quot;pt-4&quot;&gt;
+    &lt;div class=&quot;bg-muted/30 p-4 rounded-lg border border-border/50 mb-4&quot;&gt;
+      &lt;p class=&quot;text-foreground/90 text-sm leading-relaxed&quot;&gt;{description}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;Table&gt;
+      &lt;TableBody&gt;
+        &lt;TableRow&gt;
+          &lt;TableCell class=&quot;text-muted-foreground text-xs font-medium w-32 pl-0&quot;&gt;
+            &lt;span class=&quot;flex items-center gap-2&quot;&gt;&lt;Icon class=&quot;w-3.5 h-3.5&quot; /&gt; Label&lt;/span&gt;
+          &lt;/TableCell&gt;
+          &lt;TableCell class=&quot;text-sm font-semibold&quot;&gt;Value&lt;/TableCell&gt;
+        &lt;/TableRow&gt;
+      &lt;/TableBody&gt;
+    &lt;/Table&gt;
+  &lt;/CardContent&gt;
+&lt;/Card&gt;
+</code></pre>
+<p><strong>Status-dependent Action Cards:</strong></p>
+<p><em>Pending/Assigned:</em></p>
+<pre><code class="language-html">&lt;Card&gt;
+  &lt;CardHeader class=&quot;text-center pb-2&quot;&gt;
+    &lt;CardTitle class=&quot;text-lg font-bold&quot;&gt;Action Title&lt;/CardTitle&gt;
+    &lt;p class=&quot;text-sm text-muted-foreground&quot;&gt;Instructions.&lt;/p&gt;
+  &lt;/CardHeader&gt;
+  &lt;CardContent&gt;&lt;!-- Form --&gt;&lt;/CardContent&gt;
+&lt;/Card&gt;
+</code></pre>
+<p><em>In Progress:</em></p>
+<pre><code class="language-html">&lt;Card class=&quot;border-primary/30&quot;&gt;
+  &lt;CardHeader class=&quot;text-center pb-2&quot;&gt;
+    &lt;div class=&quot;flex items-center justify-center gap-2 mb-2&quot;&gt;
+      &lt;span class=&quot;relative flex h-2 w-2&quot;&gt;
+        &lt;span class=&quot;animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;relative inline-flex rounded-full h-2 w-2 bg-amber-500&quot;&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class=&quot;text-amber-500 text-xs font-bold uppercase tracking-widest&quot;&gt;In Progress&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/CardHeader&gt;
+&lt;/Card&gt;
+</code></pre>
+<p><em>Completed:</em></p>
+<pre><code class="language-html">&lt;Card class=&quot;border-emerald-500/30 bg-emerald-500/5&quot;&gt;
+  &lt;CardContent class=&quot;py-8 text-center&quot;&gt;
+    &lt;div class=&quot;w-14 h-14 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-500/20&quot;&gt;
+      &lt;CheckCircle class=&quot;w-7 h-7 text-emerald-500&quot; /&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;text-lg font-bold text-foreground&quot;&gt;Completed&lt;/p&gt;
+    &lt;p class=&quot;text-sm text-muted-foreground mt-1&quot;&gt;Timestamp&lt;/p&gt;
+  &lt;/CardContent&gt;
+&lt;/Card&gt;
+</code></pre>
+<hr>
+
+<section class="he-section" id="5-status-color-system">
+  <div class="he-section__num">06 · 5. Status Color System</div>
+  <h2 class="he-section__title">5. Status Color System</h2><p>Create a shared utility (<code>lib/status-colors.ts</code>) with this pattern:</p>
+<pre><code class="language-typescript">interface StatusStyle {
+  bg: string;
+  text: string;
+  border: string;
+  dot: string;
+}
+
+const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
+  PENDING:     { bg: &quot;bg-slate-500/10&quot;,   text: &quot;text-slate-500&quot;,   border: &quot;border-slate-500/30&quot;,   dot: &quot;bg-slate-400&quot; },
+  NEW:         { bg: &quot;bg-slate-500/10&quot;,   text: &quot;text-slate-500&quot;,   border: &quot;border-slate-500/30&quot;,   dot: &quot;bg-slate-400&quot; },
+  BOOKED:      { bg: &quot;bg-violet-500/10&quot;,  text: &quot;text-violet-500&quot;,  border: &quot;border-violet-500/30&quot;,  dot: &quot;bg-violet-400&quot; },
+  QUOTED:      { bg: &quot;bg-indigo-500/10&quot;,  text: &quot;text-indigo-500&quot;,  border: &quot;border-indigo-500/30&quot;,  dot: &quot;bg-indigo-400&quot; },
+  APPROVED:    { bg: &quot;bg-cyan-500/10&quot;,    text: &quot;text-cyan-500&quot;,    border: &quot;border-cyan-500/30&quot;,    dot: &quot;bg-cyan-400&quot; },
+  ASSIGNED:    { bg: &quot;bg-blue-500/10&quot;,    text: &quot;text-blue-500&quot;,    border: &quot;border-blue-500/30&quot;,    dot: &quot;bg-blue-400&quot; },
+  IN_PROGRESS: { bg: &quot;bg-amber-500/10&quot;,   text: &quot;text-amber-500&quot;,   border: &quot;border-amber-500/30&quot;,   dot: &quot;bg-amber-400&quot; },
+  RESOLVED:    { bg: &quot;bg-emerald-500/10&quot;, text: &quot;text-emerald-500&quot;, border: &quot;border-emerald-500/30&quot;, dot: &quot;bg-emerald-400&quot; },
+  COMPLETED:   { bg: &quot;bg-emerald-500/10&quot;, text: &quot;text-emerald-500&quot;, border: &quot;border-emerald-500/30&quot;, dot: &quot;bg-emerald-400&quot; },
+  INVOICED:    { bg: &quot;bg-orange-500/10&quot;,  text: &quot;text-orange-500&quot;,  border: &quot;border-orange-500/30&quot;,  dot: &quot;bg-orange-400&quot; },
+  PAID:        { bg: &quot;bg-green-500/10&quot;,   text: &quot;text-green-500&quot;,   border: &quot;border-green-500/30&quot;,   dot: &quot;bg-green-400&quot; },
+};
+</code></pre>
+<p><strong>Badge usage:</strong></p>
+<pre><code>text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(status)}
+</code></pre>
+<p><strong>Label function:</strong> Replaces underscores with spaces, title-cases.</p>
+<hr>
+
+<section class="he-section" id="6-typography-scale">
+  <div class="he-section__num">07 · 6. Typography Scale</div>
+  <h2 class="he-section__title">6. Typography Scale</h2><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Classes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Page title</td>
+<td><code>text-2xl font-extrabold text-foreground tracking-tight</code></td>
+</tr>
+<tr>
+<td>Page subtitle</td>
+<td><code>text-muted-foreground text-sm mt-1</code></td>
+</tr>
+<tr>
+<td>Card title</td>
+<td><code>text-base font-bold</code> or <code>text-sm font-bold</code></td>
+</tr>
+<tr>
+<td>Stat value</td>
+<td><code>text-2xl font-extrabold text-foreground tabular-nums</code></td>
+</tr>
+<tr>
+<td>Stat label</td>
+<td><code>text-xs text-muted-foreground font-medium</code></td>
+</tr>
+<tr>
+<td>Section label (sidebar)</td>
+<td><code>text-[10px] font-bold uppercase tracking-[0.1em] text-sidebar-foreground/40</code></td>
+</tr>
+<tr>
+<td>Status badge</td>
+<td><code>text-[10px] font-bold uppercase</code></td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td><code>text-xs text-muted-foreground whitespace-nowrap</code></td>
+</tr>
+<tr>
+<td>Secondary text</td>
+<td><code>text-xs text-muted-foreground</code></td>
+</tr>
+<tr>
+<td>Tiny label</td>
+<td><code>text-[10px] font-black uppercase tracking-widest text-muted-foreground</code></td>
+</tr>
+<tr>
+<td>Tiny timestamp</td>
+<td><code>text-[11px] text-muted-foreground</code></td>
+</tr>
+<tr>
+<td>Body text</td>
+<td><code>text-sm text-foreground/90 leading-relaxed</code></td>
+</tr>
+<tr>
+<td>Table header</td>
+<td><code>font-medium text-foreground</code> (inherited from TableHead)</td>
+</tr>
+<tr>
+<td>Table cell primary</td>
+<td><code>font-semibold text-foreground text-sm</code></td>
+</tr>
+<tr>
+<td>Table cell secondary</td>
+<td><code>text-xs text-muted-foreground line-clamp-1</code></td>
+</tr>
+</tbody></table>
+<hr>
+
+<section class="he-section" id="7-spacing-conventions">
+  <div class="he-section__num">08 · 7. Spacing Conventions</div>
+  <h2 class="he-section__title">7. Spacing Conventions</h2><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Page wrapper</td>
+<td><code>space-y-8 pb-12</code> (dashboard) or <code>space-y-6 pb-12</code> (detail/list)</td>
+</tr>
+<tr>
+<td>Main content padding</td>
+<td><code>p-4 lg:px-6 lg:py-8</code></td>
+</tr>
+<tr>
+<td>Card padding</td>
+<td><code>p-6</code> (default) or <code>p-5</code> (stat cards)</td>
+</tr>
+<tr>
+<td>Card header to content</td>
+<td><code>pt-4</code> on CardContent when CardHeader has <code>pb-0</code></td>
+</tr>
+<tr>
+<td>Stat card icon container</td>
+<td><code>w-11 h-11 rounded-xl</code></td>
+</tr>
+<tr>
+<td>Quick action icon</td>
+<td><code>w-10 h-10 rounded-lg</code></td>
+</tr>
+<tr>
+<td>Grid gaps</td>
+<td><code>gap-3</code> (tight), <code>gap-4</code> (default), <code>gap-6</code> (spacious sections)</td>
+</tr>
+<tr>
+<td>Mobile card spacing</td>
+<td><code>space-y-3</code></td>
+</tr>
+<tr>
+<td>Section gap (sidebar)</td>
+<td><code>mt-8</code> between sections, <code>space-y-1</code> between items</td>
+</tr>
+<tr>
+<td>Header height</td>
+<td><code>h-16</code> (both header and sidebar header)</td>
+</tr>
+</tbody></table>
+<hr>
+
+<section class="he-section" id="8-responsive-patterns">
+  <div class="he-section__num">09 · 8. Responsive Patterns</div>
+  <h2 class="he-section__title">8. Responsive Patterns</h2><table>
+<thead>
+<tr>
+<th>Breakpoint</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Default (mobile)</td>
+<td>Single column, card-based layouts, <code>p-4</code> padding</td>
+</tr>
+<tr>
+<td><code>sm:</code> (640px)</td>
+<td>Minor layout adjustments, inline buttons</td>
+</tr>
+<tr>
+<td><code>md:</code> (768px)</td>
+<td><strong>Table/card swap point</strong> — <code>hidden md:block</code> for tables, <code>md:hidden</code> for cards</td>
+</tr>
+<tr>
+<td><code>lg:</code> (1024px)</td>
+<td><strong>Sidebar visible</strong> — <code>hidden lg:flex</code>, multi-column grids</td>
+</tr>
+<tr>
+<td><code>min-[1100px]:</code></td>
+<td>Date display in header becomes visible</td>
+</tr>
+</tbody></table>
+<p><strong>Grid scaling:</strong></p>
+<ul>
+<li>Mobile: <code>grid-cols-1</code> or <code>grid-cols-2</code></li>
+<li>Desktop: <code>lg:grid-cols-3</code> or <code>lg:grid-cols-4</code></li>
+<li>Dashboard content: <code>lg:grid-cols-3</code> with card spanning <code>col-span-2</code> for main content</li>
+</ul>
+<p><strong>Every data table MUST have a mobile card equivalent.</strong> Desktop tables use <code>hidden md:block</code>, mobile cards use <code>md:hidden</code>.</p>
+<hr>
+
+<section class="he-section" id="9-animations-transitions">
+  <div class="he-section__num">10 · 9. Animations &amp; Transitions</div>
+  <h2 class="he-section__title">9. Animations &amp; Transitions</h2><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Animation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Page entry</td>
+<td><code>animate-in fade-in slide-in-from-bottom-4 duration-500</code></td>
+</tr>
+<tr>
+<td>Loading skeleton</td>
+<td><code>animate-in fade-in duration-300</code></td>
+</tr>
+<tr>
+<td>Sidebar collapse</td>
+<td><code>transition-all duration-300 ease-in-out</code></td>
+</tr>
+<tr>
+<td>Hover states</td>
+<td><code>transition-colors</code> or <code>transition-all</code></td>
+</tr>
+<tr>
+<td>Back button arrow</td>
+<td><code>transition-transform group-hover:-translate-x-1</code></td>
+</tr>
+<tr>
+<td>Button press</td>
+<td><code>active:translate-y-px</code> (via shadcn Button)</td>
+</tr>
+<tr>
+<td>Notification dot</td>
+<td><code>animate-pulse</code> with <code>border-2 border-background</code></td>
+</tr>
+<tr>
+<td>In-progress indicator</td>
+<td>Dual-span ping: outer <code>animate-ping opacity-75</code>, inner static</td>
+</tr>
+<tr>
+<td>Loading spinner</td>
+<td><code>border-2 border-primary/20 border-t-primary rounded-full animate-spin shadow-sm</code></td>
+</tr>
+<tr>
+<td>Card hover</td>
+<td><code>hover:border-primary/30 transition-colors</code></td>
+</tr>
+</tbody></table>
+<hr>
+
+<section class="he-section" id="10-loading-states">
+  <div class="he-section__num">11 · 10. Loading States</div>
+  <h2 class="he-section__title">10. Loading States</h2><p><strong>Skeleton pattern for dashboards:</strong></p>
+<pre><code class="language-html">&lt;div class=&quot;space-y-8 animate-in fade-in duration-300&quot;&gt;
+  &lt;!-- Header skeleton --&gt;
+  &lt;div class=&quot;space-y-2&quot;&gt;
+    &lt;Skeleton class=&quot;h-10 w-56 rounded-lg&quot; /&gt;
+    &lt;Skeleton class=&quot;h-4 w-40 rounded-md&quot; /&gt;
+  &lt;/div&gt;
+  &lt;!-- Stat cards skeleton --&gt;
+  &lt;div class=&quot;grid grid-cols-2 gap-4&quot;&gt;
+    &lt;Skeleton class=&quot;h-32 rounded-xl&quot; /&gt;
+    &lt;Skeleton class=&quot;h-32 rounded-xl&quot; /&gt;
+  &lt;/div&gt;
+  &lt;!-- Content skeleton --&gt;
+  &lt;Skeleton class=&quot;h-40 rounded-xl&quot; /&gt;
+  &lt;Skeleton class=&quot;h-40 rounded-xl&quot; /&gt;
+&lt;/div&gt;
+</code></pre>
+<p><strong>Session hydration spinner:</strong></p>
+<pre><code class="language-html">&lt;div class=&quot;min-h-screen flex items-center justify-center bg-background&quot;&gt;
+  &lt;div class=&quot;w-8 h-8 border-2 border-primary/20 border-t-primary rounded-full animate-spin shadow-sm&quot; /&gt;
+&lt;/div&gt;
+</code></pre>
+<hr>
+
+<section class="he-section" id="11-access-denied-pattern">
+  <div class="he-section__num">12 · 11. Access Denied Pattern</div>
+  <h2 class="he-section__title">11. Access Denied Pattern</h2><pre><code class="language-html">&lt;Card class=&quot;p-12 text-center rounded-3xl animate-in fade-in duration-500&quot;&gt;
+  &lt;ShieldCheck class=&quot;w-12 h-12 text-destructive mx-auto mb-4 opacity-50&quot; /&gt;
+  &lt;h3 class=&quot;text-xl font-bold text-foreground&quot;&gt;Access Denied&lt;/h3&gt;
+  &lt;p class=&quot;text-muted-foreground mt-2&quot;&gt;You do not have the required permissions.&lt;/p&gt;
+&lt;/Card&gt;
+</code></pre>
+<hr>
+
+<section class="he-section" id="12-portal-config-structure">
+  <div class="he-section__num">13 · 12. Portal Config Structure</div>
+  <h2 class="he-section__title">12. Portal Config Structure</h2><p>Each portal (admin, client, technician, etc.) is defined with:</p>
+<pre><code class="language-typescript">interface PortalConfig {
+  portalName: string;
+  portalSlug: string;          // Used for localStorage keys, route detection
+  accentColor: string;         // CSS variable reference
+  dashboardPath: string;
+  allowedRoles: string[];
+  navSections: {
+    label: string;
+    items: { href: string; label: string; icon: LucideIcon }[];
+  }[];
+  quickAction?: { label: string; href: string; icon: LucideIcon };
+  websiteLink: { href: string; label: string; icon: LucideIcon };
+  settingsPath: string;
+}
+</code></pre>
+<p>Portal layout files (<code>app/(portal)/layout.tsx</code>) wrap children in <code>&lt;PortalShell config={portalConfig}&gt;</code>.</p>
+<hr>
+
+<section class="he-section" id="13-css-custom-properties-to-define">
+  <div class="he-section__num">14 · 13. CSS Custom Properties to Define</div>
+  <h2 class="he-section__title">13. CSS Custom Properties to Define</h2><p>Your <code>globals.css</code> should define these semantic tokens (values are project-specific):</p>
+<pre><code class="language-css">:root {
+  --background: /* light bg */;
+  --foreground: /* dark text */;
+  --card: /* card bg */;
+  --card-foreground: /* card text */;
+  --primary: /* main accent */;
+  --primary-foreground: /* text on primary */;
+  --muted: /* subtle bg */;
+  --muted-foreground: /* subtle text */;
+  --border: /* border color */;
+  --destructive: /* red/error */;
+  --warning: /* amber/warning */;
+  --success: /* green/success */;
+  --info: /* blue/info */;
+  --sidebar: /* sidebar bg */;
+  --sidebar-foreground: /* sidebar text */;
+  --sidebar-border: /* sidebar border */;
+  --sidebar-accent: /* active nav item bg */;
+  --sidebar-accent-foreground: /* active nav item text */;
+  --ring: /* focus ring */;
+  --radius: 0.5rem;
+}
+
+.dark {
+  /* Override all above for dark mode */
+}
+</code></pre>
+<h3 id="required-custom-utilities">Required Custom Utilities</h3><pre><code class="language-css">@utility no-scrollbar {
+  &amp;::-webkit-scrollbar { display: none; }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+</code></pre>
+<hr>
+
+<section class="he-section" id="14-key-design-principles">
+  <div class="he-section__num">15 · 14. Key Design Principles</div>
+  <h2 class="he-section__title">14. Key Design Principles</h2><ol>
+<li><strong>No max-width constraints</strong> on portal pages — content fills available width</li>
+<li><strong>Every table has a mobile card equivalent</strong> — swap at <code>md:</code> breakpoint</li>
+<li><strong>Consistent stat card pattern</strong> — colored icon container + label + bold number</li>
+<li><strong>Status badges are always</strong> <code>text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border</code></li>
+<li><strong>Human-readable labels</strong> — no jargon, no military terminology, no technical codes in UI</li>
+<li><strong>Minimal Cards</strong> — use shadcn <code>&lt;Card&gt;</code> for content grouping, not heavy decoration</li>
+<li><strong>Page entry animations</strong> — <code>animate-in fade-in slide-in-from-bottom-4 duration-500</code></li>
+<li><strong>Sidebar is the only fixed element</strong> — header is sticky, content scrolls</li>
+<li><strong>Glassmorphism header</strong> — <code>bg-background/80 backdrop-blur-md</code></li>
+<li><strong>Subtle shadows</strong> — <code>shadow-sm</code> on cards, no heavy box-shadows</li>
+<li><strong>Overflow protection</strong> — <code>overflow-x-hidden</code> on main wrappers, <code>min-w-0</code> + <code>shrink-0</code> on flex items to prevent horizontal scroll</li>
+<li><strong>Footer is minimal</strong> — one line, tiny text, high tracking, low opacity</li>
+</ol>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#tech-stack-requirements">Tech Stack Requirements</a></li>
+    <li class="he-toc__l2"><a href="#1-portal-shell-architecture">1. Portal Shell Architecture</a></li>
+    <li class="he-toc__l3"><a href="#outer-container">Outer Container</a></li>
+    <li class="he-toc__l3"><a href="#main-content-wrapper">Main Content Wrapper</a></li>
+    <li class="he-toc__l3"><a href="#footer">Footer</a></li>
+    <li class="he-toc__l2"><a href="#2-sidebar">2. Sidebar</a></li>
+    <li class="he-toc__l3"><a href="#dimensions-behavior">Dimensions &amp; Behavior</a></li>
+    <li class="he-toc__l3"><a href="#structure">Structure</a></li>
+    <li class="he-toc__l3"><a href="#navigation-items">Navigation Items</a></li>
+    <li class="he-toc__l3"><a href="#section-labels">Section Labels</a></li>
+    <li class="he-toc__l3"><a href="#user-menu-bottom">User Menu (Bottom)</a></li>
+    <li class="he-toc__l3"><a href="#mobile-sidebar">Mobile Sidebar</a></li>
+    <li class="he-toc__l2"><a href="#3-header">3. Header</a></li>
+    <li class="he-toc__l3"><a href="#left-side">Left Side</a></li>
+    <li class="he-toc__l3"><a href="#right-side">Right Side</a></li>
+    <li class="he-toc__l3"><a href="#breadcrumbs">Breadcrumbs</a></li>
+    <li class="he-toc__l2"><a href="#4-page-patterns">4. Page Patterns</a></li>
+    <li class="he-toc__l3"><a href="#4a-dashboard-page">4a. Dashboard Page</a></li>
+    <li class="he-toc__l3"><a href="#4b-list-page">4b. List Page</a></li>
+    <li class="he-toc__l3"><a href="#4c-detail-page">4c. Detail Page</a></li>
+    <li class="he-toc__l2"><a href="#5-status-color-system">5. Status Color System</a></li>
+    <li class="he-toc__l2"><a href="#6-typography-scale">6. Typography Scale</a></li>
+    <li class="he-toc__l2"><a href="#7-spacing-conventions">7. Spacing Conventions</a></li>
+    <li class="he-toc__l2"><a href="#8-responsive-patterns">8. Responsive Patterns</a></li>
+    <li class="he-toc__l2"><a href="#9-animations-transitions">9. Animations &amp; Transitions</a></li>
+    <li class="he-toc__l2"><a href="#10-loading-states">10. Loading States</a></li>
+    <li class="he-toc__l2"><a href="#11-access-denied-pattern">11. Access Denied Pattern</a></li>
+    <li class="he-toc__l2"><a href="#12-portal-config-structure">12. Portal Config Structure</a></li>
+    <li class="he-toc__l2"><a href="#13-css-custom-properties-to-define">13. CSS Custom Properties to Define</a></li>
+    <li class="he-toc__l3"><a href="#required-custom-utilities">Required Custom Utilities</a></li>
+    <li class="he-toc__l2"><a href="#14-key-design-principles">14. Key Design Principles</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

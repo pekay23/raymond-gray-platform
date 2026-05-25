@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import type { PortalConfig } from "./portal-config";
 import { PortalNavItem } from "./PortalNavItem";
 import { UserMenu } from "./UserMenu";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
 
 interface PortalSidebarProps {
   config: PortalConfig;
@@ -27,44 +29,110 @@ export function PortalSidebar({
   const handleNavClick = () => {
     onMobileClose?.();
   };
+  const QuickActionIcon = config.quickAction?.icon;
 
   return (
     <TooltipProvider delayDuration={100}>
       <div className="flex flex-col h-full bg-sidebar">
-        <div className={`h-16 flex items-center border-b border-border ${isCollapsed ? "justify-center px-3" : "justify-between px-4"}`}>
-          {!isCollapsed && (
-            <Link href={config.dashboardPath} className="portal-wordmark" onClick={handleNavClick}>
-              <span>Raymond</span>
-              <em>Gray</em>
-            </Link>
+        <div className={`min-h-16 flex border-b border-sidebar-border ${isCollapsed ? "flex-col items-center justify-center gap-3 py-3" : "items-center pr-4"}`}>
+          {isCollapsed ? (
+            <>
+              <Link href={config.dashboardPath} onClick={handleNavClick} className="shrink-0">
+                <Image 
+                  src="/images/logos/RaymondgraylogoNoTextNoBG.png" 
+                  alt="RG" 
+                  width={56} 
+                  height={56} 
+                  className="object-contain dark:hidden block"
+                />
+                <Image 
+                  src="/images/logos/RaymondgraylogoNoTextNoBG.png" 
+                  alt="RG" 
+                  width={56} 
+                  height={56} 
+                  className="object-contain hidden dark:block brightness-0 invert"
+                />
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link href={config.dashboardPath} className="min-w-0 shrink-0 mr-8 -ml-4" onClick={handleNavClick}>
+                <div className="flex items-center" style={{ height: '28px', width: '120px', overflow: 'visible' }}>
+                  <Image 
+                    src="/images/logos/RaymondgraylogoNoBG.png" 
+                    alt="Raymond Gray" 
+                    width={300} 
+                    height={80} 
+                    className="object-contain transition-opacity duration-300 dark:hidden block"
+                    style={{
+                      height: '100%',
+                      width: 'auto',
+                      transform: 'scale(3.5)',
+                      transformOrigin: 'left center',
+                    }}
+                    priority
+                  />
+                  <Image 
+                    src="/images/logos/Raymondgraylogo169WhiteNoBG.png" 
+                    alt="Raymond Gray" 
+                    width={300} 
+                    height={80} 
+                    className="object-contain transition-opacity duration-300 hidden dark:block"
+                    style={{
+                      height: '100%',
+                      width: 'auto',
+                      transform: 'scale(3.5)',
+                      transformOrigin: 'left center',
+                    }}
+                    priority
+                  />
+                </div>
+              </Link>
+              <span className="portal-wordmark min-w-0 truncate flex-1 text-center pt-1 text-sm text-muted-foreground">
+                <em>{config.portalName}</em>
+              </span>
+            </>
           )}
           <button
             onClick={() => {
               onToggleCollapse();
               onMobileClose?.();
             }}
-            className="p-1.5 rounded-lg text-sidebar-foreground/30 hover:text-primary hover:bg-primary/10 transition-colors"
+            className={`p-1.5 rounded-lg text-sidebar-foreground/30 hover:text-primary hover:bg-primary/10 transition-colors ${isCollapsed ? "mb-2" : "ml-2"}`}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {isCollapsed ? (
-              <PanelLeftOpen className="w-4 h-4" />
+              <PanelLeftOpen className="size-4" />
             ) : (
-              <PanelLeftClose className="w-4 h-4" />
+              <PanelLeftClose className="size-4" />
             )}
           </button>
         </div>
 
+        {!isCollapsed && config.quickAction && (
+          <div className="border-b border-sidebar-border p-3">
+            <Button asChild variant="outline" className="h-10 w-full justify-start gap-2 bg-sidebar">
+              <Link href={config.quickAction.href} onClick={handleNavClick}>
+                {QuickActionIcon && <QuickActionIcon className="size-4" />}
+                {config.quickAction.label}
+              </Link>
+            </Button>
+          </div>
+        )}
 
         {/* Navigation */}
-        <nav className={`flex-1 overflow-y-auto no-scrollbar py-2 ${isCollapsed ? "px-2" : "px-3"}`}>
+        <nav className={`flex-1 overflow-y-auto py-3 ${isCollapsed ? "px-2" : "px-3"}`} aria-label={`${config.portalName} navigation`}>
           {config.navSections.map((section, i) => (
-            <div key={i} className={i > 0 ? "mt-8" : ""}>
+            <div key={i} className={i > 0 ? "mt-5" : ""}>
               {section.label && !isCollapsed && (
-                <p className="px-3 mb-2.5 text-[10px] font-bold uppercase tracking-[0.1em] text-sidebar-foreground/40">
+                <p className="px-3 mb-2 text-[10px] font-medium uppercase text-sidebar-foreground/50">
                   {section.label}
                 </p>
               )}
-              <div className="space-y-1">
+              {section.label && isCollapsed && i > 0 && (
+                <div className="mx-auto my-3 h-px w-8 bg-sidebar-border" aria-hidden="true" />
+              )}
+              <div className="space-y-0.5">
                 {section.items.map((item) => (
                   <PortalNavItem
                     key={item.href}
@@ -80,7 +148,7 @@ export function PortalSidebar({
         </nav>
 
         {/* Footer / Profile Section */}
-        <div className="mt-auto border-t border-border">
+        <div className="mt-auto border-t border-sidebar-border">
           <UserMenu
             name={userName}
             role={userRole}

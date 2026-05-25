@@ -2,19 +2,15 @@
 
 import { useState, useEffect } from "react";
 import {
-  User, Lock, Save, Loader2, ShieldAlert, Info,
-  Palette, ChevronDown, ChevronUp, RotateCcw,
+  Save, Loader2, ShieldAlert, Info,
   Cpu, HardDrive, Globe, Zap
 } from "lucide-react";
 import { toast } from "sonner";
-import { THEME_GROUPS, DEFAULT_THEME, DEFAULT_DARK_THEME, THEME_PRESETS, DEFAULT_PRESET_ID } from "@/lib/theme-defaults";
-import { injectThemeStyle } from "@/components/providers/ThemeProvider";
-import { Check, Monitor, Sun, Moon } from "lucide-react";
-import { useTheme } from "next-themes";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/portal/PageHeader";
+import { SectionCard } from "@/components/portal/SectionCard";
 
 interface SystemStatus {
   database: { status: string; host: string };
@@ -25,50 +21,10 @@ interface SystemStatus {
 
 export default function SettingsPage() {
   const [isLoading, setIsLoading] = useState(false);
-
-  // Theme selection state
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  // editMode follows the active theme — editing dark colors when dark mode is on
-  const editMode: "light" | "dark" = resolvedTheme === "dark" ? "dark" : "light";
-  const [themeColors, setThemeColors] = useState<{ light: Record<string, string>, dark: Record<string, string> }>({
-    light: { ...DEFAULT_THEME },
-    dark: { ...DEFAULT_DARK_THEME },
-  });
-  const [activePreset, setActivePreset] = useState<string | null>(null);
-  const [isSavingTheme, setIsSavingTheme] = useState(false);
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
-    primary: true,
-    base: true,
-    advanced: false,
-  });
-
-  // System Status State
   const [systemStatus, setSystemStatus] = useState<SystemStatus | null>(null);
   const [isStatusLoading, setIsStatusLoading] = useState(true);
 
-  // Load saved theme on mount
   useEffect(() => {
-    fetch("/api/admin/settings/theme")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && typeof data === "object" && !data.error) {
-          if (data.light && data.dark) {
-            setThemeColors({
-              light: { ...DEFAULT_THEME, ...data.light },
-              dark: { ...DEFAULT_DARK_THEME, ...data.dark }
-            });
-          } else {
-            // Migration for old flat data — treat as light palette only
-            setThemeColors({
-              light: { ...DEFAULT_THEME, ...data },
-              dark: { ...DEFAULT_DARK_THEME }
-            });
-          }
-        }
-      })
-      .catch((err) => console.warn("[Settings] Failed to load saved theme:", err));
-
-    // Fetch System Status
     const fetchStatus = async () => {
       try {
         const res = await fetch("/api/admin/system/status");
@@ -88,66 +44,6 @@ export default function SettingsPage() {
     return () => clearInterval(interval);
   }, []);
 
-  // Live preview — immediately re-inject the full :root/.dark style block
-  const handleColorChange = (cssVar: string, value: string) => {
-    setThemeColors((prev) => {
-      const next = { ...prev, [editMode]: { ...prev[editMode], [cssVar]: value } };
-      injectThemeStyle(next.light, next.dark);
-      return next;
-    });
-    setActivePreset(null);
-  };
-
-  const handleApplyPreset = (presetId: string) => {
-    const preset = THEME_PRESETS.find(p => p.id === presetId);
-    if (!preset) return;
-
-    setActivePreset(presetId);
-    // Apply the full preset to BOTH modes at once so toggling keeps the palette consistent
-    const next = {
-      light: { ...themeColors.light, ...preset.light },
-      dark:  { ...themeColors.dark,  ...preset.dark  },
-    };
-    setThemeColors(next);
-    injectThemeStyle(next.light, next.dark);
-    toast.success(`${preset.label} theme applied`);
-  };
-
-  // Save theme to database
-  const handleSaveTheme = async () => {
-    setIsSavingTheme(true);
-    try {
-      const res = await fetch("/api/admin/settings/theme", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(themeColors),
-      });
-      if (!res.ok) throw new Error();
-      toast.success("Theme saved successfully");
-    } catch {
-      toast.error("Failed to save theme");
-    } finally {
-      setIsSavingTheme(false);
-    }
-  };
-
-  // Reset to defaults
-  const handleResetTheme = () => {
-    const next = {
-      light: { ...DEFAULT_THEME },
-      dark:  { ...DEFAULT_DARK_THEME },
-    };
-    setThemeColors(next);
-    injectThemeStyle(next.light, next.dark);
-    setActivePreset(DEFAULT_PRESET_ID);
-    toast.info("Theme reset to defaults");
-  };
-
-  const toggleGroup = (id: string) => {
-    setExpandedGroups((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  // Demo handler
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -157,360 +53,107 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
+    <div className="space-y-6 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <PageHeader
+        title="Settings"
+        subtitle="Manage your account and security."
+      >
+        <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary">
+          <Zap className="h-3.5 w-3.5 fill-current" />
+          Administrator
+        </span>
+      </PageHeader>
 
-      {/* HEADER SECTION */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div>
-          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Settings</h1>
-          <p className="text-muted-foreground font-medium mt-1">Manage your account, security, and theme.</p>
-        </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-xl">
-           <Zap className="w-4 h-4 text-primary fill-current" />
-           <span className="text-[10px] font-black text-primary uppercase tracking-widest">Administrator</span>
-        </div>
-      </div>
-
-      <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 flex items-start gap-5 shadow-sm">
-        <div className="bg-primary text-primary-foreground p-2 rounded-lg shadow-lg shadow-primary/20">
+      <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 flex items-start gap-4 shadow-sm">
+        <div className="bg-primary text-primary-foreground p-2 rounded-lg shadow-sm">
           <Info className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-sm font-black text-foreground tracking-tight">Profile Locked</p>
-          <p className="text-sm text-muted-foreground font-medium leading-relaxed mt-1">Profile and security settings are read-only in this demo. Visual identity (Theme) remains fully modifiable.</p>
+          <h3 className="text-sm font-bold text-foreground">Profile Locked</h3>
+          <p className="text-sm text-muted-foreground mt-1">Profile and security settings are read-only in this demo.</p>
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-10">
-
-        {/* LEFT COLUMN: Profile & Security */}
-        <div className="lg:col-span-12 space-y-10">
-
-          <div className="grid md:grid-cols-2 gap-10">
-            {/* PROFILE SETTINGS */}
-            <Card className="p-8 rounded-3xl space-y-8">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <User className="w-5 h-5 text-primary" />
-                  <h2 className="text-lg font-black text-foreground uppercase tracking-widest text-[11px]">Profile</h2>
-                </div>
-                <div className="h-px bg-border flex-1 ml-6 opacity-50"></div>
+      <div className="grid lg:grid-cols-2 gap-6">
+        <div className="space-y-6">
+          <SectionCard title="Profile" description="Personal information">
+            <form onSubmit={handleSave} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="displayName">Display Name</Label>
+                <Input id="displayName" type="text" defaultValue="Raymond Gray Admin" className="max-w-md" />
               </div>
-
-              <form onSubmit={handleSave} className="space-y-6">
-                <div className="space-y-4">
-                  <div>
-                    <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Display Name</Label>
-                    <Input type="text" defaultValue="Raymond Gray Admin" className="h-11 rounded-xl bg-muted/20 font-bold" />
-                  </div>
-                  <div>
-                    <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Email</Label>
-                    <Input type="email" defaultValue="admin@raymond-gray.org" disabled className="h-11 rounded-xl bg-muted/40 font-bold italic" />
-                  </div>
-                </div>
-                <Button disabled={isLoading} className="w-full h-11 rounded-xl font-black text-xs uppercase tracking-widest shadow-xl" variant="default">
-                  {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                  Update Profile
-                </Button>
-              </form>
-            </Card>
-
-            {/* SECURITY SETTINGS */}
-            <Card className="p-8 rounded-3xl space-y-8">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Lock className="w-5 h-5 text-destructive" />
-                  <h2 className="text-lg font-black text-foreground uppercase tracking-widest text-[11px]">Security</h2>
-                </div>
-                <div className="h-px bg-border flex-1 ml-6 opacity-30"></div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" type="email" defaultValue="admin@raymond-gray.org" disabled className="max-w-md bg-muted" />
               </div>
+              <Button disabled={isLoading} className="mt-2">
+                {isLoading ? <Loader2 className="mr-2 w-4 h-4 animate-spin" /> : <Save className="mr-2 w-4 h-4" />}
+                Save Changes
+              </Button>
+            </form>
+          </SectionCard>
 
-              <form onSubmit={handleSave} className="space-y-6">
-                <div>
-                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Current Password</Label>
-                  <Input type="password" placeholder="••••••••" className="h-11 rounded-xl bg-muted/20 font-bold" />
+          <SectionCard title="Security" description="Password management">
+            <form onSubmit={handleSave} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="currentPassword">Current Password</Label>
+                <Input id="currentPassword" type="password" placeholder="••••••••" className="max-w-md" />
+              </div>
+              <div className="grid grid-cols-2 gap-4 max-w-md">
+                <div className="space-y-2">
+                  <Label htmlFor="newPassword">New Password</Label>
+                  <Input id="newPassword" type="password" placeholder="New Secret" />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">New Password</Label>
-                    <Input type="password" placeholder="New Secret" className="h-11 rounded-xl bg-muted/20 font-bold" />
-                  </div>
-                  <div>
-                    <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2 opacity-60">Confirm New Password</Label>
-                    <Input type="password" placeholder="Confirm Secret" className="h-11 rounded-xl bg-muted/20 font-bold" />
-                  </div>
-                </div>
-                <Button disabled={isLoading} variant="destructive" className="w-full h-11 rounded-xl font-black text-xs uppercase tracking-widest shadow-xl shadow-destructive/10">
-                  {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldAlert className="w-4 h-4" />}
-                  Update Password
-                </Button>
-              </form>
-            </Card>
-          </div>
-
-          {/* THEME CUSTOMIZATION */}
-          <Card className="rounded-3xl p-0">
-            <div className="p-8 border-b border-border/50 bg-muted/10">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-primary/10 text-primary border border-primary/20 rounded-2xl flex items-center justify-center">
-                  <Palette className="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 className="text-xl font-black text-foreground tracking-tight">Theme Settings</h2>
-                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest opacity-60 mt-1">Customize the platform look and feel.</p>
+                <div className="space-y-2">
+                  <Label htmlFor="confirmPassword">Confirm Password</Label>
+                  <Input id="confirmPassword" type="password" placeholder="Confirm Secret" />
                 </div>
               </div>
+              <Button disabled={isLoading} variant="destructive" className="mt-2">
+                {isLoading ? <Loader2 className="mr-2 w-4 h-4 animate-spin" /> : <ShieldAlert className="mr-2 w-4 h-4" />}
+                Update Password
+              </Button>
+            </form>
+          </SectionCard>
+        </div>
+
+        <div className="space-y-6">
+          <SectionCard title="System Status" description="Real-time infrastructure health">
+            <div className="grid grid-cols-2 gap-4">
+              <StatusItem
+                icon={<HardDrive className="w-4 h-4" />}
+                label="Database"
+                value={isStatusLoading ? "Syncing..." : systemStatus?.database.status ?? "Offline"}
+                host={isStatusLoading ? "Neon PostgreSQL" : systemStatus?.database.host ?? "PostgreSQL"}
+                isLoading={isStatusLoading}
+              />
+              <StatusItem
+                icon={<Globe className="w-4 h-4" />}
+                label="Service"
+                value={isStatusLoading ? "Syncing..." : systemStatus?.service.status ?? "Offline"}
+                host={isStatusLoading ? "Resend API" : systemStatus?.service.host ?? "API Service"}
+                isLoading={isStatusLoading}
+              />
+              <StatusItem
+                icon={<Cpu className="w-4 h-4" />}
+                label="Engine"
+                value={isStatusLoading ? "Production" : systemStatus?.engine.status ?? "Production"}
+                host={isStatusLoading ? "Next.js 15.x" : systemStatus?.engine.host ?? "Next.js"}
+                isLoading={isStatusLoading}
+              />
+              <StatusItem
+                icon={<Zap className="w-4 h-4" />}
+                label="Latency"
+                value={isStatusLoading ? "Checking..." : systemStatus?.latency.status ?? "N/A"}
+                host={isStatusLoading ? "Optimal" : systemStatus?.latency.host ?? "Checking..."}
+                isLoading={isStatusLoading}
+              />
             </div>
-
-            <div className="p-8 space-y-12">
-              {/* MODE SELECTION */}
-              <div className="space-y-4">
-                <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Theme Mode</h3>
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    { id: "light", label: "Light", icon: Sun },
-                    { id: "dark", label: "Dark", icon: Moon },
-                    { id: "system", label: "System", icon: Monitor },
-                  ].map((mode) => (
-                    <button
-                      key={mode.id}
-                      onClick={() => setTheme(mode.id)}
-                      className={`flex items-center justify-center gap-3 p-4 rounded-2xl border transition-all
-                        ${theme === mode.id
-                          ? "bg-primary/10 border-primary text-primary shadow-lg shadow-primary/5"
-                          : "bg-muted/5 border-border hover:bg-muted/10 text-muted-foreground"
-                        }`}
-                    >
-                      <mode.icon className="w-4 h-4" />
-                      <span className="text-xs font-black uppercase tracking-widest">{mode.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* PRESET GALLERY */}
-              <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Theme Presets</h3>
-                  <div className="h-px bg-border flex-1 ml-6 opacity-30"></div>
-                </div>
-
-                <div className="grid sm:grid-cols-3 gap-6">
-                  {THEME_PRESETS.map((preset) => (
-                    <button
-                      key={preset.id}
-                      onClick={() => handleApplyPreset(preset.id)}
-                      className={`group relative p-6 rounded-4xl border-2 transition-all text-left overflow-hidden
-                        ${activePreset === preset.id
-                          ? "border-primary bg-primary/5 shadow-2xl shadow-primary/10"
-                          : "border-border hover:border-primary/30 bg-muted/5 hover:bg-muted/10 grayscale-[0.5] hover:grayscale-0"
-                        }`}
-                    >
-                      {activePreset === preset.id && (
-                        <div className="absolute top-4 right-4 w-6 h-6 bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-lg animate-in zoom-in duration-300">
-                          <Check className="w-4 h-4" />
-                        </div>
-                      )}
-
-                      <div className="space-y-4">
-                        <div className="flex gap-2">
-                          <div className="w-4 h-4 rounded-full shadow-sm" style={{ backgroundColor: preset[editMode]["--primary"] }}></div>
-                          <div className="w-4 h-4 rounded-full shadow-sm" style={{ backgroundColor: preset[editMode]["--sidebar"] ?? preset[editMode]["--background"] }}></div>
-                          <div className="w-4 h-4 rounded-full shadow-sm" style={{ backgroundColor: preset[editMode]["--background"] }}></div>
-                        </div>
-                        <div>
-                          <p className="text-sm font-black text-foreground uppercase tracking-tight">{preset.label}</p>
-                          <p className="text-[10px] font-bold text-muted-foreground opacity-60">System Preset</p>
-                        </div>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between pt-6">
-                <div className="flex items-center gap-3">
-                  <Palette className="w-4 h-4 text-muted-foreground" />
-                  <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60">Advanced Colors</h3>
-                </div>
-                <button
-                  onClick={() => toggleGroup("advanced")}
-                  className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline"
-                >
-                  {expandedGroups["advanced"] ? "Collapse Editor" : "Open Color Editor"}
-                </button>
-              </div>
-
-              {expandedGroups["advanced"] && (
-                <div className="space-y-8 animate-in fade-in slide-in-from-top-4 duration-500">
-
-                  {/* EDITING MODE INDICATOR — follows the active theme toggle above */}
-                  <div className="flex items-center gap-4 p-4 bg-muted/10 border border-border/50 rounded-2xl">
-                    <div className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest ${
-                      editMode === "dark"
-                        ? "bg-primary/10 text-primary border border-primary/20"
-                        : "bg-amber-500/5 text-amber-500 border border-amber-500/20"
-                    }`}>
-                      {editMode === "dark" ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
-                      Editing {editMode === "dark" ? "Dark" : "Light"} Mode
-                    </div>
-                    <p className="text-xs font-bold text-muted-foreground">Use the Theme Mode buttons above to switch which palette you&apos;re editing.</p>
-                  </div>
-
-                  <div className="grid gap-4">
-                    {THEME_GROUPS.map((group) => (
-                      <div key={group.id} className="border border-border/50 rounded-2xl overflow-hidden group/item">
-                        <button
-                          onClick={() => toggleGroup(group.id)}
-                          className="flex items-center justify-between w-full px-6 py-5 bg-muted/5 hover:bg-muted/10 transition-all text-left"
-                        >
-                          <div className="flex gap-4 items-center">
-                            <div className={`w-2 h-10 rounded-full bg-primary opacity-20 transition-opacity group-hover/item:opacity-100`}></div>
-                            <div>
-                              <p className="text-sm font-black text-foreground uppercase tracking-widest">{group.label}</p>
-                              <p className="text-[11px] font-medium text-muted-foreground italic opacity-70 tracking-tight">{group.description}</p>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-6">
-                            <div className="flex -space-x-3">
-                              {group.tokens.slice(0, 4).map((token) => (
-                                <div
-                                  key={token.cssVar}
-                                  className="w-8 h-8 rounded-xl border-4 border-card shadow-lg"
-                                  style={{ backgroundColor: (themeColors[editMode][token.cssVar] || token.defaultValue) }}
-                                />
-                              ))}
-                            </div>
-                            <div className="p-2 rounded-lg bg-card border border-border/50 text-muted-foreground shadow-sm">
-                              {expandedGroups[group.id] ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                            </div>
-                          </div>
-                        </button>
-
-                        {expandedGroups[group.id] && (
-                          <div className="px-8 py-8 space-y-6 border-t border-border/30 bg-card/30">
-                            <div className="grid md:grid-cols-2 gap-x-12 gap-y-6">
-                              {group.tokens.map((token) => (
-                                <div key={token.cssVar} className="flex items-center justify-between gap-4 p-4 rounded-2xl hover:bg-muted/10 transition-colors border border-transparent hover:border-border/50">
-                                  <div className="space-y-1">
-                                    <span className="text-xs font-black text-foreground uppercase tracking-widest block">{token.label}</span>
-                                    <span className="text-[10px] font-mono text-muted-foreground opacity-50 block uppercase tracking-tighter">{token.cssVar}</span>
-                                  </div>
-
-                                  <div className="flex items-center gap-4">
-                                    <input
-                                      type="text"
-                                      value={themeColors[editMode][token.cssVar] || token.defaultValue}
-                                      onChange={(e) => {
-                                        const v = e.target.value;
-                                        setThemeColors((prev) => ({
-                                          ...prev,
-                                          [editMode]: { ...prev[editMode], [token.cssVar]: v }
-                                        }));
-                                        document.documentElement.style.setProperty(token.cssVar, v);
-                                      }}
-                                      className="w-32 px-4 py-2 text-[11px] font-mono font-black border border-border rounded-xl focus:ring-2 focus:ring-primary/20 outline-none uppercase bg-card text-center shadow-inner"
-                                    />
-                                    <label className="relative cursor-pointer group/clr">
-                                      <input
-                                        type="color"
-                                        value={themeColors[editMode][token.cssVar] || token.defaultValue}
-                                        onChange={(e) => handleColorChange(token.cssVar, e.target.value)}
-                                        className="sr-only"
-                                      />
-                                      <div
-                                        className="w-12 h-12 rounded-xl border-4 border-card shadow-xl group-hover/clr:scale-110 transition-transform active:scale-95"
-                                        style={{ backgroundColor: (themeColors[editMode][token.cssVar] || token.defaultValue) }}
-                                      />
-                                    </label>
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="flex items-center gap-4 mt-10 pt-10 border-t border-border/30">
-                <Button
-                  onClick={handleSaveTheme}
-                  disabled={isSavingTheme}
-                  size="lg"
-                  className="rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/20 px-8"
-                >
-                  {isSavingTheme ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                  Save Theme
-                </Button>
-                <Button
-                  onClick={handleResetTheme}
-                  variant="outline"
-                  size="lg"
-                  className="rounded-2xl font-black text-xs uppercase tracking-widest px-8"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                  Reset to Defaults
-                </Button>
-              </div>
-            </div>
-          </Card>
-
-          {/* SYSTEM STATUS */}
-          <div className="bg-[#09090b] text-zinc-400 p-10 rounded-3xl shadow-2xl relative overflow-hidden group border border-white/5">
-
-            <div className="absolute -right-10 -top-10 opacity-5 group-hover:opacity-10 transition-opacity">
-              <Cpu className="w-64 h-64" />
-            </div>
-
-            <div className="relative z-10 space-y-10">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center border border-primary/20">
-                  <ShieldAlert className="w-6 h-6 text-primary" />
-                </div>
-                <h2 className="text-2xl font-black tracking-tighter text-white">System Status</h2>
-              </div>
-
-
-              <div className="grid md:grid-cols-4 gap-10">
-                <StatusItem
-                  icon={<HardDrive className="w-4 h-4" />}
-                  label="Database"
-                  value={isStatusLoading ? "Syncing..." : systemStatus?.database.status ?? "Offline"}
-                  host={isStatusLoading ? "Neon PostgreSQL" : systemStatus?.database.host ?? "PostgreSQL"}
-                  isLoading={isStatusLoading}
-                />
-                <StatusItem
-                  icon={<Globe className="w-4 h-4" />}
-                  label="Service"
-                  value={isStatusLoading ? "Syncing..." : systemStatus?.service.status ?? "Offline"}
-                  host={isStatusLoading ? "Resend API" : systemStatus?.service.host ?? "API Service"}
-                  isLoading={isStatusLoading}
-                />
-                <StatusItem
-                  icon={<Cpu className="w-4 h-4" />}
-                  label="Engine"
-                  value={isStatusLoading ? "Production" : systemStatus?.engine.status ?? "Production"}
-                  host={isStatusLoading ? "Next.js 15.x" : systemStatus?.engine.host ?? "Next.js"}
-                  isLoading={isStatusLoading}
-                />
-                <StatusItem
-                  icon={<Zap className="w-4 h-4" />}
-                  label="Latency"
-                  value={isStatusLoading ? "Checking..." : systemStatus?.latency.status ?? "N/A"}
-                  host={isStatusLoading ? "Optimal" : systemStatus?.latency.host ?? "Checking..."}
-                  isLoading={isStatusLoading}
-                />
-              </div>
-            </div>
-          </div>
-
+          </SectionCard>
         </div>
       </div>
 
-      <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">
+      <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-50 pt-8">
         Raymond Gray Platform v4.0.5
       </p>
     </div>
@@ -519,22 +162,21 @@ export default function SettingsPage() {
 
 function StatusItem({ icon, label, value, host, isLoading }: { icon: React.ReactNode, label: string, value: string, host: string, isLoading?: boolean }) {
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-2 opacity-40">
+    <div className="flex flex-col space-y-1.5 p-4 rounded-xl border border-border bg-muted/30">
+      <div className="flex items-center gap-2 text-muted-foreground">
         {icon}
-        <p className="text-[10px] font-black uppercase tracking-widest">{label}</p>
+        <span className="text-xs font-semibold uppercase tracking-wider">{label}</span>
       </div>
       <div className={isLoading ? "animate-pulse" : ""}>
-        <p className={`text-lg font-black tracking-tight leading-none mb-1 ${
+        <p className={`text-sm font-bold ${
           value === 'Connected' || value === 'Operational' || value === 'Optimal' || value === 'Production'
             ? 'text-primary'
             : value === 'Error' || value === 'Disconnected'
             ? 'text-destructive'
             : 'text-amber-500'
         }`}>{value}</p>
-        <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-tighter">{host}</p>
+        <p className="text-xs text-muted-foreground mt-0.5">{host}</p>
       </div>
-
     </div>
   );
 }

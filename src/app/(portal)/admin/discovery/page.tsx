@@ -69,8 +69,8 @@ export default function DiscoveryReportsPage() {
             {/* HEADER SECTION */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
-                    <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Compliance & Audit Vault</h1>
-                    <p className="text-muted-foreground font-medium mt-1">Secure operational archive covering systemic infrastructure intelligence and validation audits.</p>
+                    <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Site Audits</h1>
+                    <p className="text-muted-foreground font-medium mt-1">All site audit reports and facility review notes.</p>
                 </div>
                 <Button asChild size="lg" className="w-full md:w-auto gap-3 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 active:scale-[0.98]">
                     <Link href="/admin/discovery/new">
@@ -97,7 +97,7 @@ export default function DiscoveryReportsPage() {
             {error && (
                 <div className="bg-destructive/10 text-destructive border border-destructive/20 p-4 rounded-xl text-sm font-black uppercase tracking-widest flex items-center gap-3">
                     <span className="w-2 h-2 rounded-full bg-destructive animate-pulse"></span>
-                    Sync Error: {error}
+                    Error: {error}
                 </div>
             )}
 
@@ -205,7 +205,7 @@ export default function DiscoveryReportsPage() {
                       ))}
                   </div>
 
-                  {/* Unified Pagination Matrix */}
+                  {/* Pagination */}
                   {totalPages > 1 && (
                       <div className="flex justify-between items-center pt-4 border-t border-border/30">
                           <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">

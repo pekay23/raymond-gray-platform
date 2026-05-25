@@ -64,8 +64,8 @@ export default function MasterLedgerPage() {
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Master Ledger</h1>
-          <p className="text-muted-foreground font-medium mt-1">Unified operational view of all facilities and vehicle requests.</p>
+          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Support Requests</h1>
+          <p className="text-muted-foreground font-medium mt-1">All facility and vehicle requests in one place.</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
@@ -110,7 +110,7 @@ export default function MasterLedgerPage() {
       {isLoading ? (
         <div className="p-24 text-center">
           <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-50 mb-4" />
-          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Compiling master record...</p>
+          <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading requests...</p>
         </div>
       ) : filteredLedger.length === 0 ? (
         <Card className="rounded-3xl p-20 text-center">
@@ -129,7 +129,7 @@ export default function MasterLedgerPage() {
                   <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">ID & Date</TableHead>
                   <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Requestor</TableHead>
                   <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Category</TableHead>
-                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Operational Summary</TableHead>
+                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Summary</TableHead>
                   <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Status</TableHead>
                   <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Review</TableHead>
                 </TableRow>
@@ -195,7 +195,7 @@ export default function MasterLedgerPage() {
       )}
       
       <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 py-6">
-        Consolidated Audit Log
+        Request Log
       </p>
     </div>
   );

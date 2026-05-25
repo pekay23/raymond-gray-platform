@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function Page() {
-  redirect("/admin/domains/security");
+  redirect("/admin/service-areas/security");
 }

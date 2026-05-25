@@ -8,7 +8,7 @@ interface SectionShellProps extends React.HTMLAttributes<HTMLElement> {
   as?: "section" | "div" | "header" | "footer";
   padded?: boolean;
   maxWidth?: "default" | "full" | "narrow";
-  variant?: "light" | "dark" | "transparent";
+  variant?: "light" | "muted" | "warm" | "dark" | "transparent";
 }
 
 export const SectionShell: React.FC<SectionShellProps> = ({
@@ -23,6 +23,8 @@ export const SectionShell: React.FC<SectionShellProps> = ({
 }) => {
   const variantClasses = {
     light: "bg-white text-rg-ink",
+    muted: "bg-rg-muted text-rg-ink",
+    warm: "bg-rg-warm text-rg-ink",
     dark: "bg-rg-invert-bg text-rg-invert-ink",
     transparent: "bg-transparent",
   };

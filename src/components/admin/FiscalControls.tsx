@@ -51,13 +51,13 @@ export function FiscalControls({
       });
 
       if (res.ok) {
-        toast.success("Ledger entry validated and saved");
+        toast.success("Financial details saved");
         router.refresh();
       } else {
-        toast.error("Failed to save operational finance data");
+        toast.error("Failed to save financial details");
       }
     } catch (err) {
-      toast.error("Strategic networking fault encountered");
+      toast.error("Network error while saving");
     }
     setIsLoading(false);
   };
@@ -69,7 +69,7 @@ export function FiscalControls({
           <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
             <Wallet className="w-5 h-5" />
           </div>
-          <CardTitle className="text-xs font-black uppercase tracking-widest text-foreground">Financial Ledger</CardTitle>
+          <CardTitle className="text-xs font-black uppercase tracking-widest text-foreground">Financial Details</CardTitle>
         </div>
         
         <div className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${
@@ -158,7 +158,7 @@ export function FiscalControls({
           className="w-full h-11 rounded-xl gap-2 font-black uppercase tracking-widest text-xs shadow-xl shadow-emerald-500/20 hover:bg-emerald-600 transition-all active:scale-[0.98]"
         >
           {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-          Finalize Commit
+          Save Details
         </Button>
       </CardContent>
     </Card>

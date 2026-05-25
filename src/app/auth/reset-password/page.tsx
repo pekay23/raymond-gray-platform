@@ -1,14 +1,11 @@
 "use client";
 
 import { useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Loader2, CheckCircle, AlertCircle, Lock } from "lucide-react";
+import { createClient } from "@/utils/supabase/client";
 
 function ResetPasswordForm() {
-  const searchParams = useSearchParams();
-  const token = searchParams.get("token");
-
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -23,27 +20,16 @@ function ResetPasswordForm() {
       return;
     }
 
-    if (!token) {
-        setStatus("error");
-        setMessage("Invalid or missing token");
-        return;
-    }
-
     setStatus("loading");
 
     try {
-      const res = await fetch("/api/auth/reset-password/confirm", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, password }),
-      });
-
-      if (res.ok) {
-        setStatus("success");
-      } else {
-        const data = await res.json();
+      const supabase = createClient();
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) {
         setStatus("error");
-        setMessage(data.error || "Failed to reset password");
+        setMessage(error.message || "Failed to reset password. Your reset link may have expired.");
+      } else {
+        setStatus("success");
       }
     } catch {
       setStatus("error");

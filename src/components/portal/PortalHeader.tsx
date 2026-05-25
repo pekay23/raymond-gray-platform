@@ -1,14 +1,38 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, Bell, Search, Calendar, X, CheckCircle, Clock, AlertCircle, TrendingUp, Inbox, Loader2, Car, User, FileText, ChevronRight } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  AlertCircle,
+  Bell,
+  Building,
+  Car,
+  CheckCircle,
+  ChevronRight,
+  Clock,
+  FileText,
+  HardDrive,
+  Inbox,
+  Loader2,
+  Menu,
+  Search,
+  TrendingUp,
+  User,
+  X,
+} from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { toast } from "sonner";
-import { format } from "date-fns";
-import { useRouter, usePathname } from "next/navigation";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import type { PortalConfig } from "./portal-config";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import type { NavItem, PortalConfig } from "./portal-config";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface PortalHeaderProps {
   onMenuClick: () => void;
@@ -27,76 +51,161 @@ interface Notification {
 
 interface SearchResult {
   id: string | number;
-  type: 'INQUIRY' | 'VEHICLE' | 'USER';
+  type: "INQUIRY" | "VEHICLE" | "USER" | "COMPANY" | "EQUIPMENT" | "TASK";
   title: string;
   subtitle: string;
   url: string;
 }
 
+function getNotificationIcon(type: string) {
+  switch (type) {
+    case "TASK":
+      return Clock;
+    case "CONFIRMATION":
+      return CheckCircle;
+    case "REQUEST":
+      return AlertCircle;
+    default:
+      return TrendingUp;
+  }
+}
+
+function getNotificationColor(type: string) {
+  switch (type) {
+    case "TASK":
+      return "bg-warning/10 text-warning";
+    case "CONFIRMATION":
+      return "bg-primary/10 text-primary";
+    case "REQUEST":
+      return "bg-destructive/10 text-destructive";
+    default:
+      return "bg-info/10 text-info";
+  }
+}
+
+function getResultIcon(type: SearchResult["type"]) {
+  switch (type) {
+    case "VEHICLE":
+      return Car;
+    case "USER":
+      return User;
+    case "COMPANY":
+      return Building;
+    case "EQUIPMENT":
+      return HardDrive;
+    case "TASK":
+      return Clock;
+    default:
+      return FileText;
+  }
+}
+
+function formatNotificationTime(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+
+  return date.toLocaleString([], {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export function PortalHeader({ onMenuClick, config }: PortalHeaderProps) {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
-  
-  const [showSearch, setShowSearch] = useState(false);
+  const [showCommand, setShowCommand] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [isSearching, setIsSearching] = useState(false);
-  const [currentTime, setCurrentTime] = useState<Date | null>(null);
 
   const router = useRouter();
   const pathname = usePathname();
-
   const isAdmin = pathname.startsWith("/admin");
 
-  // 0. Real-time Local Clock Tick
+  const navItems = useMemo(
+    () =>
+      config.navSections.flatMap((section) =>
+        section.items.map((item) => ({
+          ...item,
+          section: section.label ?? config.portalName,
+        }))
+      ),
+    [config.navSections, config.portalName]
+  );
+
+  const filteredNavItems = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return navItems.slice(0, 6);
+
+    return navItems
+      .filter((item) =>
+        `${item.label} ${item.section}`.toLowerCase().includes(query)
+      )
+      .slice(0, 6);
+  }, [navItems, searchQuery]);
+
   useEffect(() => {
-    setCurrentTime(new Date());
-    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
-    return () => clearInterval(timer);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setShowCommand(true);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // 1. Universal Live Search Logic
   useEffect(() => {
-    if (!isAdmin || !searchQuery || searchQuery.length < 2) {
+    if (!showCommand) {
+      setSearchQuery("");
+      setSearchResults([]);
+      setIsSearching(false);
+    }
+  }, [showCommand]);
+
+  useEffect(() => {
+    const query = searchQuery.trim();
+    if (!isAdmin || query.length < 2) {
       setSearchResults([]);
       return;
     }
 
-    const delayDebounce = setTimeout(async () => {
+    const delayDebounce = window.setTimeout(async () => {
       setIsSearching(true);
       try {
-        const res = await fetch(`/api/admin/universal-search?q=${encodeURIComponent(searchQuery)}`);
+        const res = await fetch(`/api/admin/universal-search?q=${encodeURIComponent(query)}`);
         if (res.ok) {
           const data = await res.json();
           setSearchResults(data.results || []);
         }
-      } catch (e) {
-        console.error("Live search fault", e);
+      } catch (error) {
+        console.error("Universal search failed", error);
       } finally {
         setIsSearching(false);
       }
-    }, 350);
+    }, 250);
 
-    return () => clearTimeout(delayDebounce);
+    return () => window.clearTimeout(delayDebounce);
   }, [searchQuery, isAdmin]);
 
-  // 2. Notifications Handlers
   useEffect(() => {
     const fetchNotifications = async () => {
       try {
         const res = await fetch("/api/notifications");
         if (res.ok) {
-          const data = await res.json();
-          setNotifications(data);
+          setNotifications(await res.json());
         }
-      } catch (e) {
-        console.error("Failed to fetch notifications", e);
+      } catch (error) {
+        console.error("Failed to fetch notifications", error);
       }
     };
 
     fetchNotifications();
-    const interval = setInterval(fetchNotifications, 30000);
-    return () => clearInterval(interval);
+    const interval = window.setInterval(fetchNotifications, 30000);
+    return () => window.clearInterval(interval);
   }, []);
 
   const markAsRead = async (id?: string) => {
@@ -107,222 +216,281 @@ export function PortalHeader({ onMenuClick, config }: PortalHeaderProps) {
       });
       const res = await fetch("/api/notifications");
       if (res.ok) setNotifications(await res.json());
-    } catch (e) {
-      console.error("Failed to mark as read", e);
+    } catch (error) {
+      console.error("Failed to update notifications", error);
     }
   };
 
-  const getNotificationIcon = (type: string) => {
-    switch (type) {
-      case "TASK": return Clock;
-      case "CONFIRMATION": return CheckCircle;
-      case "REQUEST": return AlertCircle;
-      default: return TrendingUp;
-    }
+  const navigateTo = (href: string) => {
+    router.push(href);
+    setShowCommand(false);
+    setShowNotifications(false);
   };
 
-  const getNotificationColor = (type: string) => {
-    switch (type) {
-      case "TASK": return "text-warning bg-warning/10";
-      case "CONFIRMATION": return "text-primary bg-primary/10";
-      case "REQUEST": return "text-destructive bg-destructive/10";
-      default: return "text-info bg-info/10";
-    }
-  };
-
-  const unreadCount = notifications.filter(n => !n.read).length;
-
-  const renderResultIcon = (type: string) => {
-    switch (type) {
-      case 'VEHICLE': return <Car className="w-3.5 h-3.5" />;
-      case 'USER': return <User className="w-3.5 h-3.5" />;
-      default: return <FileText className="w-3.5 h-3.5" />;
-    }
-  };
+  const unreadCount = notifications.filter((notification) => !notification.read).length;
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-background/80 backdrop-blur-md border-b border-border flex items-center justify-between px-4 lg:px-8 portal-header">
-      <div className="flex items-center gap-4 min-w-0 overflow-hidden">
-        <button
-          onClick={onMenuClick}
-          className="lg:hidden p-2 -ml-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-          aria-label="Open sidebar"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
-        <div className="portal-mobile-mark lg:hidden">
-          <span>{config.portalName}</span>
-        </div>
-        <Breadcrumbs />
-      </div>
-
-      <div className="flex items-center gap-3 shrink-0">
-
-        <div className="hidden min-[1100px]:flex items-center gap-2.5 px-3 py-1.5 bg-muted/30 border border-border/50 rounded-xl mr-2">
-          <Calendar className="w-3.5 h-3.5 text-primary" />
-          <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground whitespace-nowrap flex items-center gap-2">
-            {format(new Date(), 'EEEE, MMMM do')}
-            {currentTime && (
-              <>
-                <span className="w-1 h-1 rounded-full bg-border" />
-                <span className="text-foreground font-mono font-bold lowercase">{format(currentTime, 'hh:mm:ss a')}</span>
-              </>
-            )}
-          </span>
+    <>
+      <header className="sticky top-0 z-30 flex min-h-16 items-center justify-between border-b border-border/70 bg-background/95 px-4 supports-backdrop-filter:bg-background/85 supports-backdrop-filter:backdrop-blur lg:px-6">
+        <div className="flex min-w-0 items-center gap-3 overflow-hidden">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-lg"
+            onClick={onMenuClick}
+            className="-ml-2 lg:hidden"
+            aria-label="Open navigation"
+          >
+            <Menu className="size-5" />
+          </Button>
+          <div className="portal-mobile-mark lg:hidden">
+            <span>{config.portalName}</span>
+          </div>
+          <Breadcrumbs />
         </div>
 
-        {/* UPGRADED: Live Search Command Popover */}
-        <Popover open={showSearch} onOpenChange={setShowSearch}>
-          <PopoverTrigger asChild>
-            <button
-              className={`p-2 rounded-xl transition-all ${showSearch ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-accent'}`}
-              aria-label="Global Search"
-            >
-              <Search className="w-5 h-5 opacity-70" />
-            </button>
-          </PopoverTrigger>
-          <PopoverContent align="end" className="w-[22rem] md:w-[26rem] rounded-2xl p-0 overflow-hidden shadow-2xl border-border/50">
-            <div className="p-2 border-b border-border/50 relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground opacity-50" />
-              <Input
-                autoFocus
-                type="text"
-                placeholder="Type to search anything..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-11 pr-10 py-5 rounded-xl border-transparent bg-muted/50 focus-visible:bg-background font-bold text-sm shadow-none"
-                aria-label="Search"
-              />
-              {isSearching ? (
-                <Loader2 className="absolute right-5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 animate-spin text-primary" />
-              ) : searchQuery ? (
-                <button onClick={() => setSearchQuery("")} className="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-muted">
-                  <X className="w-3.5 h-3.5 opacity-50" />
-                </button>
-              ) : null}
-            </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setShowCommand(true)}
+            className="hidden h-9 min-w-[14rem] justify-start gap-2 bg-background px-3 text-muted-foreground md:inline-flex"
+            aria-label="Open command palette"
+          >
+            <Search className="size-4" />
+            <span className="text-sm">Search or jump to...</span>
+            <span className="ml-auto rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+              Ctrl K
+            </span>
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-lg"
+            onClick={() => setShowCommand(true)}
+            className="md:hidden"
+            aria-label="Open command palette"
+          >
+            <Search className="size-5" />
+          </Button>
 
-            <div className="max-h-[320px] overflow-y-auto p-2 no-scrollbar space-y-1">
-              {!isAdmin ? (
-                 <div className="p-8 text-center text-xs font-medium text-muted-foreground">Press Enter to lookup basic requests.</div>
-              ) : searchQuery.length < 2 ? (
-                 <div className="p-6 text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-40 flex flex-col items-center gap-2">
-                    <Search className="w-6 h-6 opacity-30" />
-                    Search System Universe
-                 </div>
-              ) : searchResults.length === 0 && !isSearching ? (
-                 <div className="p-8 text-center">
-                    <p className="text-xs font-bold text-muted-foreground italic">Zero tactical matches.</p>
-                 </div>
-              ) : (
-                searchResults.map((result, idx) => (
-                  <button
-                    key={`${result.type}-${result.id}-${idx}`}
-                    onClick={() => {
-                      router.push(result.url);
-                      setShowSearch(false);
-                      setSearchQuery("");
-                    }}
-                    className="w-full flex items-center gap-4 p-3 hover:bg-muted/60 rounded-xl transition-colors group text-left border border-transparent hover:border-border/50"
-                  >
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border shadow-sm ${
-                      result.type === 'VEHICLE' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600' : 
-                      result.type === 'USER' ? 'bg-purple-500/10 border-purple-500/20 text-purple-600' : 
-                      'bg-blue-500/10 border-blue-500/20 text-blue-600'
-                    }`}>
-                      {renderResultIcon(result.type)}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                       <p className="font-bold text-sm text-foreground tracking-tight truncate leading-snug group-hover:text-primary transition-colors">
-                          {result.title}
-                       </p>
-                       <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60 truncate">
-                          {result.subtitle}
-                       </p>
-                    </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0" />
-                  </button>
-                ))
-              )}
-            </div>
-            
-            {searchQuery.length >= 2 && isAdmin && (
-              <div className="p-2 bg-muted/20 border-t border-border/50 text-center">
-                 <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-[0.2em]">System Universal Search</p>
-              </div>
-            )}
-          </PopoverContent>
-        </Popover>
+          <ThemeToggle />
 
-        {/* Notifications Popover */}
-        <Popover open={showNotifications} onOpenChange={setShowNotifications}>
-          <PopoverTrigger asChild>
-            <button
-              className={`p-2 rounded-xl transition-all relative ${showNotifications ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-accent'}`}
-              aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
-            >
-              <Bell className="w-5 h-5 opacity-70" />
-              {unreadCount > 0 && (
-                <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-background animate-pulse" />
-              )}
-            </button>
-          </PopoverTrigger>
-          <PopoverContent align="end" className="w-80 rounded-2xl p-0 overflow-hidden shadow-2xl border-border/50">
-            <div className="p-4 border-b border-border bg-muted/20 flex justify-between items-center">
-              <h3 className="text-xs font-black uppercase tracking-widest text-foreground">Notifications</h3>
-              <span className={`text-[10px] font-bold ${unreadCount > 0 ? 'text-primary bg-primary/10' : 'text-muted-foreground bg-muted'} px-2 py-0.5 rounded-full`}>
-                {unreadCount} New
-              </span>
-            </div>
-            <div className="max-h-96 overflow-y-auto no-scrollbar">
-              {notifications.length === 0 ? (
-                <div className="p-8 text-center">
-                  <Inbox className="w-8 h-8 text-muted-foreground/30 mx-auto mb-2" />
-                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">No notifications</p>
-                </div>
-              ) : (
-                notifications.map((n) => {
-                  const Icon = getNotificationIcon(n.type);
-                  return (
-                    <button
-                      key={n.id}
-                      onClick={() => {
-                        if (n.link) router.push(n.link);
-                        markAsRead(n.id);
-                        setShowNotifications(false);
-                      }}
-                      className={`w-full p-4 border-b border-border/50 hover:bg-muted/30 transition-all flex items-start gap-4 text-left group ${!n.read ? 'bg-primary/5' : ''}`}
-                    >
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center border border-current shrink-0 ${getNotificationColor(n.type)}`}>
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex justify-between items-start mb-1">
-                          <span className="text-[9px] font-black uppercase tracking-tighter opacity-40">{n.type}</span>
-                          <span className="text-[9px] font-bold text-muted-foreground">
-                            {new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          </span>
-                        </div>
-                        <p className={`text-xs font-bold truncate group-hover:text-primary transition-colors ${!n.read ? 'text-foreground' : 'text-muted-foreground'}`}>
-                          {n.title}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })
-              )}
-            </div>
-            {notifications.length > 0 && (
-              <button
-                onClick={() => markAsRead()}
-                className="w-full py-3 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary border-t border-border transition-colors bg-muted/5 group flex items-center justify-center gap-2"
+          <Popover open={showNotifications} onOpenChange={setShowNotifications}>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-lg"
+                className="relative"
+                aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ""}`}
               >
-                Clear all
-              </button>
+                <Bell className="size-5" />
+                {unreadCount > 0 && (
+                  <span className="absolute right-2 top-2 size-2 rounded-full bg-primary ring-2 ring-background" />
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-xl p-0">
+              <div className="flex items-center justify-between border-b border-border bg-muted/40 px-4 py-3">
+                <div>
+                  <h2 className="text-sm font-bold text-foreground">Notification center</h2>
+                  <p className="text-xs text-muted-foreground">
+                    {unreadCount > 0 ? `${unreadCount} unread update${unreadCount === 1 ? "" : "s"}` : "All caught up"}
+                  </p>
+                </div>
+                {notifications.length > 0 && (
+                  <Button type="button" variant="ghost" size="sm" onClick={() => markAsRead()}>
+                    Mark all read
+                  </Button>
+                )}
+              </div>
+
+              <div className="max-h-[28rem] overflow-y-auto">
+                {notifications.length === 0 ? (
+                  <div className="flex flex-col items-center gap-3 p-8 text-center">
+                    <Inbox className="size-8 text-muted-foreground/40" />
+                    <div>
+                      <p className="text-sm font-medium text-foreground">No notifications</p>
+                      <p className="mt-1 text-xs text-muted-foreground">New work, requests, and system updates will land here.</p>
+                    </div>
+                  </div>
+                ) : (
+                  notifications.map((notification) => {
+                    const Icon = getNotificationIcon(notification.type);
+
+                    return (
+                      <button
+                        key={notification.id}
+                        type="button"
+                        onClick={() => {
+                          if (notification.link) navigateTo(notification.link);
+                          markAsRead(notification.id);
+                        }}
+                        className={cn(
+                          "flex min-h-20 w-full gap-3 border-b border-border/60 px-4 py-3 text-left transition-colors duration-150 hover:bg-muted/50",
+                          !notification.read && "bg-primary/5"
+                        )}
+                      >
+                        <span className={cn("mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md", getNotificationColor(notification.type))}>
+                          <Icon className="size-4" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-start justify-between gap-3">
+                            <span className="truncate text-sm font-bold text-foreground">{notification.title}</span>
+                            <span className="shrink-0 text-[11px] text-muted-foreground">
+                              {formatNotificationTime(notification.createdAt)}
+                            </span>
+                          </span>
+                          {notification.message && (
+                            <span className="mt-1 line-clamp-2 block text-xs leading-5 text-muted-foreground">
+                              {notification.message}
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </PopoverContent>
+          </Popover>
+        </div>
+      </header>
+
+      <Dialog open={showCommand} onOpenChange={setShowCommand}>
+        <DialogContent className="top-[12vh] max-w-[min(44rem,calc(100vw-2rem))] translate-y-0 gap-0 overflow-hidden p-0" showCloseButton={false}>
+          <DialogTitle className="sr-only">Command palette</DialogTitle>
+          <DialogDescription className="sr-only">
+            Search records and navigate through the portal.
+          </DialogDescription>
+          <div className="relative border-b border-border">
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              autoFocus
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder={isAdmin ? "Search work, companies, users, fleet..." : "Search navigation..."}
+              className="h-14 rounded-none border-0 bg-background pl-11 pr-12 text-base shadow-none focus-visible:ring-0"
+              aria-label="Command search"
+            />
+            {isSearching ? (
+              <Loader2 className="absolute right-4 top-1/2 size-4 -translate-y-1/2 animate-spin text-primary" />
+            ) : searchQuery ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2"
+                aria-label="Clear search"
+              >
+                <X className="size-4" />
+              </Button>
+            ) : null}
+          </div>
+
+          <div className="max-h-[28rem] overflow-y-auto p-2">
+            {filteredNavItems.length > 0 && (
+              <CommandGroup title={searchQuery ? "Navigation matches" : "Quick navigation"}>
+                {filteredNavItems.map((item) => (
+                  <NavCommandButton key={item.href} item={item} onSelect={() => navigateTo(item.href)} />
+                ))}
+              </CommandGroup>
             )}
-          </PopoverContent>
-        </Popover>
-      </div>
-    </header>
+
+            {isAdmin && searchQuery.trim().length >= 2 && (
+              <CommandGroup title="Records">
+                {searchResults.length === 0 && !isSearching ? (
+                  <div className="flex items-center gap-3 rounded-md px-3 py-6 text-sm text-muted-foreground">
+                    <Inbox className="size-4" />
+                    No matching records found.
+                  </div>
+                ) : (
+                  searchResults.map((result, index) => (
+                    <SearchCommandButton
+                      key={`${result.type}-${result.id}-${index}`}
+                      result={result}
+                      onSelect={() => navigateTo(result.url)}
+                    />
+                  ))
+                )}
+              </CommandGroup>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
+function CommandGroup({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="py-1">
+      <h3 className="px-3 py-2 text-[11px] font-medium uppercase text-muted-foreground">
+        {title}
+      </h3>
+      <div className="space-y-1">{children}</div>
+    </section>
+  );
+}
+
+function NavCommandButton({
+  item,
+  onSelect,
+}: {
+  item: NavItem & { section: string };
+  onSelect: () => void;
+}) {
+  const Icon = item.icon;
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      className="flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors duration-150 hover:bg-muted"
+    >
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+        <Icon className="size-4" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-bold text-foreground">{item.label}</span>
+        <span className="block truncate text-xs text-muted-foreground">{item.section}</span>
+      </span>
+      <ChevronRight className="size-4 text-muted-foreground" />
+    </button>
+  );
+}
+
+function SearchCommandButton({
+  result,
+  onSelect,
+}: {
+  result: SearchResult;
+  onSelect: () => void;
+}) {
+  const Icon = getResultIcon(result.type);
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      className="flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors duration-150 hover:bg-muted"
+    >
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+        <Icon className="size-4" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-bold text-foreground">{result.title}</span>
+        <span className="block truncate text-xs text-muted-foreground">{result.subtitle}</span>
+      </span>
+      <ChevronRight className="size-4 text-muted-foreground" />
+    </button>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useSession } from "next-auth/react";
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { type PortalType, portalConfigs } from "./portal-config";
 import { PortalSidebar } from "./PortalSidebar";
@@ -11,20 +10,21 @@ import { MobileSheet } from "./MobileSheet";
 interface PortalShellProps {
   portalType: PortalType;
   children: React.ReactNode;
+  userName: string;
+  userRole: string;
 }
 
-export function PortalShell({ portalType, children }: PortalShellProps) {
+export function PortalShell({ portalType, children, userName, userRole }: PortalShellProps) {
   const config = portalConfigs[portalType];
-  
-  const { data: session, status } = useSession();
-  const [isCollapsed, setIsCollapsed] = useState(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem(`portal-collapsed-${config.portalSlug}`);
-      return saved === "true";
-    }
-    return false;
-  });
+
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem(`portal-collapsed-${config.portalSlug}`);
+    const timer = setTimeout(() => setIsCollapsed(saved === "true"), 0);
+    return () => clearTimeout(timer);
+  }, [config.portalSlug]);
 
   const toggleCollapse = () => {
     const next = !isCollapsed;
@@ -32,19 +32,7 @@ export function PortalShell({ portalType, children }: PortalShellProps) {
     localStorage.setItem(`portal-collapsed-${config.portalSlug}`, String(next));
   };
 
-  // Middleware handles auth redirects — just show loading spinner while session hydrates
-  if (status === "loading") {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="w-8 h-8 border-2 border-primary/20 border-t-primary rounded-full animate-spin shadow-sm" />
-      </div>
-    );
-  }
-
-  const userName = session?.user?.name || "User";
-  const userRole = (session?.user?.role as string) || "";
   const shellStyle = {
-    "--portal-accent": config.accentColor,
     "--portal-image": `url(${config.portalImage})`,
   } as CSSProperties;
 
@@ -55,17 +43,10 @@ export function PortalShell({ portalType, children }: PortalShellProps) {
         className={`rg-portal rg-portal--${config.portalSlug} min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary`}
         style={shellStyle}
       >
-        <div 
-          className="portal-atmosphere" 
-          aria-hidden="true" 
-          style={{ 
-            background: 'radial-gradient(circle at 82% 10%, color-mix(in oklch, var(--portal-accent), transparent 84%), transparent 28%), linear-gradient(to bottom, transparent 0 62%, color-mix(in oklch, var(--portal-accent), transparent 92%) 100%)' 
-          }} 
-        />
         {/* Desktop Sidebar */}
         <aside
-          className={`hidden lg:flex lg:flex-col fixed top-0 left-0 bottom-0 z-40 bg-sidebar border-r border-sidebar-border/50 transition-all duration-300 ease-in-out shadow-sm portal-sidebar-frame
-            ${isCollapsed ? "w-20" : "w-64"}
+          className={`fixed top-0 bottom-0 left-0 z-40 hidden border-r border-sidebar-border bg-sidebar transition-[width] duration-200 ease-out lg:flex lg:flex-col
+            ${isCollapsed ? "w-16" : "w-[17rem]"}
           `}
         >
           <PortalSidebar
@@ -90,18 +71,18 @@ export function PortalShell({ portalType, children }: PortalShellProps) {
         </MobileSheet>
 
         {/* Main Content Area */}
-        <div className={`flex-1 flex flex-col min-h-screen overflow-x-hidden transition-all duration-300 ease-in-out ${isCollapsed ? "lg:ml-20" : "lg:ml-64"}`}>
+        <div className={`flex min-h-screen flex-1 flex-col overflow-x-hidden transition-[margin-left] duration-200 ease-out ${isCollapsed ? "lg:ml-16" : "lg:ml-[17rem]"}`}>
           <PortalHeader
             onMenuClick={() => setIsMobileOpen(true)}
             config={config}
           />
-          <main id="main-content" className="flex-1 p-4 lg:px-6 lg:py-8 w-full relative">
+          <main id="main-content" className="relative w-full flex-1 p-4 lg:px-6 lg:py-8">
             {children}
           </main>
           
           {/* Subtle footer inside portal */}
-          <footer className="p-6 border-t border-border/50 text-center">
-            <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-widest opacity-50">
+          <footer className="border-t border-border/60 p-5 text-center">
+            <p className="text-[11px] font-medium uppercase text-muted-foreground/70">
               © {new Date().getFullYear()} Raymond Gray Limited
             </p>
           </footer>

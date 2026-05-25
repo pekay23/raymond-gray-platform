@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { redirect } from "next/navigation";
+import { TechnicianTaskActions } from "@/components/portal/TechnicianTaskActions";
 
 export default async function TechJobsList({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
   const { search } = await searchParams;
@@ -41,7 +42,27 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
     orderBy: { createdAt: "desc" }
   });
 
-  const totalJobs = jobs.length + vehicleJobs.length;
+  const tasks = await prisma.task.findMany({
+    where: {
+      assigneeId: session.user.id,
+      status: { notIn: ["COMPLETED", "CANCELLED"] },
+      OR: search ? [
+        { ref: { contains: search, mode: "insensitive" } },
+        { title: { contains: search, mode: "insensitive" } },
+        { description: { contains: search, mode: "insensitive" } },
+        { company: { name: { contains: search, mode: "insensitive" } } },
+        { facility: { name: { contains: search, mode: "insensitive" } } },
+      ] : undefined,
+    },
+    orderBy: [{ dueDate: "asc" }, { createdAt: "desc" }],
+    include: {
+      company: { select: { name: true } },
+      facility: { select: { name: true, address: true, city: true } },
+      equipment: { select: { name: true, assetTag: true } },
+    },
+  });
+
+  const totalJobs = jobs.length + vehicleJobs.length + tasks.length;
 
   // Combine into a single list for unified display
   const allJobs = [
@@ -55,6 +76,7 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
       detail: null as string | null,
       createdAt: job.createdAt,
       href: `/technician/jobs/${job.id}`,
+      taskStatusActions: false,
     })),
     ...vehicleJobs.map(vJob => ({
       id: vJob.id,
@@ -66,6 +88,19 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
       detail: `${vJob.vehicleMake} ${vJob.vehicleModel} · ${vJob.regNumber}`,
       createdAt: vJob.createdAt,
       href: `/technician/vehicle-jobs/${vJob.id}`,
+      taskStatusActions: false,
+    })),
+    ...tasks.map(task => ({
+      id: task.id,
+      name: task.company?.name || task.facility?.name || "Work order",
+      description: task.description || task.title,
+      status: task.status,
+      type: "Work Order" as const,
+      location: task.facility?.address || task.facility?.city || null,
+      detail: `${task.ref} · ${task.title}${task.equipment?.name ? ` · ${task.equipment.name}` : ""}`,
+      createdAt: task.dueDate || task.createdAt,
+      href: `/technician/jobs`,
+      taskStatusActions: true,
     })),
   ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 
@@ -106,7 +141,7 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
                 </TableHeader>
                 <TableBody>
                   {allJobs.map((job) => (
-                    <TableRow key={job.id} className="group">
+                    <TableRow key={`${job.type}-${job.id}`} className="group">
                       <TableCell>
                         <div>
                           <p className="font-semibold text-foreground text-sm">{job.name}</p>
@@ -115,7 +150,9 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
                       </TableCell>
                       <TableCell>
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                          job.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" : "bg-blue-500/10 text-blue-600 border-blue-500/30"
+                          job.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" :
+                          job.type === "Work Order" ? "bg-primary/10 text-primary border-primary/30" :
+                          "bg-blue-500/10 text-blue-600 border-blue-500/30"
                         }`}>
                           {job.type}
                         </span>
@@ -139,11 +176,15 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
                         {format(new Date(job.createdAt), "MMM d, h:mm a")}
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button variant="link" size="sm" asChild className="gap-1.5 text-xs font-semibold">
-                          <Link href={job.href}>
-                            View <ArrowRight className="w-3.5 h-3.5" />
-                          </Link>
-                        </Button>
+                        {job.taskStatusActions ? (
+                          <TechnicianTaskActions taskId={job.id} status={job.status} />
+                        ) : (
+                          <Button variant="link" size="sm" asChild className="gap-1.5 text-xs font-semibold">
+                            <Link href={job.href}>
+                              View <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </Button>
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -155,14 +196,16 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
             <div className="md:hidden space-y-3">
               {allJobs.map((job) => (
                 <Link
-                  key={job.id}
+                  key={`${job.type}-${job.id}`}
                   href={job.href}
                   className="block p-4 bg-muted/20 rounded-xl border border-border hover:border-primary/30 transition-colors"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                        job.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" : "bg-blue-500/10 text-blue-600 border-blue-500/30"
+                        job.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" :
+                        job.type === "Work Order" ? "bg-primary/10 text-primary border-primary/30" :
+                        "bg-blue-500/10 text-blue-600 border-blue-500/30"
                       }`}>
                         {job.type}
                       </span>

@@ -1,61 +1,68 @@
-import NextAuth from "next-auth";
-import { authConfig } from "@/lib/auth.config";
-import { NextResponse, type NextRequest } from "next/server";
-import type { Session } from "next-auth";
-import { Role } from "@/lib/types";
+import { createServerClient } from "@supabase/ssr";
+import { type NextRequest, NextResponse } from "next/server";
+import type { Role } from "@/lib/types";
 
-/**
- * Route access rules keyed by path prefix.
- * Each entry lists which roles may access that section.
- */
+/** Route access rules keyed by path prefix. */
 const ROUTE_ROLES: Record<string, Role[]> = {
   "/admin": ["ADMIN"],
   "/technician": ["TECHNICIAN"],
   "/client": ["CLIENT", "ADMIN"],
 };
 
-const { auth } = NextAuth(authConfig);
-
-export default auth((req: NextRequest & { auth: Session | null }) => {
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  const session = req.auth;
+  let res = NextResponse.next({ request: req });
 
-  // Authenticated user visiting /signin — redirect to their dashboard
-  if (pathname === "/signin" && session) {
-    const redirectPath = getRoleDashboard(session.user?.role as Role);
-    return NextResponse.redirect(new URL(redirectPath, req.url));
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return req.cookies.getAll();
+        },
+        setAll(toSet) {
+          toSet.forEach(({ name, value }) => req.cookies.set(name, value));
+          res = NextResponse.next({ request: req });
+          toSet.forEach(({ name, value, options }) => res.cookies.set(name, value, options));
+        },
+      },
+    }
+  );
+
+  // IMPORTANT: do not run logic between client creation and getUser().
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const role = user?.app_metadata?.role as Role | undefined;
+  const status = user?.app_metadata?.status as string | undefined;
+  const isApproved = status === "APPROVED";
+
+  // Authenticated user hitting /signin → send to their dashboard.
+  if (pathname === "/signin") {
+    if (user && isApproved) return NextResponse.redirect(new URL(getRoleDashboard(role), req.url));
+    return res;
   }
 
-  // Unauthenticated — redirect to signin with callback (unless already going to signin)
-  if (!session) {
-    if (pathname === "/signin") {
-      return NextResponse.next();
-    }
+  // Unauthenticated → signin with a safe callback.
+  if (!user) {
     const signInUrl = new URL("/signin", req.url);
-    // Only allow known portal paths as callback URLs to prevent open redirects
     const safePrefixes = ["/admin", "/technician", "/client"];
-    const callbackUrl = safePrefixes.some(p => pathname.startsWith(p)) ? pathname : "/";
+    const callbackUrl = safePrefixes.some((p) => pathname.startsWith(p)) ? pathname : "/";
     signInUrl.searchParams.set("callbackUrl", callbackUrl);
     return NextResponse.redirect(signInUrl);
   }
 
-  const role = session.user?.role;
-
-  // Check each route prefix against session role
-  for (const [prefix, allowedRoles] of Object.entries(ROUTE_ROLES)) {
-    if (pathname.startsWith(prefix) && (!role || !allowedRoles.includes(role as Role))) {
-      // Redirect to appropriate dashboard if authenticated but wrong role
-      const redirectPath = getRoleDashboard(role as Role);
-      return NextResponse.redirect(new URL(redirectPath, req.url));
+  // Wrong-role access → bounce to the role's own dashboard.
+  for (const [prefix, allowed] of Object.entries(ROUTE_ROLES)) {
+    if (pathname.startsWith(prefix) && (!isApproved || !role || !allowed.includes(role))) {
+      return NextResponse.redirect(new URL(getRoleDashboard(role), req.url));
     }
   }
 
-  return NextResponse.next();
-});
+  return res;
+}
 
-/**
- * Returns the dashboard path for a given role.
- */
 function getRoleDashboard(role?: Role): string {
   switch (role) {
     case "ADMIN":
@@ -70,10 +77,5 @@ function getRoleDashboard(role?: Role): string {
 }
 
 export const config = {
-  matcher: [
-    "/admin/:path*",
-    "/client/:path*",
-    "/technician/:path*",
-    "/signin",
-  ],
+  matcher: ["/admin/:path*", "/client/:path*", "/technician/:path*", "/signin"],
 };

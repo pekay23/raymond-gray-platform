@@ -1,73 +1,127 @@
-import NextAuth, { CredentialsSignin } from "next-auth";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import Credentials from "next-auth/providers/credentials";
+import { cache } from "react";
+import { cookies } from "next/headers";
+import { createClient } from "@/utils/supabase/server";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { prisma } from "@/lib/prisma";
-import { compare } from "bcryptjs";
-import { rateLimit } from "@/lib/rate-limit";
-import type { Adapter } from "next-auth/adapters";
-import { authConfig } from "./auth.config";
+import type { Role } from "@/lib/types";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
 
-class TooManyAttemptsError extends CredentialsSignin {
-  code = "Too many login attempts. Please try again in 15 minutes.";
+export interface AppSession {
+  user: {
+    id: string; // app User.id (cuid)
+    authId: string; // Supabase auth.users.id
+    email: string | null;
+    name: string | null;
+    image: string | null;
+    role: Role;
+    status: string;
+    emailVerified: Date | null;
+  };
 }
 
-class EmailNotVerifiedError extends CredentialsSignin {
-  code = "Please verify your email before signing in. Check your inbox for the verification link.";
+const PROFILE_SELECT = {
+  id: true,
+  authId: true,
+  email: true,
+  name: true,
+  image: true,
+  role: true,
+  status: true,
+  emailVerified: true,
+} as const;
+
+type Profile = {
+  id: string;
+  authId: string | null;
+  email: string | null;
+  name: string | null;
+  image: string | null;
+  role: Role;
+  status: string;
+  emailVerified: Date | null;
+};
+
+/** Mirror the profile's role/status into the auth user's app_metadata (read by the edge middleware). Best-effort. */
+async function mirrorClaims(authId: string, role: Role, status: string) {
+  try {
+    await supabaseAdmin.auth.admin.updateUserById(authId, { app_metadata: { role, status } });
+  } catch {
+    // non-fatal — sign-in still works; claims refresh on next provisioning
+  }
 }
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
-  ...authConfig,
-  adapter: PrismaAdapter(prisma) as Adapter,
-  logger: {
-    error: (error) => {
-      console.error("[auth][error]", error);
+/**
+ * Find the app profile for a Supabase auth user, provisioning/linking as needed:
+ * - existing & linked → return it
+ * - existing by email but unlinked (migrated user, or signing in via a new
+ *   provider like Google) → set authId and mirror claims
+ * - brand-new identity (first Google/OAuth sign-in) → create a CLIENT profile
+ */
+async function resolveProfile(user: SupabaseUser): Promise<Profile | null> {
+  const existing = await prisma.user.findFirst({
+    where: { OR: [{ authId: user.id }, { email: user.email ?? "__no_email__" }] },
+    select: PROFILE_SELECT,
+  });
+
+  if (existing?.authId) return existing;
+
+  if (existing && !existing.authId) {
+    const linked = await prisma.user.update({
+      where: { id: existing.id },
+      data: { authId: user.id },
+      select: PROFILE_SELECT,
+    });
+    await mirrorClaims(user.id, linked.role, linked.status);
+    return linked;
+  }
+
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  try {
+    const created = await prisma.user.create({
+      data: {
+        authId: user.id,
+        email: user.email ?? null,
+        name: (meta.full_name as string) ?? (meta.name as string) ?? null,
+        image: (meta.avatar_url as string) ?? (meta.picture as string) ?? null,
+        role: "CLIENT",
+        status: "APPROVED",
+        emailVerified: user.email_confirmed_at ? new Date(user.email_confirmed_at) : null,
+      },
+      select: PROFILE_SELECT,
+    });
+    await mirrorClaims(user.id, created.role, created.status);
+    return created;
+  } catch {
+    // Likely a race (parallel first requests) — re-read the now-existing row.
+    return prisma.user.findFirst({ where: { authId: user.id }, select: PROFILE_SELECT });
+  }
+}
+
+/**
+ * Server-side session, backed by Supabase Auth. Returns a NextAuth-shaped
+ * session (`{ user: { id, role, ... } }`) so existing consumers keep working.
+ * Wrapped in React `cache()` to dedupe within one request.
+ */
+export const auth = cache(async (): Promise<AppSession | null> => {
+  const supabase = createClient(await cookies());
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const profile = await resolveProfile(user).catch(() => null);
+  if (!profile) return null;
+
+  return {
+    user: {
+      id: profile.id,
+      authId: user.id,
+      email: profile.email,
+      name: profile.name,
+      image: profile.image,
+      role: profile.role,
+      status: profile.status,
+      emailVerified: profile.emailVerified,
     },
-  },
-  providers: [
-    Credentials({
-      credentials: {
-        email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" },
-      },
-      async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
-          return null;
-        }
-
-        const email = credentials.email as string;
-        const password = credentials.password as string;
-
-        const { success } = rateLimit(`login:${email}`, { max: 5, windowMs: 15 * 60 * 1000 });
-        if (!success) {
-          throw new TooManyAttemptsError();
-        }
-
-        const user = await prisma.user.findUnique({
-          where: { email },
-        });
-
-        if (!user || !user.password) {
-          return null;
-        }
-
-        const isPasswordValid = await compare(password, user.password);
-        if (!isPasswordValid) {
-          return null;
-        }
-
-        if (!user.emailVerified) {
-          throw new EmailNotVerifiedError();
-        }
-
-        return {
-          id: user.id + "",
-          email: user.email,
-          name: user.name,
-          role: user.role,
-          status: user.status,
-          emailVerified: user.emailVerified,
-        };
-      },
-    }),
-  ],
+  };
 });

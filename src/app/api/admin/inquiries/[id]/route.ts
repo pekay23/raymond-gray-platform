@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { inquiryUpdateSchema } from "@/lib/validations/inquiries";
+import { CHANNELS, publishEvent } from "@/lib/realtime/events";
 
 export async function PATCH(
   req: Request,
@@ -38,6 +39,15 @@ export async function PATCH(
       where: { id: inquiryId },
       data: result.data,
     });
+
+    if (result.data.status !== undefined || result.data.technicianId !== undefined) {
+      await publishEvent(CHANNELS.ops, "job:status", {
+        id: updatedInquiry.id,
+        status: updatedInquiry.status,
+        technicianId: updatedInquiry.technicianId,
+        type: "inquiry",
+      });
+    }
 
     return NextResponse.json(updatedInquiry);
   } catch (error) {

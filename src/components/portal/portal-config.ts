@@ -1,17 +1,12 @@
 import type { LucideIcon } from "lucide-react";
 import {
   LayoutDashboard,
-  Users,
-  MessageSquare,
   FileText,
   CheckSquare,
   PlusCircle,
   Home,
   Car,
-  Settings,
-  User,
   Compass,
-  Activity,
   Wrench,
   Shield,
   Coffee,
@@ -21,10 +16,13 @@ import {
   Bell,
   BarChart3,
   HardHat,
-  Grid,
-  Droplets,
   Briefcase,
-  Snowflake
+  Snowflake,
+  Building,
+  ClipboardList,
+  Calendar,
+  Tag,
+  FileImage,
 } from "lucide-react";
 
 export interface NavItem {
@@ -73,45 +71,38 @@ export const adminConfig: PortalConfig = {
   allowedRoles: ["ADMIN"],
   navSections: [
     {
-      label: "Dashboard",
+      label: "Overview",
       items: [
         { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
-        { href: "/admin/technician-monitor", label: "Live Tracker", icon: Activity },
-        { href: "/admin/inquiries", label: "Support Requests", icon: MessageSquare },
-        { href: "/admin/updates", label: "Public Broadcasts", icon: Bell },
       ],
     },
     {
-      label: "Technical Services",
+      label: "Operations",
       items: [
-        { href: "/admin/domains/engineering", label: "M&E Engineering", icon: Wrench },
-        { href: "/admin/domains/bms", label: "BMS & HVAC", icon: Snowflake },
-        { href: "/admin/domains/energy", label: "Energy & Power", icon: Zap },
-        { href: "/admin/domains/safety", label: "Fire & Safety", icon: Flame },
-      ],
-    },
-    {
-      label: "Facilities & Help",
-      items: [
-        { href: "/admin/domains/workplace", label: "Workplace", icon: Briefcase },
-        { href: "/admin/domains/hospitality", label: "Hospitality", icon: Coffee },
-        { href: "/admin/domains/security", label: "Security", icon: Shield },
-      ],
-    },
-    {
-      label: "Fleet & Inventory",
-      items: [
-        { href: "/admin/vehicle-bookings", label: "Vehicles", icon: Car },
-        { href: "/admin/inventory", label: "Supplies", icon: Grid },
-        { href: "/admin/discovery", label: "Audits", icon: Compass },
-      ],
-    },
-    {
-      label: "System Control",
-      items: [
-        { href: "/admin/users", label: "Users", icon: Users },
+        { href: "/admin/entries", label: "Entries", icon: ClipboardList },
         { href: "/admin/reports", label: "Reports", icon: BarChart3 },
-        { href: "/admin/settings", label: "Settings", icon: Settings },
+      ],
+    },
+    {
+      label: "Service Areas",
+      items: [
+        { href: "/admin/service-areas/engineering", label: "M&E Engineering", icon: Wrench },
+        { href: "/admin/service-areas/bms", label: "BMS & HVAC", icon: Snowflake },
+        { href: "/admin/service-areas/energy", label: "Energy & Power", icon: Zap },
+        { href: "/admin/service-areas/safety", label: "Fire & Safety", icon: Flame },
+        { href: "/admin/service-areas/workplace", label: "Workplace", icon: Briefcase },
+        { href: "/admin/service-areas/hospitality", label: "Hospitality", icon: Coffee },
+        { href: "/admin/service-areas/security", label: "Security", icon: Shield },
+      ],
+    },
+    {
+      label: "Tools",
+      items: [
+        { href: "/admin/updates", label: "Public Broadcasts", icon: Bell },
+        { href: "/admin/discovery", label: "Site Audits", icon: Compass },
+        { href: "/admin/shifts", label: "Shift Rota", icon: Calendar },
+        { href: "/admin/skills", label: "Skill Categories", icon: Tag },
+        { href: "/admin/id-cards", label: "ID Cards", icon: FileImage },
       ],
     },
   ],
@@ -136,19 +127,13 @@ export const clientConfig: PortalConfig = {
   },
   navSections: [
     {
-      label: "Workspace",
+      label: "Client Portal",
       items: [
-        { href: "/client/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
-        { href: "/client/requests", label: "Request History", icon: FileText },
-        { href: "/client/facilities", label: "My Facilities", icon: Grid },
-      ],
-    },
-    {
-      label: "Accounting",
-      items: [
-        { href: "/client/reports", label: "Reports", icon: BarChart3 },
-        { href: "/client/billing", label: "Invoices", icon: ClipboardCheck },
-        { href: "/client/profile", label: "My Profile", icon: User },
+        { href: "/client/dashboard", label: "My Dashboard", icon: LayoutDashboard, exact: true },
+        { href: "/client/requests", label: "My Requests", icon: FileText },
+        { href: "/client/facilities", label: "My Facilities", icon: Building },
+        { href: "/client/reports", label: "Service Reports", icon: BarChart3 },
+        { href: "/client/billing", label: "Billing", icon: ClipboardCheck },
       ],
     },
   ],
@@ -168,25 +153,20 @@ export const technicianConfig: PortalConfig = {
   allowedRoles: ["TECHNICIAN"],
   navSections: [
     {
-      label: "Tasks",
+      label: "Field Work",
       items: [
-        { href: "/technician/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
-        { href: "/technician/jobs", label: "Building Jobs", icon: CheckSquare },
-        { href: "/technician/vehicle-jobs", label: "Car Jobs", icon: Car },
-      ],
-    },
-    {
-      label: "Paperwork",
-      items: [
-        { href: "/technician/hse", label: "Safety Form", icon: HardHat },
-        { href: "/technician/discovery", label: "Reports", icon: FileText },
-        { href: "/technician/profile", label: "Profile", icon: User },
+        { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
+        { href: "/technician/jobs", label: "Work Orders", icon: CheckSquare },
+        { href: "/technician/vehicle-jobs", label: "Vehicle Jobs", icon: Car },
+        { href: "/technician/hse", label: "Safety", icon: HardHat },
+        { href: "/technician/discovery", label: "Discovery History", icon: FileText },
       ],
     },
   ],
-  websiteLink: { href: "/", label: "Main System", icon: Home, exact: true },
+  websiteLink: { href: "/", label: "Public Portal", icon: Home, exact: true },
   settingsPath: "/technician/profile",
 };
+
 export const portalConfigs = {
   admin: adminConfig,
   client: clientConfig,

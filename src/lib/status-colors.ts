@@ -16,6 +16,7 @@ const STATUS_MAP: Record<string, StatusStyle> = {
   // Not started
   PENDING:     { bg: "bg-slate-500/10",  text: "text-slate-500",  border: "border-slate-500/30",  dot: "bg-slate-400" },
   NEW:         { bg: "bg-slate-500/10",  text: "text-slate-500",  border: "border-slate-500/30",  dot: "bg-slate-400" },
+  OPEN:        { bg: "bg-slate-500/10",  text: "text-slate-500",  border: "border-slate-500/30",  dot: "bg-slate-400" },
 
   // Awaiting action
   BOOKED:      { bg: "bg-violet-500/10", text: "text-violet-500", border: "border-violet-500/30", dot: "bg-violet-400" },
@@ -25,6 +26,7 @@ const STATUS_MAP: Record<string, StatusStyle> = {
 
   // In progress
   IN_PROGRESS: { bg: "bg-amber-500/10",  text: "text-amber-500",  border: "border-amber-500/30",  dot: "bg-amber-400" },
+  ON_HOLD:     { bg: "bg-orange-500/10", text: "text-orange-500", border: "border-orange-500/30", dot: "bg-orange-400" },
 
   // Done / positive
   RESOLVED:    { bg: "bg-emerald-500/10", text: "text-emerald-500", border: "border-emerald-500/30", dot: "bg-emerald-400" },
@@ -36,6 +38,7 @@ const STATUS_MAP: Record<string, StatusStyle> = {
 
   // User Life cycle specific overrides
   SUSPENDED:   { bg: "bg-red-500/10",     text: "text-red-500",     border: "border-red-500/30",     dot: "bg-red-500" },
+  CANCELLED:   { bg: "bg-red-500/10",     text: "text-red-500",     border: "border-red-500/30",     dot: "bg-red-500" },
 };
 
 const FALLBACK: StatusStyle = {

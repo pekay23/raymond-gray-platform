@@ -2,66 +2,62 @@
 
 This document tracks active issues, resolved workarounds, and patterns to avoid.
 
----
+## TopNav Inline Styles
 
-## ⚠️ CSS Variable Scoping — TopNav Inline Styles
-**Problem**: CSS custom properties (e.g., `--rg-bg`, `--rg-pad-x`) are scoped to `.rg-public` in `globals.css`. The `TopNav` component is rendered outside this scope (in the layout, above `<main className="rg-public">`).
+**Problem**: Public CSS custom properties are scoped to `.rg-public`, while `TopNav` renders above `<main className="rg-public">`.
 
-**Symptoms**: TopNav background, padding, and backdrop-filter don't apply when using CSS variables.
+**Resolution**: TopNav uses inline styles for layout-critical values.
 
-**Resolution**: TopNav uses **inline styles** for all layout-critical properties. This is intentional.
+**Rule**: Do not refactor TopNav to rely on `.rg-public` scoped variables unless the scope model changes.
 
-**Rule**: Do NOT refactor TopNav to use CSS variables or Tailwind classes that depend on `:root`/`.rg-public` scoped variables. If you must change TopNav styles, use inline `style={{}}` props.
+## SectionShell Must Pass HTML Attributes
 
----
+**Problem**: `data-screen-label` drives TopNav section tracking.
 
-## ⚠️ SectionShell Must Pass Through HTML Attributes
-**Problem**: `SectionShell` initially only accepted typed props (`className`, `id`, etc.) and silently dropped `data-*` attributes like `data-screen-label`.
+**Resolution**: `SectionShell` extends `React.HTMLAttributes<HTMLElement>` and spreads `{...rest}`.
 
-**Resolution**: `SectionShell` now extends `React.HTMLAttributes<HTMLElement>` and uses `{...rest}` spread to pass through all attributes.
+**Rule**: New wrapper components should preserve `data-*` attributes.
 
-**Rule**: If you create new wrapper components, always extend `React.HTMLAttributes` and spread `{...rest}` to preserve data attributes needed by the TopNav section tracker.
+## Button Text Visibility on Hero Sections
 
----
+**Problem**: Filled button text can become invisible on dark hero overlays when color is inherited incorrectly.
 
-## ⚠️ Button Text Visibility on Hero Sections  
-**Problem**: `.rg-btn-filled` button text was invisible on hero sections due to color inheritance conflicts.
+**Resolution**: `.rg-btn-filled` includes explicit color safeguards in `globals.css`.
 
-**Resolution**: Added `!important` to `color` and `border-color` on `.rg-btn-filled` and `.rg-btn-filled:hover` in `globals.css`.
+**Rule**: Use `.rg-btn rg-btn-filled` instead of custom text color overrides.
 
-**Rule**: All filled buttons must use the `.rg-btn-filled` class — never manually set button text color.
+## Tailwind 4 Theme Scoping
 
----
+**Problem**: Tailwind 4 `@theme` and CSS variable utilities can behave differently depending on whether a component is inside `.rg-public` or `.rg-portal`.
 
-## ⚠️ Tailwind 4.0 @theme Scoping
-**Problem**: Tailwind 4.0 uses `@theme` blocks that scope differently from Tailwind 3's `tailwind.config`. Some utility classes referencing CSS variables may not work as expected inside components that sit outside the `.rg-public` wrapper.
+**Rule**: Test variable-backed utilities in the component scope where they render.
 
-**Rule**: Test any new Tailwind utility class that references a CSS variable. If it doesn't apply, check whether the component is inside `.rg-public`.
+## Resolved: Section Eyebrow Labels
 
----
-
-## ✅ Resolved: Section Eyebrow Labels
-**What changed**: All visible section eyebrow labels (e.g., `<span className="rg-eyebrow"><span className="num">A</span>Section Name</span>`) have been removed from marketing pages. The `data-screen-label` attribute on sections now solely drives the TopNav section title display.
+Visible numbered section labels were removed from marketing pages. `data-screen-label` now drives the TopNav label by itself.
 
 **Rule**: Do not re-add visible numbered section labels to marketing pages.
 
----
+## Resolved: Marketing Sidebar Removal
 
-## ✅ Resolved: Sidebar Removal
-**What changed**: The marketing layout previously had a sidebar component. This was removed to achieve a full-width editorial experience matching the design handoff.
+The public marketing layout no longer has a sidebar. It uses a full-width editorial layout.
 
 **Rule**: Do not add a sidebar to `app/(marketing)/layout.tsx`.
 
----
+## Backlog: TopNav Backdrop Performance
 
-## 🔲 Backlog: Performance — backdrop-filter on TopNav
-**Issue**: `backdrop-filter: blur()` on the TopNav header may cause performance regressions on lower-end mobile devices.
+`backdrop-filter: blur()` on TopNav may cause jank on lower-end mobile devices.
 
-**Recommendation**: If jank is reported, add `will-change: transform` to the TopNav header element, or consider removing `backdrop-filter` on mobile via a media query.
+**Recommendation**: If jank is reported, add `will-change: transform` to the TopNav header or remove backdrop blur on mobile.
 
----
+## Backlog: Phase 6 Supabase RLS Hardening
 
-## 🔲 Backlog: Portal Integration
-**Issue**: The "Client Portal" and "Technician Portal" navigation items are placeholders. The actual portal functionality is not yet implemented.
+RLS is enabled, but granular policies are still pending. Server-side Prisma access currently masks this because app table reads do not yet happen directly from browser Supabase clients.
 
-**Status**: Marketing site is complete. Portal development is next phase.
+**Rule**: Do not add client-direct `supabase.from(...)` reads for app tables until role/company/assignment policies are in place.
+
+## Backlog: Portal Polish
+
+Portal IA and shell chrome are implemented, but several polish flows remain: company/facility/equipment edit UI, task checklists/comments, dispatch filters, distance-to-site/ETA, and storage uploads.
+
+**Status**: Track these as Phase 3/4 polish and Phase 6 hardening work, not as missing portal foundation.

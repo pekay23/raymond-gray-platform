@@ -1,195 +1,116 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
-import { MapPin, Wrench, Clock, CheckCircle, ArrowRight } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import Link from "next/link";
-import { format } from "date-fns";
+import { MapPin, HardDrive, ClipboardList, CheckCircle, AlertTriangle } from "lucide-react";
+import { PageHeader } from "@/components/portal/PageHeader";
+import { KpiCard } from "@/components/portal/KpiCard";
+import { SectionCard } from "@/components/portal/SectionCard";
 
 export default async function ClientFacilitiesPage() {
   const session = await auth();
-  if (!session) {
-    redirect("/signin?callbackUrl=/client/facilities");
+  if (!session) redirect("/signin?callbackUrl=/client/facilities");
+
+  const profile = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { companyId: true, company: { select: { name: true } } },
+  });
+
+  // ── Corporate client: real facilities + asset health ──
+  if (profile?.companyId) {
+    const facilities = await prisma.facility.findMany({
+      where: { companyId: profile.companyId },
+      orderBy: { name: "asc" },
+      include: {
+        equipment: { select: { status: true } },
+        _count: { select: { tasks: true } },
+      },
+    });
+
+    const totalAssets = facilities.reduce((s, f) => s + f.equipment.length, 0);
+    const attention = facilities.reduce(
+      (s, f) => s + f.equipment.filter((e) => e.status === "NEEDS_ATTENTION" || e.status === "DOWN").length,
+      0
+    );
+
+    return (
+      <div className="space-y-6 pb-12">
+        <PageHeader title="My Facilities" subtitle={`${profile.company?.name ?? "Your organisation"} — sites and assets under management.`} />
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <KpiCard label="Facilities" value={facilities.length} icon={MapPin} tone="info" />
+          <KpiCard label="Tracked assets" value={totalAssets} icon={HardDrive} tone="accent" />
+          <KpiCard label="Need attention" value={attention} icon={AlertTriangle} tone={attention > 0 ? "warning" : "success"} />
+        </div>
+
+        {facilities.length === 0 ? (
+          <SectionCard><div className="py-10 text-center"><MapPin className="mx-auto mb-3 h-10 w-10 text-muted-foreground/30" /><p className="text-sm text-muted-foreground">No facilities registered yet. Your account manager will add them during mobilisation.</p></div></SectionCard>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {facilities.map((f) => {
+              const ok = f.equipment.filter((e) => e.status === "OPERATIONAL").length;
+              const warn = f.equipment.filter((e) => e.status === "NEEDS_ATTENTION").length;
+              const down = f.equipment.filter((e) => e.status === "DOWN").length;
+              return (
+                <SectionCard key={f.id} title={f.name} description={[f.type, f.city].filter(Boolean).join(" · ") || undefined}>
+                  <div className="flex flex-wrap gap-4 text-sm">
+                    <span className="inline-flex items-center gap-1.5 text-success"><CheckCircle className="h-4 w-4" /> {ok} operational</span>
+                    {warn > 0 && <span className="inline-flex items-center gap-1.5 text-warning"><AlertTriangle className="h-4 w-4" /> {warn} attention</span>}
+                    {down > 0 && <span className="inline-flex items-center gap-1.5 text-destructive"><AlertTriangle className="h-4 w-4" /> {down} down</span>}
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground"><ClipboardList className="h-4 w-4" /> {f._count.tasks} work orders</span>
+                  </div>
+                </SectionCard>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
   }
 
+  // ── Individual client: service activity grouped by location ──
   const email = session.user.email || "";
-
-  const [inquiries, vehicleBookings] = await Promise.all([
-    prisma.inquiry.findMany({
-      where: { email },
-      select: {
-        id: true,
-        address: true,
-        status: true,
-        message: true,
-        createdAt: true,
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.vehicleBooking.findMany({
-      where: { email },
-      select: {
-        id: true,
-        location: true,
-        status: true,
-        vehicleMake: true,
-        vehicleModel: true,
-        createdAt: true,
-      },
-      orderBy: { createdAt: "desc" },
-    }),
+  const [inquiries, bookings] = await Promise.all([
+    prisma.inquiry.findMany({ where: { email }, select: { id: true, address: true, status: true }, orderBy: { createdAt: "desc" } }),
+    prisma.vehicleBooking.findMany({ where: { email }, select: { id: true, location: true, status: true }, orderBy: { createdAt: "desc" } }),
   ]);
 
-  // Group by location
-  const locationMap = new Map<
-    string,
-    { jobs: number; active: number; completed: number; lastDate: Date; items: { id: string | number; label: string; status: string; date: Date; kind: "inquiry" | "vehicle" }[] }
-  >();
-
-  for (const inq of inquiries) {
-    const loc = inq.address?.trim() || "Unspecified Location";
-    const entry = locationMap.get(loc) || { jobs: 0, active: 0, completed: 0, lastDate: inq.createdAt, items: [] };
-    entry.jobs++;
-    if (inq.status === "IN_PROGRESS" || inq.status === "ASSIGNED") entry.active++;
-    if (inq.status === "RESOLVED") entry.completed++;
-    if (inq.createdAt > entry.lastDate) entry.lastDate = inq.createdAt;
-    entry.items.push({ id: inq.id, label: inq.message.substring(0, 60), status: inq.status, date: inq.createdAt, kind: "inquiry" });
-    locationMap.set(loc, entry);
+  const locations = new Map<string, { jobs: number; active: number }>();
+  for (const i of inquiries) {
+    const loc = i.address?.trim() || "Unspecified";
+    const e = locations.get(loc) || { jobs: 0, active: 0 };
+    e.jobs++;
+    if (i.status === "IN_PROGRESS" || i.status === "ASSIGNED") e.active++;
+    locations.set(loc, e);
   }
-
-  for (const vb of vehicleBookings) {
-    const loc = vb.location?.trim() || "Unspecified Location";
-    const entry = locationMap.get(loc) || { jobs: 0, active: 0, completed: 0, lastDate: vb.createdAt, items: [] };
-    entry.jobs++;
-    if (vb.status === "IN_PROGRESS" || vb.status === "APPROVED") entry.active++;
-    if (vb.status === "COMPLETED" || vb.status === "PAID") entry.completed++;
-    if (vb.createdAt > entry.lastDate) entry.lastDate = vb.createdAt;
-    entry.items.push({ id: vb.id, label: `${vb.vehicleMake} ${vb.vehicleModel}`, status: vb.status, date: vb.createdAt, kind: "vehicle" });
-    locationMap.set(loc, entry);
+  for (const b of bookings) {
+    const loc = b.location?.trim() || "Unspecified";
+    const e = locations.get(loc) || { jobs: 0, active: 0 };
+    e.jobs++;
+    if (b.status === "IN_PROGRESS" || b.status === "APPROVED") e.active++;
+    locations.set(loc, e);
   }
-
-  const facilities = Array.from(locationMap.entries())
-    .map(([location, data]) => ({ location, ...data }))
-    .sort((a, b) => b.lastDate.getTime() - a.lastDate.getTime());
-
-  const totalLocations = facilities.length;
-  const totalActive = facilities.reduce((s, f) => s + f.active, 0);
-  const totalCompleted = facilities.reduce((s, f) => s + f.completed, 0);
+  const list = [...locations.entries()];
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
-      <div>
-        <h1 className="text-2xl font-extrabold text-foreground tracking-tight">My Facilities</h1>
-        <p className="text-muted-foreground text-sm mt-1">
-          Locations where you have active or past service requests.
-        </p>
+    <div className="space-y-6 pb-12">
+      <PageHeader title="My Facilities" subtitle="Locations where you have requested service." />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <KpiCard label="Service locations" value={list.length} icon={MapPin} tone="info" />
+        <KpiCard label="Active jobs" value={list.reduce((s, [, v]) => s + v.active, 0)} icon={ClipboardList} tone="warning" />
       </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card>
-          <CardContent className="p-5 flex items-center gap-4">
-            <div className="w-11 h-11 bg-blue-500/10 rounded-xl flex items-center justify-center shrink-0 border border-blue-500/20">
-              <MapPin className="w-5 h-5 text-blue-500" />
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">Locations</p>
-              <p className="text-2xl font-extrabold text-foreground tabular-nums">{totalLocations}</p>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-5 flex items-center gap-4">
-            <div className="w-11 h-11 bg-amber-500/10 rounded-xl flex items-center justify-center shrink-0 border border-amber-500/20">
-              <Wrench className="w-5 h-5 text-amber-500" />
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">Active Jobs</p>
-              <p className="text-2xl font-extrabold text-foreground tabular-nums">{totalActive}</p>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-5 flex items-center gap-4">
-            <div className="w-11 h-11 bg-emerald-500/10 rounded-xl flex items-center justify-center shrink-0 border border-emerald-500/20">
-              <CheckCircle className="w-5 h-5 text-emerald-500" />
-            </div>
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">Completed</p>
-              <p className="text-2xl font-extrabold text-foreground tabular-nums">{totalCompleted}</p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Facilities List */}
-      {facilities.length === 0 ? (
-        <Card>
-          <CardContent className="py-16 text-center">
-            <MapPin className="w-10 h-10 text-muted-foreground/20 mx-auto mb-4" />
-            <p className="text-sm text-muted-foreground">No facility locations found yet.</p>
-          </CardContent>
-        </Card>
+      {list.length === 0 ? (
+        <SectionCard><div className="py-10 text-center"><MapPin className="mx-auto mb-3 h-10 w-10 text-muted-foreground/30" /><p className="text-sm text-muted-foreground">No service locations yet. Running a business? Ask us about managed facility contracts.</p></div></SectionCard>
       ) : (
-        <div className="space-y-4">
-          {facilities.map((facility) => (
-            <Card key={facility.location} className="hover:shadow-md transition-shadow">
-              <CardHeader className="pb-2">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 border border-primary/20">
-                      <MapPin className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-sm font-bold">{facility.location}</CardTitle>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        {facility.jobs} job{facility.jobs !== 1 ? "s" : ""} &middot; Last activity {format(facility.lastDate, "MMM d, yyyy")}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs shrink-0">
-                    {facility.active > 0 && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 border border-amber-500/20 font-bold">
-                        <Clock className="w-3 h-3" /> {facility.active} active
-                      </span>
-                    )}
-                    {facility.completed > 0 && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 font-bold">
-                        <CheckCircle className="w-3 h-3" /> {facility.completed} done
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="pt-2">
-                <div className="divide-y divide-border">
-                  {facility.items.slice(0, 3).map((item) => (
-                    <Link
-                      key={`${item.kind}-${item.id}`}
-                      href={`/client/requests/${item.id}`}
-                      className="flex items-center justify-between py-2.5 group hover:bg-muted/30 px-2 rounded-md transition-colors"
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase ${
-                          item.kind === "vehicle" ? "bg-amber-500/10 text-amber-600" : "bg-blue-500/10 text-blue-600"
-                        }`}>
-                          {item.kind === "vehicle" ? "VEH" : "SVC"}
-                        </span>
-                        <span className="text-sm text-foreground/80 truncate">{item.label}</span>
-                      </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                    </Link>
-                  ))}
-                  {facility.items.length > 3 && (
-                    <p className="text-xs text-muted-foreground py-2 pl-2">
-                      +{facility.items.length - 3} more
-                    </p>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <SectionCard bodyClassName="p-0">
+          <div className="divide-y divide-border/60">
+            {list.map(([loc, v]) => (
+              <div key={loc} className="flex items-center justify-between px-5 py-3">
+                <span className="flex items-center gap-3 text-sm font-bold text-foreground"><MapPin className="h-4 w-4 text-primary" /> {loc}</span>
+                <span className="text-[11px] text-muted-foreground">{v.jobs} job{v.jobs !== 1 ? "s" : ""}{v.active > 0 ? ` · ${v.active} active` : ""}</span>
+              </div>
+            ))}
+          </div>
+        </SectionCard>
       )}
     </div>
   );

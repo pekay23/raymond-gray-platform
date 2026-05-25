@@ -19,6 +19,8 @@ export const adminUserUpdateSchema = z.object({
   status: z.enum(["PENDING", "APPROVED", "SUSPENDED"]).optional(),
   specialty: z.string().max(100).nullable().optional(),
   image: z.string().url().or(z.literal("")).nullable().optional(),
+  companyId: z.string().nullable().optional(),
+  baseFacilityId: z.string().nullable().optional(),
 });
 
 export type AdminUserCreateInput = z.infer<typeof adminUserCreateSchema>;

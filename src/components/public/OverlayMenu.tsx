@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface OverlayMenuProps {
@@ -15,6 +16,15 @@ const NAV_LINKS = [
   { href: "/about", label: "About", num: "03" },
   { href: "/updates", label: "Updates", num: "04" },
   { href: "/contact", label: "Contact", num: "05" },
+];
+
+const SERVICE_LINKS = [
+  { href: "/services/ifm", label: "Integrated Facility Management" },
+  { href: "/services/engineering", label: "Technical Services" },
+  { href: "/services/workplace", label: "Workplace Support" },
+  { href: "/services/hospitality", label: "Hospitality & Housekeeping" },
+  { href: "/services/vehicle-repairs", label: "EV & Automotive" },
+  { href: "/services/specialist", label: "Specialist & Bespoke" },
 ];
 
 export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => {
@@ -51,9 +61,22 @@ export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => 
     >
       {/* Header — matches handoff .overlay-head */}
       <div className="rg-overlay-head">
-        <div className="rg-wordmark" style={{ color: 'white' }}>
-          RAYMOND <span>GRAY</span>
-        </div>
+        <Link href="/" onClick={onClose} className="rg-wordmark flex items-center" style={{ height: '40px', overflow: 'visible' }}>
+          <Image 
+            src="/images/logos/Raymondgraylogo169WhiteNoBG.png" 
+            alt="Raymond Gray" 
+            width={300} 
+            height={80} 
+            className="object-contain transition-opacity duration-300"
+            style={{
+              height: '100%',
+              width: 'auto',
+              transform: 'scale(2.5)',
+              transformOrigin: 'left center',
+            }}
+            priority
+          />
+        </Link>
         <button
           onClick={onClose}
           className="rg-overlay-close"
@@ -84,26 +107,28 @@ export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => 
         </nav>
 
         <aside className="rg-overlay-side hidden lg:flex">
-          <div className="space-y-12">
-            <div>
-              <p className="rg-label">Inquiries</p>
-              <a href="mailto:hello@raymond-gray.org">hello@raymond-gray.org</a>
-            </div>
-            <div>
-              <p className="rg-label">Direct Line</p>
-              <a href="tel:+233551010108">+233 551 010 108</a>
-            </div>
-            <div>
-              <p className="rg-label">Headquarters — Accra</p>
-              <p>Accra, Ghana</p>
-            </div>
+          <div>
+            <p className="rg-label">Services</p>
+            <ul className="space-y-2.5 list-none p-0 m-0">
+              {SERVICE_LINKS.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} onClick={onClose} className="hover:text-rg-accent-light transition-colors">
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="space-y-4">
-            <p className="rg-label">Social</p>
-            <div className="flex gap-6">
-              <a href="#">LinkedIn</a>
-              <a href="#">Instagram</a>
+          <div className="space-y-8">
+            <div>
+              <p className="rg-label">Enquiries</p>
+              <a href="tel:+233551010108" className="hover:text-rg-accent-light transition-colors">+233 551 010 108</a>
+              <p>We acknowledge every enquiry within one working day.</p>
+            </div>
+            <div>
+              <p className="rg-label">Operating in</p>
+              <p>Ghana</p>
             </div>
           </div>
         </aside>

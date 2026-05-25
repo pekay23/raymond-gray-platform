@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Mail, Loader2, CheckCircle, KeyRound } from "lucide-react";
 import { motion } from "framer-motion";
+import { createClient } from "@/utils/supabase/client";
 
 function ForgotPasswordForm() {
   const [email, setEmail] = useState("");
@@ -15,18 +16,11 @@ function ForgotPasswordForm() {
     setStatus("loading");
 
     try {
-      // REAL API CALL
-      const res = await fetch("/api/auth/password-reset", { 
-        method: "POST", 
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }) 
+      const supabase = createClient();
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
       });
-
-      if (res.ok) {
-        setStatus("success");
-      } else {
-        setStatus("error");
-      }
+      setStatus(error ? "error" : "success");
     } catch {
       setStatus("error");
     }

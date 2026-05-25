@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { vehicleBookingUpdateSchema } from "@/lib/validations/vehicle-bookings";
+import { CHANNELS, publishEvent } from "@/lib/realtime/events";
 
 // ADMIN: Update a vehicle booking (status, tech assignment, quoting, invoicing)
 export async function PATCH(
@@ -53,6 +54,15 @@ export async function PATCH(
       where: { id },
       data: result.data,
     });
+
+    if (result.data.status !== undefined || result.data.technicianId !== undefined) {
+      await publishEvent(CHANNELS.ops, "job:status", {
+        id: updatedBooking.id,
+        status: updatedBooking.status,
+        technicianId: updatedBooking.technicianId,
+        type: "vehicle-booking",
+      });
+    }
 
     return NextResponse.json(updatedBooking);
   } catch (error) {

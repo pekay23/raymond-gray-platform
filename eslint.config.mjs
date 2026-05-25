@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
     "*.generated.*",
     "lint.json",
     "parse-lint.js",
+    "raymond-gray-handoff/**",
   ]),
 ]);
 
