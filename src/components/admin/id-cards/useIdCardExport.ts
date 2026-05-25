@@ -11,13 +11,9 @@ async function captureCard(
   scale: number
 ): Promise<HTMLCanvasElement> {
   // Dynamically import to avoid SSR issues
-  const html2canvas = (await import("html2canvas")).default;
-  return html2canvas(element, {
-    scale,
-    useCORS: true,
-    allowTaint: false,
-    backgroundColor: null,
-    logging: false,
+  const { toCanvas } = await import("html-to-image");
+  return toCanvas(element, {
+    pixelRatio: scale,
   });
 }
 

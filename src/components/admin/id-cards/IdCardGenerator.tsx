@@ -298,17 +298,7 @@ export function IdCardGenerator() {
 
       {/* ── Right: Preview + Export ────────────────────────────── */}
       <div className="space-y-4">
-        {/* 
-          This style block prevents html2canvas from crashing on oklch/lab colors 
-          that get applied globally via the tailwind * selector (border-color, outline-color).
-          Since the ID cards use their own explicit styling, we force global defaults to transparent.
-        */}
-        <style dangerouslySetInnerHTML={{ __html: `
-          .id-card-export-wrapper * {
-            border-color: transparent !important;
-            outline-color: transparent !important;
-          }
-        `}} />
+
 
         {/* Preview toggle */}
         <div className="flex items-center gap-2">

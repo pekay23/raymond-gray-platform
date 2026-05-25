@@ -137,7 +137,7 @@ export const clientConfig: PortalConfig = {
       ],
     },
   ],
-  websiteLink: { href: "/", label: "Public Portal", icon: Home, exact: true },
+  websiteLink: { href: "/", label: "Homepage", icon: Home, exact: true },
   settingsPath: "/client/profile",
 };
 
@@ -158,12 +158,12 @@ export const technicianConfig: PortalConfig = {
         { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
         { href: "/technician/jobs", label: "Work Orders", icon: CheckSquare },
         { href: "/technician/vehicle-jobs", label: "Vehicle Jobs", icon: Car },
-        { href: "/technician/hse", label: "Safety", icon: HardHat },
-        { href: "/technician/discovery", label: "Discovery History", icon: FileText },
+        { href: "/technician/hse", label: "Safety Form", icon: HardHat },
+        { href: "/technician/discovery", label: "Discovery Form", icon: FileText },
       ],
     },
   ],
-  websiteLink: { href: "/", label: "Public Portal", icon: Home, exact: true },
+  websiteLink: { href: "/", label: "Homepage", icon: Home, exact: true },
   settingsPath: "/technician/profile",
 };
 

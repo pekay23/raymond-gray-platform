@@ -121,7 +121,7 @@ export function PortalSidebar({
         )}
 
         {/* Navigation */}
-        <nav className={`flex-1 overflow-y-auto py-3 ${isCollapsed ? "px-2" : "px-3"}`} aria-label={`${config.portalName} navigation`}>
+        <nav className={`flex-1 overflow-y-auto no-scrollbar py-3 ${isCollapsed ? "px-2" : "px-3"}`} aria-label={`${config.portalName} navigation`}>
           {config.navSections.map((section, i) => (
             <div key={i} className={i > 0 ? "mt-5" : ""}>
               {section.label && !isCollapsed && (
