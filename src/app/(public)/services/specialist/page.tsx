@@ -18,7 +18,7 @@ export default function SpecialistPage() {
         title={<>Tailored for private clients & <em>discerning</em> standards.</>}
         lede="For private clients, high-net-worth individuals, and projects that demand personal accountability. The same engineering discipline that runs corporate facilities, applied to your home, your finishes, and your build."
         ctas={[
-          { label: "Schedule a Discovery Meeting", href: "/contact", variant: "filled" },
+          { label: "Schedule a Discovery Meeting", href: "/discovery?service=bespoke", variant: "filled" },
           { label: "Explore IFM", href: "/services/ifm", variant: "outline" },
         ]}
       />
@@ -54,7 +54,7 @@ export default function SpecialistPage() {
 
       <FinalCtaSection
         title={<>Tell us about your project, build, or <em>estate</em>.</>}
-        primaryBtn={{ label: "Schedule a Discovery Meeting", href: "/contact" }}
+        primaryBtn={{ label: "Schedule a Discovery Meeting", href: "/discovery?service=bespoke" }}
         secondaryBtn={{ label: "About Raymond Gray", href: "/about" }}
       />
     </main>

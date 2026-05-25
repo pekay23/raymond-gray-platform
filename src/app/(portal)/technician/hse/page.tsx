@@ -123,26 +123,24 @@ export default function TechnicianHSEPage() {
       </div>
 
       {/* Progress Bar */}
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
-              Progress
-            </span>
-            <span className="text-sm font-extrabold tabular-nums">
-              {totalChecked}/{totalItems}
-            </span>
-          </div>
-          <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
-            <div
-              className={`h-full rounded-full transition-all duration-300 ${
-                allChecked ? "bg-emerald-500" : "bg-primary"
-              }`}
-              style={{ width: `${(totalChecked / totalItems) * 100}%` }}
-            />
-          </div>
-        </CardContent>
-      </Card>
+      <div className="sticky top-16 z-20 -mx-4 px-4 py-2 mb-4 bg-background/95 backdrop-blur border-b border-border/50 shadow-sm supports-backdrop-filter:bg-background/60">
+        <div className="flex items-center justify-between mb-1.5">
+          <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+            Progress
+          </span>
+          <span className="text-xs font-extrabold tabular-nums">
+            {totalChecked}/{totalItems}
+          </span>
+        </div>
+        <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
+          <div
+            className={`h-full rounded-full transition-all duration-300 ${
+              allChecked ? "bg-emerald-500" : "bg-primary"
+            }`}
+            style={{ width: `${(totalChecked / totalItems) * 100}%` }}
+          />
+        </div>
+      </div>
 
       {/* Checklist by Category */}
       {categories.map((category) => (

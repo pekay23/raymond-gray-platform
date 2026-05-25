@@ -93,20 +93,18 @@ export function PortalSidebar({
               </span>
             </>
           )}
-          <button
-            onClick={() => {
-              onToggleCollapse();
-              onMobileClose?.();
-            }}
-            className={`p-1.5 rounded-lg text-sidebar-foreground/30 hover:text-primary hover:bg-primary/10 transition-colors ${isCollapsed ? "mb-2" : "ml-2"}`}
-            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            {isCollapsed ? (
+          {isCollapsed && (
+            <button
+              onClick={() => {
+                onToggleCollapse();
+                onMobileClose?.();
+              }}
+              className="p-1.5 rounded-lg text-sidebar-foreground/30 hover:text-primary hover:bg-primary/10 transition-colors mb-2"
+              aria-label="Expand sidebar"
+            >
               <PanelLeftOpen className="size-4" />
-            ) : (
-              <PanelLeftClose className="size-4" />
-            )}
-          </button>
+            </button>
+          )}
         </div>
 
         {!isCollapsed && config.quickAction && (

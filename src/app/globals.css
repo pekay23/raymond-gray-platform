@@ -2178,3 +2178,10 @@
 .rg-nav-section-label {
   @apply absolute left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-[0.25em] uppercase text-rg-accent;
 }
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

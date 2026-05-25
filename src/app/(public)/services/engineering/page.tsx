@@ -87,7 +87,7 @@ export default function EngineeringPage() {
         title={<>The silent, reliable <em>heartbeat</em> of your property.</>}
         lede="Your building's complex systems are its lifeblood. Raymond Gray's UK-trained engineers design, install, and maintain them with disciplined, proactive care — preventing problems, not just fixing them."
         ctas={[
-          { label: "Request a Technical Assessment", href: "/contact", variant: "filled" },
+          { label: "Request a Technical Assessment", href: "/discovery?service=technical", variant: "filled" },
           { label: "Explore IFM", href: "/services/ifm", variant: "outline" },
         ]}
       />
@@ -103,7 +103,7 @@ export default function EngineeringPage() {
         screenLabel="Asset Intelligence"
         variant="muted"
         eyebrow="Asset Intelligence & Lifecycle Planning"
-        title={<>We don't just maintain assets — we <em>score</em> them.</>}
+        title={<>We don&apos;t just maintain assets — we <em>score</em> them.</>}
         body="The Asset Health Index (RG) tracks condition by system and asset, driving a prioritised, board-ready capital plan — so investment is planned years ahead, not reacted to."
         image={{ src: "/images/sections/technical/capital-projects.webp", alt: "Capital planning and asset intelligence" }}
         points={[
@@ -134,7 +134,7 @@ export default function EngineeringPage() {
         eyebrow="How We Deliver"
         title={<>Self-delivery for core services. A <em>governed</em> partner network for specialist trades.</>}
         body="Every partner operates under Raymond Gray's standards, SLAs, permit-to-work systems, and safety rules — so the accountability never fragments."
-        ctas={[{ label: "Request a Technical Assessment", href: "/contact", variant: "accent" }]}
+        ctas={[{ label: "Request a Technical Assessment", href: "/discovery?service=technical", variant: "accent" }]}
         checklist={{
           label: "Governance Model",
           tag: "Standard",
@@ -149,7 +149,7 @@ export default function EngineeringPage() {
 
       <FinalCtaSection
         title={<>Engineer reliability into your <em>building</em>.</>}
-        primaryBtn={{ label: "Request a Technical Assessment", href: "/contact" }}
+        primaryBtn={{ label: "Request a Technical Assessment", href: "/discovery?service=technical" }}
         secondaryBtn={{ label: "Explore Integrated FM", href: "/services/ifm" }}
       />
     </main>

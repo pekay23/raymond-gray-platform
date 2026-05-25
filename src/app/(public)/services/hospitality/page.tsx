@@ -97,7 +97,7 @@ export default function HospitalityPage() {
         title={<>Presentation, hygiene & <em>client standards</em>.</>}
         lede="The first thing your clients notice, and the standard your people live in. From spotless floors to flawless events, Raymond Gray keeps your environment immaculate — to a documented, auditable standard."
         ctas={[
-          { label: "Discuss Hospitality Services", href: "/contact", variant: "filled" },
+          { label: "Discuss Hospitality Services", href: "/discovery?service=hospitality", variant: "filled" },
           { label: "Explore IFM", href: "/services/ifm", variant: "outline" },
         ]}
       />
@@ -144,12 +144,12 @@ export default function HospitalityPage() {
         eyebrow="One Operational Picture"
         title={<>Full visibility of your building's <em>operational state</em>.</>}
         body="An engineering shutdown triggers a cleaning schedule adjustment. A client event triggers a boardroom deep clean and catering — all coordinated from the same helpdesk."
-        ctas={[{ label: "Discuss Hospitality Services", href: "/contact", variant: "accent" }]}
+        ctas={[{ label: "Discuss Hospitality Services", href: "/discovery?service=hospitality", variant: "accent" }]}
       />
 
       <FinalCtaSection
         title={<>Make every arrival an <em>impression</em>.</>}
-        primaryBtn={{ label: "Discuss Hospitality Services", href: "/contact" }}
+        primaryBtn={{ label: "Discuss Hospitality Services", href: "/discovery?service=hospitality" }}
         secondaryBtn={{ label: "Explore Integrated FM", href: "/services/ifm" }}
       />
     </main>

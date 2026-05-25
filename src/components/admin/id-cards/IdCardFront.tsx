@@ -39,6 +39,8 @@ export const IdCardFront = React.forwardRef<HTMLDivElement, IdCardFrontProps>(
         backgroundColor: "#1B314C", // Official Navy
         fontFamily: "'Gotham', 'Montserrat', 'Avenir Next', sans-serif",
         flexShrink: 0,
+        WebkitPrintColorAdjust: "exact",
+        printColorAdjust: "exact",
       },
       // Watermark using the provided PNG logo
       watermark: {

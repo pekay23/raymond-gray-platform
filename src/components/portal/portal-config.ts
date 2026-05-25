@@ -106,7 +106,7 @@ export const adminConfig: PortalConfig = {
       ],
     },
   ],
-  websiteLink: { href: "/", label: "Corporate Website", icon: Home, exact: true },
+  websiteLink: { href: "/", label: "Homepage", icon: Home, exact: true },
   settingsPath: "/admin/settings",
 };
 
@@ -121,7 +121,7 @@ export const clientConfig: PortalConfig = {
   dashboardPath: "/client/dashboard",
   allowedRoles: ["CLIENT", "ADMIN"],
   quickAction: {
-    href: "/services",
+    href: "/client/requests/new",
     label: "New Request",
     icon: PlusCircle,
   },
@@ -138,7 +138,7 @@ export const clientConfig: PortalConfig = {
     },
   ],
   websiteLink: { href: "/", label: "Homepage", icon: Home, exact: true },
-  settingsPath: "/client/profile",
+  settingsPath: "/client/settings",
 };
 
 export const technicianConfig: PortalConfig = {
@@ -164,7 +164,7 @@ export const technicianConfig: PortalConfig = {
     },
   ],
   websiteLink: { href: "/", label: "Homepage", icon: Home, exact: true },
-  settingsPath: "/technician/profile",
+  settingsPath: "/technician/settings",
 };
 
 export const portalConfigs = {

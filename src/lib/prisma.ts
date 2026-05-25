@@ -3,7 +3,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import "@/lib/env";
 
 const globalForPrisma = global as unknown as {
-  prismaFinal: PrismaClient | undefined;
+  prismaFinal2: PrismaClient | undefined;
 };
 
 // Primary DB is Supabase Postgres (Neon kept as backup). Supabase's pooler
@@ -16,8 +16,8 @@ function buildAdapter() {
   return new PrismaPg({ connectionString: u.toString(), ssl: { rejectUnauthorized: false } });
 }
 
-export const prisma = globalForPrisma.prismaFinal ?? new PrismaClient({ adapter: buildAdapter() });
+export const prisma = globalForPrisma.prismaFinal2 ?? new PrismaClient({ adapter: buildAdapter() });
 
 if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prismaFinal = prisma;
+  globalForPrisma.prismaFinal2 = prisma;
 }

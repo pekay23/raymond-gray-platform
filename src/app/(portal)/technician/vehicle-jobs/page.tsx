@@ -191,36 +191,37 @@ export default async function TechVehicleJobsPage() {
                 </Table>
               </div>
 
-              {/* Mobile Cards */}
-              <div className="md:hidden space-y-3">
+              <div className="md:hidden space-y-2">
                 {allJobs.map((job) => (
                   <Link
                     key={job.id}
                     href={`/technician/vehicle-jobs/${job.id}`}
-                    className="block p-4 bg-muted/20 rounded-xl border border-border hover:border-primary/30 transition-colors"
+                    className="block p-3 bg-card rounded-lg border shadow-sm hover:border-primary/30 transition-all active:scale-[0.98]"
                   >
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-amber-500/10 text-amber-600 border-amber-500/30">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <p className="font-bold text-foreground text-sm leading-none truncate pr-2">
+                        {job.vehicleMake} {job.vehicleModel}
+                      </p>
+                      <ArrowRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                    </div>
+                    <p className="text-[11px] font-medium text-muted-foreground mb-2 flex items-center gap-1.5">
+                      <span className="uppercase tracking-wider">{job.regNumber}</span>
+                      <span className="w-1 h-1 rounded-full bg-border shrink-0" />
+                      <span className="truncate">{job.fullName}</span>
+                    </p>
+                    <div className="flex items-center justify-between pt-2 border-t border-border/40">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-[9px] font-black px-1.5 py-0.5 rounded border bg-amber-500/5 text-amber-600 border-amber-500/20 uppercase tracking-widest truncate max-w-[100px]">
                           {job.serviceType}
                         </span>
-                        <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(job.status)}`}
-                        >
+                        <span className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-widest border ${statusBadgeClasses(job.status)}`}>
                           {statusLabel(job.status)}
                         </span>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                    </div>
-                    <p className="font-semibold text-foreground text-sm">
-                      {job.vehicleMake} {job.vehicleModel}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      {job.regNumber} · {job.fullName}
-                    </p>
-                    <div className="flex items-center gap-1.5 mt-2 text-[11px] text-muted-foreground">
-                      <Clock className="w-3 h-3" />
-                      {format(new Date(job.createdAt), "MMM d, h:mm a")}
+                      <div className="flex items-center gap-1 text-[9px] font-medium text-muted-foreground uppercase tracking-wider shrink-0">
+                        <Clock className="w-2.5 h-2.5" />
+                        {format(new Date(job.createdAt), "MMM d")}
+                      </div>
                     </div>
                   </Link>
                 ))}

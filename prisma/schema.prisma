@@ -124,6 +124,9 @@ model User {
   assignedTasks Task[] @relation("TaskAssignee")
   createdTasks  Task[] @relation("TaskCreatedBy")
   shifts        Shift[]
+  
+  passkeys          Passkey[]
+  passkeyChallenges PasskeyChallenge[]
 
   @@index([companyId])
   @@index([baseFacilityId])
@@ -528,4 +531,33 @@ model Shift {
   @@index([technicianId])
   @@index([facilityId])
   @@index([startAt])
+}
+
+model Passkey {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  credentialId String   @unique
+  publicKey    Bytes
+  counter      BigInt
+  deviceType   String
+  backedUp     Boolean
+  transports   String[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  name         String?
+
+  @@index([userId])
+}
+
+model PasskeyChallenge {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challenge String
+  type      String   // "registration" | "login"
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }

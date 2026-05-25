@@ -64,7 +64,7 @@ export default function VehicleRepairsPage() {
         title={<>Every vehicle. One team. <em>Professional</em> standards.</>}
         lede="This isn't a commercial garage. It's an automotive programme built on the same engineering discipline and preventive-maintenance infrastructure that manages our clients' building systems — for mixed ICE and EV fleets, and for private owners who want expert advice, not a sales pitch."
         ctas={[
-          { label: "Request a Fleet Assessment", href: "/contact", variant: "filled" },
+          { label: "Request a Fleet Assessment", href: "/discovery?service=ev", variant: "filled" },
           { label: "Book a Service", href: "/services/vehicle-repairs/book", variant: "outline" },
         ]}
       />
@@ -72,7 +72,7 @@ export default function VehicleRepairsPage() {
       <SplitFeature
         screenLabel="EV Sales"
         eyebrow="EV Sales — Independent Advice"
-        title={<>The right vehicle — <em>not</em> the one we're paid to sell.</>}
+        title={<>The right vehicle — <em>not</em> the one we&apos;re paid to sell.sell.sell.</>}
         body="We're not tied to any manufacturer or dealer. We assess your real usage, compare honestly, and project the true cost of ownership — then coordinate procurement, delivery, and charging setup."
         image={{ src: "/images/services/ev-portrait.webp", alt: "Independent EV sales advice" }}
         points={[
@@ -115,7 +115,7 @@ export default function VehicleRepairsPage() {
         eyebrow="Integrated with IFM"
         title={<>One call — a building fault <em>or</em> a fleet issue.</>}
         body="For organisations using our IFM services, EV & Automotive folds into the same account management, reporting pack, and helpdesk — with fleet KPIs included in your monthly building report."
-        ctas={[{ label: "Request a Fleet Assessment", href: "/contact", variant: "accent" }]}
+        ctas={[{ label: "Request a Fleet Assessment", href: "/discovery?service=ev", variant: "accent" }]}
         checklist={{
           label: "Built For",
           tag: "Corporate & Private",
@@ -130,7 +130,7 @@ export default function VehicleRepairsPage() {
 
       <FinalCtaSection
         title={<>Put your whole fleet under one <em>standard</em>.</>}
-        primaryBtn={{ label: "Request a Fleet Assessment", href: "/contact" }}
+        primaryBtn={{ label: "Request a Fleet Assessment", href: "/discovery?service=ev" }}
         secondaryBtn={{ label: "Book a Service", href: "/services/vehicle-repairs/book" }}
       />
     </main>

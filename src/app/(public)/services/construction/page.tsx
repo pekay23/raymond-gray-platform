@@ -66,7 +66,7 @@ export default function ConstructionPage() {
         title={<>The difference is in the <em>detail</em>.</>}
         lede="We bring engineering-grade discipline to interiors. From first concept to the final styled detail, every surface is delivered with precision — and coordinated with the systems behind the walls."
         ctas={[
-          { label: "Get a Quote for Your Fit-Out", href: "/contact", variant: "filled" },
+          { label: "Get a Quote for Your Fit-Out", href: "/discovery?service=bespoke", variant: "filled" },
           { label: "Specialist & Bespoke", href: "/services/specialist", variant: "outline" },
         ]}
       />
@@ -103,7 +103,7 @@ export default function ConstructionPage() {
 
       <FinalCtaSection
         title={<>Bring the detail to your <em>interior</em>.</>}
-        primaryBtn={{ label: "Get a Quote for Your Fit-Out", href: "/contact" }}
+        primaryBtn={{ label: "Get a Quote for Your Fit-Out", href: "/discovery?service=bespoke" }}
         secondaryBtn={{ label: "Specialist & Bespoke", href: "/services/specialist" }}
       />
     </main>

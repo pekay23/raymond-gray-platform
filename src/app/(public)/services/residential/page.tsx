@@ -48,7 +48,7 @@ export default function ResidentialPage() {
         title={<>Your home. Our <em>standard</em>.</>}
         lede="Professional facility management for residential developments, gated estates, apartment complexes, and private homes — the same UK-trained discipline, documentation, and quality governance we bring to corporate facilities."
         ctas={[
-          { label: "Schedule a Residential Assessment", href: "/contact", variant: "filled" },
+          { label: "Schedule a Residential Assessment", href: "/discovery?service=bespoke", variant: "filled" },
           { label: "Specialist & Bespoke", href: "/services/specialist", variant: "outline" },
         ]}
       />
@@ -63,14 +63,14 @@ export default function ResidentialPage() {
       <CalloutSlab
         screenLabel="Our Promise"
         eyebrow="Your Home. Our Standard."
-        title={<>For residents, this isn't a building — it's <em>home</em>.</>}
+        title={<>For residents, this isn&apos;t a building — it&apos;s <em>home</em>.</>}
         body="The standard we apply to common areas and shared facilities reflects exactly that. Clean. Well-maintained. Professionally managed. Every day."
-        ctas={[{ label: "Schedule a Residential Assessment", href: "/contact", variant: "accent" }]}
+        ctas={[{ label: "Schedule a Residential Assessment", href: "/discovery?service=bespoke", variant: "accent" }]}
       />
 
       <FinalCtaSection
         title={<>Bring professional care to your <em>estate</em>.</>}
-        primaryBtn={{ label: "Schedule a Residential Assessment", href: "/contact" }}
+        primaryBtn={{ label: "Schedule a Residential Assessment", href: "/discovery?service=bespoke" }}
         secondaryBtn={{ label: "Specialist & Bespoke", href: "/services/specialist" }}
       />
     </main>

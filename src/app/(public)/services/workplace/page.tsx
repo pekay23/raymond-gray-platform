@@ -97,7 +97,7 @@ export default function WorkplacePage() {
         title={<>Where your building becomes a <em>workplace</em>.</>}
         lede="The services your people feel every day — arrivals, meetings, moves, travel, and the spaces in between. Run well, they fade into the background. Run by us, they're coordinated as one."
         ctas={[
-          { label: "Discuss Workplace Support", href: "/contact", variant: "filled" },
+          { label: "Discuss Workplace Support", href: "/discovery?service=workplace", variant: "filled" },
           { label: "Explore IFM", href: "/services/ifm", variant: "outline" },
         ]}
       />
@@ -144,12 +144,12 @@ export default function WorkplacePage() {
         eyebrow="Better Together"
         title={<>Separated from Technical Services, these services lose <em>coordination</em>.</>}
         body="Under the IFM model, the disconnects disappear — one helpdesk, one team, all aligned to the same standard."
-        ctas={[{ label: "Discuss Workplace Support", href: "/contact", variant: "accent" }]}
+        ctas={[{ label: "Discuss Workplace Support", href: "/discovery?service=workplace", variant: "accent" }]}
       />
 
       <FinalCtaSection
         title={<>Give your people a workplace that simply <em>works</em>.</>}
-        primaryBtn={{ label: "Discuss Workplace Support", href: "/contact" }}
+        primaryBtn={{ label: "Discuss Workplace Support", href: "/discovery?service=workplace" }}
         secondaryBtn={{ label: "Explore Integrated FM", href: "/services/ifm" }}
       />
     </main>

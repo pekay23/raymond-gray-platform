@@ -243,9 +243,7 @@ export function PortalHeader({ onMenuClick, config }: PortalHeaderProps) {
           >
             <Menu className="size-5" />
           </Button>
-          <div className="portal-mobile-mark lg:hidden">
-            <span>{config.portalName}</span>
-          </div>
+
           <Breadcrumbs />
         </div>
 

@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 };
 
 const SERVICES: { num: string; title: string; desc: string; img: string; href: string }[] = [
-  { num: "01", title: "Integrated Facility Management | Raymond Gray", desc: "One SLA, one helpdesk, one report across technical, workplace, and hospitality services.", img: "/images/services/card-ifm.webp", href: "/services/ifm" },
-  { num: "02", title: "Technical Services | Raymond Gray", desc: "Engineering-led maintenance, compliance, asset health, and lifecycle planning.", img: "/images/services/card-technical.webp", href: "/services/engineering" },
-  { num: "03", title: "Workplace Support | Raymond Gray", desc: "Experience, space planning, travel, front-of-house, moves, security, and operational flow.", img: "/images/services/workplace-1.webp", href: "/services/workplace" },
-  { num: "04", title: "Hospitality & Housekeeping | Raymond Gray", desc: "Presentation, hygiene, catering, boardroom support, events, waste, and grounds.", img: "/images/services/card-hospitality.webp", href: "/services/hospitality" },
-  { num: "05", title: "EV & Automotive | Raymond Gray", desc: "EV sales, mixed-fleet maintenance, charging infrastructure, and fleet management.", img: "/images/services/ev-portrait.webp", href: "/services/vehicle-repairs" },
-  { num: "06", title: "Specialist & Bespoke | Raymond Gray", desc: "Construction finishing, BUILD MY HOME FOR ME®, and residential facility management.", img: "/images/heros/hero-specialist.webp", href: "/services/specialist" },
+  { num: "01", title: "Integrated Facility Management | Raymond Gray", desc: "One SLA, one helpdesk, one report across technical, workplace, and hospitality services.", img: "/images/services/card-ifm.webp", href: "/discovery?service=ifm" },
+  { num: "02", title: "Technical Services | Raymond Gray", desc: "Engineering-led maintenance, compliance, asset health, and lifecycle planning.", img: "/images/services/card-technical.webp", href: "/discovery?service=technical" },
+  { num: "03", title: "Workplace Support | Raymond Gray", desc: "Experience, space planning, travel, front-of-house, moves, security, and operational flow.", img: "/images/services/workplace-1.webp", href: "/discovery?service=workplace" },
+  { num: "04", title: "Hospitality & Housekeeping | Raymond Gray", desc: "Presentation, hygiene, catering, boardroom support, events, waste, and grounds.", img: "/images/services/card-hospitality.webp", href: "/discovery?service=hospitality" },
+  { num: "05", title: "EV & Automotive | Raymond Gray", desc: "EV sales, mixed-fleet maintenance, charging infrastructure, and fleet management.", img: "/images/services/ev-portrait.webp", href: "/discovery?service=ev" },
+  { num: "06", title: "Specialist & Bespoke | Raymond Gray", desc: "Construction finishing, BUILD MY HOME FOR ME®, and residential facility management.", img: "/images/heros/hero-specialist.webp", href: "/discovery?service=bespoke" },
 ];
 
 export default function ServicesPage() {

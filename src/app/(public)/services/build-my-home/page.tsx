@@ -70,7 +70,7 @@ export default function BuildMyHomePage() {
         title={<>Your home-building journey, <em>managed</em> for you.</>}
         lede="A single point of accountability from planning and pre-construction through close-out and handover. Every phase is fully costed before it begins, paid before work commences, and ends with a formal inspection and your sign-off before the next begins."
         ctas={[
-          { label: "Schedule a Discovery Meeting", href: "/contact", variant: "filled" },
+          { label: "Schedule a Discovery Meeting", href: "/discovery?service=bmhfm", variant: "filled" },
           { label: "Specialist & Bespoke", href: "/services/specialist", variant: "outline" },
         ]}
       />
@@ -105,7 +105,7 @@ export default function BuildMyHomePage() {
         eyebrow="Operating Policies — Non-Negotiable"
         title={<>Transparent by design, with <em>180 days</em> of support after handover.</>}
         body="Exclusive to BUILD MY HOME FOR ME® clients: free repairs and call-outs for 180 days after handover, covering workmanship defects."
-        ctas={[{ label: "Schedule a Discovery Meeting", href: "/contact", variant: "accent" }]}
+        ctas={[{ label: "Schedule a Discovery Meeting", href: "/discovery?service=bmhfm", variant: "accent" }]}
         checklist={{
           label: "How It Works",
           tag: "Always",
@@ -121,7 +121,7 @@ export default function BuildMyHomePage() {
 
       <FinalCtaSection
         title={<>Build with a single, accountable <em>partner</em>.</>}
-        primaryBtn={{ label: "Schedule a Discovery Meeting", href: "/contact" }}
+        primaryBtn={{ label: "Schedule a Discovery Meeting", href: "/discovery?service=bmhfm" }}
         secondaryBtn={{ label: "Specialist & Bespoke", href: "/services/specialist" }}
       />
     </main>

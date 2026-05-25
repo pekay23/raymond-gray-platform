@@ -29,6 +29,8 @@ export const IdCardBack = React.forwardRef<HTMLDivElement, IdCardBackProps>(
         display: "flex",
         fontFamily: "'Gotham', 'Montserrat', 'Avenir Next', sans-serif",
         flexShrink: 0,
+        WebkitPrintColorAdjust: "exact",
+        printColorAdjust: "exact",
       },
       leftHalf: {
         width: "50%",

@@ -94,7 +94,7 @@ export default function IFMPage() {
         title={<>One <em>partner</em><br />for your entire facility.</>}
         lede="Facility management shouldn't turn you into a full-time vendor coordinator. Raymond Gray consolidates Technical Services, Workplace Support, and Hospitality & Housekeeping under one accountable partner — one helpdesk, one account manager, one SLA framework, and one board-ready monthly report."
         ctas={[
-          { label: "Pre-Mobilisation Form", href: "/discovery", variant: "filled" },
+          { label: "Pre-Mobilisation Form", href: "/discovery?service=ifm", variant: "filled" },
           { label: "Schedule Assessment", href: "/contact", variant: "outline" },
         ]}
       />
@@ -138,7 +138,9 @@ export default function IFMPage() {
         checklist={{ label: "Audit Checklist — v1.0", tag: "Required", items: AUDIT_CHECKLIST }}
       />
 
-      <FinalCtaSection />
+      <FinalCtaSection 
+        primaryBtn={{ label: "Pre-Mobilisation Form", href: "/discovery?service=ifm" }}
+      />
     </main>
   );
 }

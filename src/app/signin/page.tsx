@@ -5,10 +5,11 @@ import { useState, Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Loader2, AlertCircle, ArrowLeft, Eye, EyeOff } from "lucide-react";
+import { Loader2, AlertCircle, ArrowLeft, Eye, EyeOff, KeyRound } from "lucide-react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { DisplayHeading, Reveal } from "@/components/public";
+import { startAuthentication } from "@simplewebauthn/browser";
 
 function SignInForm() {
   const [email, setEmail] = useState("");
@@ -40,9 +41,53 @@ function SignInForm() {
     setIsLoading(false);
   };
 
+  const handlePasskeyLogin = async () => {
+    setIsLoading(true);
+    setError("");
+    try {
+      const optRes = await fetch("/api/auth/passkey/login-options", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email || undefined }),
+      });
+      if (!optRes.ok) throw new Error("Failed to get passkey options");
+      const { options } = await optRes.json();
+
+      const credential = await startAuthentication(options);
+
+      const verRes = await fetch("/api/auth/passkey/login-verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ credential }),
+      });
+
+      if (!verRes.ok) throw new Error("Passkey verification failed");
+
+      toast.success("Successfully logged in with Passkey");
+      window.location.href = callbackUrl || "/portal/dashboard";
+    } catch (err: unknown) {
+      console.error(err);
+      const error = err instanceof Error ? err : new Error(String(err));
+      if (error.name === 'NotAllowedError' || error.message?.includes('timed out or was not allowed')) {
+        setError('Passkey prompt was cancelled or timed out. Please try again.');
+      } else {
+        setError(error.message || "Passkey login failed");
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="w-full max-w-md bg-white p-10 md:p-12 shadow-soft border border-rg-line relative z-10">
-      <div className="mb-10">
+      <div className="mb-10 flex flex-col gap-6">
+        <Image 
+          src="/images/logos/RaymondgraylogoNoBG.png" 
+          alt="Raymond Gray Logo" 
+          width={180} 
+          height={40} 
+          className="object-contain"
+        />
         <DisplayHeading as="h2" size="md" className="m-0">Welcome <em>back</em>.</DisplayHeading>
       </div>
 
@@ -111,6 +156,20 @@ function SignInForm() {
           className="rg-btn rg-btn-filled w-full justify-center h-[60px]"
         >
           {isLoading ? <Loader2 className="animate-spin w-5 h-5" /> : "Sign In"} <span>→</span>
+        </button>
+        <div className="relative flex items-center justify-center my-2">
+          <div className="absolute border-t border-rg-line w-full"></div>
+          <span className="bg-white px-4 text-rg-ink-mute font-mono text-[10px] uppercase tracking-widest relative z-10">Or</span>
+        </div>
+
+        <button 
+          type="button" 
+          onClick={handlePasskeyLogin}
+          disabled={isLoading}
+          className="rg-btn w-full justify-center h-[60px] bg-rg-bg-2 border border-rg-line hover:border-rg-accent text-rg-ink transition-colors"
+        >
+          <KeyRound className="w-5 h-5 mr-2" />
+          Sign in with Passkey
         </button>
       </form>
 
