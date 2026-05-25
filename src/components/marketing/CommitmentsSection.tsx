@@ -25,9 +25,9 @@ export function CommitmentsSection() {
         </div>
         
         {/* Gradient Overlay: Hidden on mobile, ONLY on Desktop */}
-        <div className="hidden lg:block absolute inset-0 bg-linear-to-r from-white via-white/70 via-30% to-transparent" />
+        <div className="hidden lg:block absolute inset-0 bg-linear-to-r from-rg-surface via-rg-surface/70 via-30% to-transparent" />
         {/* Top edge fade — HIDDEN ON MOBILE, ONLY ON DESKTOP */}
-        <div className="hidden lg:block absolute top-0 left-0 right-0 h-32 bg-linear-to-b from-[#0a0a0a] to-transparent z-1 pointer-events-none" />
+        <div className="hidden lg:block absolute top-0 left-0 right-0 h-32 bg-linear-to-b from-rg-invert-bg to-transparent z-1 pointer-events-none" />
         
         {/* Header Text Wrapper: Solid padded cell on mobile, Overlay wrapper on desktop */}
         <div className="relative z-10 py-16 px-(--rg-pad-x) bg-rg-bg lg:bg-transparent lg:flex lg:items-center lg:h-full lg:min-h-[460px] lg:absolute lg:inset-0">
@@ -40,7 +40,7 @@ export function CommitmentsSection() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-rg-line">
         {commitments.map(([num, title, text], i) => (
           <Reveal key={num} delay={i * 100} variant="fade" className="h-full">
-            <div className="p-10 border-r border-b border-rg-line last:lg:border-r-0 md:nth-child(2n):border-r-0 lg:nth-child(2n):border-r min-h-[320px] h-full flex flex-col justify-between">
+            <div className="p-10 border-r border-b border-rg-line last:lg:border-r-0 md:nth-child(2n):border-r-0 lg:nth-child(2n):border-r min-h-[320px] h-full flex flex-col justify-between bg-rg-surface hover:bg-rg-accent-subtle transition-colors duration-300">
               <span className="w-14 h-14 border border-rg-line rounded-full flex items-center justify-center text-rg-accent font-display italic text-2xl italic-font shrink-0">
                 {num}
               </span>

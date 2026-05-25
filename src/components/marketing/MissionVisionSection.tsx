@@ -19,13 +19,13 @@ export function MissionVisionSection() {
             <DisplayHeading size="lg" className="mt-0 mb-0">Redefining facility management in <em>Africa</em>.</DisplayHeading>
             
             <div className="mt-12 lg:mt-20">
-              <div className="pl-6 border-l-2 border-rg-accent mb-10">
+              <div className="pl-6 border-l-2 border-rg-accent-deep mb-10">
                 <p className="text-rg-ink text-xl leading-relaxed mb-4">
-                  <em className="italic-font italic text-rg-accent">Our mission</em> — to deliver end-to-end building services with uncompromising quality, innovation, and sustainability.
+                  <em className="italic-font italic text-rg-accent-deep">Our mission</em> — to deliver end-to-end building services with uncompromising quality, innovation, and sustainability.
                 </p>
               </div>
-              
-              <div className="pl-6 border-l-2 border-rg-line">
+
+              <div className="pl-6 border-l-2 border-rg-line-strong">
                 <p className="text-rg-ink-soft text-xl leading-relaxed">
                   <em className="italic-font italic">Our vision</em> — to redefine facility management in Africa through integrated solutions that enhance safety, efficiency, and experience.
                 </p>
@@ -44,10 +44,10 @@ export function MissionVisionSection() {
                 { n: "04", t: "Sustainability", d: "Recycling, renewables, eco-conscious practices." },
                 { n: "05", t: "Innovation", d: "Smart technologies and energy-efficient solutions." },
               ].map((v) => (
-                <div key={v.n} className="py-8 border-b border-rg-line grid grid-cols-[60px_1fr] gap-4">
-                  <span className="font-mono text-xs text-rg-ink-mute">{v.n}</span>
+                <div key={v.n} className="py-8 border-b border-rg-line grid grid-cols-[60px_1fr] gap-4 group hover:pl-3 transition-all duration-300 cursor-default">
+                  <span className="font-mono text-xs text-rg-ink-subtle group-hover:text-rg-accent transition-colors">{v.n}</span>
                   <div>
-                    <DisplayHeading as="h4" size="xs" className="m-0 mb-2">{v.t}</DisplayHeading>
+                    <DisplayHeading as="h4" size="xs" className="m-0 mb-2 group-hover:text-rg-accent-deep transition-colors">{v.t}</DisplayHeading>
                     <p className="text-sm text-rg-ink-soft">{v.d}</p>
                   </div>
                 </div>

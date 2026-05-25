@@ -172,9 +172,9 @@ export default function ConstructionPage() {
           {/* The Finishing Standard Slab */}
           <Reveal delay={400}>
             {/* Swapped questionable token for absolute guaranteed high-contrast background */}
-            <div className="mt-24 p-12 lg:p-20 bg-[#1a1a1a] text-white! border border-white/10">
+            <div className="mt-24 p-12 lg:p-20 bg-rg-invert-bg text-white! border border-rg-invert-line">
               <div className="max-w-4xl">
-                <span className="font-mono text-[12px] uppercase tracking-[0.4em] text-rg-accent block mb-12 font-bold">The Raymond Gray Finishing Standard</span>
+                <span className="font-mono text-[12px] uppercase tracking-[0.4em] text-rg-accent-light block mb-12 font-bold">The Raymond Gray Finishing Standard</span>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-20">
                   {[
                     { t: "Meticulous Craftsmanship", p: "Our finishers are trained specialists. Razor-sharp paint lines, perfectly aligned wallpaper seams, and impeccably laid flooring — every detail is a deliberate act of skill, not luck." },
@@ -195,7 +195,7 @@ export default function ConstructionPage() {
 
       {/* Flagship: BUILD MY HOME FOR ME® */}
       {/* Increased base padding to give massive headers breathing room */}
-      <section className="bg-[#0a0f14] text-white pt-32 lg:pt-40! pb-40 px-(--rg-pad-x) overflow-hidden relative" data-screen-label="BUILD MY HOME FOR ME">
+      <section className="bg-rg-invert-bg text-white pt-32 lg:pt-40! pb-40 px-(--rg-pad-x) overflow-hidden relative" data-screen-label="BUILD MY HOME FOR ME">
         {/* Constrained Background Stack prevents image upscaling stretching on large content pages */}
         <div className="absolute top-0 left-0 w-full h-[90vh] lg:h-[120vh] min-h-[700px] z-0 overflow-hidden pointer-events-none">
           <div className="absolute inset-0 opacity-60">
@@ -215,14 +215,14 @@ export default function ConstructionPage() {
         <div className="max-w-6xl mx-auto relative z-10 text-white!">
           <Reveal>
             <div className="flex justify-between items-baseline mb-24 flex-wrap gap-4">
-              <span className="font-mono text-rg-accent text-[12px] uppercase tracking-widest border-l border-rg-accent pl-4">The Flagship Product</span>
+              <span className="font-mono text-rg-accent-light text-[12px] uppercase tracking-widest border-l border-rg-accent-light pl-4">The Flagship Product</span>
               <span className="font-mono text-white/50 text-[10px] uppercase tracking-widest">— By Invitation Only</span>
             </div>
             
             <h2 className="font-serif italic font-light text-[clamp(48px,9vw,120px)] leading-[0.85] tracking-tight text-white! mb-24">
-              <span className="text-rg-accent not-italic">Build</span><br />
-              <span className="text-rg-accent not-italic">My Home</span><br />
-              <span>For Me<sup className="font-mono not-italic text-4xl text-rg-accent ml-4 uppercase tracking-[0.2em] relative -top-12">®</sup></span>
+              <span className="text-rg-accent-light not-italic">Build</span><br />
+              <span className="text-rg-accent-light not-italic">My Home</span><br />
+              <span>For Me<sup className="font-mono not-italic text-4xl text-rg-accent-light ml-4 uppercase tracking-[0.2em] relative -top-12">®</sup></span>
             </h2>
             
             <div className="max-w-3xl mb-40">
@@ -237,7 +237,7 @@ export default function ConstructionPage() {
                   </p>
                 </div>
                 <div className="p-12 border border-white/15 bg-white/5 backdrop-blur-sm">
-                  <span className="font-mono text-rg-accent text-[11px] uppercase tracking-[0.3em] block mb-6 font-bold">The Core Promise</span>
+                  <span className="font-mono text-rg-accent-light text-[11px] uppercase tracking-[0.3em] block mb-6 font-bold">The Core Promise</span>
                   <p className="text-white/90 text-xl leading-relaxed m-0 font-light">
                     Raymond Gray provides a single point of accountability from Planning &amp; Pre-Construction 
                     through Close-Out &amp; Handover. Every phase is fully costed and paid before work commences, 
@@ -279,8 +279,8 @@ export default function ConstructionPage() {
             ].map(phase => (
               <Reveal key={phase.n} variant="fade">
                 {/* Compact row sizing */}
-                <div className="bg-[#0f151c] py-10 px-8 grid grid-cols-1 lg:grid-cols-[0.5fr_1fr_2.5fr] gap-8 lg:gap-14 group hover:bg-white/5 transition-all border-b border-white/5 last:border-b-0">
-                  <span className="font-mono text-rg-accent text-3xl font-light opacity-80">0{phase.n}</span>
+                <div className="bg-rg-invert-bg-2 py-10 px-8 grid grid-cols-1 lg:grid-cols-[0.5fr_1fr_2.5fr] gap-8 lg:gap-14 group hover:bg-white/5 transition-all border-b border-rg-invert-line last:border-b-0">
+                  <span className="font-mono text-rg-accent-light text-3xl font-light opacity-80">0{phase.n}</span>
                   <div className="flex flex-col gap-3 justify-center">
                     <DisplayHeading as="h4" size="sm" className="text-white! m-0 italic font-serif leading-snug">{phase.t}</DisplayHeading>
                   </div>

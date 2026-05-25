@@ -40,11 +40,11 @@ export function ServiceStripSection() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   return (
-    <section className="relative overflow-hidden border-b border-rg-line-soft transition-colors duration-1000 bg-white" data-screen-label="Pillars">
-      
+    <section className="relative overflow-hidden border-b border-rg-line transition-colors duration-1000 bg-rg-surface" data-screen-label="Pillars">
+
       {/* Content */}
       <div className="relative z-10">
-        <div className="px-(--rg-pad-x) pt-12 pb-4 bg-white relative z-10 transition-colors duration-700">
+        <div className="px-(--rg-pad-x) pt-12 pb-4 bg-rg-surface relative z-10 transition-colors duration-700">
           <Reveal delay={100}>
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-rg-ink-soft">
               — Our Three Ways Of Working
@@ -84,9 +84,9 @@ export function ServiceStripSection() {
                 </div>
                 
                 {/* Default Solid Background */}
-                <div 
+                <div
                   className={cn(
-                    "absolute inset-0 bg-white transition-opacity duration-700 z-0",
+                    "absolute inset-0 bg-rg-surface transition-opacity duration-700 z-0",
                     hoveredId === item.id ? "opacity-0" : "opacity-0 lg:opacity-100"
                   )}
                 />

@@ -89,7 +89,7 @@ export default function ContactPage() {
         <div className="relative z-10 max-w-4xl mx-auto px-(--rg-pad-x)">
           <Reveal>
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-white/80 block mb-8">Facility Assessments</span>
-            <DisplayHeading as="h1" size="xl" className="text-white m-0 drop-shadow-sm [&_em]:text-emerald-300">
+            <DisplayHeading as="h1" size="xl" className="text-white m-0 drop-shadow-sm [&_em]:text-rg-accent-light">
               Start with an <em>assessment</em>.
             </DisplayHeading>
             <p className="text-white/80 text-xl mt-8 max-w-2xl mx-auto leading-relaxed">
@@ -103,7 +103,7 @@ export default function ContactPage() {
       <section className="grid grid-cols-1 lg:grid-cols-2">
         {/* Left: The Dark Hub (Contact Info) */}
         {/* Stretch Container (Full grid height, static background) */}
-        <div className="bg-slate-900 text-white relative overflow-hidden">
+        <div className="bg-rg-invert-bg text-white relative overflow-hidden">
           <div className="absolute inset-0 opacity-10 pointer-events-none">
             <Image src="/images/sections/about/rg-standard.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover grayscale" />
           </div>
@@ -117,25 +117,25 @@ export default function ContactPage() {
 
               <div className="flex flex-col gap-12">
                 <Reveal delay={200}>
-                  <div className="border-l border-white/15 pl-8">
-                    <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 mb-4">Headquarters — Accra</p>
-                    <p className="text-xl text-white leading-relaxed">
+                  <div className="border-l border-rg-invert-line pl-8">
+                    <p className="font-mono text-[10px] tracking-widest uppercase text-rg-invert-ink-soft mb-4">Headquarters — Accra</p>
+                    <p className="text-xl text-rg-invert-ink leading-relaxed">
                       Raymond Gray Facilities<br />& Engineering<br />
                       Accra, Ghana
                     </p>
                     <div className="mt-8 flex items-center gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full bg-rg-accent animate-pulse" />
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-rg-accent">Live: 08:00 — 17:00 GMT</span>
+                      <div className="w-1.5 h-1.5 rounded-full bg-rg-accent-light animate-pulse" />
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-rg-accent-light">Live: 08:00 — 17:00 GMT</span>
                     </div>
                   </div>
                 </Reveal>
 
                 <Reveal delay={400}>
-                  <div className="border-l border-white/15 pl-8">
-                    <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 mb-4">Direct Lines</p>
+                  <div className="border-l border-rg-invert-line pl-8">
+                    <p className="font-mono text-[10px] tracking-widest uppercase text-rg-invert-ink-soft mb-4">Direct Lines</p>
                     <div className="flex flex-col gap-4">
-                      <a href="mailto:hello@raymond-gray.org" className="text-xl hover:text-rg-accent transition-colors">hello@raymond-gray.org</a>
-                      <a href="tel:+233551010108" className="text-xl hover:text-rg-accent transition-colors">+233 551 010 108</a>
+                      <a href="mailto:hello@raymond-gray.org" className="text-xl text-rg-invert-ink hover:text-rg-accent-light transition-colors">hello@raymond-gray.org</a>
+                      <a href="tel:+233551010108" className="text-xl text-rg-invert-ink hover:text-rg-accent-light transition-colors">+233 551 010 108</a>
                     </div>
                   </div>
                 </Reveal>

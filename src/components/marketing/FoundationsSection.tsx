@@ -50,7 +50,7 @@ export function FoundationsSection() {
               <p className="text-[clamp(24px,3vw,40px)] font-light leading-tight text-rg-ink lg:text-white tracking-tight drop-shadow-none lg:drop-shadow-lg">
                 Raymond Gray was founded on a powerful principle: property owners, businesses, and
                 developers in Ghana deserve the same uncompromising standards found in
-                the world&rsquo;s most demanding markets. With <em className="not-italic text-emerald-700 lg:text-emerald-400 font-semibold lg:font-medium">UK-trained engineers</em>{" "}
+                the world&rsquo;s most demanding markets. With <em className="not-italic text-rg-accent-deep lg:text-rg-accent-light font-semibold lg:font-medium">UK-trained engineers</em>{" "}
                 and finishing specialists, we bring disciplined, proactive delivery to
                 every site &mdash; enhancing asset value, ensuring operational resilience, and creating outstanding work and living environments.
               </p>

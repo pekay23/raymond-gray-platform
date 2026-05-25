@@ -22,8 +22,8 @@ export function FinalCtaSection({
   secondaryBtn = { label: "About Raymond Gray", href: "/about" }
 }: FinalCtaProps) {
   return (
-    <section 
-      className="relative flex flex-col lg:block overflow-hidden bg-[#0a0a0a] text-white text-center" 
+    <section
+      className="relative flex flex-col lg:block overflow-hidden bg-rg-invert-bg text-white text-center"
       data-screen-label="Connect"
     >
       {/* Background Visual: Relative on mobile, absolute on LG */}
@@ -41,9 +41,9 @@ export function FinalCtaSection({
       <div className="hidden lg:block absolute inset-0 bg-black/50 z-5" />
 
       {/* Final Form Wrapper: Solid dark box on mobile, centered overlay on desktop */}
-      <div className="relative z-10 flex flex-col items-center bg-[#0a0a0a] py-20 px-(--rg-pad-x) lg:py-32 lg:absolute lg:inset-0 lg:justify-center lg:bg-transparent">
+      <div className="relative z-10 flex flex-col items-center bg-rg-invert-bg py-20 px-(--rg-pad-x) lg:py-32 lg:absolute lg:inset-0 lg:justify-center lg:bg-transparent">
         <Reveal delay={0} className="mb-10">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-white/70 block text-center">{label}</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase text-rg-invert-ink-soft block text-center">{label}</span>
         </Reveal>
         
         <Reveal delay={120} className="mb-10">

@@ -46,7 +46,7 @@ export function ApproachSection() {
         </div>
         
         {/* Gradient overlay — HIDDEN ON MOBILE, ONLY ON DESKTOP */}
-        <div className="hidden lg:block absolute inset-0 bg-linear-to-r lg:from-white lg:via-white/80 lg:via-35% lg:to-transparent lg:to-60%" />
+        <div className="hidden lg:block absolute inset-0 bg-linear-to-r lg:from-rg-surface lg:via-rg-surface/80 lg:via-35% lg:to-transparent lg:to-60%" />
         
         {/* Text content: Clean padded box on mobile, Absolute overlay on desktop */}
         <div className="relative z-10 py-16 px-(--rg-pad-x) lg:py-0 lg:flex lg:items-center lg:h-full lg:min-h-[540px] lg:absolute lg:inset-0">
@@ -72,7 +72,7 @@ export function ApproachSection() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {pillars.map((pillar, i) => (
           <Reveal key={pillar.title} delay={i * 150} variant="fade" className="h-full">
-            <article className="border border-rg-line p-8 flex flex-col gap-6 min-h-[420px] bg-white group hover:bg-rg-bg-2 transition-colors h-full">
+            <article className="border border-rg-line p-8 flex flex-col gap-6 min-h-[420px] bg-rg-surface group hover:bg-rg-accent-subtle hover:border-rg-line-strong transition-colors duration-300 h-full">
               <Reveal variant="img" delay={i * 150} className="aspect-4/3 bg-rg-ink/5 relative overflow-hidden block">
                 <Image 
                   src={pillar.img} 
@@ -114,7 +114,7 @@ export function ApproachSection() {
         </div>
 
         {/* Desktop light fade ONLY */}
-        <div className="hidden lg:block absolute inset-0 bg-linear-to-r lg:from-white/95 lg:via-white/60 lg:via-30% lg:to-transparent lg:to-55%" />
+        <div className="hidden lg:block absolute inset-0 bg-linear-to-r lg:from-rg-surface lg:via-rg-surface/60 lg:via-30% lg:to-transparent lg:to-55%" />
         {/* Bottom dark bridge ONLY on desktop */}
         <div className="hidden lg:block absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-black/40 to-transparent z-1 pointer-events-none" />
         

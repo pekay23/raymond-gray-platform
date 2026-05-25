@@ -18,16 +18,14 @@ export default function AboutPage() {
       {/* Hero Section */}
       <section className="rg-page-hero" data-screen-label="About">
         <div className="rg-hero-media" aria-hidden="true">
-          <Reveal variant="img" className="h-full w-full">
-            <Image 
-              src="/images/heros/hero-about.webp" 
-              alt="Raymond Gray Team & Office" 
-              fill 
-              priority 
-              sizes="100vw"
-              className="object-cover"
-            />
-          </Reveal>
+          <Image
+            src="/images/heros/hero-about.webp"
+            alt="Raymond Gray Team & Office"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
         </div>
         <Reveal variant="line" delay={300}>
           <DisplayHeading as="h1" size="xl">
@@ -46,12 +44,12 @@ export default function AboutPage() {
       </section>
 
       {/* Spacer / Blend Section */}
-      <div className="relative h-12 lg:h-14 bg-[#eef0f1] w-full">
-        <div className="absolute inset-0 bg-linear-to-b from-(--rg-bg) to-transparent z-10 pointer-events-none" />
+      <div className="relative h-12 lg:h-14 bg-rg-bg-2 w-full">
+        <div className="absolute inset-0 bg-linear-to-b from-rg-bg to-transparent z-10 pointer-events-none" />
       </div>
 
       {/* Origins Banner */}
-      <section className="relative overflow-hidden w-full aspect-video flex flex-col items-center justify-center px-(--rg-pad-x) bg-[#eef0f1]" data-screen-label="Origins">
+      <section className="relative overflow-hidden w-full aspect-video flex flex-col items-center justify-center px-(--rg-pad-x) bg-rg-bg-2" data-screen-label="Origins">
         <div className="absolute inset-0 z-0">
           <Reveal variant="img" delay={0} className="h-full w-full">
             <Image
@@ -77,7 +75,7 @@ export default function AboutPage() {
       {/* Origins Detail */}
       <SectionShell padded={false} className="px-(--rg-pad-x) pt-4 pb-20 lg:pt-20 lg:pb-32">
         <Reveal delay={100}>
-          <span className="font-mono text-lg tracking-[0.2em] uppercase text-rg-ink-mute block mb-8 lg:mb-12 text-center">Our Origins</span>
+          <span className="font-mono text-lg tracking-[0.2em] uppercase text-rg-ink-subtle block mb-8 lg:mb-12 text-center">Our Origins</span>
         </Reveal>
         <Reveal delay={200}>
           <div className="rg-split grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 max-w-5xl mx-auto mb-20 lg:mb-32">
@@ -131,7 +129,7 @@ export default function AboutPage() {
       </section>
 
       {/* Delivery Model Section */}
-      <section className="bg-white py-16 lg:py-24 px-(--rg-pad-x) border-t border-rg-line" data-screen-label="Delivery Model">
+      <section className="bg-rg-surface py-16 lg:py-24 px-(--rg-pad-x) border-t border-rg-line" data-screen-label="Delivery Model">
         <div className="max-w-5xl mx-auto text-center">
           <Reveal>
             <span className="font-mono text-lg tracking-[0.2em] uppercase text-rg-accent block mb-6">— Our Framework</span>
@@ -194,7 +192,7 @@ export default function AboutPage() {
             {/* Left: Values List */}
             <div>
               <Reveal>
-                <span className="font-mono text-lg tracking-[0.2em] uppercase text-rg-accent block mb-6"> Core Values</span>
+                <span className="font-mono text-lg tracking-[0.2em] uppercase text-rg-accent-deep block mb-6">Core Values</span>
                 <DisplayHeading as="h2" size="md" className="mb-0">The values that <em>govern</em> us.</DisplayHeading>
               </Reveal>
               <div className="space-y-10 pt-6 lg:pt-10">
@@ -222,7 +220,7 @@ export default function AboutPage() {
 
             {/* Right: Quality Commitment Card */}
             <Reveal delay={300}>
-              <div className="bg-white p-12 lg:p-16 border border-rg-line relative overflow-hidden h-full flex flex-col justify-center">
+              <div className="bg-rg-surface p-12 lg:p-16 border border-rg-line relative overflow-hidden h-full flex flex-col justify-center">
                 <div className="relative z-10">
                   <span className="font-mono text-[10px] tracking-widest uppercase text-rg-accent block mb-8">Authority Statement</span>
                   <DisplayHeading as="h3" size="sm" className="mb-8">Our Quality <em>Commitment</em>.</DisplayHeading>
@@ -259,17 +257,15 @@ export default function AboutPage() {
       {/* Engagement Section */}
       <section className="relative" data-screen-label="How We Engage">
         {/* Blue Header Part (Continues the Principles pattern) */}
-        <div className="relative pt-16 pb-24 lg:pt-24 lg:pb-40 bg-slate-900 overflow-hidden">
-          <Reveal variant="img" delay={0} className="absolute inset-0 z-0 h-full w-full">
-            <Image
-              src="/images/sections/about/rg-standard.webp"
-              alt="Blue pattern background"
-              fill
-              className="object-cover scale-110 transition-transform duration-1000 ease-out brightness-125 contrast-125"
-            />
-          </Reveal>
+        <div className="relative pt-16 pb-24 lg:pt-24 lg:pb-40 bg-rg-invert-bg overflow-hidden">
+          <Image
+            src="/images/sections/about/rg-standard.webp"
+            alt="Blue pattern background"
+            fill
+            className="object-cover scale-110 transition-transform duration-1000 ease-out brightness-125 contrast-125 z-0"
+          />
           {/* Lighter overlay to let patterns shine through */}
-          <div className="absolute inset-0 bg-slate-900/20 z-1" />
+          <div className="absolute inset-0 bg-rg-invert-bg/20 z-1" />
           
           <div className="relative z-10 max-w-4xl mx-auto px-(--rg-pad-x) text-center">
             <Reveal>
@@ -319,7 +315,7 @@ export default function AboutPage() {
       </section>
 
       {/* Contact Section */}
-      <section className="bg-slate-900 text-white py-32 lg:py-48 px-(--rg-pad-x) relative overflow-hidden" data-screen-label="Contact" id="contact">
+      <section className="bg-rg-invert-bg text-white py-32 lg:py-48 px-(--rg-pad-x) relative overflow-hidden" data-screen-label="Contact" id="contact">
         {/* Subtle Background Texture */}
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <Image 
@@ -341,17 +337,17 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32">
             {/* Left Column: Physical HQ */}
             <Reveal delay={200}>
-              <div className="border-l border-white/15 pl-10">
-                <p className="font-mono text-[10px] tracking-widest uppercase text-white/50 mb-6">Headquarters — Accra, Ghana</p>
-                <DisplayHeading as="h3" size="sm" className="text-white mb-6">
+              <div className="border-l border-rg-invert-line pl-10">
+                <p className="font-mono text-[10px] tracking-widest uppercase text-rg-invert-ink-soft mb-6">Headquarters — Accra, Ghana</p>
+                <DisplayHeading as="h3" size="sm" className="text-rg-invert-ink mb-6">
                   Raymond Gray Facilities<br />& Engineering
                 </DisplayHeading>
-                <p className="text-lg text-white/70 leading-relaxed max-w-[30ch]">
+                <p className="text-lg text-rg-invert-ink-soft leading-relaxed max-w-[30ch]">
                   Accra, Ghana
                 </p>
                 <div className="mt-12 flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-rg-accent animate-pulse" />
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-rg-accent">Office Hours: 08:00 — 17:00 GMT</span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-rg-accent-light animate-pulse" />
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-rg-accent-light">Office Hours: 08:00 — 17:00 GMT</span>
                 </div>
               </div>
             </Reveal>
@@ -371,21 +367,21 @@ export default function AboutPage() {
                     { label: "EV Services", email: "automechanic@raymond-gray.org" },
                     { label: "Real Estate", email: "realestate@raymond-gray.org" },
                   ].map((item, idx) => (
-                    <a key={idx} href={`mailto:${item.email}`} className="group flex justify-between items-center p-5 border border-white/10 hover:border-rg-accent/50 transition-all bg-white/3 hover:bg-white/6">
+                    <a key={idx} href={`mailto:${item.email}`} className="group flex justify-between items-center p-5 border border-rg-invert-line hover:border-rg-accent-light/50 transition-all bg-rg-invert-bg-2 hover:bg-rg-invert-bg-2/80">
                       <div>
-                        <p className="font-mono text-[9px] tracking-widest uppercase text-white/40 group-hover:text-rg-accent mb-1">{item.label}</p>
-                        <p className="text-sm text-white/80 group-hover:text-white">{item.email}</p>
+                        <p className="font-mono text-[9px] tracking-widest uppercase text-rg-invert-ink-soft group-hover:text-rg-accent-light mb-1">{item.label}</p>
+                        <p className="text-sm text-rg-invert-ink group-hover:text-white">{item.email}</p>
                       </div>
-                      <span className="text-white/20 group-hover:text-rg-accent transition-all text-xs">→</span>
+                      <span className="text-rg-invert-ink-soft group-hover:text-rg-accent-light transition-all text-xs">→</span>
                     </a>
                   ))}
                 </div>
               </Reveal>
               
               <Reveal delay={700}>
-                <div className="mt-6 flex items-center gap-3 px-2 border-t border-white/10 pt-6">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-                    Response Guarantee: <span className="text-rg-accent">Within 24 hours</span>
+                <div className="mt-6 flex items-center gap-3 px-2 border-t border-rg-invert-line pt-6">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-rg-invert-ink-soft">
+                    Response Guarantee: <span className="text-rg-accent-light">Within 24 hours</span>
                   </span>
                 </div>
               </Reveal>

@@ -11,7 +11,7 @@ export default function PortfolioPage() {
   return (
     <main className="rg-public relative">
       {/* Hero Section */}
-      <section className="rg-page-hero min-h-[50svh]! lg:min-h-[60svh]! bg-slate-900 text-white">
+      <section className="rg-page-hero min-h-[50svh]! lg:min-h-[60svh]! bg-rg-invert-bg text-white">
         <div className="rg-hero-media" aria-hidden="true">
           <Image 
             src="/images/heros/hero-portfolio.webp" 
@@ -21,7 +21,7 @@ export default function PortfolioPage() {
             sizes="100vw"
             className="object-cover opacity-40"
           />
-          <div className="absolute inset-0 bg-linear-to-b from-black/40 to-[#0a0a0a]" />
+          <div className="absolute inset-0 bg-linear-to-b from-black/40 to-rg-invert-bg" />
         </div>
         <div className="relative z-10">
           <Reveal variant="line" delay={300}>

@@ -7,15 +7,24 @@
 @theme {
   --color-rg-bg: var(--rg-bg);
   --color-rg-bg-2: var(--rg-bg-2);
+  --color-rg-bg-3: var(--rg-bg-3);
+  --color-rg-surface: var(--rg-surface);
   --color-rg-ink: var(--rg-ink);
   --color-rg-ink-soft: var(--rg-ink-soft);
   --color-rg-ink-mute: var(--rg-ink-mute);
+  --color-rg-ink-subtle: var(--rg-ink-subtle);
   --color-rg-line: var(--rg-line);
   --color-rg-line-soft: var(--rg-line-soft);
+  --color-rg-line-strong: var(--rg-line-strong);
   --color-rg-accent: var(--rg-accent);
+  --color-rg-accent-light: var(--rg-accent-light);
+  --color-rg-accent-subtle: var(--rg-accent-subtle);
+  --color-rg-accent-deep: var(--rg-accent-deep);
   --color-rg-accent-ink: var(--rg-accent-ink);
   --color-rg-invert-bg: var(--rg-invert-bg);
+  --color-rg-invert-bg-2: var(--rg-invert-bg-2);
   --color-rg-invert-ink: var(--rg-invert-ink);
+  --color-rg-invert-ink-soft: var(--rg-invert-ink-soft);
   --color-rg-invert-line: var(--rg-invert-line);
 }
 
@@ -85,15 +94,24 @@
   /* Raymond Gray Design Tokens */
   --rg-bg: oklch(0.985 0.003 250);
   --rg-bg-2: oklch(0.965 0.004 250);
+  --rg-bg-3: oklch(0.948 0.005 250);
+  --rg-surface: oklch(1 0 0);
   --rg-ink: oklch(0.18 0.018 256);
-  --rg-ink-soft: oklch(0.34 0.022 256);
-  --rg-ink-mute: oklch(0.55 0.02 256);
-  --rg-line: oklch(0.88 0.01 256);
-  --rg-line-soft: oklch(0.93 0.008 256);
+  --rg-ink-soft: oklch(0.42 0.02 256);
+  --rg-ink-mute: oklch(0.58 0.016 256);
+  --rg-ink-subtle: oklch(0.73 0.010 256);
+  --rg-line: oklch(0.88 0.010 256);
+  --rg-line-soft: oklch(0.93 0.007 256);
+  --rg-line-strong: oklch(0.80 0.014 256);
   --rg-accent: oklch(0.46 0.090 160);
+  --rg-accent-light: oklch(0.68 0.14 160);
+  --rg-accent-subtle: oklch(0.93 0.034 160);
+  --rg-accent-deep: oklch(0.34 0.070 160);
   --rg-accent-ink: oklch(0.985 0.003 250);
   --rg-invert-bg: oklch(0.16 0.018 256);
+  --rg-invert-bg-2: oklch(0.22 0.018 256);
   --rg-invert-ink: oklch(0.97 0.003 250);
+  --rg-invert-ink-soft: oklch(0.76 0.008 250);
   --rg-invert-line: oklch(0.28 0.018 256);
 }
 
@@ -622,7 +640,7 @@
 }
 
 .rg-portal tbody tr:hover {
-  background: color-mix(in oklch, var(--portal-accent), transparent 94%);
+  background: color-mix(in oklch, var(--portal-accent), transparent 90%);
 }
 
 .rg-portal .rounded-full {
@@ -737,6 +755,16 @@
 .rg-display-md em {
   font-variation-settings: "opsz" 144, "SOFT" 100;
   color: var(--rg-accent);
+}
+
+/* em inside dark/inverted sections: use the lighter accent so it reads clearly */
+.rg-slab em,
+.rg-quote-slab em,
+.rg-assess em,
+.rg-bespoke em,
+.bg-rg-invert-bg em,
+[class*="bg-rg-invert"] em {
+  color: var(--rg-accent-light);
 }
 
 .rg-topnav {
@@ -924,7 +952,7 @@
 }
 .rg-overlay-nav a:hover {
   font-style: italic;
-  color: var(--rg-accent);
+  color: var(--rg-accent-light);
 }
 .rg-overlay-nav a .idx {
   width: 30px;
@@ -988,7 +1016,7 @@
   padding-bottom: 6px;
   transition: color 250ms, border-color 250ms;
 }
-.rg-link-arrow:hover { color: var(--rg-accent); border-color: var(--rg-accent); }
+.rg-link-arrow:hover { color: var(--rg-accent-deep); border-color: var(--rg-accent); }
 .rg-link-arrow .arrow { transition: transform 250ms; }
 .rg-link-arrow:hover .arrow { transform: translateX(4px); }
 
@@ -1368,7 +1396,7 @@
 
 .rg-service-strip a:hover,
 .rg-pillar:hover {
-  background: var(--rg-bg-2);
+  background: var(--rg-accent-subtle);
 }
 
 .rg-service-strip h3,
@@ -1910,7 +1938,7 @@
 }
 
 .rg-foot a:hover {
-  color: var(--rg-accent);
+  color: var(--rg-accent-light);
 }
 
 .rg-foot-bottom {
