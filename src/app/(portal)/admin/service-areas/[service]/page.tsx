@@ -88,8 +88,8 @@ export default async function ServiceAreaDashboardPage({
     <ServiceDashboard
       title={config.title}
       kicker={config.kicker}
-      accent={config.accent as string}
-      iconName={config.iconName as string}
+      accent={config.accent as "blue" | "green" | "pink" | "purple" | "red" | "violet" | "amber" | "emerald"}
+      iconName={config.iconName as "wrench" | "bms" | "zap" | "flame" | "briefcase" | "coffee" | "shield"}
       jobs={serviceJobs}
       stats={stats}
       timelineData={timelineData}
