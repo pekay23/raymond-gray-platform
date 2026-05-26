@@ -86,9 +86,7 @@ export async function rateLimitAsync(
 
   try {
     // Lazy-load Upstash packages only when Redis is configured (optional deps)
-    // @ts-expect-error — @upstash/redis is an optional production dependency
     const { Redis } = await import("@upstash/redis");
-    // @ts-expect-error — @upstash/ratelimit is an optional production dependency
     const { Ratelimit } = await import("@upstash/ratelimit");
     const redis = new Redis({
       url: process.env.UPSTASH_REDIS_REST_URL!,
