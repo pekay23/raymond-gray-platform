@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
@@ -93,6 +93,17 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+};
+
+import { BackToTop } from "@/components/BackToTop";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -102,9 +113,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("relative", gothamDisplay.variable, gothamBody.variable, mono.variable)}
+      className={cn("relative overflow-x-hidden", gothamDisplay.variable, gothamBody.variable, mono.variable)}
     >
-      <body className="min-h-screen relative bg-background font-sans antialiased">
+      <body className="min-h-screen relative bg-background font-sans antialiased overflow-x-hidden">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:z-9999 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-lg focus:shadow-lg"
@@ -117,6 +128,7 @@ export default function RootLayout({
           <SpeedInsights />
           <Analytics />
         </Providers>
+        <BackToTop />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

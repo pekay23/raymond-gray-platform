@@ -97,6 +97,27 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
                   <MessageDisplay message={booking.description} />
                 </div>
               </div>
+
+              {/* Uploaded Photos */}
+              {booking.photoUrls && booking.photoUrls.length > 0 && (
+                <div className="space-y-4 border-t border-border/30 pt-4">
+                  <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
+                    <ClipboardList className="w-4 h-4 text-primary/50" /> Uploaded Media
+                  </h3>
+                  <div className="flex flex-wrap gap-4">
+                    {booking.photoUrls.map((url, idx) => (
+                      <div key={idx} className="relative w-32 h-32 rounded-xl overflow-hidden border border-border/50">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img 
+                          src={url} 
+                          alt={`Vehicle service photo ${idx + 1} for job ${booking.jobId}`} 
+                          className="object-cover w-full h-full hover:scale-105 transition-transform" 
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

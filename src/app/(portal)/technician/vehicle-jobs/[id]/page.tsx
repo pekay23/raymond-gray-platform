@@ -124,10 +124,29 @@ export default async function TechVehicleJobPage({ params }: { params: Promise<{
         <CardHeader className="pb-0">
           <CardTitle className="text-sm font-bold">Job Description</CardTitle>
         </CardHeader>
-        <CardContent className="pt-4">
+        <CardContent className="pt-4 space-y-6">
           <div className="bg-muted/30 p-4 rounded-lg border border-border/50">
             <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-wrap">{job.description}</p>
           </div>
+
+          {/* Uploaded Photos */}
+          {job.photoUrls && job.photoUrls.length > 0 && (
+            <div className="space-y-3 border-t border-border/50 pt-4">
+              <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Uploaded Media</h3>
+              <div className="flex flex-wrap gap-3">
+                {job.photoUrls.map((url, idx) => (
+                  <div key={idx} className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden border border-border/50 shadow-sm">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img 
+                      src={url} 
+                      alt={`Vehicle service photo ${idx + 1} for job ${job.jobId}`} 
+                      className="object-cover w-full h-full hover:scale-105 transition-transform" 
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 

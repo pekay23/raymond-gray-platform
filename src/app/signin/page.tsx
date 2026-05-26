@@ -111,7 +111,7 @@ function SignInForm() {
       )}
 
       {requiresTwoFactor ? (
-        <form onSubmit={handleTotpSubmit} className="flex flex-col gap-6">
+        <form onSubmit={handleTotpSubmit} className="flex flex-col gap-6 sm:gap-8">
           <div className="text-center space-y-2">
             <Smartphone className="w-10 h-10 mx-auto text-rg-accent" />
             <p className="text-sm font-medium text-rg-ink">Two-Factor Authentication</p>
@@ -163,7 +163,7 @@ function SignInForm() {
           </button>
         </form>
       ) : (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-8">
           <div className="flex flex-col gap-2">
             <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Email Address</label>
             <div className="relative">
@@ -275,17 +275,19 @@ export default function SignIn() {
         
         <div className="relative z-10 p-8 lg:p-12">
           <div className="mb-10 lg:mb-16">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/logos/Raymondgraylogo169WhiteNoBG.png"
-              alt="Raymond Gray Logo"
-              className="object-contain"
-              style={{
-                height: '40px',
-                width: 'auto',
-                padding: '4px 0',
-              }}
-            />
+            <Link href="/" className="inline-block transition-opacity hover:opacity-80">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/logos/Raymondgraylogo169WhiteNoBG.png"
+                alt="Raymond Gray Logo"
+                className="object-contain"
+                style={{
+                  height: '72px',
+                  width: 'auto',
+                  padding: '4px 0',
+                }}
+              />
+            </Link>
           </div>
           <Reveal>
             <DisplayHeading as="h1" size="lg" className="text-white mb-6 drop-shadow-md">
@@ -319,8 +321,24 @@ export default function SignIn() {
       {/* Right Side - Form */}
       <div className="relative flex min-h-screen flex-1 flex-col bg-rg-bg">
         
-        {/* Top bar — back link */}
-        <div className="absolute top-0 right-0 p-6 lg:p-8 z-10">
+        {/* Top bar — back link and mobile logo */}
+        <div className="absolute top-0 left-0 right-0 p-6 lg:p-8 z-10 flex items-center justify-between w-full">
+          {/* Mobile Logo */}
+          <div className="lg:hidden flex items-center">
+            <Link href="/" className="inline-block transition-opacity hover:opacity-80">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/logos/RaymondgraylogoNoBG.png"
+                alt="Raymond Gray Logo"
+                className="object-contain"
+                style={{ height: '28px', width: 'auto' }}
+              />
+            </Link>
+          </div>
+          
+          {/* Spacer for desktop alignment */}
+          <div className="hidden lg:block"></div>
+
           <Link
             href="/"
             className="text-[10px] font-mono tracking-widest uppercase text-rg-ink-mute hover:text-rg-accent transition-colors"
@@ -331,9 +349,9 @@ export default function SignIn() {
 
         {/* Centered Content */}
         <div className="flex-1 flex flex-col justify-center items-center p-6 lg:p-8 w-full">
-          <div className="w-full max-w-md">
+          <div className="w-full max-w-md -translate-y-2 lg:-translate-y-6">
             {/* Heading */}
-            <div className="pb-6">
+            <div className="pb-8 sm:pb-12 lg:pb-16 text-center lg:text-left">
               <DisplayHeading as="h2" size="md" className="m-0">Welcome <em>back</em>.</DisplayHeading>
               <p className="text-rg-ink-mute text-sm mt-2">Sign in to your portal account.</p>
             </div>

@@ -347,11 +347,12 @@ export function IdCardGenerator() {
 
         {/* Export actions */}
         <SectionCard title="Export & Print">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-2">
             <Button
               variant="outline"
               size="sm"
               disabled={isExporting}
+              className="w-full sm:w-auto"
               onClick={() => withLoading(() => downloadPNG("front"))}
             >
               {isExporting ? (
@@ -365,6 +366,7 @@ export function IdCardGenerator() {
               variant="outline"
               size="sm"
               disabled={isExporting}
+              className="w-full sm:w-auto"
               onClick={() => withLoading(() => downloadPNG("back"))}
             >
               {isExporting ? (
@@ -378,6 +380,7 @@ export function IdCardGenerator() {
               variant="outline"
               size="sm"
               disabled={isExporting}
+              className="w-full sm:w-auto"
               onClick={() => withLoading(downloadPDF)}
             >
               {isExporting ? (
@@ -391,7 +394,7 @@ export function IdCardGenerator() {
               size="sm"
               disabled={isExporting}
               onClick={() => withLoading(printCard)}
-              className="ml-auto"
+              className="w-full sm:w-auto sm:ml-auto"
             >
               {isExporting ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />

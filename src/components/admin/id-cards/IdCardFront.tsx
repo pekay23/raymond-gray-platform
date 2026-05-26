@@ -196,10 +196,9 @@ export const IdCardFront = React.forwardRef<HTMLDivElement, IdCardFrontProps>(
         <div style={styles.leftCol}>
           <div style={styles.photoFrame}>
             {data.photoSrc ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 src={data.photoSrc}
-                alt="Staff photo"
+                alt={`Staff photo of ${data.name}`}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 crossOrigin="anonymous"
               />
@@ -229,11 +228,8 @@ export const IdCardFront = React.forwardRef<HTMLDivElement, IdCardFrontProps>(
               src="/images/logos/raymond-gray-logoNoBG.png"
               alt="Raymond Gray Logo"
               style={{ 
-                // TO SCALE THE LOGO: Increase or decrease the width percentage (e.g., "120%" for bigger, "80%" for smaller)
-                width: "140%", 
-                // TO SHIFT UP OR DOWN: Change the translateY value.
-                // Negative values move it UP (e.g., s(-10)), Positive values move it DOWN (e.g., s(10)).
-                transform: `translateY(${s(-12)}px)`,
+                width: "100%", 
+                padding: s(12),
                 height: "auto", 
                 maxWidth: "none",
                 objectFit: "contain" 

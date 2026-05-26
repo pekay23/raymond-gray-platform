@@ -526,7 +526,7 @@ export default function AdminUsersPage() {
 
       {/* EDIT USER MODAL */}
       <Dialog open={!!editingUser} onOpenChange={(open) => !open && setEditingUser(null)}>
-        <DialogContent className="sm:max-w-lg p-0 gap-0 rounded-2xl" showCloseButton={false}>
+        <DialogContent className="sm:max-w-lg p-0 gap-0 rounded-2xl max-h-[90vh] overflow-y-auto" showCloseButton={false}>
           <DialogHeader className="p-8 pb-0">
             <div className="flex justify-between items-center">
               <div>

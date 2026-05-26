@@ -158,7 +158,7 @@ export default function ReportsPage() {
 
       {/* Main Timeline Area Chart */}
       <Card className="border-border/50 shadow-2xl overflow-hidden">
-        <CardHeader className="border-b border-border/40 bg-muted/10 p-6">
+        <CardHeader className="border-b border-border/40 bg-muted/10 p-4 sm:p-5">
           <div className="flex items-center justify-between">
              <div>
                <CardTitle className="text-base font-black tracking-tight flex items-center gap-2">
@@ -169,8 +169,8 @@ export default function ReportsPage() {
              </div>
           </div>
         </CardHeader>
-        <CardContent className="p-8">
-          <div className="h-[350px] w-full">
+        <CardContent className="p-4 sm:p-6">
+          <div className="h-[250px] sm:h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
               <AreaChart data={data.timeline} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <defs>
@@ -203,7 +203,7 @@ export default function ReportsPage() {
       <div className="grid lg:grid-cols-2 gap-8">
         
         <Card className="border-border/50 shadow-xl">
-          <CardHeader className="border-b border-border/40 p-6 flex flex-row items-center gap-3">
+          <CardHeader className="border-b border-border/40 p-4 sm:p-5 flex flex-row items-center gap-3">
              <div className="w-10 h-10 rounded-xl bg-slate-900 text-slate-50 flex items-center justify-center shrink-0">
                 <Briefcase className="w-5 h-5" />
              </div>
@@ -212,7 +212,7 @@ export default function ReportsPage() {
                <CardDescription className="text-xs">Facility requests grouped by status</CardDescription>
              </div>
           </CardHeader>
-          <CardContent className="p-8 h-[300px]">
+          <CardContent className="p-4 sm:p-6 h-[220px] sm:h-[260px]">
             <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
               <BarChart data={data.breakdowns.facilities} layout="vertical" margin={{ left: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} opacity={0.3} />
@@ -228,7 +228,7 @@ export default function ReportsPage() {
         </Card>
 
         <Card className="border-border/50 shadow-xl">
-          <CardHeader className="border-b border-border/40 p-6 flex flex-row items-center gap-3">
+          <CardHeader className="border-b border-border/40 p-4 sm:p-5 flex flex-row items-center gap-3">
              <div className="w-10 h-10 rounded-xl bg-emerald-500 text-emerald-50 flex items-center justify-center shrink-0">
                 <PieChart className="w-5 h-5" />
              </div>
@@ -237,7 +237,7 @@ export default function ReportsPage() {
                <CardDescription className="text-xs">Vehicle bookings grouped by status</CardDescription>
              </div>
           </CardHeader>
-          <CardContent className="p-4 h-[300px] flex items-center justify-center">
+          <CardContent className="p-4 h-[220px] sm:h-[260px] flex items-center justify-center">
             {data.breakdowns.vehicles.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                 <RePie>
@@ -276,17 +276,17 @@ function SummaryCard({ title, value, icon, color }: { title: string; value: stri
   };
   
   return (
-    <Card className="border-border/60 bg-card shadow-sm relative overflow-hidden group hover:shadow-xl transition-shadow duration-500">
-      <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:scale-110 group-hover:opacity-20 transition-transform">
+    <Card className="border-border/60 bg-card shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow duration-500">
+      <div className="absolute top-1/2 -translate-y-1/2 right-2 opacity-5 group-hover:scale-110 group-hover:opacity-10 transition-transform pointer-events-none">
          <div className="w-16 h-16">{icon}</div>
       </div>
-      <CardContent className="p-6 flex flex-col justify-between h-full gap-4 relative z-10">
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${colorMap[color]}`}>
+      <CardContent className="p-4 sm:p-5 flex items-center gap-4 relative z-10">
+        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 border ${colorMap[color]}`}>
           {icon}
         </div>
-        <div>
-           <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1 opacity-70">{title}</p>
-           <h3 className="text-2xl font-black text-foreground tracking-tight leading-none">{value}</h3>
+        <div className="flex flex-col justify-center">
+           <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1 opacity-70 line-clamp-1">{title}</p>
+           <h3 className="text-lg sm:text-xl font-black text-foreground tracking-tight leading-none">{value}</h3>
         </div>
       </CardContent>
     </Card>

@@ -71,7 +71,7 @@ export function PortalShell({ portalType, children, userName, userRole }: Portal
         </MobileSheet>
 
         {/* Main Content Area — only <main> scrolls, header stays sticky at viewport top */}
-        <div className={`flex flex-1 flex-col h-screen transition-[margin-left] duration-200 ease-out ${isCollapsed ? "lg:ml-16" : "lg:ml-[17rem]"}`}>
+        <div className={`flex flex-1 min-w-0 flex-col h-screen transition-[margin-left] duration-200 ease-out ${isCollapsed ? "lg:ml-16" : "lg:ml-[17rem]"}`}>
           <PortalHeader
             onMenuClick={() => setIsMobileOpen(true)}
             config={config}

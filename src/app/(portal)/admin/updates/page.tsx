@@ -213,7 +213,7 @@ export default function AdminUpdatesPage() {
                 </div>
 
                 <DialogFooter className="pt-4">
-                  <Button type="submit" disabled={submitting} className="w-full md:w-auto rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-10 py-6 text-lg shadow-lg">
+                  <Button type="submit" disabled={submitting} className="w-full md:w-auto rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-4 sm:px-10 sm:py-6 text-base sm:text-lg shadow-lg">
                     {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : "Publish update"}
                   </Button>
                 </DialogFooter>
@@ -261,25 +261,25 @@ export default function AdminUpdatesPage() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border/50">
-                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider w-[140px]">Date</TableHead>
-                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider w-[150px]">Category</TableHead>
-                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider">Title</TableHead>
-                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider text-center w-[100px]">State</TableHead>
-                <TableHead className="p-5 font-bold text-[11px] uppercase tracking-wider text-right w-[120px]">Actions</TableHead>
+                <TableHead className="p-3 sm:p-5 font-bold text-[11px] uppercase tracking-wider w-[140px]">Date</TableHead>
+                <TableHead className="p-3 sm:p-5 font-bold text-[11px] uppercase tracking-wider w-[150px]">Category</TableHead>
+                <TableHead className="p-3 sm:p-5 font-bold text-[11px] uppercase tracking-wider">Title</TableHead>
+                <TableHead className="p-3 sm:p-5 font-bold text-[11px] uppercase tracking-wider text-center w-[100px]">State</TableHead>
+                <TableHead className="p-3 sm:p-5 font-bold text-[11px] uppercase tracking-wider text-right w-[120px]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filtered.map((item) => (
                 <TableRow key={item.id} className="group border-b border-border/30 hover:bg-muted/20 transition-all">
-                  <TableCell className="p-5 font-mono text-xs font-bold text-muted-foreground tracking-tight">
+                  <TableCell className="p-3 sm:p-5 font-mono text-xs font-bold text-muted-foreground tracking-tight">
                     {item.date}
                   </TableCell>
-                  <TableCell className="p-5">
+                  <TableCell className="p-3 sm:p-5">
                     <span className="inline-flex px-2 py-1 bg-rg-accent/10 text-rg-accent font-bold text-[10px] uppercase tracking-wider rounded-md border border-rg-accent/20">
                       {item.kind}
                     </span>
                   </TableCell>
-                  <TableCell className="p-5">
+                  <TableCell className="p-3 sm:p-5">
                     <div className="flex flex-col gap-1">
                       <h4 className="font-bold text-base text-foreground leading-tight group-hover:text-primary transition-colors">
                         {item.title}
@@ -289,7 +289,7 @@ export default function AdminUpdatesPage() {
                       </p>
                     </div>
                   </TableCell>
-                  <TableCell className="p-5 text-center">
+                  <TableCell className="p-3 sm:p-5 text-center">
                     <button 
                       onClick={() => togglePublish(item.id, item.published)}
                       className={`p-2 rounded-xl border transition-all shadow-sm hover:scale-110 active:scale-95 ${
@@ -302,7 +302,7 @@ export default function AdminUpdatesPage() {
                       {item.published ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                     </button>
                   </TableCell>
-                  <TableCell className="p-5">
+                  <TableCell className="p-3 sm:p-5">
                     <div className="flex justify-end gap-2">
                       <Button 
                         variant="ghost" 

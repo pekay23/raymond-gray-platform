@@ -89,20 +89,20 @@ export default function AdminShiftsPage() {
             <SectionCard key={day} title={day} bodyClassName="p-0">
               <div className="divide-y divide-border/60">
                 {list.map((s) => (
-                  <div key={s.id} className="flex items-center justify-between px-5 py-3">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Clock className="h-4 w-4" /></div>
-                      <div>
-                        <p className="text-sm font-bold text-foreground">{s.technician?.name ?? "Technician"}{s.title ? ` · ${s.title}` : ""}</p>
-                        <p className="flex items-center gap-2 text-[11px] text-muted-foreground">
-                          {format(new Date(s.startAt), "HH:mm")}–{format(new Date(s.endAt), "HH:mm")}
-                          {s.facility && <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" />{s.facility.name}</span>}
+                  <div key={s.id} className="flex flex-col sm:flex-row sm:items-center justify-between px-3 sm:px-5 py-3 gap-3 sm:gap-0">
+                    <div className="flex items-start sm:items-center gap-3 min-w-0">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Clock className="h-4 w-4" /></div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-foreground truncate">{s.technician?.name ?? "Technician"}{s.title ? ` · ${s.title}` : ""}</p>
+                        <p className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+                          <span className="whitespace-nowrap">{format(new Date(s.startAt), "HH:mm")}–{format(new Date(s.endAt), "HH:mm")}</span>
+                          {s.facility && <span className="inline-flex items-center gap-1 whitespace-nowrap"><MapPin className="h-3 w-3 shrink-0" /><span className="truncate">{s.facility.name}</span></span>}
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${STATUS_STYLE[s.status] ?? STATUS_STYLE.COMPLETED}`}>{s.status}</span>
-                      <button onClick={() => remove(s.id)} className="text-muted-foreground hover:text-destructive" aria-label="Remove shift"><Trash2 className="h-3.5 w-3.5" /></button>
+                    <div className="flex items-center gap-3 self-start sm:self-auto pl-12 sm:pl-0">
+                      <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold whitespace-nowrap ${STATUS_STYLE[s.status] ?? STATUS_STYLE.COMPLETED}`}>{s.status}</span>
+                      <button onClick={() => remove(s.id)} className="text-muted-foreground hover:text-destructive shrink-0" aria-label="Remove shift"><Trash2 className="h-3.5 w-3.5" /></button>
                     </div>
                   </div>
                 ))}

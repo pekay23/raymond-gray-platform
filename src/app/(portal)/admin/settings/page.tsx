@@ -69,10 +69,10 @@ export default function SettingsPage() {
       </PageHeader>
 
       <Tabs defaultValue="general" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 max-w-md bg-muted/50 p-1 rounded-xl mb-6">
-          <TabsTrigger value="general" className="rounded-lg text-xs font-bold">General</TabsTrigger>
-          <TabsTrigger value="security" className="rounded-lg text-xs font-bold">Security</TabsTrigger>
-          <TabsTrigger value="infrastructure" className="rounded-lg text-xs font-bold">Infrastructure</TabsTrigger>
+        <TabsList className="inline-flex flex-wrap items-center gap-1 rounded-[2rem] bg-muted/50 p-1 h-auto w-auto max-w-full mb-6">
+          <TabsTrigger value="general" className="rounded-full px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-semibold data-[state=active]:bg-background data-[state=active]:shadow-sm">General</TabsTrigger>
+          <TabsTrigger value="security" className="rounded-full px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-semibold data-[state=active]:bg-background data-[state=active]:shadow-sm">Security</TabsTrigger>
+          <TabsTrigger value="infrastructure" className="rounded-full px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-semibold data-[state=active]:bg-background data-[state=active]:shadow-sm">Infrastructure</TabsTrigger>
         </TabsList>
 
         <TabsContent value="general" className="space-y-6 animate-in fade-in-50 duration-500">

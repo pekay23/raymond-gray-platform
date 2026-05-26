@@ -115,9 +115,10 @@ export const IdCardBack = React.forwardRef<HTMLDivElement, IdCardBackProps>(
             alt="Raymond Gray Logo"
             crossOrigin="anonymous"
             style={{
-              width: s(300), // DEV NOTE: Adjust width here to scale the back logo
+              width: "100%", 
+              padding: s(24),
               height: "auto",
-              maxWidth: "none", // Overrides Tailwind's default max-width: 100% on images
+              maxWidth: "none", 
               opacity: 0.9,
             }}
           />

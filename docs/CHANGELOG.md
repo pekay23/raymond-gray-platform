@@ -6,6 +6,13 @@ All notable changes to the Raymond Gray Platform are documented here.
 
 ## [Unreleased] - 2026-05-26
 
+### Fixed & Changed — Mobile UX & Infrastructure
+- **iOS Safe Area**: Added `env(safe-area-inset-top)` to fixed top navigation to prevent content from being obscured by the iPhone notch.
+- **Viewport Stability**: Enforced `maximumScale: 1`, `userScalable: false`, and `viewportFit: "cover"` in the root layout to stop auto-zooming on input focus on iOS.
+- **Overflow Control**: Applied `overflow-x-hidden` globally to `html` and `body` across public and portal layouts to eliminate mobile horizontal jitter.
+- **Settings Tabs**: Refactored portal settings tabs to use a responsive, wrapping pill design (`inline-flex`, `flex-wrap`) adopted from the Aerojet Academy system, fixing mobile grid blowouts.
+- **Dependencies**: Installed `@upstash/redis` and `@upstash/ratelimit` to resolve optional module resolution errors during build in `rate-limit.ts`.
+
 ### Security & Code Quality Audit
 - **Linting:** Resolved all remaining `react-hooks/set-state-in-effect`, `@typescript-eslint/no-unused-vars`, and `@typescript-eslint/no-explicit-any` warnings across the Admin and Technician portals. The codebase now passes the `bun run lint` pipeline with zero errors.
 - **Security Audit:** Validated proper use of NextAuth sessions (`await auth()`) across all Next.js API routes, proper server-side restriction of critical environment secrets, and strict absence of dangerous XSS vectors (`eval`, unsafe `dangerouslySetInnerHTML`).

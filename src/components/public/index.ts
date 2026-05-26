@@ -9,3 +9,4 @@ export * from "./ServiceRequestPage";
 export * from "./FinalCtaSection";
 export * from "./AdvancedFormContainer";
 export * from "./FormElements";
+export * from "./WhatsAppCTA";

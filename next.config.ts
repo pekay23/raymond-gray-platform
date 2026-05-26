@@ -3,7 +3,7 @@
 const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig = {
-  allowedDevOrigins: ["192.168.8.173", "192.168.100.218", "192.168.8.202", "192.168.8.226"],
+  allowedDevOrigins: ["192.168.8.173", "192.168.100.218", "192.168.8.202", "192.168.8.48", "192.168.8.77"],
   images: {
     remotePatterns: [
       {
@@ -35,7 +35,7 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://cdn.jsdelivr.net https://va.vercel-scripts.com`,
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://va.vercel-scripts.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' data: https://fonts.gstatic.com",
               "img-src 'self' data: blob: https://i0.wp.com https://images.unsplash.com https://media.gettyimages.com https://www.transparenttextures.com https://*.basemaps.cartocdn.com https://cartodb-basemaps-a.global.ssl.fastly.net https://cartodb-basemaps-b.global.ssl.fastly.net https://cartodb-basemaps-c.global.ssl.fastly.net https://cartodb-basemaps-d.global.ssl.fastly.net https://unpkg.com",
@@ -46,8 +46,8 @@ const nextConfig = {
               "object-src 'none'",
               "base-uri 'self'",
               "form-action 'self'",
-              "upgrade-insecure-requests",
-            ].join("; "),
+              isDev ? "" : "upgrade-insecure-requests",
+            ].filter(Boolean).join("; "),
           },
         ],
       },

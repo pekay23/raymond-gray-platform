@@ -184,19 +184,32 @@ grid grid-cols-2 lg:grid-cols-3 gap-4
 ```
 — or `grid-cols-3` if 3 stats, `grid-cols-2 lg:grid-cols-4` if 4 stats
 
-Each stat card:
-```html
-<Card>
-  <CardContent class="p-5 flex items-center gap-4">
-    <div class="w-11 h-11 bg-{color}-500/10 rounded-xl flex items-center justify-center shrink-0 border border-{color}-500/20">
-      <Icon class="w-5 h-5 text-{color}-500" />
-    </div>
-    <div>
-      <p class="text-xs text-muted-foreground font-medium">Label</p>
-      <p class="text-2xl font-extrabold text-foreground tabular-nums">42</p>
-    </div>
-  </CardContent>
-</Card>
+Each stat card (SummaryCard):
+```tsx
+function SummaryCard({ title, value, icon, color }: { title: string; value: string; icon: React.ReactNode; color: string }) {
+  const colorMap: Record<string, string> = {
+    emerald: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
+    blue: "bg-blue-500/10 text-blue-600 border-blue-500/20",
+    slate: "bg-slate-900/5 text-slate-800 border-slate-900/10"
+  };
+  
+  return (
+    <Card className="border-border/60 bg-card shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow duration-500">
+      <div className="absolute top-1/2 -translate-y-1/2 right-2 opacity-5 group-hover:scale-110 group-hover:opacity-10 transition-transform pointer-events-none">
+         <div className="w-16 h-16">{icon}</div>
+      </div>
+      <CardContent className="p-4 sm:p-5 flex items-center gap-4 relative z-10">
+        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 border ${colorMap[color]}`}>
+          {icon}
+        </div>
+        <div className="flex flex-col justify-center">
+           <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1 opacity-70 line-clamp-1">{title}</p>
+           <h3 className="text-lg sm:text-xl font-black text-foreground tracking-tight leading-none">{value}</h3>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 ```
 
 **Color assignments for stat icons:**
@@ -405,6 +418,35 @@ inline-flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase
 
 ---
 
+### 4d. Settings Page / Tabbed Navigation
+
+**Pill-Styled Tabs:**
+Use the following pattern for tabs in settings pages or wherever horizontal tab navigation is required. This ensures tabs are responsive and maintain a pill shape.
+
+```tsx
+<Tabs defaultValue="general" className="space-y-8">
+  <TabsList className="inline-flex flex-wrap items-center gap-1 rounded-[2rem] bg-muted/50 p-1 h-auto w-auto max-w-full mb-6">
+    <TabsTrigger 
+      value="general" 
+      className="rounded-full px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-semibold data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all"
+    >
+      General
+    </TabsTrigger>
+    <TabsTrigger 
+      value="security" 
+      className="rounded-full px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-semibold data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all"
+    >
+      Security
+    </TabsTrigger>
+  </TabsList>
+  <TabsContent value="general">
+    {/* Content */}
+  </TabsContent>
+</Tabs>
+```
+
+---
+
 ## 5. Status Color System
 
 Create a shared utility (`lib/status-colors.ts`) with this pattern:
@@ -496,6 +538,11 @@ text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeCla
 - Dashboard content: `lg:grid-cols-3` with card spanning `col-span-2` for main content
 
 **Every data table MUST have a mobile card equivalent.** Desktop tables use `hidden md:block`, mobile cards use `md:hidden`.
+
+**Responsive Layout Strategies:**
+- **Flex Stacking:** For grouped items or actions (like shift rows or export buttons), use `flex-col sm:flex-row` and `gap-2 sm:gap-4` to force vertical stacking on mobile while maintaining rows on desktop.
+- **Text Overflow Control:** Apply `min-w-0` to flex parents and `truncate` or `line-clamp-1` to text elements to prevent them from blowing out mobile layout widths. Use `whitespace-normal` explicitly if multiline is required (e.g., long tab names).
+- **Component Density:** Use responsive padding like `p-3 sm:p-5` or `p-4 sm:p-6` to keep cards and forms compact on small viewports. Reduce stat card icon sizes via `w-10 h-10 sm:w-12 sm:h-12`.
 
 ---
 
@@ -639,5 +686,8 @@ Your `globals.css` should define these semantic tokens (values are project-speci
 8. **Sidebar is the only fixed element** — header is sticky, content scrolls
 9. **Glassmorphism header** — `bg-background/80 backdrop-blur-md`
 10. **Subtle shadows** — `shadow-sm` on cards, no heavy box-shadows
-11. **Overflow protection** — `overflow-x-hidden` on main wrappers, `min-w-0` + `shrink-0` on flex items to prevent horizontal scroll
+11. **Overflow protection** — `overflow-x-hidden` on main wrappers, `html`, and `body`, plus `min-w-0` and `shrink-0` on flex items to prevent horizontal scroll.
 12. **Footer is minimal** — one line, tiny text, high tracking, low opacity
+13. **Mobile Navigation Tabs** — Use `inline-flex flex-wrap items-center gap-1 rounded-[2rem] bg-muted/50 p-1 h-auto w-auto max-w-full` for wrapping pill containers. Triggers should be fully rounded pills `rounded-full px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-semibold`.
+14. **Mobile Viewport & Safe Areas** — Prevent unintended zoom via `maximumScale: 1, userScalable: false, viewportFit: "cover"` in `layout.tsx`. Use `env(safe-area-inset-top)` for fixed top bars (e.g., `TopNav`) to handle iPhone notches properly.
+15. **Image & Logo Rendering** — Avoid fixed `scale()` CSS transforms for sizing logos (e.g. ID Cards, Sign-in hero). Apply `width: 100%` on the image and control scale dynamically via wrapper container padding (e.g., `p-4` or `p-12`).

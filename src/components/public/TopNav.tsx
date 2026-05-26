@@ -58,18 +58,37 @@ export const TopNav: React.FC = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: isScrolled ? '12px var(--rg-pad-x)' : '20px var(--rg-pad-x)',
+          paddingTop: isScrolled ? 'calc(12px + env(safe-area-inset-top, 0px))' : 'calc(20px + env(safe-area-inset-top, 0px))',
+          paddingBottom: isScrolled ? '12px' : '20px',
+          paddingLeft: 'var(--rg-pad-x)',
+          paddingRight: 'var(--rg-pad-x)',
+          marginTop: 0,
           transition: 'all 500ms cubic-bezier(0.16, 1, 0.3, 1)',
           background: isMenuOpen ? 'transparent' : (isScrolled ? 'var(--rg-bg)' : (isLegalPage ? 'transparent' : 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 100%)')),
           borderBottom: (isScrolled && !isMenuOpen) ? '1px solid var(--rg-line)' : 'none',
-          backdropFilter: (isScrolled && !isMenuOpen) ? 'blur(12px) saturate(160%)' : 'none',
-          WebkitBackdropFilter: (isScrolled && !isMenuOpen) ? 'blur(12px) saturate(160%)' : 'none',
+          backdropFilter: 'none',
+          WebkitBackdropFilter: 'none',
           color: isMenuOpen ? '#ffffff' : ((isScrolled || isLegalPage) ? 'var(--rg-ink)' : '#ffffff'),
           pointerEvents: 'none' as const,
           transform: isHidden ? 'translateY(-100%)' : 'translateY(0)',
           opacity: isHidden ? 0 : 1,
         }}
       >
+        {/* iOS Safari Safe Area Hack: Fills the gap above the header if Safari bounds top:0 to the bottom of the status bar */}
+        <div 
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            bottom: '100%', 
+            left: 0,
+            right: 0,
+            height: '50vh',
+            backgroundColor: isMenuOpen ? 'transparent' : (isScrolled ? 'var(--rg-bg)' : 'transparent'),
+            pointerEvents: 'none',
+            zIndex: -1,
+          }}
+        />
+
         <Link
           href="/"
           style={{

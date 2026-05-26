@@ -32,6 +32,14 @@ This document tracks active issues, resolved workarounds, and patterns to avoid.
 
 **Rule**: Test variable-backed utilities in the component scope where they render.
 
+## Resolved: iOS Viewport Scaling & Safe Area
+
+**Problem**: On iOS Safari, input focus caused the browser to auto-zoom, and fixed elements overlapped the hardware notch on modern iPhones. Horizontal overflow occasionally caused page jitter.
+
+**Resolution**: Enforced `maximumScale: 1` and `viewportFit: "cover"` in `layout.tsx`, and used `env(safe-area-inset-top)` in fixed headers. Applied `overflow-x-hidden` globally to `html` and `body` tags.
+
+**Rule**: Do not remove `maximumScale: 1` from the root viewport configuration. Any new fixed top headers must account for `env(safe-area-inset-top)`.
+
 ## Resolved: Section Eyebrow Labels
 
 Visible numbered section labels were removed from marketing pages. `data-screen-label` now drives the TopNav label by itself.

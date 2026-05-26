@@ -94,12 +94,7 @@ export default function AdminEntriesPage() {
       <PageHeader
         title="Entries"
         subtitle="One place to view client requests, technician work, internal records, and service history."
-      >
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-bold text-muted-foreground">
-          <LayoutGrid className="h-3.5 w-3.5" />
-          Combined views
-        </span>
-      </PageHeader>
+      />
 
       <div className="rounded-2xl border border-border bg-card p-2 shadow-sm">
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-6">
@@ -113,7 +108,7 @@ export default function AdminEntriesPage() {
                 type="button"
                 variant={isActive ? "default" : "ghost"}
                 onClick={() => setTab(tab.id)}
-                className="h-auto justify-start rounded-xl px-3 py-3 text-left"
+                className="h-auto w-full justify-start rounded-xl px-3 py-3 text-left whitespace-normal"
                 aria-pressed={isActive}
               >
                 <span className="flex min-w-0 items-start gap-3">
@@ -131,7 +126,9 @@ export default function AdminEntriesPage() {
         </div>
       </div>
 
-      <ActiveComponent />
+      <div className="w-full min-w-0 overflow-x-hidden">
+        <ActiveComponent />
+      </div>
     </div>
   );
 }
