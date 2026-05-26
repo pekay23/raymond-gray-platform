@@ -1,0 +1,360 @@
+﻿
+C:\Projects\raymond-gray-platform\original-discovery.tsx
+  1:0  error  Parsing error: File appears to be binary
+
+C:\Projects\raymond-gray-platform\scripts\build-docs-html.mjs
+  124:10  warning  'detectLayout' is defined but never used  @typescript-eslint/no-unused-vars
+  126:9   warning  'c' is assigned a value but never used    @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\companies\[id]\page.tsx
+  55:21  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\companies\[id]\page.tsx:55:21
+  53 |   }, [id]);
+  54 |
+> 55 |   useEffect(() => { load(); }, [load]);
+     |                     ^^^^ Avoid calling setState() directly within an effect
+  56 |
+  57 |   const addFacility = async (e: React.FormEvent) => {
+  58 |     e.preventDefault();  react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\companies\page.tsx
+   5:79  warning  'UsersIcon' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unused-vars
+  53:21  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\companies\page.tsx:53:21
+  51 |   };
+  52 |
+> 53 |   useEffect(() => { load(); }, []);
+     |                     ^^^^ Avoid calling setState() directly within an effect
+  54 |
+  55 |   const create = async (e: React.FormEvent) => {
+  56 |     e.preventDefault();  react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\discovery\[id]\page.tsx
+  75:9  error  Error: Cannot access variable before it is declared
+
+`fetchReport` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\discovery\[id]\page.tsx:75:9
+  73 |
+  74 |     useEffect(() => {
+> 75 |         fetchReport();
+     |         ^^^^^^^^^^^ `fetchReport` accessed before it is declared
+  76 |         // eslint-disable-next-line react-hooks/exhaustive-deps
+  77 |     }, [id]);
+  78 |
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\discovery\[id]\page.tsx:79:5
+  77 |     }, [id]);
+  78 |
+> 79 |     const fetchReport = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 80 |         try {
+     | ^^^^^^^^^^^^^
+> 81 |             const res = await fetch(`/api/discovery/${id}`);
+     ΓÇª
+     | ^^^^^^^^^^^^^
+> 88 |         }
+     | ^^^^^^^^^^^^^
+> 89 |     };
+     | ^^^^^^^ `fetchReport` is declared here
+  90 |
+  91 |     const convertToJob = async () => {
+  92 |         if (!report) return;  react-hooks/immutability
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\discovery\new\page.tsx
+  142:25  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\discovery\new\page.tsx:142:25
+  140 |
+  141 |     const handleCheckboxChange = (field: "servicesRequired" | "rgAttendees", value: string, checked: boolean) => {
+> 142 |         const current = watch(field);
+      |                         ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  143 |         if (checked) {
+  144 |             setValue(field, [...current, value]);
+  145 |         } else {  react-hooks/incompatible-library
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\discovery\page.tsx
+  43:21  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\discovery\page.tsx:43:21
+  41 |
+  42 |     // Reset to page 1 on search change
+> 43 |     useEffect(() => setPage(1), [debouncedSearch]);
+     |                     ^^^^^^^ Avoid calling setState() directly within an effect
+  44 |
+  45 |     useEffect(() => {
+  46 |         const loadReports = async () => {  react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\equipment\page.tsx
+  48:21  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\equipment\page.tsx:48:21
+  46 |     setLoading(false);
+  47 |   };
+> 48 |   useEffect(() => { load(); }, []);
+     |                     ^^^^ Avoid calling setState() directly within an effect
+  49 |
+  50 |   const create = async (ev: React.FormEvent) => {
+  51 |     ev.preventDefault();  react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\inquiries\page.tsx
+  47:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\inquiries\page.tsx:47:5
+  45 |
+  46 |   useEffect(() => {
+> 47 |     fetchLedger();
+     |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  48 |   }, []);
+  49 |
+  50 |   const filteredLedger = ledger.filter((item) => {  react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\inventory\page.tsx
+    6:41  warning  'MoreHorizontal' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+   70:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\inventory\page.tsx:70:5
+  68 |
+  69 |   useEffect(() => {
+> 70 |     fetchItems();
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  71 |   }, []);
+  72 |
+  73 |   // --- ADD ---  react-hooks/set-state-in-effect
+  105:19  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  155:19  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\reports\page.tsx
+   62:9   warning  'exportCSV' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  271:19  error    Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\service-areas\[service]\page.tsx
+  91:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  92:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\shifts\page.tsx
+  47:21  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\shifts\page.tsx:47:21
+  45 |     setLoading(false);
+  46 |   };
+> 47 |   useEffect(() => { load(); }, []);
+     |                     ^^^^ Avoid calling setState() directly within an effect
+  48 |
+  49 |   const create = async (e: React.FormEvent) => {
+  50 |     e.preventDefault();  react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\skills\page.tsx
+   4:10  warning  'Tag' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  30:21  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\skills\page.tsx:30:21
+  28 |     setLoading(false);
+  29 |   };
+> 30 |   useEffect(() => { load(); }, []);
+     |                     ^^^^ Avoid calling setState() directly within an effect
+  31 |
+  32 |   const createSkill = async (e: React.FormEvent) => {
+  33 |     e.preventDefault();  react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\tasks\page.tsx
+  4:56  warning  'Clock' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\technician-monitor\page.tsx
+  83:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\technician-monitor\page.tsx:83:5
+  81 |
+  82 |   useEffect(() => {
+> 83 |     fetchStats();
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  84 |   }, []);
+  85 |
+  86 |   const filteredTechs = techs.filter(t =>   react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\updates\page.tsx
+  74:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\updates\page.tsx:74:5
+  72 |
+  73 |   useEffect(() => {
+> 74 |     fetchUpdates();
+     |     ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  75 |   }, []);
+  76 |
+  77 |   const handleSubmit = async (e: React.FormEvent) => {  react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\vehicle-bookings\page.tsx
+  91:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\vehicle-bookings\page.tsx:91:5
+  89 |   // Handle filter changes -> Reset to page 1
+  90 |   useEffect(() => {
+> 91 |     setCurrentPage(1);
+     |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  92 |   }, [searchTerm, statusFilter]);
+  93 |
+  94 |   // Wire dynamic execution pipeline (with light debounce on search input)  react-hooks/set-state-in-effect
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\client\billing\page.tsx
+  4:32  warning  'CheckCircle' is defined but never used  @typescript-eslint/no-unused-vars
+  4:45  warning  'AlertCircle' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\client\reports\page.tsx
+  4:10  warning  'statusBadgeClasses' is defined but never used  @typescript-eslint/no-unused-vars
+  4:30  warning  'statusLabel' is defined but never used         @typescript-eslint/no-unused-vars
+  5:34  warning  'Clock' is defined but never used               @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\technician\discovery\page.tsx
+  5:26  warning  'ShieldCheck' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\technician\jobs\page.tsx
+  5:37  warning  'ShieldCheck' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\contact\page.tsx
+  40:20  warning  'setHoneypot' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\layout.tsx
+  1:10  warning  'Metadata' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\construction\layout.tsx
+  1:10  warning  'Metadata' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\engineering\layout.tsx
+  1:10  warning  'Metadata' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\hospitality\page.tsx
+  145:50  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\ifm\layout.tsx
+  1:10  warning  'Metadata' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\layout.tsx
+  1:10  warning  'Metadata' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\secret-vault\audit\page.tsx
+    4:59   warning  'MessageCircle' is defined but never used                                                                            @typescript-eslint/no-unused-vars
+    4:74   warning  'Zap' is defined but never used                                                                                      @typescript-eslint/no-unused-vars
+    4:79   warning  'Droplets' is defined but never used                                                                                 @typescript-eslint/no-unused-vars
+    4:89   warning  'Flame' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+    4:96   warning  'Snowflake' is defined but never used                                                                                @typescript-eslint/no-unused-vars
+    4:107  warning  'Wrench' is defined but never used                                                                                   @typescript-eslint/no-unused-vars
+    4:115  warning  'Phone' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+    4:122  warning  'Mail' is defined but never used                                                                                     @typescript-eslint/no-unused-vars
+    4:128  warning  'Clock' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+    4:162  warning  'X' is defined but never used                                                                                        @typescript-eslint/no-unused-vars
+    6:8    warning  'Link' is defined but never used                                                                                     @typescript-eslint/no-unused-vars
+   60:5    error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  445:74   error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  457:103  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\secret-vault\scheduled\page.tsx
+  4:29  warning  'Clock' is defined but never used        @typescript-eslint/no-unused-vars
+  4:36  warning  'ShieldCheck' is defined but never used  @typescript-eslint/no-unused-vars
+  4:63  warning  'Zap' is defined but never used          @typescript-eslint/no-unused-vars
+  4:83  warning  'MapPin' is defined but never used       @typescript-eslint/no-unused-vars
+  4:91  warning  'AlertCircle' is defined but never used  @typescript-eslint/no-unused-vars
+  6:8   warning  'Link' is defined but never used         @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\secret-vault\servicing\page.tsx
+    4:27   warning  'MessageCircle' is defined but never used  @typescript-eslint/no-unused-vars
+    4:56   warning  'AlertTriangle' is defined but never used  @typescript-eslint/no-unused-vars
+  226:74   error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  235:103  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\secret-vault\vehicle-repairs\page.tsx
+  115:19  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  166:26  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  277:21  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  664:18  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\vehicle-repairs\book\page.tsx
+   13:3   warning  'Select' is defined but never used                               @typescript-eslint/no-unused-vars
+   15:74  warning  'Gauge' is defined but never used                                @typescript-eslint/no-unused-vars
+  150:59  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  158:40  warning  'i' is defined but never used                                    @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\services\vehicle-repairs\layout.tsx
+  1:10  warning  'Metadata' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\api\technician\hse\route.ts
+  12:29  warning  'completedAt' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\components\admin\FiscalControls.tsx
+  59:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\components\admin\LiveMap.tsx
+  119:35  warning  'fallback' is defined but never used  @typescript-eslint/no-unused-vars
+
+Γ£û 76 problems (29 errors, 47 warnings)
+

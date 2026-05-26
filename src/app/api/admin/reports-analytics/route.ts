@@ -25,14 +25,14 @@ export async function GET() {
     const totalOrders = vehicleAgg._count.id + facilityAgg._count.id;
 
     // 2. Group By Status (Prisma can't do arbitrary GROUP BY easily, keep raw SQL)
-    const rawFacStats: any[] = await prisma.$queryRaw`SELECT "status", COUNT("id")::int as count FROM "Inquiry" GROUP BY "status"`;
-    const rawVehStats: any[] = await prisma.$queryRaw`SELECT "status", COUNT("id")::int as count FROM "VehicleBooking" GROUP BY "status"`;
+    const rawFacStats: { status: string; count: number | bigint }[] = await prisma.$queryRaw`SELECT "status", COUNT("id")::int as count FROM "Inquiry" GROUP BY "status"`;
+    const rawVehStats: { status: string; count: number | bigint }[] = await prisma.$queryRaw`SELECT "status", COUNT("id")::int as count FROM "VehicleBooking" GROUP BY "status"`;
 
     // 3. Timeline data extraction (Fetch raw PAID records last 6 months)
     const sixMonthsAgo = subMonths(new Date(), 6);
 
-    const facPaidRaw: any[] = await prisma.$queryRaw`SELECT "approvedAmount", "updatedAt" FROM "Inquiry" WHERE "paymentStatus" = 'PAID' AND "updatedAt" >= ${sixMonthsAgo}`;
-    const vehPaidRaw: any[] = await prisma.$queryRaw`SELECT "approvedAmount", "updatedAt" FROM "VehicleBooking" WHERE "paymentStatus" = 'PAID' AND "updatedAt" >= ${sixMonthsAgo}`;
+    const facPaidRaw: { approvedAmount: number | null; updatedAt: Date }[] = await prisma.$queryRaw`SELECT "approvedAmount", "updatedAt" FROM "Inquiry" WHERE "paymentStatus" = 'PAID' AND "updatedAt" >= ${sixMonthsAgo}`;
+    const vehPaidRaw: { approvedAmount: number | null; updatedAt: Date }[] = await prisma.$queryRaw`SELECT "approvedAmount", "updatedAt" FROM "VehicleBooking" WHERE "paymentStatus" = 'PAID' AND "updatedAt" >= ${sixMonthsAgo}`;
 
     // Mapping time series roll-up in JS memory
     const monthlyMap: Record<string, { month: string, facility: number, vehicle: number, total: number }> = {};
@@ -81,7 +81,7 @@ export async function GET() {
 
     return NextResponse.json(safePayload);
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Report Analytics Error]", error);
     return NextResponse.json(
       { error: "Runtime execution failure", details: process.env.NODE_ENV !== "production" ? (error as Error).message : undefined },

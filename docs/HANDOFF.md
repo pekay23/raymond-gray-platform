@@ -1,10 +1,15 @@
 # Raymond Gray Portal — Implementation Status & Handoff
 
-_Last updated: 2026-05-24. Status at handoff: Phase 5 completed; Phase 3/4 polish partially continued. Current verification is green for `bunx tsc --noEmit`, `bun run test`, and `bun run build`; the local ESLint dependency crash is fixed and `bun run lint` now reaches real code findings._
+_Last updated: 2026-05-26. Status at handoff: Phase 5 completed; TOTP 2FA implemented across all portals; Gemma API script added. Current verification is green for `bun run build` (zero errors); TOTP API routes are live in the build manifest._
 
 ## 0. Continuation snapshot (2026-05-24)
 
-Work completed in this continuation:
+Work completed in this continuation (2026-05-26):
+- **TOTP 2FA** implemented across all three portals. Users can enable 2FA in Settings via QR code scan with Google Authenticator/Authy. Sign-in flow updated: after password validation, users with 2FA enabled are prompted for a 6-digit code. Files created: `src/lib/totp.ts`, `src/components/portal/TotpSecurityCard.tsx`, 5 API routes under `src/app/api/auth/totp/`. Files modified: `src/app/signin/actions.ts`, `src/app/signin/page.tsx`, all three portal settings pages, `prisma/schema.prisma` (added `twoFactorSecret` + `twoFactorEnabled` fields). Dependencies: `otplib`, `qrcode`, `@types/qrcode`.
+- **Gemma API script** created at `gemma_api.py` using the `google-genai` SDK v2.6.0. Calls `gemma-4-26b-a4b-it` via Google AI Studio API key. Note: the old `google-generativeai` package is deprecated and `gemma-7b-it` is no longer available.
+- **Docs and CLAUDE.md updated** to reflect all recent changes.
+
+Previous continuation (2026-05-24):
 - Phase 5 portal shell/nav is complete: admin IA was restructured into Overview / Work / Companies-Facilities / People & Techs / Fleet / Reports / Settings; technician/client navs were trimmed; header/sidebar chrome was calmed; command palette was added with `Ctrl/Cmd+K`; notifications center was upgraded; `/api/admin/universal-search` now covers inquiries, vehicle bookings, users, companies, equipment, and tasks.
 - Admin Users edit flow now exposes company/base-facility assignment. Files touched: `src/app/(portal)/admin/users/page.tsx`, `src/app/api/admin/users/route.ts`, `src/lib/validations/users.ts`.
 - Technician portal now surfaces assigned FM `Task`s on `/technician/jobs` and the technician dashboard. Added `src/components/portal/TechnicianTaskActions.tsx` and `PATCH /api/technician/tasks/[id]/status`.
@@ -12,6 +17,7 @@ Work completed in this continuation:
 - Quality audit follow-up: admin user role/status changes now sync back to Supabase Auth `app_metadata`; middleware now blocks non-`APPROVED` users from portal routes; deleting an app user now revokes the linked Supabase Auth account; several icon-only controls gained accessible labels.
 
 Verification state:
+- **2026-05-26:** `bun run build` compiles with zero TypeScript errors. TOTP API routes confirmed in the build manifest: `/api/auth/totp/setup`, `/api/auth/totp/verify`, `/api/auth/totp/disable`, `/api/auth/totp/login-challenge`, `/api/auth/totp/login-verify`.
 - Phase 5 had `bunx tsc --noEmit` and `bun run build` green.
 - During this continuation, `bunx tsc --noEmit` initially found two issues: missing `taskStatusActions` on service jobs and missing Lucide `PauseCircle`. Both were patched.
 - Latest rerun after the quality audit fixes: `bunx tsc --noEmit`, `bun run test`, and `bun run build` all exited cleanly on 2026-05-24.

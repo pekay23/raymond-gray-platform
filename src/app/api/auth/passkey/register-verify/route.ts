@@ -90,10 +90,11 @@ export async function POST(req: Request) {
       passkeyId: passkey.id,
       name: passkeyName,
     });
-  } catch (error: any) {
-    console.error('[PASSKEY_REGISTER_VERIFY]', error?.message || error);
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error('[PASSKEY_REGISTER_VERIFY]', msg);
     return NextResponse.json(
-      { error: 'Registration verification failed', detail: error?.message },
+      { error: 'Registration verification failed', detail: msg },
       { status: 500 }
     );
   }

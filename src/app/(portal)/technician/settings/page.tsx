@@ -4,9 +4,14 @@ import { Mail, Shield } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { PasskeySecurityCard } from "@/components/portal/PasskeySecurityCard";
+import { TotpSecurityCard } from "@/components/portal/TotpSecurityCard";
 
 function PasskeySection() {
   return <PasskeySecurityCard />;
+}
+
+function TotpSection() {
+  return <TotpSecurityCard />;
 }
 
 export default async function TechnicianSettingsPage() {
@@ -27,7 +32,7 @@ export default async function TechnicianSettingsPage() {
 
   return (
     <div className="space-y-6 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-extrabold text-foreground tracking-tight">My Profile</h1>
+      <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Settings</h1>
 
       <div className="bg-card border border-border/50 rounded-2xl p-6 flex items-center gap-4">
         <Avatar className="h-14 w-14 text-lg font-bold bg-primary/10">
@@ -62,6 +67,7 @@ export default async function TechnicianSettingsPage() {
       </div>
 
       <PasskeySection />
+      <TotpSection />
 
       <div className="flex items-center gap-3 p-4 rounded-xl border border-border/50 bg-muted/20">
         <div className="text-[10px] font-bold text-muted-foreground uppercase">User ID</div>

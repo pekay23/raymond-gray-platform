@@ -66,10 +66,11 @@ export async function POST() {
     });
 
     return NextResponse.json({ options });
-  } catch (error: any) {
-    console.error('[PASSKEY_REGISTER_OPTIONS]', error?.message || error);
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error('[PASSKEY_REGISTER_OPTIONS]', msg);
     return NextResponse.json(
-      { error: 'Failed to generate registration options', detail: error?.message },
+      { error: 'Failed to generate registration options', detail: msg },
       { status: 500 }
     );
   }

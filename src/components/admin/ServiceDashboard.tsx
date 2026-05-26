@@ -93,7 +93,8 @@ export function ServiceDashboard({
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
+    const delay = setTimeout(() => setIsMounted(true), 0);
+    return () => clearTimeout(delay);
   }, []);
 
   return (

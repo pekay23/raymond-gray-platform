@@ -6,9 +6,14 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { PasskeySecurityCard } from "@/components/portal/PasskeySecurityCard";
+import { TotpSecurityCard } from "@/components/portal/TotpSecurityCard";
 
 function PasskeySection() {
   return <PasskeySecurityCard />;
+}
+
+function TotpSection() {
+  return <TotpSecurityCard />;
 }
 
 export default async function ClientSettingsPage() {
@@ -36,7 +41,7 @@ export default async function ClientSettingsPage() {
 
   return (
     <div className="space-y-6 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-extrabold text-foreground tracking-tight">My Profile</h1>
+      <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Settings</h1>
 
       <div className="bg-card border border-border/50 rounded-2xl p-6 flex items-center gap-4">
         <Avatar className="h-14 w-14 text-lg font-bold bg-primary/10">
@@ -71,6 +76,7 @@ export default async function ClientSettingsPage() {
       </div>
 
       <PasskeySection />
+      <TotpSection />
 
       {discoveryReports.length > 0 && (
         <div>

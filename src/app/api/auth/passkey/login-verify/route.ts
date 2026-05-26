@@ -105,7 +105,7 @@ export async function POST(req: Request) {
     const { error: verifyError } = await supabase.auth.verifyOtp({
       email: passkey.user.email,
       token: linkData.properties.hashed_token,
-      type: linkData.properties.verification_type as any
+      type: linkData.properties.verification_type as import("@supabase/supabase-js").EmailOtpType
     })
 
     if (verifyError) {

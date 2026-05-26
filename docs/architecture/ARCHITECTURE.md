@@ -110,6 +110,8 @@ The live brand system uses self-hosted Gotham fonts and the Raymond Gray palette
 | `ThemeToggle` | Light/dark theme toggle |
 | `TechLocationShare` | Technician presence publisher |
 | `TechnicianTaskActions` | Technician FM task status controls |
+| `PasskeySecurityCard` | WebAuthn passkey registration and management |
+| `TotpSecurityCard` | TOTP 2FA setup with QR code, code verification, and enable/disable |
 
 ## Database
 - **ORM**: Prisma 7 with PostgreSQL
@@ -122,6 +124,8 @@ Prisma 7 does not regenerate the client after `db push`; run `bunx prisma genera
 
 ## Security Notes
 - Middleware gates portal routes with the Supabase session plus `app_metadata.role` and `app_metadata.status === "APPROVED"`.
+- **Two-factor authentication (TOTP)** is available across all portals. Users enable 2FA in Settings via QR code scan. `User.twoFactorSecret` + `User.twoFactorEnabled` in Prisma schema. API routes under `/api/auth/totp/` (setup, verify, disable, login-challenge, login-verify). Sign-in flow: password → TOTP code prompt if 2FA is enabled. TOTP utility in `src/lib/totp.ts` (HMAC-SHA1, base32 decode).
+- **Passkeys (WebAuthn)** provide passwordless/biometric authentication via `PasskeySecurityCard` and `/api/auth/passkey/*` routes.
 - RLS is enabled as a baseline, but granular policies are Phase 6 work.
 - Do not authorize from Supabase `user_metadata`; use app profile data or `app_metadata`.
 - New app tables must be added to `prisma/enable-rls.ts`.

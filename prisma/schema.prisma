@@ -127,6 +127,8 @@ model User {
   
   passkeys          Passkey[]
   passkeyChallenges PasskeyChallenge[]
+  twoFactorSecret   String?
+  twoFactorEnabled  Boolean   @default(false)
 
   @@index([companyId])
   @@index([baseFacilityId])

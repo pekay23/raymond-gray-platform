@@ -26,7 +26,7 @@ const inventoryUpdateSchema = z.object({
   sku: z.string().max(100).optional(),
 });
 
-export async function GET(req: Request) {
+export async function GET() {
   const session = await auth();
   if (session?.user?.role !== "ADMIN") {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -51,7 +51,7 @@ export async function GET(req: Request) {
     }
 
     // Map database columns correctly if case was altered
-    const mapped = items.map((i: any) => ({
+    const mapped = items.map((i) => ({
       id: i.id,
       sku: i.sku,
       name: i.name,
@@ -65,7 +65,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ data: mapped });
 
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.error("[Inventory GET Err]", e);
     return NextResponse.json(
       { error: "Internal Fault", details: process.env.NODE_ENV !== "production" ? (e as Error).message : undefined },
@@ -106,7 +106,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ success: true, sku: created.sku });
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.error("[Inventory POST Err]", e);
     return NextResponse.json(
       { error: "Write Fail", details: process.env.NODE_ENV !== "production" ? (e as Error).message : undefined },
@@ -138,7 +138,7 @@ export async function PATCH(req: Request) {
     });
 
     return NextResponse.json({ success: true, item: updated });
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.error("[Inventory PATCH Err]", e);
     return NextResponse.json(
       { error: "Update Fail", details: process.env.NODE_ENV !== "production" ? (e as Error).message : undefined },
@@ -162,7 +162,7 @@ export async function DELETE(req: Request) {
     await prisma.inventoryItem.delete({ where: { id } });
 
     return NextResponse.json({ success: true });
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.error("[Inventory DELETE Err]", e);
     return NextResponse.json(
       { error: "Delete Fail", details: process.env.NODE_ENV !== "production" ? (e as Error).message : undefined },

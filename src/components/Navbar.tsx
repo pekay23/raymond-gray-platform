@@ -57,10 +57,15 @@ export function Navbar() {
               <Link href="/" className="rg-wordmark" onClick={() => setIsOpen(false)}>
                 Raymond <span>Gray</span>
               </Link>
-              <button type="button" className="rg-overlay-close" onClick={() => setIsOpen(false)}>
-                <span>Close</span>
-                <span className="rg-x" aria-hidden="true" />
-              </button>
+              <div className="rg-nav-actions">
+                <Link href="/signin" className="rg-nav-login" onClick={() => setIsOpen(false)}>
+                  Portal
+                </Link>
+                <button type="button" className="rg-overlay-close" onClick={() => setIsOpen(false)}>
+                  <span>Close</span>
+                  <span className="rg-x" aria-hidden="true" />
+                </button>
+              </div>
             </div>
             <div className="rg-overlay-body">
               <ol className="rg-overlay-nav">

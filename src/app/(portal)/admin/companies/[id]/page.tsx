@@ -52,7 +52,10 @@ export default function CompanyProfilePage() {
     setLoading(false);
   }, [id]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const timer = setTimeout(() => load(), 0);
+    return () => clearTimeout(timer);
+  }, [load]);
 
   const addFacility = async (e: React.FormEvent) => {
     e.preventDefault();

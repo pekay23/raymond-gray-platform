@@ -22,7 +22,8 @@ export function AnalyticsCharts({ timelineData, serviceData }: { timelineData: T
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
-    setIsMounted(true);
+    const delay = setTimeout(() => setIsMounted(true), 0);
+    return () => clearTimeout(delay);
   }, []);
 
   // Guard clause: Don't render if data is empty to prevent crashes

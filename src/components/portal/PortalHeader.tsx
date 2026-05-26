@@ -83,22 +83,13 @@ function getNotificationColor(type: string) {
   }
 }
 
-function getResultIcon(type: SearchResult["type"]) {
-  switch (type) {
-    case "VEHICLE":
-      return Car;
-    case "USER":
-      return User;
-    case "COMPANY":
-      return Building;
-    case "EQUIPMENT":
-      return HardDrive;
-    case "TASK":
-      return Clock;
-    default:
-      return FileText;
-  }
-}
+const RESULT_ICONS: Record<string, React.ElementType> = {
+  VEHICLE: Car,
+  USER: User,
+  COMPANY: Building,
+  EQUIPMENT: HardDrive,
+  TASK: Clock,
+};
 
 function formatNotificationTime(value: string) {
   const date = new Date(value);
@@ -160,17 +151,20 @@ export function PortalHeader({ onMenuClick, config }: PortalHeaderProps) {
 
   useEffect(() => {
     if (!showCommand) {
-      setSearchQuery("");
-      setSearchResults([]);
-      setIsSearching(false);
+      const delay = window.setTimeout(() => {
+        setSearchQuery("");
+        setSearchResults([]);
+        setIsSearching(false);
+      }, 0);
+      return () => window.clearTimeout(delay);
     }
   }, [showCommand]);
 
   useEffect(() => {
     const query = searchQuery.trim();
     if (!isAdmin || query.length < 2) {
-      setSearchResults([]);
-      return;
+      const delay = window.setTimeout(() => setSearchResults([]), 0);
+      return () => window.clearTimeout(delay);
     }
 
     const delayDebounce = window.setTimeout(async () => {
@@ -446,8 +440,6 @@ function NavCommandButton({
   item: NavItem & { section: string };
   onSelect: () => void;
 }) {
-  const Icon = item.icon;
-
   return (
     <button
       type="button"
@@ -455,7 +447,7 @@ function NavCommandButton({
       className="flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors duration-150 hover:bg-muted"
     >
       <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-        <Icon className="size-4" />
+        <item.icon className="size-4" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-bold text-foreground">{item.label}</span>
@@ -473,7 +465,7 @@ function SearchCommandButton({
   result: SearchResult;
   onSelect: () => void;
 }) {
-  const Icon = getResultIcon(result.type);
+  const Icon = RESULT_ICONS[result.type] || FileText;
 
   return (
     <button

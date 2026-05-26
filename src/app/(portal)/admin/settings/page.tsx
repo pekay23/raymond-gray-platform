@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { SectionCard } from "@/components/portal/SectionCard";
 import { PasskeySecurityCard } from "@/components/portal/PasskeySecurityCard";
+import { TotpSecurityCard } from "@/components/portal/TotpSecurityCard";
 
 interface SystemStatus {
   database: { status: string; host: string };
@@ -118,6 +119,7 @@ export default function SettingsPage() {
           </SectionCard>
 
           <PasskeySecurityCard />
+          <TotpSecurityCard />
         </div>
 
         <div className="space-y-6">

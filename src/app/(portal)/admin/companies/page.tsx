@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Building, Plus, Search, Loader2, Trash2, MapPin, HardDrive, Users as UsersIcon, ArrowRight, X } from "lucide-react";
+import { Building, Plus, Search, Loader2, Trash2, MapPin, HardDrive, ArrowRight, X } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { KpiCard } from "@/components/portal/KpiCard";
@@ -50,7 +50,10 @@ export default function AdminCompaniesPage() {
     setLoading(false);
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => load(), 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const create = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -65,7 +65,7 @@ export function PasskeySecurityCard() {
         const err = await optionsRes.json().catch(() => ({}));
         throw new Error(err.error || "Failed to get registration options");
       }
-      const options = await optionsRes.json();
+      const { options } = await optionsRes.json();
 
       const { startRegistration } = await import("@simplewebauthn/browser");
       const attResp = await startRegistration({ optionsJSON: options });
@@ -73,7 +73,7 @@ export function PasskeySecurityCard() {
       const verifyRes = await fetch("/api/auth/passkey/register-verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(attResp),
+        body: JSON.stringify({ credential: attResp }),
       });
       if (!verifyRes.ok) {
         const err = await verifyRes.json().catch(() => ({}));
@@ -84,7 +84,11 @@ export function PasskeySecurityCard() {
       await refreshCredentials();
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to add passkey";
-      toast.error(message);
+      if (message.includes("timed out or was not allowed") || message.includes("NotAllowedError")) {
+        toast.error("Passkey creation cancelled or timed out.");
+      } else {
+        toast.error(message);
+      }
     } finally {
       setAdding(false);
     }

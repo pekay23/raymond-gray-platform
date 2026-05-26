@@ -4,6 +4,28 @@ All notable changes to the Raymond Gray Platform are documented here.
 
 ---
 
+## [Unreleased] - 2026-05-26
+
+### Added — Two-Factor Authentication (TOTP)
+- **TOTP 2FA** implemented across all three portals (Admin, Client, Technician). Users can enable 2FA in Settings via QR code scan with Google Authenticator, Authy, or any TOTP-compatible app.
+- **TOTP utility** (`src/lib/totp.ts`) — HMAC-SHA1 implementation with base32 decoding, QR code generation (via `qrcode`), and token verification with ±1 time-step window.
+- **API routes:**
+  - `GET /api/auth/totp/setup` — Generate a new TOTP secret, store it on the user record, and return a QR code data URL.
+  - `POST /api/auth/totp/verify` — Verify a 6-digit code and enable two-factor for the authenticated user.
+  - `POST /api/auth/totp/disable` — Disable two-factor and clear the stored secret.
+  - `POST /api/auth/totp/login-challenge` — Check whether a user (by email) requires two-factor at login.
+  - `POST /api/auth/totp/login-verify` — Verify a TOTP code during the sign-in flow.
+- **UI component** (`src/components/portal/TotpSecurityCard.tsx`) — Reusable card with QR code display, manual key entry, 6-digit code verification, enable/disable toggle, and loading/error/empty states.
+- **Sign-in flow** updated: after successful password authentication, if the user has TOTP enabled, they are prompted for a 6-digit authenticator code before being redirected to their portal.
+- **Schema** — Added `twoFactorSecret` (String?) and `twoFactorEnabled` (Boolean, default false) to the `User` model.
+- **Dependencies added:** `otplib`, `qrcode`, `@types/qrcode`.
+- **Build verified:** `bun run build` compiles with zero TypeScript errors; all TOTP API routes appear in the build manifest.
+
+### Added — Gemma API Script
+- **`gemma_api.py`** — Python script using the `google-genai` SDK (v2.6.0) to call Gemma (`gemma-4-26b-a4b-it`) via Google AI Studio API key. Note: the old `google-generativeai` package is deprecated; `gemma-7b-it` is no longer available via the API.
+
+---
+
 ## [Unreleased] - 2026-05-24
 
 ### Changed - Supabase, Portal IA, And Documentation
