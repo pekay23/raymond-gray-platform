@@ -1851,7 +1851,6 @@
   display: flex;
   align-items: center;
   gap: 40px;
-  color: var(--rg-ink);
 }
 
 .rg-nav-login {
@@ -2155,7 +2154,7 @@
 }
 
 @media (max-width: 620px) {
-  .rg-nav-login {
+  .rg-topnav .rg-nav-login {
     display: none;
   }
 
