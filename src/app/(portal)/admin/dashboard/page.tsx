@@ -161,7 +161,7 @@ export default async function AdminDashboard() {
   };
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-6 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <PageHeader
         title="Overview"
         subtitle={`Welcome back, ${session.user.name}. Request volume is ${growthRate > 0 ? "up" : "steady"} — ${growthText}.`}
@@ -181,8 +181,8 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Main grid */}
-      <div className="grid grid-cols-12 gap-6">
-        <div className="col-span-12 space-y-6 lg:col-span-8">
+      <div className="grid grid-cols-12 gap-6 min-w-0">
+        <div className="col-span-12 space-y-6 lg:col-span-8 min-w-0">
           <SectionCard title="Work Summary" description="Requests by category over the last 14 days">
             <AnalyticsCharts timelineData={timelineData} serviceData={serviceData} />
           </SectionCard>
@@ -197,19 +197,20 @@ export default async function AdminDashboard() {
             <div className="hidden overflow-x-auto md:block">
               <Table>
                 <TableHeader>
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead className="pl-5">Date</TableHead>
-                    <TableHead>Client</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="w-full">Details</TableHead>
-                    <TableHead className="pr-5" />
+                  <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
+                    <TableHead className="py-4 pl-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground w-24">ID</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground w-48">Client</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground w-full">Details</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Status</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Date</TableHead>
+                    <TableHead className="py-4 pr-5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-right">Action</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {allJobs.slice(0, 8).map((job) => (
-                    <TableRow key={`${job.type}-${job.id}`} className="group">
-                      <TableCell className="pl-5 whitespace-nowrap font-mono text-[11px] text-muted-foreground">
-                        {format(new Date(job.createdAt), "MMM dd · HH:mm")}
+                    <TableRow key={`${job.type}-${job.id}`} className="group hover:bg-muted/30 border-b border-border/50">
+                      <TableCell className="pl-5 font-mono text-xs text-muted-foreground font-bold">
+                        {String(job.id).slice(0, 8).toUpperCase()}
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3 py-0.5">
@@ -218,17 +219,20 @@ export default async function AdminDashboard() {
                           </div>
                           <div className="min-w-0">
                             <p className="truncate text-sm font-bold text-foreground max-w-[140px]">{job.name}</p>
-                            <p className="text-[11px] text-muted-foreground">{job.phone || "No phone"}</p>
+                            <p className="text-[11px] text-muted-foreground font-medium">{job.phone || "No phone"}</p>
                           </div>
                         </div>
                       </TableCell>
+                      <TableCell className="max-w-md text-xs text-foreground font-medium">
+                        <span className="line-clamp-1" title={job.message}>{job.message}</span>
+                      </TableCell>
                       <TableCell>
-                        <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold ${statusBadgeClasses(job.status)}`}>
+                        <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase ${statusBadgeClasses(job.status)}`}>
                           {statusLabel(job.status)}
                         </span>
                       </TableCell>
-                      <TableCell className="max-w-md text-xs text-muted-foreground">
-                        <span className="line-clamp-1" title={job.message}>{job.message}</span>
+                      <TableCell className="whitespace-nowrap font-mono text-[11px] text-muted-foreground font-medium">
+                        {format(new Date(job.createdAt), "MMM dd, HH:mm")}
                       </TableCell>
                       <TableCell className="pr-5 text-right">
                         <Link
@@ -263,7 +267,7 @@ export default async function AdminDashboard() {
           </SectionCard>
         </div>
 
-        <div className="col-span-12 space-y-6 lg:col-span-4">
+        <div className="col-span-12 space-y-6 lg:col-span-4 min-w-0">
           <div className="lg:sticky lg:top-6">
             <ActiveJobsList jobs={activeJobs} />
           </div>

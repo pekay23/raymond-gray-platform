@@ -97,7 +97,7 @@ export default async function TechDashboard() {
   const totalCompleted = completedInquiries + completedVehicleBookings + completedTasks;
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-6 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <PageHeader title="Dashboard" subtitle={`Welcome back, ${session.user.name}. Here are your current assignments.`}>
         <TechLocationShare userId={session.user.id} name={session.user.name ?? "Technician"} />
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-bold text-muted-foreground">
@@ -106,10 +106,10 @@ export default async function TechDashboard() {
         </span>
       </PageHeader>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 min-w-0">
         <KpiCard label="Active Jobs" value={allAssignedJobs.length} icon={Briefcase} tone="warning" hint="Assigned & in progress" />
         <KpiCard label="Completed" value={totalCompleted} icon={CheckCircle} tone="success" hint="Lifetime resolved" />
-        <KpiCard label="Work Orders" value={assignedTasks.length} icon={Clock} tone="accent" hint="Assigned FM tasks" className="col-span-2 lg:col-span-1" />
+        <KpiCard label="Work Orders" value={assignedTasks.length} icon={Clock} tone="accent" hint="Assigned FM tasks" className="col-span-2 lg:col-span-1 min-w-0" />
       </div>
 
       <SectionCard
@@ -128,20 +128,27 @@ export default async function TechDashboard() {
             <div className="hidden md:block">
               <Table>
                 <TableHeader>
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead className="pl-5">Client</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Received</TableHead>
-                    <TableHead className="pr-5 text-right">Action</TableHead>
+                  <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
+                    <TableHead className="py-4 pl-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground w-24">ID / Ref</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground w-48">Client</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Details</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Type</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Status</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Received</TableHead>
+                    <TableHead className="py-4 pr-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-right">Action</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {allAssignedJobs.map((job) => (
-                    <TableRow key={`${job.type}-${job.id}`}>
-                      <TableCell className="pl-5">
-                        <p className="text-sm font-bold text-foreground">{job.name}</p>
-                        <p className="line-clamp-1 text-xs text-muted-foreground">{job.message}</p>
+                    <TableRow key={`${job.type}-${job.id}`} className="group hover:bg-muted/30 border-b border-border/50">
+                      <TableCell className="pl-4 font-mono text-xs text-muted-foreground font-bold">
+                        {String(job.id).slice(0, 8).toUpperCase()}
+                      </TableCell>
+                      <TableCell>
+                        <p className="font-semibold text-foreground text-sm">{job.name}</p>
+                      </TableCell>
+                      <TableCell>
+                        <p className="text-xs text-muted-foreground line-clamp-1 max-w-[200px]" title={job.message}>{job.message}</p>
                       </TableCell>
                       <TableCell>
                         <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${

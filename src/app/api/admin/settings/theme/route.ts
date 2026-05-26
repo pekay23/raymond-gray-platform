@@ -10,6 +10,11 @@ const INITIAL_THEME = {
 };
 
 export async function GET() {
+  const session = await auth();
+  if (session?.user?.role !== "ADMIN") {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const config = await prisma.themeConfig.findUnique({
       where: { id: "singleton" },

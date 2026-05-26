@@ -1,8 +1,7 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
-import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
-import { BarChart3, CheckCircle, Clock, FileText, ArrowRight } from "lucide-react";
+import { BarChart3, CheckCircle, FileText, ArrowRight } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import Link from "next/link";

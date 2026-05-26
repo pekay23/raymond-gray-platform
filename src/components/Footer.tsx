@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 
 const footerLinks = [
   {
@@ -40,17 +39,17 @@ export function Footer() {
       <div className="rg-foot-grid">
         <div>
           <div className="flex items-center mb-8" style={{ height: '48px' }}>
-            <Image 
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
               src="/images/logos/RaymondgraylogoNoBG.png" 
               alt="Raymond Gray" 
-              width={300} 
-              height={80} 
               className="object-contain brightness-0 invert opacity-80"
               style={{
                 height: '100%',
                 width: 'auto',
-                transform: 'scale(3)', /* ADJUSTMENT: Increase or decrease this value (e.g. 1.5, 2.5) to change the visual size of the logo */
+                transform: 'scale(2.2)', /* ADJUSTMENT: Increase or decrease this value (e.g. 1.5, 2.5) to change the visual size of the logo */
                 transformOrigin: 'left center',
+                padding: '8px 0',
               }}
             />
           </div>

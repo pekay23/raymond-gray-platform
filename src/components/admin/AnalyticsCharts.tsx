@@ -31,10 +31,10 @@ export function AnalyticsCharts({ timelineData, serviceData }: { timelineData: T
     return <div className="p-4 text-center text-muted-foreground">No analytics data available yet.</div>;
   }
 
-  if (!isMounted) return <div className="grid lg:grid-cols-2 gap-8 mb-8 animate-pulse"><div className="h-[300px] bg-muted/20 rounded-xl"></div><div className="h-[350px] bg-muted/20 rounded-xl"></div></div>;
+  if (!isMounted) return <div className="grid xl:grid-cols-2 gap-8 mb-8 animate-pulse min-w-0"><div className="h-[300px] bg-muted/20 rounded-xl"></div><div className="h-[350px] bg-muted/20 rounded-xl"></div></div>;
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 mb-8">
+    <div className="grid xl:grid-cols-2 gap-8 mb-8 min-w-0">
 
       {/* 1. VOLUME TREND */}
       <div className="bg-card text-card-foreground p-6 rounded-xl shadow-sm border border-border">

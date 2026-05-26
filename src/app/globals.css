@@ -1847,12 +1847,6 @@
   opacity: 0.7;
 }
 
-.rg-nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-}
-
 .rg-nav-login {
   color: inherit;
   font-family: var(--rg-mono);
@@ -2184,3 +2178,30 @@
     print-color-adjust: exact !important;
   }
 }
+
+/* Autofill Background/Text Colors Override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--rg-bg) inset !important;
+  -webkit-text-fill-color: var(--rg-ink) !important;
+  caret-color: var(--rg-ink);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Specific background autofill overrides to match themed inputs */
+input.bg-rg-bg-2:-webkit-autofill,
+input.bg-rg-bg-2:-webkit-autofill:hover,
+input.bg-rg-bg-2:-webkit-autofill:focus,
+input.bg-rg-bg-2:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--rg-bg-2) inset !important;
+}
+
+input.bg-rg-bg-3:-webkit-autofill,
+input.bg-rg-bg-3:-webkit-autofill:hover,
+input.bg-rg-bg-3:-webkit-autofill:focus,
+input.bg-rg-bg-3:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--rg-bg-3) inset !important;
+}
+

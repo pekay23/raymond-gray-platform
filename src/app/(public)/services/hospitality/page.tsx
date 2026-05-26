@@ -142,7 +142,7 @@ export default function HospitalityPage() {
       <CalloutSlab
         screenLabel="Integrated"
         eyebrow="One Operational Picture"
-        title={<>Full visibility of your building's <em>operational state</em>.</>}
+        title={<>Full visibility of your building&apos;s <em>operational state</em>.</>}
         body="An engineering shutdown triggers a cleaning schedule adjustment. A client event triggers a boardroom deep clean and catering — all coordinated from the same helpdesk."
         ctas={[{ label: "Discuss Hospitality Services", href: "/discovery?service=hospitality", variant: "accent" }]}
       />

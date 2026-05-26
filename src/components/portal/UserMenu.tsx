@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { LucideIcon } from "lucide-react";
 import { LogOut, Settings, Globe } from "lucide-react";
-import { createClient } from "@/utils/supabase/client";
+import { signOutAction } from "@/server/actions/auth";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -121,7 +121,7 @@ export function UserMenu({ name, role, isCollapsed, websiteLink, settingsPath }:
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onClick={async () => { await createClient().auth.signOut(); window.location.href = "/signin"; }}>
+          <DropdownMenuItem variant="destructive" onClick={() => signOutAction()}>
             <LogOut className="w-4 h-4" />
             Sign out
           </DropdownMenuItem>

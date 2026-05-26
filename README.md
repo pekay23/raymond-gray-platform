@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Raymond Gray Platform
 
-## Getting Started
+The official Integrated Facilities & Engineering Management platform for Raymond Gray.
 
-First, run the development server:
+This platform provides a comprehensive suite of tools for facility management, vehicle bookings, technician dispatching, client reporting, and administrative oversight.
 
-```bash
-bun dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-npm run dev
-```
+## Technology Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Framework:** Next.js 16 (App Router)
+- **UI & Styling:** React 19, Tailwind CSS 4, shadcn/ui, Radix UI, Framer Motion
+- **Database & ORM:** PostgreSQL (Neon Serverless), Prisma 7
+- **Authentication:** NextAuth v5 (Beta) with Passkeys & TOTP 2FA support, Supabase
+- **Package Manager:** Bun
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The application is structured into several core route groups:
+- `(marketing)` - The public-facing website, services overview, and contact pages.
+- `(portal)` - The authenticated dashboard interfaces broken down into:
+  - `/admin` - Global oversight, ledger, user management, and live tracking.
+  - `/technician` - Mobile-optimized job tracking, checklist execution, and HSE compliance.
+  - `/client` - Secure access to discovery reports, service tracking, and invoices.
 
-## Learn More
+## Quick Start
 
-To learn more about Next.js, take a look at the following resources:
+Ensure you have [Bun](https://bun.sh/) installed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Install Dependencies**
+   ```bash
+   bun install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Database Setup**
+   Ensure your `.env` is configured properly (see `.env.example`).
+   ```bash
+   bunx prisma generate
+   bunx prisma db push
+   bunx tsx prisma/seed.ts
+   ```
 
-## Deploy on Vercel
+3. **Run Development Server**
+   ```bash
+   bun run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Comprehensive documentation for this project lives in the `/docs` directory. 
+- You can find the architectural overview, setup guides, design system definitions, and a detailed changelog there.
+- You can generate browsable HTML documentation by running `bun run docs:html` and opening `docs/html/index.html`.
+
+## Code Quality
+
+This project enforces strict typing and linting.
+- **Linting:** `bun run lint`
+- **Testing:** `bun run test` (Vitest)

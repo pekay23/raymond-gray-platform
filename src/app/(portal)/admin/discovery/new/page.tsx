@@ -139,6 +139,7 @@ export default function DiscoveryFormPage() {
     const rgAttendees = watch("rgAttendees");
 
     const handleCheckboxChange = (field: "servicesRequired" | "rgAttendees", value: string, checked: boolean) => {
+        // eslint-disable-next-line react-hooks/incompatible-library
         const current = watch(field);
         if (checked) {
             setValue(field, [...current, value]);

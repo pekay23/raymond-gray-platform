@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Loader2, Calendar, Clock, ShieldCheck, CheckCircle2, Zap, MessageCircle, MapPin, AlertCircle } from "lucide-react";
+import { Loader2, Calendar, CheckCircle2, MessageCircle } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
 
 export default function LegacyScheduledRepairPage() {

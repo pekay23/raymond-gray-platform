@@ -9,10 +9,9 @@ import {
   AdvancedFormContainer, 
   FormLabel, 
   Input, 
-  Textarea, 
-  Select 
+  Textarea
 } from "@/components/public";
-import { Wrench, Car, ClipboardList, CheckCircle2, Truck, MessageCircle, Gauge } from "lucide-react";
+import { Wrench, Car, ClipboardList, CheckCircle2, Truck, MessageCircle } from "lucide-react";
 import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
 import { DatePicker } from "@/components/ui/date-picker";
 
@@ -147,7 +146,7 @@ export default function VehicleBookingPage() {
               <div>
                 <DisplayHeading as="h2" size="lg" className="mb-6 text-rg-ink">Structured Maintenance.</DisplayHeading>
                 <p className="text-rg-ink-soft leading-relaxed font-medium text-sm">
-                  Select your framework below. If you aren't sure, choose <strong>Diagnostics</strong> for a comprehensive machine-scan and physical assessment report.
+                  Select your framework below. If you aren&apos;t sure, choose <strong>Diagnostics</strong> for a comprehensive machine-scan and physical assessment report.
                 </p>
               </div>
             </Reveal>
@@ -155,8 +154,8 @@ export default function VehicleBookingPage() {
             {/* Matrix Grid */}
             <Reveal delay={200}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-rg-line border border-rg-line shadow-sm">
-                {SERVICE_TYPES.map((t, i) => (
-                  <div key={t.value} className="bg-white p-6 flex flex-col gap-2 hover:bg-rg-accent/[0.02] transition-colors group">
+                {SERVICE_TYPES.map((t) => (
+                  <div key={t.value} className="bg-white p-6 flex flex-col gap-2 hover:bg-rg-accent/2 transition-colors group">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-rg-accent tracking-wider">{t.value}</span>
                       <Wrench className="w-3.5 h-3.5 text-rg-ink-mute group-hover:rotate-45 transition-transform duration-500" />
@@ -240,7 +239,7 @@ export default function VehicleBookingPage() {
                       className={`flex flex-col gap-1 border cursor-pointer p-4 transition-all duration-300 select-none relative group
                         ${formData.serviceType === tier.value 
                           ? 'border-rg-ink bg-rg-ink text-white shadow-md scale-[1.02]' 
-                          : 'border-rg-line bg-white text-rg-ink hover:border-rg-accent/50 hover:bg-rg-accent/[0.02]'}`}
+                          : 'border-rg-line bg-white text-rg-ink hover:border-rg-accent/50 hover:bg-rg-accent/2'}`}
                     >
                       <input 
                         type="radio" 
@@ -281,7 +280,7 @@ export default function VehicleBookingPage() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-rg-ink font-bold mb-4 block">Service Strategy</span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                   <label className={`flex items-center gap-4 border p-5 cursor-pointer transition-all duration-300
-                    ${formData.bookingOption === 'dropoff' ? 'border-rg-ink border-2 bg-rg-accent/[0.03]' : 'border-rg-line bg-white hover:border-rg-ink-mute'}`}>
+                    ${formData.bookingOption === 'dropoff' ? 'border-rg-ink border-2 bg-rg-accent/3' : 'border-rg-line bg-white hover:border-rg-ink-mute'}`}>
                     <input type="radio" name="bookingOption" value="dropoff" checked={formData.bookingOption === 'dropoff'} onChange={handleChange} className="sr-only" />
                     <div className={`w-10 h-10 flex items-center justify-center rounded-full transition-colors ${formData.bookingOption === 'dropoff' ? 'bg-rg-ink text-white' : 'bg-rg-bg-2 text-rg-ink-mute'}`}>
                       <Car className="w-5 h-5" />
@@ -293,7 +292,7 @@ export default function VehicleBookingPage() {
                   </label>
 
                   <label className={`flex items-center gap-4 border p-5 cursor-pointer transition-all duration-300
-                    ${formData.bookingOption === 'callout' ? 'border-rg-ink border-2 bg-rg-accent/[0.03]' : 'border-rg-line bg-white hover:border-rg-ink-mute'}`}>
+                    ${formData.bookingOption === 'callout' ? 'border-rg-ink border-2 bg-rg-accent/3' : 'border-rg-line bg-white hover:border-rg-ink-mute'}`}>
                     <input type="radio" name="bookingOption" value="callout" checked={formData.bookingOption === 'callout'} onChange={handleChange} className="sr-only" />
                     <div className={`w-10 h-10 flex items-center justify-center rounded-full transition-colors ${formData.bookingOption === 'callout' ? 'bg-rg-ink text-white' : 'bg-rg-bg-2 text-rg-ink-mute'}`}>
                       <Truck className="w-5 h-5" />

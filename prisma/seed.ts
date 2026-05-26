@@ -1,6 +1,7 @@
 import { prisma } from '../src/lib/prisma';
 import { hash } from 'bcryptjs';
 import { Role, Prisma } from '../src/generated/prisma';
+import { generateUserDisplayId } from '../src/lib/user-id';
 
 async function main() {
   if (process.env.NODE_ENV === 'production') {
@@ -57,15 +58,16 @@ async function main() {
     });
 
     if (!existing) {
+      const displayId = await generateUserDisplayId();
       await prisma.user.create({
-        data: user,
+        data: { ...user, displayId },
       });
-      console.log(`Created user: ${user.email}`);
+      console.log(`Created user: ${user.email} (${displayId})`);
     } else {
-      // Update password to "123" for existing test users to ensure login works
+      // Update password to "123" and approve existing test users to ensure login works
       await prisma.user.update({
         where: { email: user.email },
-        data: { password: user.password },
+        data: { password: user.password, status: 'APPROVED' },
       });
       console.log(`Updated user: ${user.email}`);
     }

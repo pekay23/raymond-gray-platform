@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Tag, Plus, Loader2, Trash2, Wrench } from "lucide-react";
+import { Plus, Loader2, Trash2, Wrench } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { SectionCard } from "@/components/portal/SectionCard";
@@ -27,7 +27,10 @@ export default function AdminSkillsPage() {
     if (t.ok) setTechs(await t.json());
     setLoading(false);
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => { 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    load(); 
+  }, []);
 
   const createSkill = async (e: React.FormEvent) => {
     e.preventDefault();

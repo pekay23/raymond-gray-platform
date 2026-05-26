@@ -44,6 +44,7 @@ export default function MasterLedgerPage() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchLedger();
   }, []);
 

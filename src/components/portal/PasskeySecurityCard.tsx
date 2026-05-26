@@ -12,37 +12,47 @@ interface PasskeyCredential {
   createdAt?: string;
 }
 
-const isWebAuthnSupported =
-  typeof window !== "undefined" && typeof window.PublicKeyCredential !== "undefined";
-
 export function PasskeySecurityCard() {
   const [credentials, setCredentials] = useState<PasskeyCredential[]>([]);
-  const [loading, setLoading] = useState(isWebAuthnSupported);
+  const [loading, setLoading] = useState(true);
   const [adding, setAdding] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const [isSupported, setIsSupported] = useState(false);
   const fetchedRef = useRef(false);
 
   useEffect(() => {
-    if (!isWebAuthnSupported || fetchedRef.current) return;
-    fetchedRef.current = true;
+    // Only run this effect once on mount
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+    
+    // Define an inner async function for data fetching
+    const fetchCreds = async () => {
+      const supported = typeof window !== "undefined" && typeof window.PublicKeyCredential !== "undefined";
+      setIsSupported(supported);
+      
+      if (!supported) {
+        setLoading(false);
+        return;
+      }
+      
+      if (fetchedRef.current) return;
+      fetchedRef.current = true;
 
-    let cancelled = false;
-    (async () => {
       try {
         const res = await fetch("/api/auth/passkey/credentials");
-        if (!cancelled && res.ok) {
+        if (res.ok) {
           const data = await res.json();
           setCredentials(data.credentials || []);
         }
       } catch {
         // Silently fail
       } finally {
-        if (!cancelled) setLoading(false);
+        setLoading(false);
       }
-    })();
-    return () => {
-      cancelled = true;
     };
+
+    fetchCreds();
   }, []);
 
   const refreshCredentials = async () => {
@@ -126,7 +136,12 @@ export function PasskeySecurityCard() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        {!isWebAuthnSupported ? (
+        {!mounted || loading ? (
+          <div className="flex items-center gap-2 py-4">
+            <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
+            <span className="text-sm text-muted-foreground">Loading credentials...</span>
+          </div>
+        ) : !isSupported ? (
           <div className="py-4 px-3 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-start gap-3">
             <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div>
@@ -135,11 +150,6 @@ export function PasskeySecurityCard() {
                 Your browser or device does not support WebAuthn passkeys. Use a modern browser (Chrome 109+, Safari 16+, Edge 109+) on a device with a compatible security chip to enable this feature.
               </p>
             </div>
-          </div>
-        ) : loading ? (
-          <div className="flex items-center gap-2 py-4">
-            <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
-            <span className="text-sm text-muted-foreground">Loading credentials...</span>
           </div>
         ) : credentials.length === 0 ? (
           <div className="py-4 text-center">
@@ -180,7 +190,7 @@ export function PasskeySecurityCard() {
           </div>
         )}
 
-        {isWebAuthnSupported && (
+        {mounted && isSupported && (
           <Button
             variant="outline"
             className="w-full gap-2"

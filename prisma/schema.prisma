@@ -92,6 +92,7 @@ enum VehicleBookingStatus {
 
 model User {
   id            String    @id @default(cuid())
+  displayId     String?   @unique // Human-readable ID e.g. "RGUS-00001"
   authId        String?   @unique // Supabase auth.users.id — links this profile to Supabase Auth
   name          String?
   email         String?   @unique

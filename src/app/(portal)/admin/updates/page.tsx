@@ -56,8 +56,8 @@ export default function AdminUpdatesPage() {
     excerpt: ""
   });
 
-  const fetchUpdates = async () => {
-    setLoading(true);
+  const fetchUpdates = async (showLoader = false) => {
+    if (showLoader) setLoading(true);
     try {
       const res = await fetch("/api/admin/news-updates");
       if (res.ok) {
@@ -71,7 +71,8 @@ export default function AdminUpdatesPage() {
   };
 
   useEffect(() => {
-    fetchUpdates();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchUpdates(false);
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -92,7 +93,7 @@ export default function AdminUpdatesPage() {
           kind: "Announcement",
           excerpt: ""
         });
-        fetchUpdates();
+        fetchUpdates(true);
       }
     } catch (e) {
       console.error("Failed to create update:", e);
@@ -234,7 +235,7 @@ export default function AdminUpdatesPage() {
           />
         </div>
         
-        <Button variant="outline" size="icon" onClick={fetchUpdates} className="rounded-xl h-11 w-11">
+        <Button variant="outline" size="icon" onClick={() => fetchUpdates(true)} className="rounded-xl h-11 w-11">
           <RefreshCcw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </Button>
       </div>

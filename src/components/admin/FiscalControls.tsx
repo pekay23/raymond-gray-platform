@@ -56,7 +56,7 @@ export function FiscalControls({
       } else {
         toast.error("Failed to save financial details");
       }
-    } catch (err) {
+    } catch (_err) {
       toast.error("Network error while saving");
     }
     setIsLoading(false);

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { OverlayMenu } from "./OverlayMenu";
 
@@ -82,36 +81,32 @@ export const TopNav: React.FC = () => {
         >
           {isMenuOpen ? (
             <div className="flex items-center" style={{ height: '32px', overflow: 'visible' }}>
-              <Image 
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img 
                 src="/images/logos/Raymondgraylogo169WhiteNoBG.png" 
                 alt="Raymond Gray" 
-                width={300} 
-                height={80} 
-                className="object-contain transition-opacity duration-300"
+                className="object-contain transition-opacity duration-300 transform scale-[1.5] md:scale-[1.8]"
                 style={{
                   height: '100%',
                   width: 'auto',
-                  transform: 'scale(2.5)',
                   transformOrigin: 'left center',
+                  padding: '4px 0',
                 }}
-                priority
               />
             </div>
           ) : (isScrolled || isLegalPage) ? (
             <div className="flex items-center" style={{ height: '32px', overflow: 'visible' }}>
-              <Image 
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img 
                 src="/images/logos/RaymondgraylogoNoBG.png" 
                 alt="Raymond Gray" 
-                width={300} 
-                height={80} 
-                className="object-contain transition-opacity duration-300"
+                className="object-contain transition-opacity duration-300 transform scale-[1.5] md:scale-[1.8]"
                 style={{
                   height: '100%',
                   width: 'auto',
-                  transform: 'scale(2.5)',
                   transformOrigin: 'left center',
+                  padding: '4px 0',
                 }}
-                priority
               />
             </div>
           ) : (
@@ -147,8 +142,23 @@ export const TopNav: React.FC = () => {
           {currentSection}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '32px', pointerEvents: 'auto' }}>
-          {/* Phone link removed */}
+        <div className="rg-nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '32px', pointerEvents: 'auto' }}>
+          {/* Portal login link - visible on desktop, hidden on mobile (handled by Tailwind) */}
+          <Link
+            href="/signin"
+            className="rg-nav-login hidden md:inline-block"
+            style={{
+              color: 'inherit',
+              fontFamily: 'var(--rg-mono)',
+              fontSize: '11px',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              fontWeight: 500,
+              transition: 'color 400ms',
+            }}
+          >
+            Portal
+          </Link>
 
           {/* Menu button — handoff: mono 11px, tracking 0.12em, gap 12px */}
           <button

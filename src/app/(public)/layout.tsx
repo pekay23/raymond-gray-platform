@@ -1,4 +1,3 @@
-import { Metadata } from "next";
 import { TopNav, Footer } from "@/components/public";
 
 /** Revalidate all marketing pages every hour via ISR */

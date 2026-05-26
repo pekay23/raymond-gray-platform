@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { format } from "date-fns";
-import { FileText, Plus, ShieldCheck, ArrowRight, User, Calendar, Briefcase } from "lucide-react";
+import { FileText, Plus, ArrowRight, User, Calendar, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { redirect } from "next/navigation";

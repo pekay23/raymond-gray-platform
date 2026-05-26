@@ -75,7 +75,7 @@ export default async function ClientDashboard() {
   const activeJobs = allRequests.filter((job) => job.status === "IN_PROGRESS" || job.status === "ASSIGNED");
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-6 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <PageHeader title="My Dashboard" subtitle={`Welcome back, ${session.user.name}. Track your service requests here.`}>
         <Button asChild className="gap-2 rounded-xl font-bold">
           <Link href="/client/requests/new">
@@ -86,7 +86,7 @@ export default async function ClientDashboard() {
 
       {activeJobs.length > 0 && <ActiveJobsCarousel jobs={activeJobs} />}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 min-w-0">
         <KpiCard label="Active" value={stats.pending} icon={Clock} tone="warning" hint="Open requests" />
         <KpiCard label="Completed" value={stats.resolved} icon={CheckCircle} tone="success" hint="Resolved & closed" />
         <KpiCard label="Total" value={stats.total} icon={FileText} tone="info" hint="All-time requests" />
@@ -113,28 +113,41 @@ export default async function ClientDashboard() {
             <div className="hidden md:block">
               <Table>
                 <TableHeader>
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead className="pl-5">Date</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="w-full">Request</TableHead>
-                    <TableHead className="pr-5" />
+                  <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
+                    <TableHead className="py-4 pl-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground w-24">ID</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Type</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground w-full">Request</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Status</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Date</TableHead>
+                    <TableHead className="py-4 pr-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-right">Action</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {allRequests.slice(0, 10).map((req) => (
-                    <TableRow key={`${req.type}-${req.id}`}>
-                      <TableCell className="pl-5 whitespace-nowrap text-xs text-muted-foreground">
-                        {format(new Date(req.createdAt), "MMM d, yyyy")}
+                    <TableRow key={`${req.type}-${req.id}`} className="group hover:bg-muted/30 border-b border-border/50">
+                      <TableCell className="pl-4 font-mono text-xs text-muted-foreground font-bold">
+                        {String(req.id).slice(0, 8).toUpperCase()}
                       </TableCell>
                       <TableCell>
-                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${statusBadgeClasses(req.status)}`}>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                          req.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" :
+                          "bg-blue-500/10 text-blue-600 border-blue-500/30"
+                        }`}>
+                          {req.type}
+                        </span>
+                      </TableCell>
+                      <TableCell className="max-w-xs text-sm text-foreground font-medium">
+                        <span className="line-clamp-1" title={req.message}>{req.message}</span>
+                      </TableCell>
+                      <TableCell>
+                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${statusBadgeClasses(req.status)}`}>
                           {statusLabel(req.status)}
                         </span>
                       </TableCell>
-                      <TableCell className="max-w-xs text-sm text-muted-foreground">
-                        <span className="line-clamp-1">{req.message}</span>
+                      <TableCell className="whitespace-nowrap text-xs text-muted-foreground font-medium">
+                        {format(new Date(req.createdAt), "MMM d, yyyy")}
                       </TableCell>
-                      <TableCell className="pr-5">
+                      <TableCell className="pr-4 text-right">
                         <Link href={`/client/requests/${req.id}`} className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
                           Details <ArrowRight className="h-3.5 w-3.5" />
                         </Link>

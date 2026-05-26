@@ -76,7 +76,7 @@ export function PortalShell({ portalType, children, userName, userRole }: Portal
             onMenuClick={() => setIsMobileOpen(true)}
             config={config}
           />
-          <main id="main-content" className="flex-1 overflow-y-auto overflow-x-clip p-4 lg:px-6 lg:py-8">
+          <main id="main-content" className="flex-1 overflow-y-auto overflow-x-clip no-scrollbar p-4 lg:px-6 lg:py-8">
             {children}
           </main>
           

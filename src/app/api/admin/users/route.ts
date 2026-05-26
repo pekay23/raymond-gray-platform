@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { hash } from "bcryptjs";
 import { adminUserCreateSchema, adminUserUpdateSchema } from "@/lib/validations/users";
+import { generateUserDisplayId } from "@/lib/user-id";
 
 async function syncAuthClaims(authId: string | null | undefined, role: string, status: string) {
   if (!authId) return;
@@ -28,7 +29,8 @@ export async function GET() {
     const users = await prisma.user.findMany({
       orderBy: { role: 'asc' },
       select: { 
-        id: true, 
+        id: true,
+        displayId: true,
         name: true, 
         email: true, 
         role: true, 
@@ -80,6 +82,7 @@ export async function POST(req: Request) {
     }
 
     const hashedPassword = await hash(password, 12);
+    const displayId = await generateUserDisplayId();
 
     const newUser = await prisma.user.create({
       data: { 
@@ -89,9 +92,10 @@ export async function POST(req: Request) {
         role, 
         status: status || "APPROVED",
         specialty,
-        emailVerified: new Date() 
+        emailVerified: new Date(),
+        displayId,
       },
-      select: { id: true, name: true, email: true, role: true, status: true, specialty: true, emailVerified: true },
+      select: { id: true, displayId: true, name: true, email: true, role: true, status: true, specialty: true, emailVerified: true },
     });
 
     return NextResponse.json(newUser);
@@ -116,15 +120,23 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: "Validation failed", details: result.error.format() }, { status: 400 });
     }
 
-    const { id, name, email, password, role, image, status, specialty, companyId, baseFacilityId } = result.data;
+    const { id, displayId, name, email, password, role, image, status, specialty, companyId, baseFacilityId } = result.data;
 
     // Verify user exists
     const existingUser = await prisma.user.findUnique({
       where: { id },
-      select: { id: true, authId: true, role: true, status: true },
+      select: { id: true, authId: true, role: true, status: true, displayId: true },
     });
     if (!existingUser) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
+    }
+
+    // Check displayId uniqueness if changing
+    if (displayId && displayId !== existingUser.displayId) {
+      const conflict = await prisma.user.findUnique({ where: { displayId } });
+      if (conflict) {
+        return NextResponse.json({ error: `Display ID "${displayId}" is already taken` }, { status: 409 });
+      }
     }
 
     const normalizedCompanyId = companyId === "" ? null : companyId;
@@ -152,6 +164,7 @@ export async function PATCH(req: Request) {
     }
 
     const updateData: Record<string, string | null | undefined> = {};
+    if (displayId !== undefined) updateData.displayId = displayId;
     if (name) updateData.name = name;
     if (email) updateData.email = email;
     if (role) updateData.role = role;
@@ -169,6 +182,7 @@ export async function PATCH(req: Request) {
       data: updateData,
       select: {
         id: true,
+        displayId: true,
         name: true,
         email: true,
         role: true,

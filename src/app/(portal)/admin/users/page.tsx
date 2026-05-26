@@ -15,6 +15,7 @@ import { roleBadgeClasses, statusBadgeClasses } from "@/lib/status-colors";
 
 interface UserRecord {
   id: string;
+  displayId: string | null;
   name: string | null;
   email: string;
   role: string;
@@ -72,6 +73,7 @@ export default function AdminUsersPage() {
     specialty: "",
     companyId: "",
     baseFacilityId: "",
+    displayId: "",
   });
 
   const fetchUsers = async () => {
@@ -168,7 +170,8 @@ export default function AdminUsersPage() {
       fetchUsers();
       toast.success("User updated successfully");
     } else {
-      toast.error("Failed to update user");
+      const err = await res.json().catch(() => null);
+      toast.error(err?.error || "Failed to update user");
     }
   };
 
@@ -183,6 +186,7 @@ export default function AdminUsersPage() {
       image: user.image || "",
       companyId: user.companyId || "",
       baseFacilityId: user.baseFacilityId || "",
+      displayId: user.displayId || "",
       password: "" // Keep empty unless resetting
     });
   };
@@ -195,7 +199,8 @@ export default function AdminUsersPage() {
   const filteredUsers = users.filter((user) =>
     user.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     user.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    user.role?.toLowerCase().includes(searchTerm.toLowerCase())
+    user.role?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    user.displayId?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   // Pagination
@@ -216,7 +221,7 @@ export default function AdminUsersPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
             <Input
               type="text"
-              placeholder="Search by name, email, or role..."
+              placeholder="Search by name, email, role, or ID..."
               className="pl-10 h-10 rounded-xl"
               value={searchTerm}
               onChange={(e) => {
@@ -279,9 +284,10 @@ export default function AdminUsersPage() {
       <Card className="overflow-hidden">
         {/* Desktop View */}
         <div className="hidden md:block">
-          <Table className="min-w-[800px]">
+          <Table className="min-w-[950px]">
             <TableHeader>
               <TableRow className="border-b border-border/50 bg-muted/30 hover:bg-muted/30">
+                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">User ID</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Name</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Email</TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Role</TableHead>
@@ -292,13 +298,18 @@ export default function AdminUsersPage() {
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow><TableCell colSpan={6} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
+                <TableRow><TableCell colSpan={7} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
               ) : filteredUsers.length === 0 ? (
-                <TableRow><TableCell colSpan={6} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
+                <TableRow><TableCell colSpan={7} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
               ) : (
                 <TooltipProvider delayDuration={200}>
                   {paginatedUsers.map(user => (
                     <TableRow key={user.id} className="group hover:bg-muted/30">
+                      <TableCell className="p-5">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-muted/50 border border-border/50 text-foreground">
+                          {user.displayId || "—"}
+                        </span>
+                      </TableCell>
                       <TableCell className="p-5">
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20">
@@ -416,6 +427,9 @@ export default function AdminUsersPage() {
                     <div>
                       <p className="font-bold text-foreground text-sm">{user.name || "No Name Provided"}</p>
                       <p className="text-xs text-muted-foreground">{user.email}</p>
+                      {user.displayId && (
+                        <p className="text-[10px] font-mono font-bold text-muted-foreground/70 mt-0.5">{user.displayId}</p>
+                      )}
                     </div>
                   </div>
                   <div className="flex gap-1">
@@ -516,7 +530,9 @@ export default function AdminUsersPage() {
           <DialogHeader className="p-8 pb-0">
             <div className="flex justify-between items-center">
               <div>
-                <DialogTitle className="text-xl font-extrabold text-foreground">Edit User</DialogTitle>
+                <DialogTitle className="text-xl font-extrabold text-foreground">
+                  Edit User {editingUser?.displayId ? `(${editingUser.displayId})` : ""}
+                </DialogTitle>
                 <p className="text-sm text-muted-foreground mt-1 font-medium">Modify credentials and access level.</p>
               </div>
               <Button
@@ -533,6 +549,17 @@ export default function AdminUsersPage() {
 
           <form onSubmit={handleUpdate} className="p-8 space-y-6">
             <div className="grid grid-cols-2 gap-6">
+              <div className="col-span-2">
+                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">User ID</Label>
+                <Input
+                  className="h-11 rounded-xl font-mono font-bold tracking-wide"
+                  placeholder="RGUS-00001"
+                  value={editFormData.displayId}
+                  onChange={e => setEditFormData({ ...editFormData, displayId: e.target.value.toUpperCase() })}
+                />
+                <p className="text-[10px] text-muted-foreground mt-1">Sequential ID (format: RGUS-XXXXX). Leave empty to keep current.</p>
+              </div>
+
               <div className="col-span-2">
                 <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Display Name</Label>
                 <Input

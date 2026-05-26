@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   AlertTriangle, CheckCircle2, Search, Plus,
-  LayoutGrid, Loader2, Box, DollarSign, MoreHorizontal,
+  LayoutGrid, Loader2, Box, DollarSign,
   Edit2, Trash2, X
 } from "lucide-react";
 import { toast } from "sonner";
@@ -67,6 +67,7 @@ export default function InventoryVaultPage() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchItems();
   }, []);
 
@@ -102,8 +103,8 @@ export default function InventoryVaultPage() {
       setShowAddDialog(false);
       setFormData(emptyForm);
       fetchItems();
-    } catch (err: any) {
-      toast.error(err.message || "Failed to create item");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to create item");
     } finally {
       setSaving(false);
     }
@@ -152,8 +153,8 @@ export default function InventoryVaultPage() {
       setEditingItem(null);
       setFormData(emptyForm);
       fetchItems();
-    } catch (err: any) {
-      toast.error(err.message || "Failed to update item");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to update item");
     } finally {
       setSaving(false);
     }

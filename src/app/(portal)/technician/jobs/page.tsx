@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
-import { MapPin, Clock, ArrowRight, ShieldCheck, Briefcase } from "lucide-react";
+import { MapPin, Clock, ArrowRight, Briefcase } from "lucide-react";
 import { format } from "date-fns";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -130,23 +130,28 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
             <div className="hidden md:block">
               <Table>
                 <TableHeader>
-                  <TableRow>
-                    <TableHead>Client</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Location</TableHead>
-                    <TableHead>Received</TableHead>
-                    <TableHead className="text-right" />
+                  <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
+                    <TableHead className="py-4 pl-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground w-24">ID / Ref</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground w-48">Client</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Details</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Type</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Status</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Location</TableHead>
+                    <TableHead className="py-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Received</TableHead>
+                    <TableHead className="py-4 pr-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-right">Action</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {allJobs.map((job) => (
-                    <TableRow key={`${job.type}-${job.id}`} className="group">
+                    <TableRow key={`${job.type}-${job.id}`} className="group hover:bg-muted/30 border-b border-border/50">
+                      <TableCell className="pl-4 font-mono text-xs text-muted-foreground font-bold">
+                        {String(job.id).slice(0, 8).toUpperCase()}
+                      </TableCell>
                       <TableCell>
-                        <div>
-                          <p className="font-semibold text-foreground text-sm">{job.name}</p>
-                          <p className="text-xs text-muted-foreground line-clamp-1 max-w-xs">{job.detail || job.description}</p>
-                        </div>
+                        <p className="font-semibold text-foreground text-sm">{job.name}</p>
+                      </TableCell>
+                      <TableCell>
+                        <p className="text-xs text-muted-foreground line-clamp-1 max-w-[200px]" title={job.detail || job.description}>{job.detail || job.description}</p>
                       </TableCell>
                       <TableCell>
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${

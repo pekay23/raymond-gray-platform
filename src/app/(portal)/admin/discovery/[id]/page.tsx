@@ -71,11 +71,6 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
     const [loading, setLoading] = useState(true);
     const [isCreatingJob, setIsCreatingJob] = useState(false);
 
-    useEffect(() => {
-        fetchReport();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [id]);
-
     const fetchReport = async () => {
         try {
             const res = await fetch(`/api/discovery/${id}`);
@@ -87,6 +82,12 @@ export default function ReportDetailPage({ params }: { params: Promise<{ id: str
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        fetchReport();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [id]);
 
     const convertToJob = async () => {
         if (!report) return;

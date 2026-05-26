@@ -40,7 +40,10 @@ export default function DiscoveryReportsPage() {
     }, [searchTerm]);
 
     // Reset to page 1 on search change
-    useEffect(() => setPage(1), [debouncedSearch]);
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setPage(1);
+    }, [debouncedSearch]);
 
     useEffect(() => {
         const loadReports = async () => {

@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Loader2, ClipboardCheck, Building, CheckCircle2, MessageCircle, Zap, Droplets, Flame, Snowflake, Wrench, Phone, Mail, Clock, UploadCloud, Plus, Trash2, X, File } from "lucide-react";
+import { Loader2, ClipboardCheck, Building, CheckCircle2, UploadCloud, Plus, Trash2, File } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
 
 export default function LegacyAuditPage() {
@@ -57,7 +56,7 @@ export default function LegacyAuditPage() {
 
   const updateSystem = (index: number, field: string, value: string) => {
     const newSystems = [...systems];
-    // @ts-ignore
+    // @ts-expect-error: indexing object with dynamic field
     newSystems[index][field] = value;
     setSystems(newSystems);
   };
@@ -442,7 +441,7 @@ export default function LegacyAuditPage() {
   );
 }
 
-function InputField({ label, ...props }: { label: string; [key: string]: any }) {
+function InputField({ label, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return (
     <div className="w-full">
       <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>
@@ -454,7 +453,7 @@ function InputField({ label, ...props }: { label: string; [key: string]: any }) 
   );
 }
 
-function InputSelect({ label, options, ...props }: { label: string; options: string[]; [key: string]: any }) {
+function InputSelect({ label, options, ...props }: React.SelectHTMLAttributes<HTMLSelectElement> & { label: string; options: string[] }) {
   return (
     <div className="w-full">
       <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>

@@ -275,12 +275,16 @@ export default function SignIn() {
         
         <div className="relative z-10 p-8 lg:p-12">
           <div className="mb-10 lg:mb-16">
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src="/images/logos/Raymondgraylogo169WhiteNoBG.png"
               alt="Raymond Gray Logo"
-              width={180}
-              height={40}
               className="object-contain"
+              style={{
+                height: '40px',
+                width: 'auto',
+                padding: '4px 0',
+              }}
             />
           </div>
           <Reveal>

@@ -21,6 +21,8 @@ interface SystemStatus {
   latency: { status: string; host: string };
 }
 
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 export default function SettingsPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [systemStatus, setSystemStatus] = useState<SystemStatus | null>(null);
@@ -66,18 +68,24 @@ export default function SettingsPage() {
         </span>
       </PageHeader>
 
-      <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 flex items-start gap-4 shadow-sm">
-        <div className="bg-primary text-primary-foreground p-2 rounded-lg shadow-sm">
-          <Info className="w-5 h-5" />
-        </div>
-        <div>
-          <h3 className="text-sm font-bold text-foreground">Profile Locked</h3>
-          <p className="text-sm text-muted-foreground mt-1">Profile and security settings are read-only in this demo.</p>
-        </div>
-      </div>
+      <Tabs defaultValue="general" className="w-full">
+        <TabsList className="grid w-full grid-cols-3 max-w-md bg-muted/50 p-1 rounded-xl mb-6">
+          <TabsTrigger value="general" className="rounded-lg text-xs font-bold">General</TabsTrigger>
+          <TabsTrigger value="security" className="rounded-lg text-xs font-bold">Security</TabsTrigger>
+          <TabsTrigger value="infrastructure" className="rounded-lg text-xs font-bold">Infrastructure</TabsTrigger>
+        </TabsList>
 
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="space-y-6">
+        <TabsContent value="general" className="space-y-6 animate-in fade-in-50 duration-500">
+          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 flex items-start gap-4 shadow-sm">
+            <div className="bg-primary text-primary-foreground p-2 rounded-lg shadow-sm">
+              <Info className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-foreground">Profile Locked</h3>
+              <p className="text-sm text-muted-foreground mt-1">Profile and security settings are read-only in this demo.</p>
+            </div>
+          </div>
+
           <SectionCard title="Profile" description="Personal information">
             <form onSubmit={handleSave} className="space-y-4">
               <div className="space-y-2">
@@ -94,7 +102,9 @@ export default function SettingsPage() {
               </Button>
             </form>
           </SectionCard>
+        </TabsContent>
 
+        <TabsContent value="security" className="space-y-6 animate-in fade-in-50 duration-500">
           <SectionCard title="Security" description="Password management">
             <form onSubmit={handleSave} className="space-y-4">
               <div className="space-y-2">
@@ -120,9 +130,9 @@ export default function SettingsPage() {
 
           <PasskeySecurityCard />
           <TotpSecurityCard />
-        </div>
+        </TabsContent>
 
-        <div className="space-y-6">
+        <TabsContent value="infrastructure" className="space-y-6 animate-in fade-in-50 duration-500">
           <SectionCard title="System Status" description="Real-time infrastructure health">
             <div className="grid grid-cols-2 gap-4">
               <StatusItem
@@ -155,8 +165,8 @@ export default function SettingsPage() {
               />
             </div>
           </SectionCard>
-        </div>
-      </div>
+        </TabsContent>
+      </Tabs>
 
       <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-50 pt-8">
         Raymond Gray Platform v4.0.5

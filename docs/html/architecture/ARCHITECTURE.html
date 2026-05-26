@@ -180,6 +180,14 @@ app/api/                   -&gt; Route handlers for forms, admin APIs, auth, rea
 <td><code>TechnicianTaskActions</code></td>
 <td>Technician FM task status controls</td>
 </tr>
+<tr>
+<td><code>PasskeySecurityCard</code></td>
+<td>WebAuthn passkey registration and management</td>
+</tr>
+<tr>
+<td><code>TotpSecurityCard</code></td>
+<td>TOTP 2FA setup with QR code, code verification, and enable/disable</td>
+</tr>
 </tbody></table>
 
 <section class="he-section" id="database">
@@ -197,6 +205,8 @@ app/api/                   -&gt; Route handlers for forms, admin APIs, auth, rea
   <div class="he-section__num">06 · Security Notes</div>
   <h2 class="he-section__title">Security Notes</h2><ul>
 <li>Middleware gates portal routes with the Supabase session plus <code>app_metadata.role</code> and <code>app_metadata.status === &quot;APPROVED&quot;</code>.</li>
+<li><strong>Two-factor authentication (TOTP)</strong> is available across all portals. Users enable 2FA in Settings via QR code scan. <code>User.twoFactorSecret</code> + <code>User.twoFactorEnabled</code> in Prisma schema. API routes under <code>/api/auth/totp/</code> (setup, verify, disable, login-challenge, login-verify). Sign-in flow: password → TOTP code prompt if 2FA is enabled. TOTP utility in <code>src/lib/totp.ts</code> (HMAC-SHA1, base32 decode).</li>
+<li><strong>Passkeys (WebAuthn)</strong> provide passwordless/biometric authentication via <code>PasskeySecurityCard</code> and <code>/api/auth/passkey/*</code> routes.</li>
 <li>RLS is enabled as a baseline, but granular policies are Phase 6 work.</li>
 <li>Do not authorize from Supabase <code>user_metadata</code>; use app profile data or <code>app_metadata</code>.</li>
 <li>New app tables must be added to <code>prisma/enable-rls.ts</code>.</li>

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { PortalConfig } from "./portal-config";
 import { PortalNavItem } from "./PortalNavItem";
@@ -38,53 +37,59 @@ export function PortalSidebar({
           {isCollapsed ? (
             <>
               <Link href={config.dashboardPath} onClick={handleNavClick} className="shrink-0">
-                <Image 
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img 
                   src="/images/logos/RaymondgraylogoNoTextNoBG.png" 
                   alt="RG" 
-                  width={56} 
-                  height={56} 
                   className="object-contain dark:hidden block"
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    padding: '4px',
+                  }}
                 />
-                <Image 
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img 
                   src="/images/logos/RaymondgraylogoNoTextNoBG.png" 
                   alt="RG" 
-                  width={56} 
-                  height={56} 
                   className="object-contain hidden dark:block brightness-0 invert"
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    padding: '4px',
+                  }}
                 />
               </Link>
             </>
           ) : (
             <>
-              <Link href={config.dashboardPath} className="min-w-0 shrink-0 mr-8 -ml-4" onClick={handleNavClick}>
+              <Link href={config.dashboardPath} className="min-w-0 shrink-0 mr-8 pl-5" onClick={handleNavClick}>
                 <div className="flex items-center" style={{ height: '28px', width: '120px', overflow: 'visible' }}>
-                  <Image 
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img 
                     src="/images/logos/RaymondgraylogoNoBG.png" 
                     alt="Raymond Gray" 
-                    width={300} 
-                    height={80} 
                     className="object-contain transition-opacity duration-300 dark:hidden block"
                     style={{
                       height: '100%',
                       width: 'auto',
-                      transform: 'scale(3.5)',
+                      transform: 'scale(1.8)',
                       transformOrigin: 'left center',
+                      padding: '3px 0',
                     }}
-                    priority
                   />
-                  <Image 
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img 
                     src="/images/logos/Raymondgraylogo169WhiteNoBG.png" 
                     alt="Raymond Gray" 
-                    width={300} 
-                    height={80} 
                     className="object-contain transition-opacity duration-300 hidden dark:block"
                     style={{
                       height: '100%',
                       width: 'auto',
-                      transform: 'scale(3.5)',
+                      transform: 'scale(1.8)',
                       transformOrigin: 'left center',
+                      padding: '3px 0',
                     }}
-                    priority
                   />
                 </div>
               </Link>

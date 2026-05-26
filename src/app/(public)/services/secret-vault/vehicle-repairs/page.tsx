@@ -112,9 +112,9 @@ export default function LegacyVehicleRepairsPage() {
         setErrorMessage(data.message || data.error || "Internal Server Error");
         setStatus("error");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Submission failed:", err);
-      setErrorMessage(err.message || "Network Error");
+      setErrorMessage(err instanceof Error ? err.message : "Network Error");
       setStatus("error");
     }
   };
@@ -163,7 +163,7 @@ export default function LegacyVehicleRepairsPage() {
 
           <p className="text-xl text-slate-200 font-light mb-8 leading-relaxed max-w-2xl mx-auto">
             From routine servicing to complex diagnostics. Book online or via
-            WhatsApp — we'll handle the rest.
+            WhatsApp — we&apos;ll handle the rest.
           </p>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4">
@@ -274,7 +274,7 @@ export default function LegacyVehicleRepairsPage() {
                   Booking Received!
                 </h3>
                 <p className="text-slate-600 mb-6">
-                  We'll confirm your booking via WhatsApp within 1 working day.
+                  We&apos;ll confirm your booking via WhatsApp within 1 working day.
                 </p>
 
                 <div className="bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-6 mb-8 w-full max-w-sm">
@@ -661,8 +661,7 @@ function InputField({
 }: {
   label: string;
   icon?: React.ReactNode;
-  [key: string]: any;
-}) {
+} & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div className="w-full">
       <label className="block text-sm font-bold text-slate-700 mb-2 uppercase tracking-wide">

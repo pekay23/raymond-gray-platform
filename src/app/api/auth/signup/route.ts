@@ -4,6 +4,7 @@ import { createClient } from "@/utils/supabase/server";
 import { prisma } from "@/lib/prisma";
 import { rateLimit } from "@/lib/rate-limit";
 import { signupSchema } from "@/lib/validations/auth";
+import { generateUserDisplayId } from "@/lib/user-id";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim()
@@ -55,8 +56,9 @@ export async function POST(req: Request) {
     }
 
     // App profile, linked to the Supabase auth user.
+    const displayId = await generateUserDisplayId();
     await prisma.user.create({
-      data: { name, email, role: "CLIENT", authId: data.user.id },
+      data: { name, email, role: "CLIENT", authId: data.user.id, displayId },
     });
 
     return NextResponse.json(

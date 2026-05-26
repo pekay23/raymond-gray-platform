@@ -44,7 +44,10 @@ export default function AdminShiftsPage() {
     if (f.ok) setFacilities(await f.json());
     setLoading(false);
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => { 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    load(); 
+  }, []);
 
   const create = async (e: React.FormEvent) => {
     e.preventDefault();

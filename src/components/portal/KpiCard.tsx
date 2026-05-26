@@ -58,7 +58,7 @@ export function KpiCard({
   );
 
   const base =
-    "block rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors";
+    "block rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors min-w-0 overflow-hidden";
 
   return href ? (
     <Link href={href} className={cn(base, "hover:border-primary/40", className)}>

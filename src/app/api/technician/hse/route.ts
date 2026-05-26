@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { checklist, notes, completedAt } = body;
+  const { checklist, notes } = body;
 
   if (!checklist || typeof checklist !== "object") {
     return NextResponse.json({ error: "Invalid checklist data" }, { status: 400 });

@@ -12,6 +12,7 @@ export const adminUserCreateSchema = z.object({
 
 export const adminUserUpdateSchema = z.object({
   id: z.string().min(1, "User ID is required"),
+  displayId: z.string().regex(/^RGUS-\d{5}$/, "Must be format RGUS-XXXXX").nullable().optional(),
   name: z.string().min(2).optional(),
   email: z.string().email().optional(),
   password: passwordSchema.optional(),

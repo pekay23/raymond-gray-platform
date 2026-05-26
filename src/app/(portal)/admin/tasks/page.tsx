@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { ClipboardList, Plus, Loader2, X, AlertCircle, Clock, CheckCircle, Activity } from "lucide-react";
+import { ClipboardList, Plus, Loader2, X, AlertCircle, CheckCircle, Activity } from "lucide-react";
 import { toast } from "sonner";
 import { useRealtimeChannel } from "@/hooks/useRealtimeChannel";
 import { CHANNELS } from "@/lib/realtime/events";

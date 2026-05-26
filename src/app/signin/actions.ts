@@ -11,7 +11,7 @@ export async function authenticate(
   callbackUrl?: string | null
 ): Promise<{ error: string; requiresTwoFactor?: boolean } | undefined> {
   const supabase = createClient(await cookies());
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
     const msg = error.message.toLowerCase();
@@ -21,11 +21,33 @@ export async function authenticate(
     return { error: "Invalid credentials. Please try again." };
   }
 
-  // Check if user has TOTP enabled
+  // Check if user has TOTP enabled and ensure claims are synced
   const user = await prisma.user.findFirst({
     where: { email },
-    select: { role: true, twoFactorEnabled: true },
+    select: { id: true, role: true, status: true, authId: true, twoFactorEnabled: true },
   });
+
+  if (user && data.user) {
+    const claimsMatch =
+      data.user.app_metadata?.role === user.role && data.user.app_metadata?.status === user.status;
+    
+    if (!claimsMatch || !user.authId) {
+      const { supabaseAdmin } = await import("@/lib/supabase/admin");
+      const { error: updateError } = await supabaseAdmin.auth.admin.updateUserById(data.user.id, {
+        app_metadata: { role: user.role, status: user.status },
+      });
+      if (updateError) {
+        console.error("Failed to update user app_metadata:", updateError);
+      } else {
+        // Refresh session to bake new claims into the JWT cookie
+        await supabase.auth.refreshSession();
+      }
+
+      if (!user.authId) {
+        await prisma.user.update({ where: { id: user.id }, data: { authId: data.user.id } });
+      }
+    }
+  }
 
   if (user?.twoFactorEnabled) {
     // Don't redirect yet — signal frontend to show TOTP prompt
@@ -51,7 +73,7 @@ export async function completeTwoFactorLogin(
   // Verify the TOTP code
   const user = await prisma.user.findUnique({
     where: { email },
-    select: { twoFactorEnabled: true, twoFactorSecret: true, role: true },
+    select: { id: true, twoFactorEnabled: true, twoFactorSecret: true, role: true, status: true, authId: true },
   });
 
   if (!user || !user.twoFactorEnabled || !user.twoFactorSecret) {
@@ -62,6 +84,30 @@ export async function completeTwoFactorLogin(
   const isValid = verifyToken(token.trim(), user.twoFactorSecret);
   if (!isValid) {
     return { error: "Invalid code. Please try again." };
+  }
+
+  // Ensure claims are synced after a successful 2FA
+  const supabase = createClient(await cookies());
+  const { data: { user: authUser } } = await supabase.auth.getUser();
+  if (user && authUser) {
+    const claimsMatch =
+      authUser.app_metadata?.role === user.role && authUser.app_metadata?.status === user.status;
+    
+    if (!claimsMatch || !user.authId) {
+      const { supabaseAdmin } = await import("@/lib/supabase/admin");
+      const { error: updateError } = await supabaseAdmin.auth.admin.updateUserById(authUser.id, {
+        app_metadata: { role: user.role, status: user.status },
+      });
+      if (updateError) {
+        console.error("Failed to update user app_metadata (2FA):", updateError);
+      } else {
+        await supabase.auth.refreshSession();
+      }
+
+      if (!user.authId) {
+        await prisma.user.update({ where: { id: user.id }, data: { authId: authUser.id } });
+      }
+    }
   }
 
   // Resolve the destination by role

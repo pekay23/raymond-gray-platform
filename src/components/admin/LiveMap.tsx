@@ -81,7 +81,7 @@ export default function LiveMap() {
           zoom={12} 
           scrollWheelZoom={false}
           style={{ height: "100%", width: "100%", zIndex: 1 }}
-          className="filter grayscale-[10%] opacity-90 hover:grayscale-0 transition-all duration-500"
+          className="filter grayscale-10 opacity-90 hover:grayscale-0 transition-all duration-500"
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -106,7 +106,7 @@ export default function LiveMap() {
       )}
 
       {/* Overlays */}
-      <div className="absolute bottom-4 right-4 z-[1000] flex flex-col gap-2 bg-background/90 backdrop-blur-md px-3 py-2 rounded-xl border border-border/60 shadow-lg text-[10px] font-black uppercase tracking-widest">
+      <div className="absolute bottom-4 right-4 z-1000 flex flex-col gap-2 bg-background/90 backdrop-blur-md px-3 py-2 rounded-xl border border-border/60 shadow-lg text-[10px] font-black uppercase tracking-widest">
         <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-emerald-600"></div> Facility Request</div>
         <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-indigo-600"></div> Vehicle Service</div>
         <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-red-500"></div> Technician</div>
@@ -116,7 +116,7 @@ export default function LiveMap() {
 }
 
 // Utility helper component that listens to points array and auto-fits boundaries if markers exist
-function MapCenterFixer({ points, fallback }: { points: MapPoint[], fallback: [number, number] }) {
+function MapCenterFixer({ points }: { points: MapPoint[], fallback: [number, number] }) {
   const map = useMap();
   useEffect(() => {
     if (points.length > 0) {

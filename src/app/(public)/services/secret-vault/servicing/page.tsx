@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Loader2, Wrench, MessageCircle, CheckCircle2, AlertTriangle } from "lucide-react";
+import { Loader2, Wrench, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 import { LocationPicker, type LocationData } from "@/components/location/LocationPicker";
 
@@ -223,7 +223,7 @@ export default function LegacyServicingPage() {
   );
 }
 
-function InputField({ label, ...props }: { label: string; [key: string]: any }) {
+function InputField({ label, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return (
     <div className="w-full">
       <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>
@@ -232,7 +232,7 @@ function InputField({ label, ...props }: { label: string; [key: string]: any }) 
   );
 }
 
-function InputSelect({ label, options, ...props }: { label: string; options: string[]; [key: string]: any }) {
+function InputSelect({ label, options, ...props }: React.SelectHTMLAttributes<HTMLSelectElement> & { label: string; options: string[] }) {
   return (
     <div className="w-full">
       <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">{label}</label>

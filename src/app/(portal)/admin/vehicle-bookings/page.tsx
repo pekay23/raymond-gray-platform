@@ -86,10 +86,15 @@ export default function VehicleBookingsPage() {
     setIsLoading(false);
   }, []);
 
-  // Handle filter changes -> Reset to page 1
-  useEffect(() => {
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(e.target.value);
     setCurrentPage(1);
-  }, [searchTerm, statusFilter]);
+  };
+
+  const handleStatusChange = (s: string) => {
+    setStatusFilter(s);
+    setCurrentPage(1);
+  };
 
   // Wire dynamic execution pipeline (with light debounce on search input)
   useEffect(() => {
@@ -139,7 +144,7 @@ export default function VehicleBookingsPage() {
               placeholder="Search anywhere..."
               className="pl-10 h-10 rounded-xl"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={handleSearchChange}
             />
           </div>
           <Button
@@ -166,7 +171,7 @@ export default function VehicleBookingsPage() {
                 key={s}
                 variant={statusFilter === s ? "default" : "ghost"}
                 size="xs"
-                onClick={() => setStatusFilter(s)}
+                onClick={() => handleStatusChange(s)}
                 className={`px-3 rounded-lg text-[10px] font-black uppercase tracking-tighter ${
                   statusFilter === s ? "shadow-lg shadow-primary/20 scale-105" : ""
                 }`}
@@ -200,12 +205,13 @@ export default function VehicleBookingsPage() {
             <Table className="min-w-[1100px]">
               <TableHeader>
                 <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
-                  <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Job ID</TableHead>
-                  <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Date</TableHead>
-                  <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Vehicle & Customer</TableHead>
+                  <TableHead className="p-5 pl-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] w-28">Job ID</TableHead>
+                  <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Customer</TableHead>
+                  <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Vehicle</TableHead>
                   <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Service Type</TableHead>
+                  <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Date</TableHead>
                   <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Status</TableHead>
-                  <TableHead className="p-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Actions</TableHead>
+                  <TableHead className="p-5 pr-5 text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -216,17 +222,17 @@ export default function VehicleBookingsPage() {
                         {b.jobId}
                       </span>
                     </TableCell>
-                    <TableCell className="p-5 text-xs font-bold text-muted-foreground tabular-nums opacity-60">
-                      {format(new Date(b.createdAt), "MMM d, yyyy")}
+                    <TableCell className="p-5">
+                      <div className="font-bold text-foreground text-sm tracking-tight">{b.fullName}</div>
                     </TableCell>
                     <TableCell className="p-5">
-                      <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center border border-foreground/10 group-hover:scale-105 transition-transform">
-                          <Car className="w-5 h-5 text-foreground opacity-60" />
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-foreground/5 flex items-center justify-center border border-foreground/10 group-hover:scale-105 transition-transform">
+                          <Car className="w-4 h-4 text-foreground opacity-60" />
                         </div>
                         <div>
                           <div className="font-bold text-foreground text-sm tracking-tight">{b.vehicleMake} {b.vehicleModel}</div>
-                          <div className="text-[10px] font-black text-muted-foreground tracking-widest uppercase opacity-60">{b.fullName} &bull; {b.regNumber}</div>
+                          <div className="text-[10px] font-black text-muted-foreground tracking-widest uppercase opacity-60">{b.regNumber}</div>
                         </div>
                       </div>
                     </TableCell>
@@ -235,8 +241,11 @@ export default function VehicleBookingsPage() {
                         {b.serviceType}
                       </span>
                       {b.technician?.name && (
-                        <span className="text-muted-foreground opacity-60 font-medium italic">Assigned: {b.technician.name}</span>
+                        <div className="text-[10px] text-muted-foreground opacity-60 font-medium italic mt-1">Assigned: {b.technician.name}</div>
                       )}
+                    </TableCell>
+                    <TableCell className="p-5 text-xs font-bold text-muted-foreground tabular-nums opacity-60 whitespace-nowrap">
+                      {format(new Date(b.createdAt), "MMM d, yyyy")}
                     </TableCell>
                     <TableCell className="p-5">
                       <span className={`inline-flex px-2.5 py-1 text-[10px] font-black rounded-lg border uppercase tracking-widest shadow-sm ${statusBadgeClasses(b.status)}`}>

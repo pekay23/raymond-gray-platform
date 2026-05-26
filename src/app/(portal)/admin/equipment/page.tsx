@@ -45,7 +45,10 @@ export default function AdminEquipmentPage() {
     if (f.ok) setFacilities(await f.json());
     setLoading(false);
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => { 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    load(); 
+  }, []);
 
   const create = async (ev: React.FormEvent) => {
     ev.preventDefault();

@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface OverlayMenuProps {
@@ -62,29 +61,44 @@ export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => 
       {/* Header — matches handoff .overlay-head */}
       <div className="rg-overlay-head">
         <Link href="/" onClick={onClose} className="rg-wordmark flex items-center" style={{ height: '40px', overflow: 'visible' }}>
-          <Image 
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img 
             src="/images/logos/Raymondgraylogo169WhiteNoBG.png" 
             alt="Raymond Gray" 
-            width={300} 
-            height={80} 
-            className="object-contain transition-opacity duration-300"
+            className="object-contain transition-opacity duration-300 transform scale-[1.5] md:scale-[1.8]"
             style={{
               height: '100%',
               width: 'auto',
-              transform: 'scale(2.5)',
               transformOrigin: 'left center',
+              padding: '6px 0',
             }}
-            priority
           />
         </Link>
-        <button
-          onClick={onClose}
-          className="rg-overlay-close"
-          aria-label="Close Menu"
-        >
-          <span>Close</span>
-          <div className="rg-x" />
-        </button>
+        <div className="rg-nav-actions">
+          <Link
+            href="/signin"
+            onClick={onClose}
+            className="rg-nav-login"
+            style={{
+              color: 'inherit',
+              fontFamily: 'var(--rg-mono)',
+              fontSize: '11px',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              fontWeight: 500,
+            }}
+          >
+            Portal
+          </Link>
+          <button
+            onClick={onClose}
+            className="rg-overlay-close"
+            aria-label="Close Menu"
+          >
+            <span>Close</span>
+            <div className="rg-x" />
+          </button>
+        </div>
       </div>
 
       {/* Body — matches handoff .overlay-body (2fr 1fr grid) */}

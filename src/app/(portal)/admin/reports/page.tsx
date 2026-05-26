@@ -59,7 +59,8 @@ export default function ReportsPage() {
     );
   }
 
-  const exportCSV = () => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const _exportCSV = () => {
     try {
       const rows: string[] = [];
 
@@ -268,7 +269,7 @@ export default function ReportsPage() {
 }
 
 function SummaryCard({ title, value, icon, color }: { title: string; value: string; icon: React.ReactNode; color: string }) {
-  const colorMap: any = {
+  const colorMap: Record<string, string> = {
     emerald: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
     blue: "bg-blue-500/10 text-blue-600 border-blue-500/20",
     slate: "bg-slate-900/5 text-slate-800 border-slate-900/10"

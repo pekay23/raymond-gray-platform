@@ -20,7 +20,7 @@ export function SectionCard({
   children,
 }: SectionCardProps) {
   return (
-    <section className={cn("rounded-2xl border border-border bg-card shadow-sm", className)}>
+    <section className={cn("rounded-2xl border border-border bg-card shadow-sm min-w-0 overflow-hidden", className)}>
       {(title || action) && (
         <header className="flex items-center justify-between gap-4 border-b border-border/60 px-5 py-4">
           <div className="min-w-0">

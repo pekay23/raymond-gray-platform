@@ -6,6 +6,11 @@ All notable changes to the Raymond Gray Platform are documented here.
 
 ## [Unreleased] - 2026-05-26
 
+### Security & Code Quality Audit
+- **Linting:** Resolved all remaining `react-hooks/set-state-in-effect`, `@typescript-eslint/no-unused-vars`, and `@typescript-eslint/no-explicit-any` warnings across the Admin and Technician portals. The codebase now passes the `bun run lint` pipeline with zero errors.
+- **Security Audit:** Validated proper use of NextAuth sessions (`await auth()`) across all Next.js API routes, proper server-side restriction of critical environment secrets, and strict absence of dangerous XSS vectors (`eval`, unsafe `dangerouslySetInnerHTML`).
+- **Dependencies:** Documented Next.js and PostCSS CVE vulnerabilities identified during `bun audit` for future patching.
+
 ### Added — Two-Factor Authentication (TOTP)
 - **TOTP 2FA** implemented across all three portals (Admin, Client, Technician). Users can enable 2FA in Settings via QR code scan with Google Authenticator, Authy, or any TOTP-compatible app.
 - **TOTP utility** (`src/lib/totp.ts`) — HMAC-SHA1 implementation with base32 decoding, QR code generation (via `qrcode`), and token verification with ±1 time-step window.

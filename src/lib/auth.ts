@@ -9,6 +9,7 @@ import type { User as SupabaseUser } from "@supabase/supabase-js";
 export interface AppSession {
   user: {
     id: string; // app User.id (cuid)
+    displayId: string | null; // e.g. RGUS-00001
     authId: string; // Supabase auth.users.id
     email: string | null;
     name: string | null;
@@ -21,6 +22,7 @@ export interface AppSession {
 
 const PROFILE_SELECT = {
   id: true,
+  displayId: true,
   authId: true,
   email: true,
   name: true,
@@ -32,6 +34,7 @@ const PROFILE_SELECT = {
 
 type Profile = {
   id: string;
+  displayId: string | null;
   authId: string | null;
   email: string | null;
   name: string | null;
@@ -115,6 +118,7 @@ export const auth = cache(async (): Promise<AppSession | null> => {
   return {
     user: {
       id: profile.id,
+      displayId: profile.displayId,
       authId: user.id,
       email: profile.email,
       name: profile.name,
