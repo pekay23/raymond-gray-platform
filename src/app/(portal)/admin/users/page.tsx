@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Trash2, UserPlus, Shield, User, Wrench, Loader2, Search, Edit2, X, Camera, ChevronLeft, ChevronRight, CheckCircle2, Ban } from "lucide-react";
+import { Trash2, UserPlus, Shield, User, Wrench, Loader2, Search, Edit2, X, Camera, ChevronLeft, ChevronRight, CheckCircle2, Ban, Briefcase, ChevronUp, ChevronDown } from "lucide-react";
+import { STAFF_DEPARTMENT_LABELS } from "@/lib/types";
 import { toast } from "sonner";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { roleBadgeClasses, statusBadgeClasses } from "@/lib/status-colors";
 
 interface UserRecord {
@@ -21,10 +22,12 @@ interface UserRecord {
   role: string;
   status: string;
   specialty: string | null;
+  staffDepartment: string | null;
   image: string | null;
   emailVerified: string | null;
   companyId: string | null;
   baseFacilityId: string | null;
+  isSystemAccount: boolean;
   company?: { id: string; name: string } | null;
   baseFacility?: { id: string; name: string; companyId: string } | null;
   _count?: {
@@ -52,7 +55,11 @@ export default function AdminUsersPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [activeTab, setActiveTab] = useState("ALL");
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
+  const [currentUserRole, setCurrentUserRole] = useState<string | null>(null);
+  const [sortColumn, setSortColumn] = useState<string>("name");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
   // New User Form State
   const [formData, setFormData] = useState({ name: "", email: "", password: "", role: "CLIENT" });
@@ -71,6 +78,7 @@ export default function AdminUsersPage() {
     image: "",
     status: "",
     specialty: "",
+    staffDepartment: "",
     companyId: "",
     baseFacilityId: "",
     displayId: "",
@@ -81,7 +89,8 @@ export default function AdminUsersPage() {
       const res = await fetch("/api/admin/users");
       if (res.ok) {
         const data = await res.json();
-        setUsers(data);
+        setUsers(data.users || data);
+        if (data.currentUserRole) setCurrentUserRole(data.currentUserRole);
       }
     } catch {
       // silently handle fetch errors
@@ -100,7 +109,8 @@ export default function AdminUsersPage() {
         ]);
         if (usersRes.ok && !cancelled) {
           const data = await usersRes.json();
-          setUsers(data);
+          setUsers(data.users || data);
+          if (data.currentUserRole) setCurrentUserRole(data.currentUserRole);
         }
         if (companiesRes.ok && !cancelled) setCompanies(await companiesRes.json());
         if (facilitiesRes.ok && !cancelled) setFacilities(await facilitiesRes.json());
@@ -183,6 +193,7 @@ export default function AdminUsersPage() {
       role: user.role || "CLIENT",
       status: user.status || "PENDING",
       specialty: user.specialty || "",
+      staffDepartment: user.staffDepartment || "",
       image: user.image || "",
       companyId: user.companyId || "",
       baseFacilityId: user.baseFacilityId || "",
@@ -196,15 +207,58 @@ export default function AdminUsersPage() {
   );
 
   // Filter Logic
-  const filteredUsers = users.filter((user) =>
-    user.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    user.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    user.role?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    user.displayId?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredUsers = users.filter((user) => {
+    const matchesSearch = user.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      user.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      user.role?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      user.displayId?.toLowerCase().includes(searchTerm.toLowerCase());
+      
+    const matchesTab = activeTab === "ALL" || user.role === activeTab;
+    
+    return matchesSearch && matchesTab;
+  });
+
+  // Sort Logic
+  filteredUsers.sort((a, b) => {
+    let aVal: unknown = a[sortColumn as keyof UserRecord];
+    let bVal: unknown = b[sortColumn as keyof UserRecord];
+
+    if (sortColumn === "company") {
+      aVal = a.company?.name || "";
+      bVal = b.company?.name || "";
+    } else if (sortColumn === "department") {
+      aVal = a.role === "STAFF" ? (a.staffDepartment || "") : (a.specialty || "");
+      bVal = b.role === "STAFF" ? (b.staffDepartment || "") : (b.specialty || "");
+    }
+
+    if (aVal === null || aVal === undefined) aVal = "";
+    if (bVal === null || bVal === undefined) bVal = "";
+
+    const aString = String(aVal).toLowerCase();
+    const bString = String(bVal).toLowerCase();
+
+    if (aString < bString) return sortDirection === "asc" ? -1 : 1;
+    if (aString > bString) return sortDirection === "asc" ? 1 : -1;
+    return 0;
+  });
+
+  const handleSort = (column: string) => {
+    if (sortColumn === column) {
+      setSortDirection(sortDirection === "asc" ? "desc" : "asc");
+    } else {
+      setSortColumn(column);
+      setSortDirection("asc");
+    }
+    setCurrentPage(1);
+  };
+
+  const getSortIcon = (column: string) => {
+    if (sortColumn !== column) return <ChevronDown className="w-3 h-3 ml-1 opacity-20" />;
+    return sortDirection === "asc" ? <ChevronUp className="w-3 h-3 ml-1 text-primary" /> : <ChevronDown className="w-3 h-3 ml-1 text-primary" />;
+  };
 
   // Pagination
-  const totalPages = Math.ceil(filteredUsers.length / pageSize);
+  const totalPages = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
   const paginatedUsers = filteredUsers.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
@@ -269,6 +323,7 @@ export default function AdminUsersPage() {
                 <select className="w-full h-10 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none" value={formData.role} onChange={e => setFormData({ ...formData, role: e.target.value })}>
                   <option value="CLIENT">Client</option>
                   <option value="TECHNICIAN">Technician</option>
+                  <option value="STAFF">Staff</option>
                   <option value="ADMIN">Admin</option>
                 </select>
               </div>
@@ -281,26 +336,65 @@ export default function AdminUsersPage() {
       )}
 
       {/* USERS TABLE */}
-      <Card className="overflow-hidden">
+      <div className="space-y-4">
+        <div className="flex gap-2 overflow-x-auto pb-2 -mb-2 no-scrollbar">
+          {[
+            { value: "ALL", label: "All Users" },
+            { value: "ADMIN", label: "Admins" },
+            { value: "STAFF", label: "Staff" },
+            { value: "TECHNICIAN", label: "Technicians" },
+            { value: "CLIENT", label: "Clients" }
+          ].map((tab) => (
+            <Button
+              key={tab.value}
+              variant={activeTab === tab.value ? "default" : "ghost"}
+              onClick={() => { setActiveTab(tab.value); setCurrentPage(1); }}
+              className={`rounded-full px-5 whitespace-nowrap font-bold transition-all ${
+                activeTab === tab.value 
+                  ? 'shadow-md shadow-primary/20' 
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
+            >
+              {tab.label}
+            </Button>
+          ))}
+        </div>
+        
+        <Card className="overflow-hidden">
         {/* Desktop View */}
         <div className="hidden md:block">
           <Table className="min-w-[950px]">
             <TableHeader>
               <TableRow className="border-b border-border/50 bg-muted/30 hover:bg-muted/30">
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">User ID</TableHead>
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Name</TableHead>
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Email</TableHead>
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Role</TableHead>
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Company / Base</TableHead>
-                <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Account Status</TableHead>
+                <TableHead className={`p-5 text-[11px] font-bold uppercase tracking-widest cursor-pointer select-none transition-colors ${sortColumn === 'displayId' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} onClick={() => handleSort("displayId")}>
+                  <div className="flex items-center gap-1">User ID {getSortIcon("displayId")}</div>
+                </TableHead>
+                <TableHead className={`p-5 text-[11px] font-bold uppercase tracking-widest cursor-pointer select-none transition-colors ${sortColumn === 'name' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} onClick={() => handleSort("name")}>
+                  <div className="flex items-center gap-1">Name {getSortIcon("name")}</div>
+                </TableHead>
+                <TableHead className={`p-5 text-[11px] font-bold uppercase tracking-widest cursor-pointer select-none transition-colors ${sortColumn === 'email' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} onClick={() => handleSort("email")}>
+                  <div className="flex items-center gap-1">Email {getSortIcon("email")}</div>
+                </TableHead>
+                <TableHead className={`p-5 text-[11px] font-bold uppercase tracking-widest cursor-pointer select-none transition-colors ${sortColumn === 'role' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} onClick={() => handleSort("role")}>
+                  <div className="flex items-center gap-1">Role {getSortIcon("role")}</div>
+                </TableHead>
+                <TableHead className={`p-5 text-[11px] font-bold uppercase tracking-widest cursor-pointer select-none transition-colors ${sortColumn === 'department' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} onClick={() => handleSort("department")}>
+                  <div className="flex items-center gap-1">Dept / Specialty {getSortIcon("department")}</div>
+                </TableHead>
+                <TableHead className={`p-5 text-[11px] font-bold uppercase tracking-widest cursor-pointer select-none transition-colors ${sortColumn === 'company' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} onClick={() => handleSort("company")}>
+                  <div className="flex items-center gap-1">Company / Base {getSortIcon("company")}</div>
+                </TableHead>
+                <TableHead className={`p-5 text-[11px] font-bold uppercase tracking-widest cursor-pointer select-none transition-colors ${sortColumn === 'status' ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`} onClick={() => handleSort("status")}>
+                  <div className="flex items-center gap-1">Account Status {getSortIcon("status")}</div>
+                </TableHead>
                 <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow><TableCell colSpan={7} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
+                <TableRow><TableCell colSpan={8} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
               ) : filteredUsers.length === 0 ? (
-                <TableRow><TableCell colSpan={7} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
+                <TableRow><TableCell colSpan={8} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
               ) : (
                 <TooltipProvider delayDuration={200}>
                   {paginatedUsers.map(user => (
@@ -324,17 +418,40 @@ export default function AdminUsersPage() {
                       <TableCell className="p-5">
                         <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border ${roleBadgeClasses(user.role)}`}>
                           {user.role === 'ADMIN' && <Shield className="w-3 h-3" />}
+                          {user.role === 'STAFF' && <Briefcase className="w-3 h-3" />}
                           {user.role === 'TECHNICIAN' && <Wrench className="w-3 h-3" />}
                           {user.role === 'CLIENT' && <User className="w-3 h-3" />}
                           {user.role}
                         </span>
                       </TableCell>
                       <TableCell className="p-5">
-                        <div className="max-w-52 space-y-1">
-                          <p className="truncate text-sm font-bold text-foreground">{user.company?.name || "Unassigned"}</p>
-                          <p className="truncate text-xs font-medium text-muted-foreground">
-                            {user.baseFacility?.name || (user.role === "TECHNICIAN" ? "No base facility" : "No facility base")}
-                          </p>
+                        <div className="max-w-48 space-y-1">
+                          {user.role === "STAFF" || user.role === "TECHNICIAN" ? (
+                            <>
+                              <p className="truncate text-sm font-bold text-foreground">
+                                {user.role === "STAFF" ? (user.staffDepartment ? STAFF_DEPARTMENT_LABELS[user.staffDepartment as keyof typeof STAFF_DEPARTMENT_LABELS] || user.staffDepartment : "Unassigned") : (user.specialty || "Unassigned")}
+                              </p>
+                              <p className="truncate text-xs font-medium text-muted-foreground">
+                                {user.role === "STAFF" ? "Department" : "Specialty"}
+                              </p>
+                            </>
+                          ) : (
+                            <p className="text-sm font-medium text-muted-foreground italic">N/A</p>
+                          )}
+                        </div>
+                      </TableCell>
+                      <TableCell className="p-5">
+                        <div className="max-w-48 space-y-1">
+                          {user.role === "CLIENT" || user.role === "TECHNICIAN" ? (
+                            <>
+                              <p className="truncate text-sm font-bold text-foreground">{user.company?.name || "Unassigned"}</p>
+                              <p className="truncate text-xs font-medium text-muted-foreground">
+                                {user.baseFacility?.name || "No facility base"}
+                              </p>
+                            </>
+                          ) : (
+                            <p className="text-sm font-medium text-muted-foreground italic">N/A</p>
+                          )}
                         </div>
                       </TableCell>
                       <TableCell className="p-5">
@@ -377,6 +494,38 @@ export default function AdminUsersPage() {
                             </TooltipTrigger>
                             <TooltipContent>Edit user</TooltipContent>
                           </Tooltip>
+                          {currentUserRole === "SUPER_ADMIN" && (
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={async () => {
+                                    const res = await fetch("/api/admin/impersonate", {
+                                      method: "POST",
+                                      headers: { "Content-Type": "application/json" },
+                                      body: JSON.stringify({ userId: user.id }),
+                                    });
+                                    if (res.ok) {
+                                      const r = user.role;
+                                      window.location.href =
+                                        r === "TECHNICIAN" ? "/technician/dashboard"
+                                        : r === "STAFF" ? "/staff/dashboard"
+                                        : (r === "ADMIN" || r === "SUPER_ADMIN") ? "/admin/dashboard"
+                                        : "/client/dashboard";
+                                    } else {
+                                      toast.error("Failed to impersonate user");
+                                    }
+                                  }}
+                                  className="rounded-xl hover:text-indigo-600 hover:bg-indigo-50"
+                                  aria-label={`Impersonate user ${user.name}`}
+                                >
+                                  <User className="w-4 h-4" />
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>Impersonate</TooltipContent>
+                            </Tooltip>
+                          )}
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
@@ -442,6 +591,33 @@ export default function AdminUsersPage() {
                     >
                       <Edit2 className="w-3.5 h-3.5" />
                     </Button>
+                    {currentUserRole === "SUPER_ADMIN" && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={async () => {
+                          const res = await fetch("/api/admin/impersonate", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ userId: user.id }),
+                          });
+                          if (res.ok) {
+                            const r = user.role;
+                            window.location.href =
+                              r === "TECHNICIAN" ? "/technician/dashboard"
+                              : r === "STAFF" ? "/staff/dashboard"
+                              : (r === "ADMIN" || r === "SUPER_ADMIN") ? "/admin/dashboard"
+                              : "/client/dashboard";
+                          } else {
+                            toast.error("Failed to impersonate user");
+                          }
+                        }}
+                        className="size-8 rounded-lg text-indigo-600 hover:bg-indigo-50"
+                        aria-label={`Impersonate user ${user.name || user.email}`}
+                      >
+                        <User className="w-3.5 h-3.5" />
+                      </Button>
+                    )}
                     <Button
                       variant="ghost"
                       size="icon"
@@ -457,6 +633,7 @@ export default function AdminUsersPage() {
                 <div className="flex flex-wrap gap-2 pt-3 border-t border-border/50 mt-3">
                   <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold border uppercase tracking-widest ${roleBadgeClasses(user.role)}`}>
                     {user.role === 'ADMIN' && <Shield className="w-3 h-3" />}
+                    {user.role === 'STAFF' && <Briefcase className="w-3 h-3" />}
                     {user.role === 'TECHNICIAN' && <Wrench className="w-3 h-3" />}
                     {user.role === 'CLIENT' && <User className="w-3 h-3" />}
                     {user.role}
@@ -464,6 +641,30 @@ export default function AdminUsersPage() {
                   <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold border uppercase tracking-widest ${statusBadgeClasses(user.status)}`}>
                     {user.status}
                   </span>
+                </div>
+                
+                <div className="mt-3 grid grid-cols-2 gap-2 p-3 rounded-lg bg-background/50 border border-border/50">
+                  <div>
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-0.5">Dept / Specialty</p>
+                    {user.role === "STAFF" || user.role === "TECHNICIAN" ? (
+                      <p className="text-xs font-bold text-foreground truncate">
+                        {user.role === "STAFF" ? (user.staffDepartment ? STAFF_DEPARTMENT_LABELS[user.staffDepartment as keyof typeof STAFF_DEPARTMENT_LABELS] || user.staffDepartment : "Unassigned") : (user.specialty || "Unassigned")}
+                      </p>
+                    ) : (
+                      <p className="text-xs font-medium text-muted-foreground italic">N/A</p>
+                    )}
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-0.5">Company / Base</p>
+                    {user.role === "CLIENT" || user.role === "TECHNICIAN" ? (
+                      <p className="text-xs font-bold text-foreground truncate">
+                        {user.company?.name || "Unassigned"}
+                        {user.baseFacility?.name ? ` (${user.baseFacility.name})` : ""}
+                      </p>
+                    ) : (
+                      <p className="text-xs font-medium text-muted-foreground italic">N/A</p>
+                    )}
+                  </div>
                 </div>
                 
                 <ConfirmModal
@@ -523,6 +724,7 @@ export default function AdminUsersPage() {
           </div>
         )}
       </Card>
+      </div>
 
       {/* EDIT USER MODAL */}
       <Dialog open={!!editingUser} onOpenChange={(open) => !open && setEditingUser(null)}>
@@ -584,13 +786,23 @@ export default function AdminUsersPage() {
               <div className="col-span-1">
                 <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Account Role</Label>
                 <select
-                  className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
+                  className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                   value={editFormData.role}
                   onChange={e => setEditFormData({ ...editFormData, role: e.target.value })}
+                  disabled={
+                    (editingUser?.role === "SUPER_ADMIN" && currentUserRole !== "SUPER_ADMIN") ||
+                    (editingUser?.role === "ADMIN" && currentUserRole === "STAFF")
+                  }
                 >
                   <option value="CLIENT">Client</option>
                   <option value="TECHNICIAN">Technician</option>
-                  <option value="ADMIN">Admin</option>
+                  <option value="STAFF">Staff</option>
+                  {currentUserRole !== "STAFF" && (
+                    <option value="ADMIN">Admin</option>
+                  )}
+                  {editingUser?.role === "SUPER_ADMIN" && currentUserRole === "SUPER_ADMIN" && (
+                    <option value="SUPER_ADMIN">Super Admin</option>
+                  )}
                 </select>
               </div>
 
@@ -625,44 +837,67 @@ export default function AdminUsersPage() {
                 </div>
               )}
 
-              <div className="col-span-2">
-                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Company Assignment</Label>
-                <select
-                  className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
-                  value={editFormData.companyId}
-                  onChange={e => {
-                    const companyId = e.target.value;
-                    setEditFormData({
-                      ...editFormData,
-                      companyId,
-                      baseFacilityId: facilities.some((facility) => facility.id === editFormData.baseFacilityId && facility.companyId === companyId)
-                        ? editFormData.baseFacilityId
-                        : "",
-                    });
-                  }}
-                >
-                  <option value="">No company</option>
-                  {companies.map((company) => (
-                    <option key={company.id} value={company.id}>{company.name}</option>
-                  ))}
-                </select>
-              </div>
+              {editFormData.role === "STAFF" && (
+                <div className="col-span-2">
+                  <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Staff Department</Label>
+                  <Input
+                    list="staff-departments-list"
+                    className="h-11 rounded-xl"
+                    placeholder="Enter or select department (e.g., 'security')"
+                    value={editFormData.staffDepartment || ""}
+                    onChange={e => setEditFormData({ ...editFormData, staffDepartment: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') })}
+                  />
+                  <datalist id="staff-departments-list">
+                    {Object.entries(STAFF_DEPARTMENT_LABELS).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </datalist>
+                  <p className="text-[10px] text-muted-foreground mt-1">Select from suggestions or type a new department slug.</p>
+                </div>
+              )}
 
-              <div className="col-span-2">
-                <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Base Facility</Label>
-                <select
-                  className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
-                  value={editFormData.baseFacilityId}
-                  onChange={e => setEditFormData({ ...editFormData, baseFacilityId: e.target.value })}
-                >
-                  <option value="">No base facility</option>
-                  {availableFacilities.map((facility) => (
-                    <option key={facility.id} value={facility.id}>
-                      {facility.name}{facility.company?.name ? ` - ${facility.company.name}` : ""}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {(editFormData.role === "CLIENT" || editFormData.role === "TECHNICIAN") && (
+              <>
+                <div className="col-span-2">
+                  <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Company Assignment</Label>
+                  <select
+                    className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
+                    value={editFormData.companyId}
+                    onChange={e => {
+                      const companyId = e.target.value;
+                      setEditFormData({
+                        ...editFormData,
+                        companyId,
+                        baseFacilityId: facilities.some((facility) => facility.id === editFormData.baseFacilityId && facility.companyId === companyId)
+                          ? editFormData.baseFacilityId
+                          : "",
+                      });
+                    }}
+                  >
+                    <option value="">No company</option>
+                    {companies.map((company) => (
+                      <option key={company.id} value={company.id}>{company.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="col-span-2">
+                  <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Base Facility</Label>
+                  <select
+                    className="w-full h-11 px-4 bg-background border border-border rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-medium"
+                    value={editFormData.baseFacilityId}
+                    onChange={e => setEditFormData({ ...editFormData, baseFacilityId: e.target.value })}
+                  >
+                    <option value="">No base facility</option>
+                    {availableFacilities.map((facility) => (
+                      <option key={facility.id} value={facility.id}>
+                        {facility.name}{facility.company?.name ? ` - ${facility.company.name}` : ""}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </>
+              )}
 
               <div className="col-span-2">
                 <Label className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Password Reset</Label>

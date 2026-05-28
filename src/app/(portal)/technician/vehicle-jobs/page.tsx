@@ -1,10 +1,12 @@
-﻿import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
 import { Car, ArrowRight, CheckCircle, Wrench } from "lucide-react";
 import { format } from "date-fns";
 import { redirect } from "next/navigation";
+import { PageHeader } from "@/components/portal/PageHeader";
+import { SectionCard } from "@/components/portal/SectionCard";
 
 export default async function TechVehicleJobsPage() {
   const session = await auth();
@@ -57,12 +59,10 @@ export default async function TechVehicleJobsPage() {
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12 max-w-4xl mx-auto">
-      <div>
-        <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Vehicle Jobs</h1>
-        <p className="text-muted-foreground text-sm mt-1">
-          {activeBookings.length} active Â· {completedBookings.length} completed
-        </p>
-      </div>
+      <PageHeader 
+        title="Vehicle Jobs" 
+        subtitle={`${activeBookings.length} active · ${completedBookings.length} completed`}
+      />
 
       {/* Compact Stats */}
       <div className="flex gap-3">
@@ -77,13 +77,14 @@ export default async function TechVehicleJobsPage() {
       </div>
 
       {/* Compact List */}
-      {allJobs.length === 0 ? (
-        <div className="py-20 text-center">
-          <Car className="w-10 h-10 text-muted-foreground/20 mx-auto mb-4" />
-          <p className="text-sm text-muted-foreground">No vehicle jobs assigned yet.</p>
-        </div>
-      ) : (
-        <div className="space-y-1.5">
+      <SectionCard>
+        {allJobs.length === 0 ? (
+          <div className="py-20 text-center">
+            <Car className="w-10 h-10 text-muted-foreground/20 mx-auto mb-4" />
+            <p className="text-sm text-muted-foreground">No vehicle jobs assigned yet.</p>
+          </div>
+        ) : (
+          <div className="space-y-1.5">
           {allJobs.map((job) => (
             <Link
               key={job.id}
@@ -116,8 +117,9 @@ export default async function TechVehicleJobsPage() {
               </div>
             </Link>
           ))}
-        </div>
-      )}
+          </div>
+        )}
+      </SectionCard>
     </div>
   );
 }

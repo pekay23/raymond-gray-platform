@@ -4,7 +4,7 @@ import { requireRole, apiError } from "@/lib/api-helpers";
 import { facilityCreateSchema } from "@/lib/validations/fm";
 
 export async function GET(req: Request) {
-  const r = await requireRole("ADMIN");
+  const r = await requireRole("STAFF");
   if ("error" in r) return r.error;
   const companyId = new URL(req.url).searchParams.get("companyId") || undefined;
   try {

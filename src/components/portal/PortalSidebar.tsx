@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { PortalConfig } from "./portal-config";
 import { PortalNavItem } from "./PortalNavItem";
@@ -15,6 +16,7 @@ interface PortalSidebarProps {
   onMobileClose?: () => void;
   userName: string;
   userRole: string;
+  displayId?: string;
 }
 
 export function PortalSidebar({
@@ -24,6 +26,7 @@ export function PortalSidebar({
   onMobileClose,
   userName,
   userRole,
+  displayId,
 }: PortalSidebarProps) {
   const handleNavClick = () => {
     onMobileClose?.();
@@ -37,10 +40,12 @@ export function PortalSidebar({
           {isCollapsed ? (
             <>
               <Link href={config.dashboardPath} onClick={handleNavClick} className="shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
-                  src="/images/logos/RaymondgraylogoNoTextNoBG.png" 
-                  alt="RG" 
+                <Image
+                  src="/images/logos/RaymondgraylogoNoTextNoBG.png"
+                  alt="RG"
+                  width={516}
+                  height={504}
+                  priority
                   className="object-contain dark:hidden block"
                   style={{
                     width: '40px',
@@ -48,10 +53,12 @@ export function PortalSidebar({
                     padding: '4px',
                   }}
                 />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
-                  src="/images/logos/RaymondgraylogoNoTextNoBG.png" 
-                  alt="RG" 
+                <Image
+                  src="/images/logos/RaymondgraylogoNoTextNoBG.png"
+                  alt="RG"
+                  width={516}
+                  height={504}
+                  priority
                   className="object-contain hidden dark:block brightness-0 invert"
                   style={{
                     width: '40px',
@@ -65,10 +72,12 @@ export function PortalSidebar({
             <>
               <Link href={config.dashboardPath} className="min-w-0 shrink-0 mr-8 pl-5" onClick={handleNavClick}>
                 <div className="flex items-center" style={{ height: '28px', width: '120px', overflow: 'visible' }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="/images/logos/RaymondgraylogoNoBG.png" 
-                    alt="Raymond Gray" 
+                  <Image
+                    src="/images/logos/RaymondgraylogoNoBG.png"
+                    alt="Raymond Gray"
+                    width={1224}
+                    height={357}
+                    priority
                     className="object-contain transition-opacity duration-300 dark:hidden block"
                     style={{
                       height: '100%',
@@ -78,10 +87,12 @@ export function PortalSidebar({
                       padding: '3px 0',
                     }}
                   />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="/images/logos/Raymondgraylogo169WhiteNoBG.png" 
-                    alt="Raymond Gray" 
+                  <Image
+                    src="/images/logos/Raymondgraylogo169WhiteNoBG.png"
+                    alt="Raymond Gray"
+                    width={1240}
+                    height={389}
+                    priority
                     className="object-contain transition-opacity duration-300 hidden dark:block"
                     style={{
                       height: '100%',
@@ -155,6 +166,7 @@ export function PortalSidebar({
             isCollapsed={isCollapsed}
             websiteLink={config.websiteLink}
             settingsPath={config.settingsPath}
+            displayId={displayId}
           />
         </div>
       </div>

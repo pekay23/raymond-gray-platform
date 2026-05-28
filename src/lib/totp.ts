@@ -1,6 +1,12 @@
 import { generateSecret as otpGenerateSecret, generateURI } from "otplib";
 import QRCode from "qrcode";
-import { createHmac } from "node:crypto";
+import {
+  createHmac,
+  createCipheriv,
+  createDecipheriv,
+  scryptSync,
+  randomBytes,
+} from "node:crypto";
 
 const ISSUER = "Raymond Gray";
 const DIGITS = 6;
@@ -59,6 +65,42 @@ export function generateOTPAuthURL(secret: string, email: string): string {
 export async function generateQRCodeDataURL(secret: string, email: string): Promise<string> {
   const otpauth = generateOTPAuthURL(secret, email);
   return QRCode.toDataURL(otpauth, { width: 256, margin: 2 });
+}
+
+/* ── Secret encryption at rest (AES-256-GCM) ──
+ * The key is derived from NEXTAUTH_SECRET so no new env var is needed.
+ * Stored values are prefixed with ENC_PREFIX; decryptSecret() passes legacy
+ * plaintext secrets (enrolled before encryption) through unchanged so existing
+ * 2FA users keep working. Re-encryption happens naturally on next setup. */
+const ENC_PREFIX = "enc:v1:";
+
+function getEncryptionKey(): Buffer {
+  const secret = process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET;
+  if (!secret) {
+    throw new Error("NEXTAUTH_SECRET (or AUTH_SECRET) is required to encrypt TOTP secrets.");
+  }
+  return scryptSync(secret, "totp-secret-encryption", 32);
+}
+
+/** Encrypt a TOTP secret for storage. */
+export function encryptSecret(secret: string): string {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", getEncryptionKey(), iv);
+  const ciphertext = Buffer.concat([cipher.update(secret, "utf8"), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return (
+    ENC_PREFIX +
+    [iv.toString("base64"), tag.toString("base64"), ciphertext.toString("base64")].join(":")
+  );
+}
+
+/** Decrypt a stored TOTP secret, passing legacy plaintext through unchanged. */
+export function decryptSecret(stored: string): string {
+  if (!stored.startsWith(ENC_PREFIX)) return stored; // legacy plaintext
+  const [ivB64, tagB64, ctB64] = stored.slice(ENC_PREFIX.length).split(":");
+  const decipher = createDecipheriv("aes-256-gcm", getEncryptionKey(), Buffer.from(ivB64, "base64"));
+  decipher.setAuthTag(Buffer.from(tagB64, "base64"));
+  return Buffer.concat([decipher.update(Buffer.from(ctB64, "base64")), decipher.final()]).toString("utf8");
 }
 
 export function verifyToken(token: string, secret: string): boolean {

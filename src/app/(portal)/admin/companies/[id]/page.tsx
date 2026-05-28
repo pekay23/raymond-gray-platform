@@ -211,7 +211,7 @@ export default function CompanyProfilePage() {
         <DialogContent className="sm:max-w-md rounded-2xl" showCloseButton={false}>
           <DialogHeader className="flex-row items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold"><MapPin className="h-5 w-5 text-info" /> Add facility</DialogTitle>
-            <Button variant="ghost" size="icon" onClick={() => setFacDialog(false)} className="rounded-xl"><X className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="icon" onClick={() => setFacDialog(false)} className="rounded-xl" aria-label="Close"><X className="h-4 w-4" /></Button>
           </DialogHeader>
           <form onSubmit={addFacility} className="space-y-4">
             <div><Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Name</Label>
@@ -237,7 +237,7 @@ export default function CompanyProfilePage() {
         <DialogContent className="sm:max-w-md rounded-2xl" showCloseButton={false}>
           <DialogHeader className="flex-row items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold"><HardDrive className="h-5 w-5 text-warning" /> Add asset</DialogTitle>
-            <Button variant="ghost" size="icon" onClick={() => setEqDialog(false)} className="rounded-xl"><X className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="icon" onClick={() => setEqDialog(false)} className="rounded-xl" aria-label="Close"><X className="h-4 w-4" /></Button>
           </DialogHeader>
           <form onSubmit={addEquipment} className="space-y-4">
             <div><Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Asset name</Label>

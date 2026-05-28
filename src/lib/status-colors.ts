@@ -64,9 +64,11 @@ export function statusLabel(status: string | null | undefined): string {
 /* ── Role colors ── */
 
 const ROLE_MAP: Record<string, StatusStyle> = {
-  ADMIN:      { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/20", dot: "bg-purple-400" },
-  TECHNICIAN: { bg: "bg-blue-500/10",   text: "text-blue-400",   border: "border-blue-500/20",   dot: "bg-blue-400" },
-  CLIENT:     { bg: "bg-primary/10",    text: "text-primary",    border: "border-primary/20",    dot: "bg-primary" },
+  SUPER_ADMIN: { bg: "bg-red-500/10",    text: "text-red-400",    border: "border-red-500/20",    dot: "bg-red-400" },
+  ADMIN:       { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/20", dot: "bg-purple-400" },
+  STAFF:       { bg: "bg-teal-500/10",   text: "text-teal-400",   border: "border-teal-500/20",   dot: "bg-teal-400" },
+  TECHNICIAN:  { bg: "bg-blue-500/10",   text: "text-blue-400",   border: "border-blue-500/20",   dot: "bg-blue-400" },
+  CLIENT:      { bg: "bg-primary/10",    text: "text-primary",    border: "border-primary/20",    dot: "bg-primary" },
 };
 
 /** Get Tailwind class strings for a given role. */

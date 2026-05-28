@@ -4,9 +4,12 @@ import type { Role } from "@/lib/types";
 
 /** Route access rules keyed by path prefix. */
 const ROUTE_ROLES: Record<string, Role[]> = {
-  "/admin": ["ADMIN"],
-  "/technician": ["TECHNICIAN"],
-  "/client": ["CLIENT", "ADMIN"],
+  "/admin": ["ADMIN", "SUPER_ADMIN"],
+  "/staff": ["STAFF", "ADMIN", "SUPER_ADMIN"],
+  "/technician": ["TECHNICIAN", "ADMIN", "SUPER_ADMIN"],
+  "/client": ["CLIENT", "ADMIN", "SUPER_ADMIN"],
+  // Shared authenticated area (asset QR scan/detail) — any approved role.
+  "/portal": ["CLIENT", "STAFF", "TECHNICIAN", "ADMIN", "SUPER_ADMIN"],
 };
 
 export async function middleware(req: NextRequest) {
@@ -38,6 +41,7 @@ export async function middleware(req: NextRequest) {
   const status = user?.app_metadata?.status as string | undefined;
   const isApproved = status === "APPROVED";
 
+
   // Authenticated user hitting /signin → send to their dashboard.
   if (pathname === "/signin") {
     if (user && isApproved) return NextResponse.redirect(new URL(getRoleDashboard(role), req.url));
@@ -47,7 +51,7 @@ export async function middleware(req: NextRequest) {
   // Unauthenticated → signin with a safe callback.
   if (!user) {
     const signInUrl = new URL("/signin", req.url);
-    const safePrefixes = ["/admin", "/technician", "/client"];
+    const safePrefixes = ["/admin", "/technician", "/client", "/staff", "/portal"];
     const callbackUrl = safePrefixes.some((p) => pathname.startsWith(p)) ? pathname : "/";
     signInUrl.searchParams.set("callbackUrl", callbackUrl);
     return NextResponse.redirect(signInUrl);
@@ -65,8 +69,11 @@ export async function middleware(req: NextRequest) {
 
 function getRoleDashboard(role?: Role): string {
   switch (role) {
+    case "SUPER_ADMIN":
     case "ADMIN":
       return "/admin/dashboard";
+    case "STAFF":
+      return "/staff/dashboard";
     case "TECHNICIAN":
       return "/technician/dashboard";
     case "CLIENT":
@@ -77,5 +84,5 @@ function getRoleDashboard(role?: Role): string {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/client/:path*", "/technician/:path*", "/signin"],
+  matcher: ["/admin/:path*", "/client/:path*", "/technician/:path*", "/staff/:path*", "/portal/:path*", "/signin"],
 };

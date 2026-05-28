@@ -113,6 +113,7 @@ export default function TechnicianMonitorPage() {
             size="icon"
             onClick={fetchStats}
             disabled={isLoading}
+            aria-label="Refresh"
             className="h-11 w-11 rounded-xl border-border/50"
           >
             <RefreshCcw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -269,7 +270,7 @@ function TechCard({ tech, isExpanded, onToggle }: { tech: TechStats, isExpanded:
                              {statusLabel(job.status)}
                            </span>
 
-                           <Button variant="ghost" size="icon" asChild className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary">
+                           <Button variant="ghost" size="icon" asChild className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary" aria-label="View booking">
                              <Link href={`/admin/vehicle-bookings/${job.id}`}>
                                <Eye className="w-4 h-4" />
                              </Link>

@@ -19,6 +19,9 @@ const eslintConfig = defineConfig([
     "lint.json",
     "parse-lint.js",
     "raymond-gray-handoff/**",
+    // Generated service worker (Serwist/Workbox output) + local scratch file
+    "public/sw.js",
+    "scratch_query.js",
   ]),
 ]);
 

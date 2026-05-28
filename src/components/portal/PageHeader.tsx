@@ -1,18 +1,43 @@
+"use client";
+
+import { useOfflineQueue } from "@/hooks/useOfflineQueue";
+import { AlertCircle, RefreshCcw } from "lucide-react";
+
 export interface PageHeaderProps {
   title: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
+  backHref?: string;
   children?: React.ReactNode;
 }
 
 /** Consistent portal page heading with an optional actions slot. */
-export function PageHeader({ title, subtitle, children }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, backHref, children }: PageHeaderProps) {
+  const { isOnline, queueCount } = useOfflineQueue();
+
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
+      <div className="min-w-0 flex items-center gap-3">
+        <div>
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+            {!isOnline && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/30 bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning">
+                <AlertCircle className="h-3 w-3" />
+                Offline
+                {queueCount > 0 && ` (${queueCount} pending)`}
+              </span>
+            )}
+            {isOnline && queueCount > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-info/30 bg-info/10 px-2 py-0.5 text-xs font-medium text-info">
+                <RefreshCcw className="h-3 w-3 animate-spin" />
+                Syncing {queueCount} changes...
+              </span>
+            )}
+          </div>
+          {subtitle && <div className="mt-1 text-sm text-muted-foreground">{subtitle}</div>}
+        </div>
       </div>
-      {children && <div className="flex items-center gap-2 shrink-0">{children}</div>}
+      {children && <div className="flex flex-wrap items-center gap-2 sm:shrink-0">{children}</div>}
     </div>
   );
 }

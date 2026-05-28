@@ -22,7 +22,7 @@ export default async function ServiceAreaDashboardPage({
   }
 
   const session = await auth();
-  if (!session || session.user?.role !== "ADMIN") {
+  if (!session || !["ADMIN", "SUPER_ADMIN"].includes(session.user?.role ?? "")) {
     redirect(`/signin?callbackUrl=/admin/service-areas/${service}`);
   }
 

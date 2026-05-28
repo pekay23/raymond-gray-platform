@@ -86,18 +86,19 @@ export default async function ClientDashboard() {
 
       {activeJobs.length > 0 && <ActiveJobsCarousel jobs={activeJobs} />}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 min-w-0">
-        <KpiCard label="Active" value={stats.pending} icon={Clock} tone="warning" hint="Open requests" />
-        <KpiCard label="Completed" value={stats.resolved} icon={CheckCircle} tone="success" hint="Resolved & closed" />
-        <KpiCard label="Total" value={stats.total} icon={FileText} tone="info" hint="All-time requests" />
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 no-scrollbar">
+        <div className="snap-center shrink-0 w-[85vw] sm:w-auto">
+          <KpiCard label="Active" value={stats.pending} icon={Clock} tone="warning" hint="Open requests" />
+        </div>
+        <div className="snap-center shrink-0 w-[85vw] sm:w-auto">
+          <KpiCard label="Completed" value={stats.resolved} icon={CheckCircle} tone="success" hint="Resolved & closed" />
+        </div>
+        <div className="snap-center shrink-0 w-[85vw] sm:w-auto">
+          <KpiCard label="Total" value={stats.total} icon={FileText} tone="info" hint="All-time requests" />
+        </div>
       </div>
 
-      <SectionCard
-        title="Recent Activity"
-        description="Your latest service requests"
-        action={{ label: "View all", href: "/client/requests" }}
-        bodyClassName={allRequests.length === 0 ? "p-5" : "p-0"}
-      >
+      <SectionCard title="Recent Requests">
         {allRequests.length === 0 ? (
           <div className="py-12 text-center">
             <MessageSquare className="mx-auto mb-3 h-10 w-10 text-muted-foreground/30" />
@@ -158,16 +159,25 @@ export default async function ClientDashboard() {
               </Table>
             </div>
 
-            <div className="divide-y divide-border md:hidden">
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 md:hidden no-scrollbar">
               {allRequests.slice(0, 10).map((req) => (
-                <Link key={`${req.type}-${req.id}`} href={`/client/requests/${req.id}`} className="block p-4 transition-colors hover:bg-muted/40">
-                  <div className="mb-2 flex items-center justify-between">
+                <Link key={`${req.type}-${req.id}`} href={`/client/requests/${req.id}`} className="block shrink-0 w-[85vw] snap-center p-5 rounded-2xl border border-border/50 bg-card/60 backdrop-blur-md shadow-sm transition-all hover:shadow-md hover:border-primary/20">
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-muted-foreground">{String(req.id).slice(0, 8).toUpperCase()}</span>
                     <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${statusBadgeClasses(req.status)}`}>
                       {statusLabel(req.status)}
                     </span>
-                    <span className="text-[11px] text-muted-foreground">{format(new Date(req.createdAt), "MMM d")}</span>
                   </div>
-                  <p className="line-clamp-2 text-sm text-foreground">{req.message}</p>
+                  <h3 className="line-clamp-2 text-sm font-bold text-foreground mb-4">{req.message}</h3>
+                  <div className="flex items-center justify-between mt-auto pt-3 border-t border-border/30 text-xs font-medium text-muted-foreground">
+                    <span className={`px-2 py-0.5 rounded-md border ${
+                          req.type === "Vehicle" ? "bg-amber-500/10 text-amber-600 border-amber-500/30" :
+                          "bg-blue-500/10 text-blue-600 border-blue-500/30"
+                        }`}>
+                          {req.type}
+                    </span>
+                    <span>{format(new Date(req.createdAt), "MMM d")}</span>
+                  </div>
                 </Link>
               ))}
             </div>

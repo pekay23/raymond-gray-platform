@@ -123,7 +123,7 @@ export default function MasterLedgerPage() {
         </Card>
       ) : (
         <Card className="p-0 overflow-hidden shadow-sm border-border/60">
-          <div className="overflow-x-auto">
+          <div className="hidden overflow-x-auto md:block">
             <Table className="min-w-[1000px]">
               <TableHeader>
                 <TableRow className="border-b border-border/50 bg-muted/30 hover:bg-muted/30">
@@ -157,8 +157,8 @@ export default function MasterLedgerPage() {
                     <TableCell className="p-5">
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold border uppercase tracking-wide ${
                         item.type === "Vehicle Service" 
-                          ? "bg-indigo-500/10 text-indigo-500 border-indigo-500/20" 
-                          : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                          ? "bg-accent/10 text-accent border-accent/20"
+                          : "bg-primary/10 text-primary border-primary/20"
                       }`}>
                         {item.type === "Vehicle Service" ? <Car className="w-3 h-3" /> : <Building className="w-3 h-3" />}
                         {item.type}
@@ -191,6 +191,28 @@ export default function MasterLedgerPage() {
                 ))}
               </TableBody>
             </Table>
+          </div>
+
+          {/* Mobile card list */}
+          <div className="divide-y divide-border/60 md:hidden">
+            {filteredLedger.map((item) => (
+              <Link key={item.id} href={item.link} className="block p-4 hover:bg-muted/30">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-foreground">{item.name}</p>
+                    <p className="truncate text-[11px] text-muted-foreground">{item.email}</p>
+                  </div>
+                  <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase border tracking-wider ${statusBadgeClasses(item.status)}`}>
+                    {item.status}
+                  </span>
+                </div>
+                <p className="mt-2 line-clamp-2 text-xs italic text-muted-foreground">&quot;{item.summary}&quot;</p>
+                <div className="mt-2 flex items-center justify-between gap-2 text-[10px]">
+                  <span className="font-bold text-foreground/70">{item.id}</span>
+                  <span className="tabular-nums text-muted-foreground">{format(new Date(item.createdAt), 'MMM d, yyyy')}</span>
+                </div>
+              </Link>
+            ))}
           </div>
         </Card>
       )}

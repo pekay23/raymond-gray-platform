@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/api-helpers";
-import { generateSecret, generateQRCodeDataURL } from "@/lib/totp";
+import { generateSecret, generateQRCodeDataURL, encryptSecret } from "@/lib/totp";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
@@ -29,7 +29,7 @@ export async function GET() {
   // Store the pending secret in the user record
   await prisma.user.update({
     where: { id: session.user.id },
-    data: { twoFactorSecret: secret },
+    data: { twoFactorSecret: encryptSecret(secret) },
   });
 
   return NextResponse.json({

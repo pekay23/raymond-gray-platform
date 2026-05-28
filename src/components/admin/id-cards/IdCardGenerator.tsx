@@ -1,9 +1,12 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
+import type { DigitalIdCard } from "@/generated/prisma/client";
 import { IdCardFront, type IdCardData } from "./IdCardFront";
 import { IdCardBack } from "./IdCardBack";
 import { useIdCardExport } from "./useIdCardExport";
+import { ThreeDCard } from "@/components/ui/3d-card";
+import { FlipCard } from "@/components/ui/flip-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,6 +36,7 @@ interface StaffUser {
   role: string;
   specialty?: string | null;
   image?: string | null;
+  digitalCard?: DigitalIdCard | null;
 }
 
 const DEFAULT_DATA: IdCardData = {
@@ -50,9 +54,14 @@ const DEFAULT_DATA: IdCardData = {
 // Preview scale (fits nicely in the panel)
 const PREVIEW_SCALE = 1.6;
 
-export function IdCardGenerator() {
+export function IdCardGenerator({ 
+  editUserId, 
+  onEditComplete 
+}: { 
+  editUserId?: string | null;
+  onEditComplete?: () => void;
+} = {}) {
   const [data, setData] = useState<IdCardData>(DEFAULT_DATA);
-  const [activeSide, setActiveSide] = useState<"front" | "back">("front");
   const [users, setUsers] = useState<StaffUser[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(true);
   const [selectedUserId, setSelectedUserId] = useState<string>("manual");
@@ -82,8 +91,14 @@ export function IdCardGenerator() {
   useEffect(() => {
     fetch("/api/admin/users")
       .then((r) => r.json())
-      .then((list: StaffUser[]) => {
-        setUsers(list);
+      .then((data) => {
+        if (data && Array.isArray(data.users)) {
+          setUsers(data.users);
+        } else if (Array.isArray(data)) {
+          setUsers(data);
+        } else {
+          setUsers([]);
+        }
       })
       .catch(() => toast.error("Could not load staff list"))
       .finally(() => setLoadingUsers(false));
@@ -99,16 +114,45 @@ export function IdCardGenerator() {
       }
       const user = users.find((u) => u.id === userId);
       if (!user) return;
-      setData((prev) => ({
-        ...prev,
-        name: user.name ?? prev.name,
-        email: user.email ?? prev.email,
-        position: user.specialty ?? prev.position,
-        photoSrc: user.image ?? null,
-      }));
+      
+      if (user.digitalCard) {
+        // If the user already has a published card, load it
+        setData({
+          name: user.digitalCard.name,
+          position: user.digitalCard.position,
+          division: user.digitalCard.division,
+          companyName: user.digitalCard.companyName,
+          phone: user.digitalCard.phone,
+          email: user.digitalCard.email,
+          website: user.digitalCard.website,
+          address: user.digitalCard.address,
+          photoSrc: user.digitalCard.photoUrl || user.image || null,
+          expiresAt: user.digitalCard.expiresAt ? new Date(user.digitalCard.expiresAt).toISOString().split('T')[0] : null,
+          showExpiry: user.digitalCard.showExpiry,
+        });
+      } else {
+        // Otherwise use the user profile as a starting point
+        setData((prev) => ({
+          ...DEFAULT_DATA,
+          name: user.name ?? prev.name,
+          email: user.email ?? prev.email,
+          position: user.specialty ?? prev.position,
+          photoSrc: user.image ?? null,
+        }));
+      }
     },
     [users]
   );
+
+  useEffect(() => {
+    if (editUserId && users.length > 0) {
+      // Prefilling the editor from an external trigger (the "Edit" action) is an
+      // intentional sync of form state to a changing prop, not a render cascade.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      handleUserSelect(editUserId);
+      if (onEditComplete) onEditComplete();
+    }
+  }, [editUserId, users, handleUserSelect, onEditComplete]);
 
   // Handle photo upload
   const handlePhotoUpload = useCallback(
@@ -157,6 +201,36 @@ export function IdCardGenerator() {
     </div>
   );
 
+  const handlePublish = async () => {
+    if (!selectedUserId || selectedUserId === "manual") {
+      toast.error("Please select a valid staff member to publish the ID card.");
+      return;
+    }
+
+    setIsExporting(true);
+    try {
+      const res = await fetch("/api/admin/id-cards/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: selectedUserId,
+          ...data,
+        }),
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || "Failed to publish");
+      }
+
+      toast.success("Digital ID published successfully!");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "An error occurred");
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   const withLoading = async (fn: () => Promise<void>) => {
     setIsExporting(true);
     try {
@@ -196,7 +270,7 @@ export function IdCardGenerator() {
                       Manual entry
                     </span>
                   </SelectItem>
-                  {users.map((u) => (
+                  {Array.isArray(users) && users.map((u) => (
                     <SelectItem key={u.id} value={u.id}>
                       <span className="flex items-center gap-2">
                         <span>{u.name}</span>
@@ -294,31 +368,49 @@ export function IdCardGenerator() {
             {field("address", "Address", "3rd Mukose Link, Accra")}
           </div>
         </SectionCard>
+
+        {/* Validation Details */}
+        <SectionCard title="Validation Details">
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="expiresAt" className="text-xs text-muted-foreground">
+                Expiry Date (Optional)
+              </Label>
+              <Input
+                id="expiresAt"
+                type="date"
+                value={data.expiresAt ? data.expiresAt.split('T')[0] : ""}
+                onChange={(e) =>
+                  setData((prev) => ({ ...prev, expiresAt: e.target.value ? new Date(e.target.value).toISOString() : null }))
+                }
+                className="h-8 text-sm"
+              />
+            </div>
+            <div className="flex items-center space-x-2 pt-1">
+              <input
+                type="checkbox"
+                id="showExpiry"
+                checked={!!data.showExpiry}
+                onChange={(e) =>
+                  setData((prev) => ({ ...prev, showExpiry: e.target.checked }))
+                }
+                className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+              />
+              <Label htmlFor="showExpiry" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                Show Expiry Date on Card
+              </Label>
+            </div>
+          </div>
+        </SectionCard>
+
       </div>
 
       {/* ── Right: Preview + Export ────────────────────────────── */}
       <div className="space-y-4">
 
 
-        {/* Preview toggle */}
-        <div className="flex items-center gap-2">
-          <Button
-            variant={activeSide === "front" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setActiveSide("front")}
-            className="h-8 text-xs"
-          >
-            Front
-          </Button>
-          <Button
-            variant={activeSide === "back" ? "default" : "outline"}
-            size="sm"
-            onClick={() => setActiveSide("back")}
-            className="h-8 text-xs"
-          >
-            Back
-          </Button>
-          <span className="ml-auto text-xs text-muted-foreground">
+        <div className="flex items-center justify-end">
+          <span className="text-xs text-muted-foreground">
             CR80 · 86mm × 54mm · Print-quality export
           </span>
         </div>
@@ -326,19 +418,14 @@ export function IdCardGenerator() {
         {/* Card preview */}
         <SectionCard title="Preview">
           <div className="flex flex-col items-center gap-6 py-4 id-card-export-wrapper">
-            {/* The preview elements — visible one at a time */}
-            <div
-              className="transition-all duration-300"
-              style={{ display: activeSide === "front" ? "block" : "none" }}
-            >
-              <IdCardFront data={data} scale={previewScale} />
-            </div>
-            <div
-              className="transition-all duration-300"
-              style={{ display: activeSide === "back" ? "block" : "none" }}
-            >
-              <IdCardBack scale={previewScale} />
-            </div>
+            <p className="text-xs text-muted-foreground mb-2">Click the card to flip</p>
+            {/* The preview elements — using FlipCard */}
+            <ThreeDCard>
+              <FlipCard
+                front={<IdCardFront data={data} scale={previewScale} />}
+                back={<IdCardBack scale={previewScale} />}
+              />
+            </ThreeDCard>
 
             {/* Hidden refs for both (needed for export even when not shown) */}
             {/* We keep both mounted but hidden via absolute positioning offscreen */}
@@ -348,6 +435,21 @@ export function IdCardGenerator() {
         {/* Export actions */}
         <SectionCard title="Export & Print">
           <div className="flex flex-col sm:flex-row flex-wrap gap-2">
+            <Button
+              variant="default"
+              size="sm"
+              disabled={isExporting || selectedUserId === "manual"}
+              className="w-full sm:w-auto"
+              onClick={handlePublish}
+            >
+              {isExporting ? (
+                <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+              ) : (
+                <Upload className="mr-1.5 size-3.5" />
+              )}
+              Publish Digital ID
+            </Button>
+            <div className="w-full h-px bg-border sm:hidden my-2" />
             <Button
               variant="outline"
               size="sm"

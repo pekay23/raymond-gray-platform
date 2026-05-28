@@ -2205,3 +2205,37 @@ input.bg-rg-bg-3:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px var(--rg-bg-3) inset !important;
 }
 
+
+/* ============================================================
+   Portal mobile ergonomics — touch targets, safe areas, bottom nav
+   Added during the responsive/mobile pass. Scoped to .rg-portal so
+   the compact desktop density is untouched; the touch-target floor
+   only applies on coarse pointers (phones/tablets), never on mouse.
+   ============================================================ */
+
+@media (pointer: coarse) {
+  /* 44px minimum touch target for the shared Button primitive
+     (it emits data-slot="button" + data-size) and form controls. */
+  .rg-portal [data-slot="button"] {
+    min-height: 2.75rem;
+  }
+  .rg-portal [data-slot="button"][data-size^="icon"] {
+    min-width: 2.75rem;
+  }
+  .rg-portal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .rg-portal select,
+  .rg-portal textarea,
+  .rg-portal [role="tab"] {
+    min-height: 2.75rem;
+  }
+}
+
+/* Safe-area aware sticky header (status bar / notch). */
+.rg-portal-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Mobile thumb-zone bottom nav — clears the home indicator. */
+.rg-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

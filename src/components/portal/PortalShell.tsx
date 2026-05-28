@@ -2,20 +2,27 @@
 
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
-import { type PortalType, portalConfigs } from "./portal-config";
+import { type PortalType, getPortalConfig } from "./portal-config";
 import { PortalSidebar } from "./PortalSidebar";
 import { PortalHeader } from "./PortalHeader";
 import { MobileSheet } from "./MobileSheet";
+import { MobileBottomNav } from "./MobileBottomNav";
+
+import { LogOut, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface PortalShellProps {
   portalType: PortalType;
   children: React.ReactNode;
   userName: string;
   userRole: string;
+  isImpersonating?: boolean;
+  staffDepartment?: string | null;
+  displayId?: string;
 }
 
-export function PortalShell({ portalType, children, userName, userRole }: PortalShellProps) {
-  const config = portalConfigs[portalType];
+export function PortalShell({ portalType, children, userName, userRole, isImpersonating, staffDepartment, displayId }: PortalShellProps) {
+  const config = getPortalConfig(portalType, staffDepartment);
 
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -55,6 +62,7 @@ export function PortalShell({ portalType, children, userName, userRole }: Portal
             onToggleCollapse={toggleCollapse}
             userName={userName}
             userRole={userRole}
+            displayId={displayId}
           />
         </aside>
 
@@ -67,6 +75,7 @@ export function PortalShell({ portalType, children, userName, userRole }: Portal
             onMobileClose={() => setIsMobileOpen(false)}
             userName={userName}
             userRole={userRole}
+            displayId={displayId}
           />
         </MobileSheet>
 
@@ -75,18 +84,23 @@ export function PortalShell({ portalType, children, userName, userRole }: Portal
           <PortalHeader
             onMenuClick={() => setIsMobileOpen(true)}
             config={config}
+            isImpersonating={isImpersonating}
+            userName={userName}
           />
-          <main id="main-content" className="flex-1 overflow-y-auto overflow-x-clip no-scrollbar p-4 lg:px-6 lg:py-8">
+          <main id="main-content" className="flex-1 overflow-y-auto overflow-x-clip no-scrollbar p-4 pb-24 lg:px-6 lg:py-8 lg:pb-8">
             {children}
           </main>
-          
-          {/* Subtle footer inside portal */}
-          <footer className="border-t border-border/60 p-5 text-center">
+
+          {/* Subtle footer inside portal — hidden on mobile where the bottom nav owns the bottom edge */}
+          <footer className="hidden border-t border-border/60 p-5 text-center lg:block">
             <p className="text-[11px] font-medium uppercase text-muted-foreground/70">
               © {new Date().getFullYear()} Raymond Gray Limited
             </p>
           </footer>
         </div>
+
+        {/* Thumb-zone navigation (mobile/tablet only) */}
+        <MobileBottomNav config={config} onMenuClick={() => setIsMobileOpen(true)} />
       </div>
     </>
   );

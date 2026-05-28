@@ -7,6 +7,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import Link from "next/link";
 import { format } from "date-fns";
 
+import { PageHeader } from "@/components/portal/PageHeader";
+
 export default async function ClientBillingPage() {
   const session = await auth();
   if (!session) {
@@ -96,9 +98,6 @@ export default async function ClientBillingPage() {
     .filter((i) => i.paymentStatus === "PAID")
     .reduce((sum, i) => sum + (i.approved ?? i.quoted ?? 0), 0);
 
-  const totalInvoices = allInvoices.length;
-  const unpaidCount = allInvoices.filter((i) => i.paymentStatus !== "PAID").length;
-
   function paymentBadge(status: string) {
     switch (status) {
       case "PAID":
@@ -111,44 +110,26 @@ export default async function ClientBillingPage() {
   }
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
-      <div>
-        <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Invoices & Billing</h1>
-        <p className="text-muted-foreground text-sm mt-1">
-          Track your invoices, payments, and outstanding balances.
-        </p>
-      </div>
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
+      <PageHeader
+        title="Invoices & Billing"
+        subtitle="Track your invoices and outstanding balances."
+      />
 
       {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground font-medium">Invoices</p>
-            <p className="text-2xl font-extrabold text-foreground tabular-nums mt-1">{totalInvoices}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground font-medium">Unpaid</p>
-            <p className="text-2xl font-extrabold text-red-600 tabular-nums mt-1">{unpaidCount}</p>
-          </CardContent>
-        </Card>
-        <Card className="border-red-500/20">
-          <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground font-medium">Outstanding</p>
-            <p className="text-2xl font-extrabold text-red-600 tabular-nums mt-1">
-              {totalOutstanding > 0 ? `GHS ${totalOutstanding.toLocaleString()}` : "—"}
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="border-emerald-500/20">
-          <CardContent className="p-5">
-            <p className="text-xs text-muted-foreground font-medium">Total Paid</p>
-            <p className="text-2xl font-extrabold text-emerald-600 tabular-nums mt-1">
-              {totalPaid > 0 ? `GHS ${totalPaid.toLocaleString()}` : "—"}
-            </p>
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-2 gap-4">
+        <div className="bg-red-500/5 border border-red-500/20 rounded-2xl p-5 shadow-sm">
+          <p className="text-[10px] sm:text-xs text-red-600/80 font-bold uppercase tracking-wider">Total Outstanding</p>
+          <p className="text-xl sm:text-2xl font-extrabold text-red-600 tabular-nums mt-1">
+            {totalOutstanding > 0 ? `GHS ${totalOutstanding.toLocaleString()}` : "—"}
+          </p>
+        </div>
+        <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-2xl p-5 shadow-sm">
+          <p className="text-[10px] sm:text-xs text-emerald-600/80 font-bold uppercase tracking-wider">Total Paid</p>
+          <p className="text-xl sm:text-2xl font-extrabold text-emerald-600 tabular-nums mt-1">
+            {totalPaid > 0 ? `GHS ${totalPaid.toLocaleString()}` : "—"}
+          </p>
+        </div>
       </div>
 
       {/* Invoices Table */}

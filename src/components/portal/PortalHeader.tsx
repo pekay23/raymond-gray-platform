@@ -18,6 +18,7 @@ import {
   TrendingUp,
   User,
   X,
+  LogOut,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -37,6 +38,8 @@ import { ThemeToggle } from "./ThemeToggle";
 interface PortalHeaderProps {
   onMenuClick: () => void;
   config: PortalConfig;
+  isImpersonating?: boolean;
+  userName?: string;
 }
 
 interface Notification {
@@ -103,7 +106,7 @@ function formatNotificationTime(value: string) {
   });
 }
 
-export function PortalHeader({ onMenuClick, config }: PortalHeaderProps) {
+export function PortalHeader({ onMenuClick, config, isImpersonating, userName }: PortalHeaderProps) {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showCommand, setShowCommand] = useState(false);
@@ -225,8 +228,32 @@ export function PortalHeader({ onMenuClick, config }: PortalHeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex min-h-16 items-center justify-between border-b border-border/70 bg-background/95 px-4 supports-backdrop-filter:bg-background/85 supports-backdrop-filter:backdrop-blur lg:px-6">
-        <div className="flex min-w-0 items-center gap-3 overflow-hidden">
+      <header className="rg-portal-header sticky top-0 z-30 flex w-full flex-col border-b border-border/70 bg-background/95 supports-backdrop-filter:bg-background/85 supports-backdrop-filter:backdrop-blur">
+        {isImpersonating && (
+          <div className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-accent px-4 py-2 text-sm font-medium text-accent-foreground shadow-sm">
+            <span className="flex items-center gap-2">
+              <User className="size-4 opacity-80" />
+              You are impersonating <strong className="font-bold">{userName}</strong>
+            </span>
+            <Button
+              variant="secondary"
+              size="sm"
+              className="h-7 bg-white px-3 text-xs font-bold text-accent shadow-sm transition-colors hover:bg-white/90"
+              onClick={async () => {
+                await fetch("/api/admin/impersonate", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ action: "stop" }),
+                });
+                window.location.href = "/admin/dashboard";
+              }}
+            >
+              <LogOut className="mr-1.5 size-3" /> Return to Admin
+            </Button>
+          </div>
+        )}
+        <div className="flex min-h-16 w-full items-center justify-between px-4 lg:px-6">
+          <div className="flex min-w-0 items-center gap-3 overflow-hidden">
           <Button
             type="button"
             variant="ghost"
@@ -348,7 +375,8 @@ export function PortalHeader({ onMenuClick, config }: PortalHeaderProps) {
             </PopoverContent>
           </Popover>
         </div>
-      </header>
+      </div>
+    </header>
 
       <Dialog open={showCommand} onOpenChange={setShowCommand}>
         <DialogContent className="top-[12vh] max-w-[min(44rem,calc(100vw-2rem))] translate-y-0 gap-0 overflow-hidden p-0" showCloseButton={false}>

@@ -4,12 +4,21 @@ import { PortalShell } from "@/components/portal/PortalShell";
 
 export default async function TechnicianLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
-  if (!session || session.user?.role !== "TECHNICIAN") {
+  if (!session) {
     redirect("/signin?callbackUrl=/technician/dashboard");
+  }
+  if (!["TECHNICIAN", "ADMIN", "SUPER_ADMIN"].includes(session.user?.role ?? "")) {
+    redirect(`/${session.user.role.toLowerCase()}/dashboard`);
   }
 
   return (
-    <PortalShell portalType="technician" userName={session.user.name ?? "User"} userRole={session.user.role}>
+    <PortalShell 
+      portalType="technician" 
+      userName={session.user.name ?? "User"} 
+      userRole={session.user.role}
+      isImpersonating={!!session.user.originalAdminId}
+      displayId={session.user.displayId ?? undefined}
+    >
       {children}
     </PortalShell>
   );

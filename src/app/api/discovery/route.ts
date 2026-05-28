@@ -112,7 +112,7 @@ export async function GET(req: Request) {
         let accessClause: Prisma.DiscoveryReportWhereInput = {};
         if (user.role === "TECHNICIAN") {
             accessClause = { authorId: user.id };
-        } else if (user.role !== "ADMIN") {
+        } else if (user.role !== "ADMIN" && user.role !== "SUPER_ADMIN") {
             accessClause = { clientId: user.id };
         }
 

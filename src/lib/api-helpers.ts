@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import type { Role } from "@/lib/types";
+import { ROLE_LEVEL } from "@/lib/types";
 
 /** Standard success response */
 export function apiSuccess<T>(data: T, status = 200) {
@@ -13,16 +14,39 @@ export function apiError(message: string, status: number, error?: unknown) {
   return NextResponse.json({ error: message, ...(details && { details }) }, { status });
 }
 
-/** Require authenticated session with specific role. Returns session or error response. */
-export async function requireRole(role: Role) {
+/**
+ * Require authenticated session with *minimum* role level.
+ * SUPER_ADMIN always passes regardless of `minRole`.
+ * Returns session or error response.
+ */
+export async function requireRole(minRole: Role) {
   const session = await auth();
   if (!session?.user) {
     return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
   }
-  if (session.user.role !== role) {
+  const userLevel = ROLE_LEVEL[session.user.role] ?? 0;
+  const requiredLevel = ROLE_LEVEL[minRole] ?? 0;
+
+  if (userLevel < requiredLevel) {
     return { error: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
   }
   return { session };
+}
+
+/**
+ * Require one of the specified roles exactly.
+ * SUPER_ADMIN always passes regardless of the list.
+ */
+export async function requireOneOfRoles(...roles: Role[]) {
+  const session = await auth();
+  if (!session?.user) {
+    return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+  }
+  // SUPER_ADMIN always passes
+  if (session.user.role === "SUPER_ADMIN" || roles.includes(session.user.role)) {
+    return { session };
+  }
+  return { error: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
 }
 
 /** Require any authenticated session. Returns session or error response. */

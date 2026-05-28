@@ -13,7 +13,7 @@ const newsUpdateCreateSchema = z.object({
 
 export async function GET() {
   const session = await auth();
-  if (!session || session.user?.role !== "ADMIN") {
+  if (!session || session.user?.role !== "ADMIN" && session.user?.role !== "SUPER_ADMIN") {
     return NextResponse.json({ error: "Unauthorised access." }, { status: 401 });
   }
 
@@ -31,7 +31,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const session = await auth();
-  if (!session || session.user?.role !== "ADMIN") {
+  if (!session || session.user?.role !== "ADMIN" && session.user?.role !== "SUPER_ADMIN") {
     return NextResponse.json({ error: "Unauthorised access." }, { status: 401 });
   }
 

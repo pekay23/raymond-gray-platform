@@ -4,7 +4,8 @@ import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 import Link from "next/link";
 import { MapPin, Clock, ArrowRight, Briefcase } from "lucide-react";
 import { format } from "date-fns";
-import { Card, CardContent } from "@/components/ui/card";
+import { PageHeader } from "@/components/portal/PageHeader";
+import { SectionCard } from "@/components/portal/SectionCard";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { redirect } from "next/navigation";
@@ -107,25 +108,22 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
 
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-extrabold text-foreground tracking-tight">My Jobs</h1>
-        <p className="text-muted-foreground text-sm mt-1">
-          {totalJobs === 0 ? "No active jobs right now." : `You have ${totalJobs} active job${totalJobs === 1 ? "" : "s"}.`}
-        </p>
-      </div>
+      <PageHeader 
+        title="My Jobs" 
+        subtitle={totalJobs === 0 ? "No active jobs right now." : `You have ${totalJobs} active job${totalJobs === 1 ? "" : "s"}.`}
+      />
 
       {totalJobs === 0 ? (
-        <Card>
-          <CardContent className="py-16 text-center">
+        <SectionCard>
+          <div className="py-16 text-center">
             <Briefcase className="w-10 h-10 text-muted-foreground/20 mx-auto mb-4" />
             <p className="text-lg font-bold text-foreground">No active jobs</p>
             <p className="text-sm text-muted-foreground mt-1">New jobs will appear here when assigned to you.</p>
-          </CardContent>
-        </Card>
+          </div>
+        </SectionCard>
       ) : (
-        <Card>
-          <CardContent className="pt-4">
+        <SectionCard>
+          <div className="pt-4">
             {/* Desktop Table */}
             <div className="hidden md:block">
               <Table>
@@ -229,8 +227,8 @@ export default async function TechJobsList({ searchParams }: { searchParams: Pro
                 </Link>
               ))}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </SectionCard>
       )}
     </div>
   );

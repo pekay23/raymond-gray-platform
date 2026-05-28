@@ -11,7 +11,7 @@ function slugify(s: string) {
 }
 
 export async function GET() {
-  const r = await requireRole("ADMIN");
+  const r = await requireRole("STAFF");
   if ("error" in r) return r.error;
   try {
     const companies = await prisma.company.findMany({

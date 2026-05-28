@@ -128,3 +128,14 @@ Consider moving service page content to a CMS or database only if non-developer 
 - Automated type checking in CI.
 - Automated Lighthouse audits.
 - Database backup schedule.
+
+## Phase 4: Intelligence & Financial Automation
+
+### Automated & Manual Task Generation
+- **IoT Webhooks**: Endpoints to receive sensor data and automatically generate tasks or work orders (`TaskSource.IOT_SYSTEM`).
+- **Manual Override**: Admins and staff can create tasks manually (e.g., reported by facility daily workers) and edit auto-created tasks. This ensures flexibility because sensor values may not always be accurate, and issues might not always be reported by an IoT device.
+
+### Flexible Invoicing System
+- **Custom Payment Methods**: Since third-party processors like Stripe are not used, the invoicing system supports configurable manual payment methods (e.g., Bank Transfer, Check).
+- **PDF Invoices**: Tasks can be invoiced upon completion. Generated invoices can be downloaded as PDFs and include the preferred payment methods and instructions for the client.
+

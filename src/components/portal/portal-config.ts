@@ -23,6 +23,9 @@ import {
   Calendar,
   Tag,
   FileImage,
+  Users,
+  User,
+  Camera,
 } from "lucide-react";
 
 export interface NavItem {
@@ -68,7 +71,7 @@ export const adminConfig: PortalConfig = {
   portalTagline: "Manage everyday facilities and technical maintenance.",
   portalIndex: "01",
   dashboardPath: "/admin/dashboard",
-  allowedRoles: ["ADMIN"],
+  allowedRoles: ["ADMIN", "SUPER_ADMIN"],
   navSections: [
     {
       label: "Overview",
@@ -80,6 +83,7 @@ export const adminConfig: PortalConfig = {
       label: "Operations",
       items: [
         { href: "/admin/entries", label: "Entries", icon: ClipboardList },
+        { href: "/admin/users", label: "Users", icon: Users },
         { href: "/admin/reports", label: "Reports", icon: BarChart3 },
       ],
     },
@@ -96,13 +100,19 @@ export const adminConfig: PortalConfig = {
       ],
     },
     {
+      label: "Verification",
+      items: [
+        { href: "/admin/id-card", label: "My Digital ID", icon: User, exact: true },
+        { href: "/admin/id-cards", label: "ID Generator", icon: FileImage },
+      ],
+    },
+    {
       label: "Tools",
       items: [
         { href: "/admin/updates", label: "Public Broadcasts", icon: Bell },
         { href: "/admin/discovery", label: "Site Audits", icon: Compass },
         { href: "/admin/shifts", label: "Shift Rota", icon: Calendar },
         { href: "/admin/skills", label: "Skill Categories", icon: Tag },
-        { href: "/admin/id-cards", label: "ID Cards", icon: FileImage },
       ],
     },
   ],
@@ -162,15 +172,81 @@ export const technicianConfig: PortalConfig = {
         { href: "/technician/discovery", label: "Discovery Form", icon: FileText },
       ],
     },
+    {
+      label: "Verification",
+      items: [
+        { href: "/technician/id-card", label: "Digital ID", icon: User, exact: true },
+      ],
+    },
   ],
   websiteLink: { href: "/", label: "Homepage", icon: Home, exact: true },
   settingsPath: "/technician/settings",
+};
+
+export const staffConfig: PortalConfig = {
+  portalName: "Staff Portal",
+  portalSlug: "staff",
+  accentColor: "oklch(0.52 0.08 200)",
+  portalImage: "/images/exploreifm.webp",
+  portalKicker: "Back Office",
+  portalTagline: "Internal operations and support tools.",
+  portalIndex: "04",
+  dashboardPath: "/staff/dashboard",
+  allowedRoles: ["STAFF", "ADMIN", "SUPER_ADMIN"],
+  navSections: [
+    {
+      label: "Staff Portal",
+      items: [
+        { href: "/staff/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
+        { href: "/staff/directory", label: "Directory", icon: Users },
+      ],
+    },
+    {
+      label: "Verification",
+      items: [
+        { href: "/staff/id-card", label: "My Digital ID", icon: User, exact: true },
+      ],
+    },
+  ],
+  websiteLink: { href: "/", label: "Homepage", icon: Home, exact: true },
+  settingsPath: "/staff/settings",
 };
 
 export const portalConfigs = {
   admin: adminConfig,
   client: clientConfig,
   technician: technicianConfig,
+  staff: staffConfig,
 } as const;
 
 export type PortalType = keyof typeof portalConfigs;
+
+export function getPortalConfig(portalType: PortalType, staffDepartment?: string | null): PortalConfig {
+  const baseConfig = portalConfigs[portalType];
+  
+  if (portalType === "staff" && staffDepartment) {
+    const slug = staffDepartment.toLowerCase().replace(/\s+/g, '-');
+    const depPath = `/staff/${slug}/dashboard`;
+    
+    return {
+      ...baseConfig,
+      dashboardPath: depPath,
+      navSections: baseConfig.navSections.map(section => {
+        if (section.label === "Staff Portal") {
+          return {
+            ...section,
+            items: section.items.map(item => {
+              if (item.label === "Dashboard") {
+                return { ...item, href: depPath };
+              }
+              return item;
+            })
+          };
+        }
+        return section;
+      })
+    };
+  }
+
+  return baseConfig;
+}

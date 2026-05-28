@@ -61,9 +61,11 @@ model ArrivalConfirmation {
 }
 
 enum Role {
-  ADMIN
-  TECHNICIAN
-  CLIENT
+  SUPER_ADMIN   // Hidden, elevated — not visible in UI
+  ADMIN         // Full platform management
+  STAFF         // Back-office: phone ops, finance, legal (portal TBD)
+  TECHNICIAN    // Field workers
+  CLIENT        // External clients with companies/requests
 }
 
 enum UserStatus {
@@ -131,9 +133,39 @@ model User {
   twoFactorSecret   String?
   twoFactorEnabled  Boolean   @default(false)
 
+  // Role-specific metadata
+  staffDepartment  String?    // "phone_ops", "finance", "legal", "hr" — only for STAFF role
+  isSystemAccount  Boolean    @default(false) // true for SUPER_ADMIN accounts
+
+  digitalCard      DigitalIdCard?
+
   @@index([companyId])
   @@index([baseFacilityId])
 }
+
+model DigitalIdCard {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Card Details
+  name        String
+  position    String
+  division    String
+  companyName String
+  phone       String
+  email       String
+  website     String
+  address     String
+  photoUrl    String? 
+  qrToken     String   @unique @default(cuid())
+
+  // Expiry & Validation
+  expiresAt   DateTime?
+  showExpiry  Boolean  @default(false)
+  issuedAt    DateTime @default(now())
+}
+
 
 model Notification {
   id        String   @id @default(cuid())
@@ -391,6 +423,11 @@ enum TaskStatus {
   CANCELLED
 }
 
+enum TaskSource {
+  MANUAL
+  IOT_SYSTEM
+}
+
 enum ShiftStatus {
   SCHEDULED
   ACTIVE
@@ -499,12 +536,21 @@ model Task {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  // SLA Tracking
+  slaStatus             String    @default("ON_TRACK")
+  lastSlaNotificationAt DateTime?
+
+  source TaskSource @default(MANUAL)
+  invoice Invoice?
+
   @@index([status])
   @@index([priority])
   @@index([assigneeId])
   @@index([companyId])
   @@index([facilityId])
   @@index([dueDate])
+  @@index([slaStatus])
+  @@index([source])
 }
 
 model Skill {
@@ -563,4 +609,29 @@ model PasskeyChallenge {
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+model SystemSettings {
+  id             String   @id @default("singleton")
+  paymentDetails Json?    // e.g. { bankName, accNo, routingNo, instructions }
+  updatedAt      DateTime @updatedAt
+}
+
+model Invoice {
+  id            String   @id @default(cuid())
+  invoiceNo     String   @unique
+  taskId        String?  @unique
+  task          Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  amount        Float
+  status        String   @default("DRAFT") // DRAFT, ISSUED, PAID, VOID
+  paymentMethod String?
+  dueDate       DateTime?
+  issuedAt      DateTime?
+  paidAt        DateTime?
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([taskId])
+  @@index([status])
 }

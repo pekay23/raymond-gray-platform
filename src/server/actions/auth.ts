@@ -26,5 +26,8 @@ export async function signOutAction() {
     }
   }
 
+  // Clear impersonation state to prevent redirect loops on next login
+  cookieStore.delete("impersonate_id");
+
   redirect("/signin");
 }

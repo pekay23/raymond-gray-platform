@@ -15,27 +15,20 @@ import { redirect } from "next/navigation";
 export default async function AdminDashboard() {
   const session = await auth();
 
-  if (!session || session.user?.role !== "ADMIN") {
+  if (!session) {
     redirect("/signin?callbackUrl=/admin/dashboard");
+  }
+  if (!["ADMIN", "SUPER_ADMIN"].includes(session.user?.role ?? "")) {
+    redirect(`/${session.user.role.toLowerCase()}/dashboard`);
   }
 
   const sevenDaysAgo = subDays(new Date(), 7);
   const fourteenDaysAgo = subDays(new Date(), 14);
 
-  // Parallel data fetching with granular selects for performance.
-  const [
-    recentInquiries,
-    recentVehicleBookings,
-    analyticsInquiries,
-    analyticsBookings,
-    totalInquiries,
-    totalVehicleBookings,
-    totalTechs,
-    activeTechsCount,
-    emergencyCount,
-    activeInqCount,
-    activeVehCount,
-  ] = await Promise.all([
+  // Parallel data fetching split into batches to avoid exceeding Neon DB connection limits (pool_size: 15)
+  
+  // Batch 1: Recent records
+  const [recentInquiries, recentVehicleBookings] = await Promise.all([
     prisma.inquiry.findMany({
       orderBy: { createdAt: "desc" },
       take: 15,
@@ -66,6 +59,10 @@ export default async function AdminDashboard() {
         technician: { select: { name: true } },
       },
     }),
+  ]);
+
+  // Batch 2: Analytics queries
+  const [analyticsInquiries, analyticsBookings] = await Promise.all([
     prisma.inquiry.findMany({
       where: { createdAt: { gte: fourteenDaysAgo } },
       select: { createdAt: true, message: true },
@@ -74,9 +71,17 @@ export default async function AdminDashboard() {
       where: { createdAt: { gte: fourteenDaysAgo } },
       select: { createdAt: true, serviceType: true },
     }),
+  ]);
+
+  // Batch 3: Total counts
+  const [totalInquiries, totalVehicleBookings, totalTechs] = await Promise.all([
     prisma.inquiry.count(),
     prisma.vehicleBooking.count(),
     prisma.user.count({ where: { role: "TECHNICIAN" } }),
+  ]);
+
+  // Batch 4: Active state counts
+  const [activeTechsCount, emergencyCount, activeInqCount, activeVehCount] = await Promise.all([
     prisma.user.count({
       where: {
         role: "TECHNICIAN",

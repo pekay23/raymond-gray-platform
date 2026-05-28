@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { HardHat, CheckCircle, AlertTriangle } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
+import { PageHeader } from "@/components/portal/PageHeader";
+import { SectionCard } from "@/components/portal/SectionCard";
 
 interface CheckItem {
   id: string;
@@ -109,19 +110,10 @@ export default function TechnicianHSEPage() {
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
-      <div>
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center border border-amber-500/20">
-            <HardHat className="w-5 h-5 text-amber-600" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-extrabold text-foreground tracking-tight">HSE Safety Form</h1>
-            <p className="text-muted-foreground text-sm">
-              Complete this checklist before starting work on site.
-            </p>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        title="HSE Safety Form"
+        subtitle="Complete this checklist before starting work on site."
+      />
 
       {/* Progress Bar */}
       <div className="sticky top-0 z-40 -mx-4 px-4 py-2 mb-4 bg-background/95 backdrop-blur border-b border-border/50 shadow-sm supports-backdrop-filter:bg-background/60">
@@ -145,60 +137,46 @@ export default function TechnicianHSEPage() {
 
       {/* Checklist by Category */}
       {categories.map((category) => (
-        <Card key={category}>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-              {category}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0">
-            <div className="divide-y divide-border">
-              {HSE_CHECKLIST.filter((item) => item.category === category).map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => toggle(item.id)}
-                  className="flex items-center gap-3 w-full py-3 text-left hover:bg-muted/30 px-2 rounded-md transition-colors"
+        <SectionCard key={category} title={category}>
+          <div className="divide-y divide-border">
+            {HSE_CHECKLIST.filter((item) => item.category === category).map((item) => (
+              <button
+                key={item.id}
+                onClick={() => toggle(item.id)}
+                className="flex items-center gap-3 w-full py-3 text-left hover:bg-muted/30 px-2 rounded-md transition-colors"
+              >
+                <div
+                  className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-colors ${
+                    checked[item.id]
+                      ? "bg-emerald-500 border-emerald-500 text-white"
+                      : "border-border"
+                  }`}
                 >
-                  <div
-                    className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-colors ${
-                      checked[item.id]
-                        ? "bg-emerald-500 border-emerald-500 text-white"
-                        : "border-border"
-                    }`}
-                  >
-                    {checked[item.id] && <CheckCircle className="w-3.5 h-3.5" />}
-                  </div>
-                  <span
-                    className={`text-sm font-medium transition-colors ${
-                      checked[item.id] ? "text-muted-foreground line-through" : "text-foreground"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+                  {checked[item.id] && <CheckCircle className="w-3.5 h-3.5" />}
+                </div>
+                <span
+                  className={`text-sm font-medium transition-colors ${
+                    checked[item.id] ? "text-muted-foreground line-through" : "text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        </SectionCard>
       ))}
 
       {/* Notes */}
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-            Additional Notes
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="pt-0">
-          <textarea
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="Any hazards observed, special conditions, or comments..."
-            rows={3}
-            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-y"
-          />
-        </CardContent>
-      </Card>
+      <SectionCard title="Additional Notes">
+        <textarea
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="Any hazards observed, special conditions, or comments..."
+          rows={3}
+          className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-y"
+        />
+      </SectionCard>
 
       {/* Submit */}
       <div className="flex flex-col gap-3">

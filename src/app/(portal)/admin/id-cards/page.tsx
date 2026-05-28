@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/portal/PageHeader";
-import { IdCardGenerator } from "@/components/admin/id-cards/IdCardGenerator";
+import { IdCardsManager } from "@/components/admin/id-cards/IdCardsManager";
 
 export const metadata = {
   title: "ID Card Generator | Admin Hub",
@@ -10,10 +10,11 @@ export default function IdCardsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="ID Card Generator"
-        subtitle="Create print-ready CR80 staff ID cards. Select a staff member or enter details manually, then download or print."
+        title="ID Card Management"
+        subtitle="Create print-ready CR80 staff ID cards or manage published ones."
       />
-      <IdCardGenerator />
+
+      <IdCardsManager />
     </div>
   );
 }

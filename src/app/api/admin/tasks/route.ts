@@ -10,6 +10,7 @@ const TASK_INCLUDE = {
   facility: { select: { id: true, name: true } },
   equipment: { select: { id: true, name: true } },
   assignee: { select: { id: true, name: true, image: true } },
+  invoice: { select: { id: true, invoiceNo: true, status: true } },
 } as const;
 
 function toDate(s?: string | null) {

@@ -74,7 +74,7 @@ export async function PUT(
         }
 
         // Access Control: Only Admin or Author can edit
-        if (session.user.role !== "ADMIN" && report.authorId !== session.user.id) {
+        if (session.user.role !== "ADMIN" && session.user.role !== "SUPER_ADMIN" && report.authorId !== session.user.id) {
             return NextResponse.json({ error: "Forbidden" }, { status: 403 });
         }
 

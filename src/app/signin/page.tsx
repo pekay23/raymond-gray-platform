@@ -53,7 +53,7 @@ function SignInForm() {
     setIsVerifying(true);
     setError("");
 
-    const result = await completeTwoFactorLogin(email, totpCode, callbackUrl);
+    const result = await completeTwoFactorLogin(email, password, totpCode, callbackUrl);
     if (result?.error) {
       setError(result.error);
     }
@@ -81,9 +81,10 @@ function SignInForm() {
       });
 
       if (!verRes.ok) throw new Error("Passkey verification failed");
+      const data = await verRes.json().catch(() => ({} as { redirectTo?: string }));
 
       toast.success("Successfully logged in with Passkey");
-      window.location.href = callbackUrl || "/portal/dashboard";
+      window.location.href = data.redirectTo || callbackUrl || "/client/dashboard";
     } catch (err: unknown) {
       console.error(err);
       const error = err instanceof Error ? err : new Error(String(err));
@@ -348,12 +349,12 @@ export default function SignIn() {
         </div>
 
         {/* Centered Content */}
-        <div className="flex-1 flex flex-col justify-center items-center p-6 lg:p-8 w-full">
-          <div className="w-full max-w-md -translate-y-2 lg:-translate-y-6">
+        <div className="flex-1 flex flex-col justify-center items-center p-6 lg:p-12 w-full">
+          <div className="w-full max-w-md">
             {/* Heading */}
-            <div className="pb-8 sm:pb-12 lg:pb-16 text-center lg:text-left">
+            <div className="pb-8 lg:pb-12 text-center lg:text-left">
               <DisplayHeading as="h2" size="md" className="m-0">Welcome <em>back</em>.</DisplayHeading>
-              <p className="text-rg-ink-mute text-sm mt-2">Sign in to your portal account.</p>
+              <p className="text-rg-ink-mute text-base mt-3">Sign in to your portal account.</p>
             </div>
 
             {/* Form area */}

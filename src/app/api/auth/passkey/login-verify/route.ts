@@ -113,7 +113,13 @@ export async function POST(req: Request) {
       return new NextResponse('Internal Auth Verification Error', { status: 500 })
     }
 
-    return NextResponse.json({ success: true })
+    const role = passkey.user.role
+    let rolePath = '/client'
+    if (role === 'ADMIN' || role === 'SUPER_ADMIN') rolePath = '/admin'
+    else if (role === 'STAFF') rolePath = '/staff'
+    else if (role === 'TECHNICIAN') rolePath = '/technician'
+
+    return NextResponse.json({ success: true, redirectTo: `${rolePath}/dashboard` })
   } catch (error) {
     console.error('[PASSKEY_LOGIN_VERIFY]', error)
     return new NextResponse('Internal Error', { status: 500 })

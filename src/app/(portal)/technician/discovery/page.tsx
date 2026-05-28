@@ -6,6 +6,8 @@ import { FileText, Plus, ArrowRight, User, Calendar, Briefcase } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { redirect } from "next/navigation";
+import { PageHeader } from "@/components/portal/PageHeader";
+import { SectionCard } from "@/components/portal/SectionCard";
 
 export default async function TechnicianDiscoveryPage({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
   const session = await auth();
@@ -37,23 +39,21 @@ export default async function TechnicianDiscoveryPage({ searchParams }: { search
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-6xl mx-auto pb-20">
       
       {/* HEADER SECTION */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div>
-          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Discovery Form</h1>
-          <p className="text-muted-foreground font-medium mt-1">
-            Reports and site assessments you have authored.
-          </p>
-        </div>
+      <PageHeader
+        title="Discovery Form"
+        subtitle="Reports and site assessments you have authored."
+      >
         <Button asChild size="lg" className="w-full md:w-auto gap-3 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 active:scale-[0.98]">
           <Link href="/technician/discovery/new">
             <Plus className="w-4 h-4" />
             New Report
           </Link>
         </Button>
-      </div>
+      </PageHeader>
 
+      <SectionCard bodyClassName="p-0 overflow-hidden">
       {reports.length === 0 && !search ? (
-        <div className="bg-card rounded-3xl border border-border/50 p-20 text-center shadow-sm">
+        <div className="p-20 text-center">
           <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
             <FileText className="w-8 h-8 text-muted-foreground/30" />
           </div>
@@ -63,7 +63,7 @@ export default async function TechnicianDiscoveryPage({ searchParams }: { search
           </p>
         </div>
       ) : (
-        <div className="bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden">
+        <div className="overflow-x-auto">
           <Table className="min-w-[700px]">
             <TableHeader>
               <TableRow className="border-b border-border/50 bg-muted/20 hover:bg-muted/20">
@@ -114,7 +114,7 @@ export default async function TechnicianDiscoveryPage({ searchParams }: { search
                     )}
                   </TableCell>
                   <TableCell className="p-5 text-right">
-                    <Button variant="outline" size="icon" asChild className="h-10 w-10 rounded-xl hover:text-primary hover:border-primary/50 hover:bg-primary/5">
+                    <Button variant="outline" size="icon" asChild className="h-10 w-10 rounded-xl hover:text-primary hover:border-primary/50 hover:bg-primary/5" aria-label="View report">
                       <Link href={`/technician/discovery/${report.id}`}>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover/button:translate-x-1" />
                       </Link>
@@ -133,6 +133,7 @@ export default async function TechnicianDiscoveryPage({ searchParams }: { search
           </Table>
         </div>
       )}
+      </SectionCard>
       
       <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 pb-10">
         Raymond Gray Reports

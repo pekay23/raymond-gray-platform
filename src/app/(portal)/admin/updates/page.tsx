@@ -147,7 +147,7 @@ export default function AdminUpdatesPage() {
         <div className="flex items-center gap-3">
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
-              <Button className="rounded-xl font-bold shadow-xl hover:shadow-emerald-500/10 transition-all gap-2 bg-emerald-600 hover:bg-emerald-700 text-white">
+              <Button className="rounded-xl font-bold shadow-xl hover:shadow-primary/10 transition-all gap-2">
                 <Plus className="w-4 h-4" /> New Update
               </Button>
             </DialogTrigger>
@@ -235,7 +235,7 @@ export default function AdminUpdatesPage() {
           />
         </div>
         
-        <Button variant="outline" size="icon" onClick={() => fetchUpdates(true)} className="rounded-xl h-11 w-11">
+        <Button variant="outline" size="icon" onClick={() => fetchUpdates(true)} className="rounded-xl h-11 w-11" aria-label="Refresh updates">
           <RefreshCcw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </Button>
       </div>
@@ -258,6 +258,7 @@ export default function AdminUpdatesPage() {
         </Card>
       ) : (
         <Card className="p-0 overflow-hidden rounded-2xl shadow-sm border-border/60">
+          <div className="hidden overflow-x-auto md:block">
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border/50">
@@ -293,9 +294,9 @@ export default function AdminUpdatesPage() {
                     <button 
                       onClick={() => togglePublish(item.id, item.published)}
                       className={`p-2 rounded-xl border transition-all shadow-sm hover:scale-110 active:scale-95 ${
-                        item.published 
-                          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-600" 
-                          : "bg-amber-500/10 border-amber-500/30 text-amber-600"
+                        item.published
+                          ? "bg-success/10 border-success/30 text-success"
+                          : "bg-warning/10 border-warning/30 text-warning"
                       }`}
                       title={item.published ? "Online" : "Draft"}
                     >
@@ -306,7 +307,8 @@ export default function AdminUpdatesPage() {
                     <div className="flex justify-end gap-2">
                       <Button 
                         variant="ghost" 
-                        size="icon" 
+                        size="icon"
+                        aria-label="Delete update"
                         onClick={() => deleteEntry(item.id)}
                         className="h-9 w-9 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
                       >
@@ -318,6 +320,42 @@ export default function AdminUpdatesPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
+
+          {/* Mobile card list */}
+          <div className="divide-y divide-border/60 md:hidden">
+            {filtered.map((item) => (
+              <div key={item.id} className="p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h4 className="truncate font-bold text-foreground">{item.title}</h4>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{item.excerpt}</p>
+                  </div>
+                  <button
+                    onClick={() => togglePublish(item.id, item.published)}
+                    className={`shrink-0 rounded-xl border p-2 transition-all active:scale-95 ${
+                      item.published
+                        ? "bg-success/10 border-success/30 text-success"
+                        : "bg-warning/10 border-warning/30 text-warning"
+                    }`}
+                    aria-label={item.published ? "Set to draft" : "Publish"}
+                    title={item.published ? "Online" : "Draft"}
+                  >
+                    {item.published ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                  </button>
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-[10px]">
+                    <span className="inline-flex rounded-md border border-rg-accent/20 bg-rg-accent/10 px-2 py-0.5 font-bold uppercase tracking-wider text-rg-accent">{item.kind}</span>
+                    <span className="font-mono font-bold text-muted-foreground">{item.date}</span>
+                  </div>
+                  <Button variant="ghost" size="sm" aria-label="Delete update" onClick={() => deleteEntry(item.id)} className="rounded-xl text-destructive hover:bg-destructive/10">
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
         </Card>
       )}
       

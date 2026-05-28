@@ -170,7 +170,7 @@ export default function DiscoveryReportsPage() {
                                       </div>
                                     </TableCell>
                                     <TableCell className="p-5 text-right">
-                                        <Button variant="outline" size="icon" asChild className="h-10 w-10 rounded-xl hover:text-primary hover:border-primary/50 hover:bg-primary/5">
+                                        <Button variant="outline" size="icon" asChild className="h-10 w-10 rounded-xl hover:text-primary hover:border-primary/50 hover:bg-primary/5" aria-label="View report">
                                             <Link href={`/admin/discovery/${report.id}`}>
                                                 <ArrowRight className="w-4 h-4 transition-transform group-hover/button:translate-x-1" />
                                             </Link>

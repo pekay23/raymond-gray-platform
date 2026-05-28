@@ -25,6 +25,7 @@ interface UserMenuProps {
     icon: LucideIcon;
   };
   settingsPath: string;
+  displayId?: string;
 }
 
 function getInitials(name: string): string {
@@ -36,7 +37,7 @@ function getInitials(name: string): string {
     .slice(0, 2);
 }
 
-export function UserMenu({ name, role, isCollapsed, websiteLink, settingsPath }: UserMenuProps) {
+export function UserMenu({ name, role, isCollapsed, websiteLink, settingsPath, displayId }: UserMenuProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -70,7 +71,9 @@ export function UserMenu({ name, role, isCollapsed, websiteLink, settingsPath }:
       {!isCollapsed && (
         <div className="flex-1 text-left min-w-0">
           <p className="truncate text-xs font-bold leading-tight">{name}</p>
-          <p className="text-[10px] opacity-70 truncate font-medium">{roleLabel}</p>
+          <p className="text-[10px] opacity-70 truncate font-medium">
+            {roleLabel}{displayId ? ` • ${displayId}` : ""}
+          </p>
         </div>
       )}
       {!isCollapsed && (
@@ -110,6 +113,11 @@ export function UserMenu({ name, role, isCollapsed, websiteLink, settingsPath }:
           className="w-48 rounded-xl z-100"
         >
           <DropdownMenuLabel>Account</DropdownMenuLabel>
+          {displayId && (
+            <div className="px-2 pb-1.5 text-[10px] font-mono text-muted-foreground truncate">
+              ID: {displayId}
+            </div>
+          )}
           <DropdownMenuItem onClick={() => { window.location.href = settingsPath; }}>
             <Settings className="w-4 h-4 opacity-70" />
             Settings

@@ -12,6 +12,8 @@ export interface IdCardData {
   website: string;
   address: string;
   photoSrc: string | null;
+  expiresAt?: string | null;
+  showExpiry?: boolean;
 }
 
 interface IdCardFrontProps {
@@ -200,7 +202,6 @@ export const IdCardFront = React.forwardRef<HTMLDivElement, IdCardFrontProps>(
                 src={data.photoSrc}
                 alt={`Staff photo of ${data.name}`}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                crossOrigin="anonymous"
               />
             ) : (
               <div style={styles.photoPlaceholder}>
@@ -255,6 +256,11 @@ export const IdCardFront = React.forwardRef<HTMLDivElement, IdCardFrontProps>(
               <span style={styles.contactLineUnderline}>{data.email}</span>
               <span style={styles.contactLineUnderline}>{data.website}</span>
               <span style={styles.contactLine}>{data.address}</span>
+              {data.showExpiry && data.expiresAt && (
+                <span style={{ ...styles.contactLine, color: "#C95B55", fontWeight: 700, marginTop: s(2) }}>
+                  Valid until: {new Date(data.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                </span>
+              )}
             </div>
           </div>
         </div>

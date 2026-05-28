@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Mail, Phone, User, MessageSquare } from "lucide-react";
 import { format } from "date-fns";
 
-export default async function InquiryDetailPage({ params }: { params: { id: string } }) {
-  // Ensure params.id is valid integer since Inquiry IDs are Ints in your schema
-  const inquiryId = parseInt(params.id);
+export default async function InquiryDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = await params;
+  // Ensure resolvedParams.id is valid integer since Inquiry IDs are Ints in your schema
+  const inquiryId = parseInt(resolvedParams.id);
   
   if (isNaN(inquiryId)) return notFound();
 

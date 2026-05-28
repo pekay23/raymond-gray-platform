@@ -142,8 +142,8 @@ export function PasskeySecurityCard() {
             <span className="text-sm text-muted-foreground">Loading credentials...</span>
           </div>
         ) : !isSupported ? (
-          <div className="py-4 px-3 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-start gap-3">
-            <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <div className="py-4 px-3 rounded-lg bg-warning/10 border border-warning/20 flex items-start gap-3">
+            <Info className="w-4 h-4 text-warning shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-foreground">Passkeys not supported</p>
               <p className="text-xs text-muted-foreground mt-1">
@@ -179,6 +179,7 @@ export function PasskeySecurityCard() {
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label="Delete passkey"
                   className="h-8 w-8 text-muted-foreground hover:text-destructive"
                   onClick={() => handleDeletePasskey(cred.id)}
                   disabled={deleting === cred.id}

@@ -351,6 +351,7 @@ export default function DiscoveryFormPage() {
                                                 type="button"
                                                 variant="ghost"
                                                 size="icon"
+                                                aria-label="Remove portfolio item"
                                                 onClick={() => removePortfolio(index)}
                                                 className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors opacity-0 group-hover:opacity-100"
                                             >
@@ -537,6 +538,7 @@ export default function DiscoveryFormPage() {
                                                 type="button"
                                                 variant="ghost"
                                                 size="icon"
+                                                aria-label="Remove step"
                                                 onClick={() => removeStep(index)}
                                                 className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors opacity-0 group-hover:opacity-100"
                                             >

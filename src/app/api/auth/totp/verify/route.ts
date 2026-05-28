@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/api-helpers";
-import { verifyToken } from "@/lib/totp";
+import { verifyToken, decryptSecret } from "@/lib/totp";
 import { prisma } from "@/lib/prisma";
 
 export async function POST(req: Request) {
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "No pending TOTP setup. Generate a secret first." }, { status: 400 });
   }
 
-  const isValid = verifyToken(token.trim(), user.twoFactorSecret);
+  const isValid = verifyToken(token.trim(), decryptSecret(user.twoFactorSecret));
   if (!isValid) {
     return NextResponse.json({ error: "Invalid code. Please try again." }, { status: 400 });
   }

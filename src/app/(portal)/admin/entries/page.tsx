@@ -17,7 +17,6 @@ import AdminTasksPage from "@/app/(portal)/admin/tasks/page";
 import MasterLedgerPage from "@/app/(portal)/admin/inquiries/page";
 import AdminCompaniesPage from "@/app/(portal)/admin/companies/page";
 import AdminEquipmentPage from "@/app/(portal)/admin/equipment/page";
-import AdminUsersPage from "@/app/(portal)/admin/users/page";
 import TechnicianMonitorPage from "@/app/(portal)/admin/technician-monitor/page";
 
 const ENTRY_TABS = [
@@ -49,13 +48,7 @@ const ENTRY_TABS = [
     icon: HardDrive,
     Component: AdminEquipmentPage,
   },
-  {
-    id: "people",
-    label: "People",
-    description: "Clients, technicians, and admins",
-    icon: Users,
-    Component: AdminUsersPage,
-  },
+
   {
     id: "field",
     label: "Field Ops",

@@ -105,16 +105,17 @@ export function TotpSecurityCard() {
   };
 
   const handleDisable = async () => {
-    const confirmed = window.confirm(
-      "Are you sure you want to disable two-factor authentication? This will make your account less secure."
+    const code = window.prompt(
+      "Disabling two-factor authentication makes your account less secure.\n\nEnter your current 6-digit authenticator code to confirm:"
     );
-    if (!confirmed) return;
+    if (!code) return;
 
     setDisabling(true);
     try {
       const res = await fetch("/api/auth/totp/disable", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: code.replace(/\D/g, "").slice(0, 6) }),
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -152,11 +153,11 @@ export function TotpSecurityCard() {
           </div>
         ) : enabled && !showSetup ? (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-3 p-4 rounded-lg bg-success/10 border border-success/20">
+              <CheckCircle2 className="w-5 h-5 text-success shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-emerald-700">Two-factor authentication is enabled</p>
-                <p className="text-xs text-emerald-600/70 mt-1">
+                <p className="text-sm font-semibold text-success">Two-factor authentication is enabled</p>
+                <p className="text-xs text-success/70 mt-1">
                   You will be prompted for a code from your authenticator app when signing in.
                 </p>
               </div>

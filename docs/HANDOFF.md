@@ -1,6 +1,37 @@
 # Raymond Gray Portal — Implementation Status & Handoff
 
-_Last updated: 2026-05-26. Status at handoff: Phase 5 completed; TOTP 2FA implemented across all portals; Gemma API script added. Current verification is green for `bun run build` (zero errors); TOTP API routes are live in the build manifest._
+_Last updated: 2026-05-28. **Gates now ALL GREEN: `bunx tsc --noEmit` 0 errors · `bun run lint` 0 errors (25 warnings) · `bun run test` 7/7 · `bun run build` green.** See the audit section directly below — the older snapshot's "all green / lint fixed / 2FA done" claims were inaccurate at the time and have since been genuinely resolved._
+
+## ⚠ Independent audit & corrections (2026-05-27)
+
+A full audit found the tree was **NOT green** as the snapshot further below claimed — `bun run build`, `bunx tsc --noEmit`, and `bun run test` were all FAILING. Fixed (all three now pass):
+
+**Build / types / tests (were broken)**
+- 7 invalid lucide-react icons — this install rejects `Scan`, `QrCode`, `Building2`, `Banknote`, `Pencil`, `CloudOff`, `RefreshCw` (tsc is the oracle, regardless of what the `.d.ts` appears to export). Replaced with valid `Grid` / `Building` / `Save` / `Edit2` / `AlertCircle` / `RefreshCcw` in `admin/equipment`, `portal/equipment/scan`, `admin/invoices/[id]`, `admin/settings`, `admin/tasks`, `components/portal/PageHeader`.
+- `api/admin/settings/finance/route.ts` imported `getSession` (not exported) → `auth`.
+- `src/lib/rate-limit.ts`'s `import "server-only"` broke the entire vitest suite → installed `server-only` + aliased it to `tests/stubs/server-only.ts` in `vitest.config.ts`.
+
+**Security (critical)**
+- **2FA was bypassable.** `authenticate()` ran `signInWithPassword` (sets the live session) then returned `requiresTwoFactor` WITHOUT signing out — anyone with the password was already authenticated; the TOTP prompt was cosmetic. Fixed: `authenticate()` now `signOut()`s when 2FA is required; `completeTwoFactorLogin(email, password, token)` re-establishes the session ONLY after verifying the code (sign-in page passes the password).
+- **`/portal/*` was publicly exposed** — `/portal/equipment/[id]` is a server page querying equipment/company/task data with no auth, and `/portal` wasn't in the middleware matcher. Fixed: added `/portal` to `ROUTE_ROLES` (any approved role), the matcher, and `safePrefixes`.
+- **Passkey login 404'd** (redirected to nonexistent `/portal/dashboard`) → `passkey/login-verify` now returns a role-based `redirectTo`; sign-in page uses it.
+- Aligned `signin/actions.ts` role routing with middleware (`SUPER_ADMIN`→/admin, `STAFF`→/staff).
+
+**Verified correct — no change needed:** impersonation (`auth()` only honors `impersonate_id` when the *real* user is `SUPER_ADMIN`), TOTP enable/verify/disable (auth-gated, code validated before enabling), passkey WebAuthn (atomic challenge consumption, user-binding, `requireUserVerification`, counter update, magic-link→`verifyOtp` session), invoices route (`requireRole("ADMIN")`), RLS (all 26 public tables enabled), Prisma schema in sync with Supabase.
+
+**Lint — now fixed (2026-05-28)**
+- Root cause of the crash was the `brace-expansion: ^5.0.6` entry in `package.json` `overrides` (named-export-vs-callable-default conflict with `minimatch@3`'s `expand`). Removed it + reinstalled → lint runs.
+- Cleared the 17 real errors: `no-explicit-any` fixed properly (catch blocks → `unknown` + `instanceof Error` narrowing; `SectionCard` dropped `| any`; `equipment/scan` scanner typed as `Html5QrcodeScanner`; invoice page got an `InvoiceData` interface; `IdCardGenerator.digitalCard` typed as Prisma `DigitalIdCard`; users-sort vars → `unknown`); `useNetworkStatus` rewritten with `useSyncExternalStore` (kills the set-state-in-effect cascade, SSR-safe); `IdCardGenerator`'s prop-sync effect got a scoped `eslint-disable` with rationale; `qr-scanner` `handleVerification` moved above its effect via `useCallback`; `useOfflineQueue` `intervalId` → `const`. Generated `public/sw.js` added to ESLint ignores.
+- Two more lucide icons that fail tsc here surfaced during the build gate and were swapped: `Pencil`→`Edit2` (`PublishedIdCardsTable`), `Banknote`→`Receipt` (`client/reports`). (`Banknote` specifically is rejected by this install's type resolution even though it appears in the `.d.ts`.)
+- 25 warnings remain (mostly `no-unused-vars` / unused-expression in the generated SW) — non-blocking.
+
+**Throwaway root scripts — deleted (2026-05-28)**
+- Removed untracked junk that broke tsc/lint and was never part of the app: `scratch_query.ts` + `scratch_query.js` (one-off DB query probes), `update.js` (a one-off codemod that had already rewritten the technician jobs pages), and **`gemma_api.py`** (the throwaway that hardcoded a live Google API key `AIzaSyA-…` + invalid model `gemma-4-26b-a4b-it`). The file is gone from the working tree; it was never committed so it is not in git history — but **rotate that key anyway** since it was exposed locally.
+
+**Still open — needs your action (not fixed)**
+- Minor hardening (optional): TOTP secret stored plaintext; `totp/disable` doesn't re-verify identity.
+
+---
 
 ## 0. Continuation snapshot (2026-05-24)
 

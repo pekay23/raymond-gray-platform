@@ -346,7 +346,8 @@ export default function InventoryVaultPage() {
             <p className="text-sm text-muted-foreground">Adjust your search or add a new stock item.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          <div className="hidden overflow-x-auto md:block">
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent bg-muted/20 border-b border-border/40">
@@ -421,11 +422,45 @@ export default function InventoryVaultPage() {
               </TableBody>
             </Table>
           </div>
+
+          {/* Mobile card list */}
+          <div className="space-y-3 p-4 md:hidden">
+            {filteredItems.map((item) => {
+              const isLow = item.quantity <= item.minQuantity;
+              return (
+                <div key={item.id} className="rounded-2xl border border-border bg-card p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate font-extrabold text-foreground">{item.name}</p>
+                      <p className="truncate font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{item.sku}</p>
+                    </div>
+                    <span className="shrink-0 inline-flex items-center rounded-lg border border-muted bg-muted/50 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest">{item.category}</span>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <span className={`text-lg font-black tracking-tighter ${isLow ? "text-destructive" : "text-foreground"}`}>
+                        {item.quantity} <span className="text-[10px] font-bold uppercase text-muted-foreground opacity-60">{item.unit}</span>
+                      </span>
+                      {isLow && (
+                        <Badge variant="outline" className="h-5 border-destructive/20 bg-destructive/10 py-0 text-[9px] font-black uppercase text-destructive">REORDER</Badge>
+                      )}
+                    </div>
+                    <span className="text-xs font-bold text-muted-foreground">{item.location || "UNASSIGNED"}</span>
+                  </div>
+                  <div className="mt-3 flex items-center justify-end gap-2">
+                    <Button variant="outline" size="sm" className="rounded-lg gap-1.5" onClick={() => openEditDialog(item)} aria-label={`Edit ${item.name}`}><Edit2 className="h-3.5 w-3.5" /> Edit</Button>
+                    <Button variant="ghost" size="sm" className="rounded-lg text-destructive hover:bg-destructive/10" onClick={() => setDeleteTarget(item)} aria-label={`Delete ${item.name}`}><Trash2 className="h-4 w-4" /></Button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          </>
         )}
 
         <div className="border-t border-border/40 bg-muted/10 px-6 py-4 flex items-center justify-between">
            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"/> Up to date
+              <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse"/> Up to date
            </p>
            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
               {filteredItems.length} Items Displayed

@@ -69,3 +69,95 @@ RLS is enabled, but granular policies are still pending. Server-side Prisma acce
 Portal IA and shell chrome are implemented, but several polish flows remain: company/facility/equipment edit UI, task checklists/comments, dispatch filters, distance-to-site/ETA, and storage uploads.
 
 **Status**: Track these as Phase 3/4 polish and Phase 6 hardening work, not as missing portal foundation.
+
+## Resolved: NextAuth v5 Session Retrieval
+
+**Problem**: Using `getSession()` from `next-auth/react` or deprecated `@/lib/auth` exports inside Next.js App Router Server Components or API routes leads to errors or missing session data under NextAuth v5.
+
+**Resolution**: Always use the `auth()` function exported from `@/lib/auth` for server-side session retrieval.
+
+**Rule**: Do not use `getSession()` on the server.
+
+## Resolved: Rigid Role Matching
+
+**Problem**: Checking for strict string equality (`role === "ADMIN"`) incorrectly locks out higher-tier users like `SUPER_ADMIN`.
+
+**Resolution**: A `ROLE_LEVEL` mapping was introduced in `src/lib/api-helpers.ts`. Helpers `requireRole(minRole)` and `requireOneOfRoles(...roles)` evaluate access based on minimum privilege levels, universally permitting `SUPER_ADMIN`.
+
+**Rule**: Always use `requireRole` or `requireOneOfRoles` for server-side role validation. Never write `session.user.role === "X"`.
+
+## Resolved: SUPER_ADMIN Impersonation
+
+**Problem**: It was difficult to debug user-specific issues without requesting passwords or hardcoding backdoors.
+
+**Resolution**: `SUPER_ADMIN` can set an `impersonate_id` cookie, which `auth.ts` intercepts to transparently replace the session payload with the target user's profile.
+
+**Rule**: Do not build custom debug overrides; rely on the built-in impersonation system.
+
+## Resolved: API Privilege Escalation Protection
+
+**Problem**: API routes updating users could be exploited to assign roles higher than the caller's role, or to delete users with equal/higher roles.
+
+**Resolution**: `PATCH` and `DELETE` in `src/app/api/admin/users/route.ts` now enforce strict boundaries, preventing modification of accounts with `targetLevel > requesterLevel`. The system completely rejects granting `SUPER_ADMIN` via API.
+
+**Rule**: Any new role or user management endpoint must compare `ROLE_LEVEL` mappings before mutation.
+
+## Resolved: Undefined Data Crashes (Array Mapping)
+
+**Problem**: UI components (like `IdCardGenerator`) crashed with `users.map is not a function` when rendering before asynchronous data resolved.
+
+**Resolution**: Added conditional checks or default fallbacks (`users || []`) before iterating arrays.
+
+**Rule**: Always safeguard `.map()` calls on asynchronous data arrays.
+
+## Resolved: Invalid Lucide React Icons
+
+**Problem**: The build failed because `tsc` rejected several lucide-react icons (`Scan`, `QrCode`, `Building2`, `Banknote`, `Pencil`, `CloudOff`, `RefreshCw`) regardless of what the `.d.ts` file appeared to export.
+
+**Resolution**: Replaced them with valid, supported icons (`Grid`, `Building`, `Save`, `Edit2`, `AlertCircle`, `RefreshCcw`).
+
+**Rule**: Always use `bunx tsc --noEmit` as the oracle for valid imports; do not trust VS Code intellisense if it contradicts the TypeScript compiler output.
+
+## Resolved: Vitest server-only Conflict
+
+**Problem**: Using `import "server-only"` (e.g., in `src/lib/rate-limit.ts`) broke the entire vitest test suite.
+
+**Resolution**: Installed `server-only` and aliased it to `tests/stubs/server-only.ts` inside `vitest.config.ts`.
+
+**Rule**: Be mindful of `server-only` imports during test execution and ensure proper aliasing in the test configuration.
+
+## Resolved: 2FA Bypass Vulnerability
+
+**Problem**: `authenticate()` was running `signInWithPassword` (which sets the live session) and then returning `requiresTwoFactor` WITHOUT signing out. The TOTP prompt was cosmetic, as anyone with the password was already authenticated.
+
+**Resolution**: `authenticate()` now calls `signOut()` when 2FA is required. The session is only re-established by `completeTwoFactorLogin` after the code is verified.
+
+**Rule**: Always ensure temporary/partial authentication flows do not leave an active session cookie on the client.
+
+## Resolved: Publicly Exposed Portal Routes
+
+**Problem**: Certain server pages under `/portal` (like `/portal/equipment/[id]`) were querying data with no auth, as `/portal` was missing from the middleware matcher.
+
+**Resolution**: Added `/portal` to `ROUTE_ROLES` and the middleware matcher/safePrefixes.
+
+**Rule**: Explicitly declare all authenticated route namespaces in the middleware matcher.
+
+## Resolved: Passkey Login 404
+
+**Problem**: Passkey login redirected to a nonexistent `/portal/dashboard` route.
+
+**Resolution**: `passkey/login-verify` was updated to return a role-based `redirectTo` property which the sign-in page consumes.
+
+**Rule**: Always utilize centralized role-based routing helpers for redirects post-login.
+
+## Known Issue: Linting Broken (Environmental)
+
+**Problem**: `bun run lint` is currently broken due to a transitive `minimatch`/`brace-expansion` conflict (`expand is not a function`), independent of the ESLint version.
+
+**Workaround**: Not a build gate. Will require a dependency override or clean reinstall in the future.
+
+## Rule: Live API Keys
+
+**Problem**: Throwaway scripts (like `gemma_api.py`) contained live Google API keys.
+
+**Rule**: Never commit live API keys or credentials. Use `.env` variables and verify `.gitignore` covers all secret files.

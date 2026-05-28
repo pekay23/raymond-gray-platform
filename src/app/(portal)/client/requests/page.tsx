@@ -1,4 +1,4 @@
-﻿import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { FileText } from "lucide-react";
 import Link from "next/link";
@@ -7,6 +7,8 @@ import { Plus } from "lucide-react";
 import { RequestsTable } from "@/components/client/RequestsTable";
 import { redirect } from "next/navigation";
 
+import { PageHeader } from "@/components/portal/PageHeader";
+import { SectionCard } from "@/components/portal/SectionCard";
 export default async function ClientRequestsPage({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
   const session = await auth();
   const { search } = await searchParams;
@@ -53,20 +55,13 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
 
       {/* Header */}
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight">My Requests</h1>
-          <p className="text-muted-foreground text-sm mt-1">
-            {allRequests.length} request{allRequests.length !== 1 ? "s" : ""}. Click any row to view full details.
-          </p>
-        </div>
-        <Button asChild size="sm">
+      <PageHeader title="My Requests" subtitle={`${allRequests.length} request${allRequests.length !== 1 ? "s" : ""}. Click any card to view full details.`}>
+        <Button asChild className="gap-2 rounded-xl font-bold">
           <Link href="/client/requests/new">
-            <Plus className="w-4 h-4 mr-1.5" />
-            New Request
+            <Plus className="w-4 h-4" /> New Request
           </Link>
         </Button>
-      </div>
+      </PageHeader>
 
       {allRequests.length === 0 ? (
         <div className="border border-dashed border-border rounded-xl p-16 text-center">
@@ -82,17 +77,19 @@ export default async function ClientRequestsPage({ searchParams }: { searchParam
           </Button>
         </div>
       ) : (
-        <RequestsTable requests={allRequests.map(req => ({
-          id: req.id,
-          name: null,
-          email: session.user.email || null,
-          phone: null,
-          message: req.message,
-          status: req.status,
-          createdAt: req.createdAt,
-          latitude: null,
-          longitude: null
-        }))} />
+        <SectionCard title="Recent Requests" icon={FileText}>
+          <RequestsTable requests={allRequests.map(req => ({
+            id: req.id,
+            name: null,
+            email: session.user.email || null,
+            phone: null,
+            message: req.message,
+            status: req.status,
+            createdAt: req.createdAt,
+            latitude: null,
+            longitude: null
+          }))} />
+        </SectionCard>
       )}
     </div>
   );

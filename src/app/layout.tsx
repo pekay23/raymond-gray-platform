@@ -90,7 +90,7 @@ export const metadata: Metadata = {
       { url: '/apple-touch-icon.webp', sizes: '180x180', type: 'image/webp' },
     ],
   },
-  manifest: '/site.webmanifest',
+  manifest: '/manifest.json',
 };
 
 export const viewport: Viewport = {

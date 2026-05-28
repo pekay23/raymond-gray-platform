@@ -17,6 +17,9 @@ export interface AppSession {
     role: Role;
     status: string;
     emailVerified: Date | null;
+    isSystemAccount: boolean;
+    staffDepartment?: string | null;
+    originalAdminId?: string;
   };
 }
 
@@ -30,6 +33,8 @@ const PROFILE_SELECT = {
   role: true,
   status: true,
   emailVerified: true,
+  isSystemAccount: true,
+  staffDepartment: true,
 } as const;
 
 type Profile = {
@@ -42,6 +47,8 @@ type Profile = {
   role: Role;
   status: string;
   emailVerified: Date | null;
+  isSystemAccount: boolean;
+  staffDepartment: string | null;
 };
 
 /** Mirror the profile's role/status into the auth user's app_metadata (read by the edge middleware). Best-effort. */
@@ -110,22 +117,51 @@ export const auth = cache(async (): Promise<AppSession | null> => {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return null;
+  if (!user) {
+    console.log("[AUTH DEBUG] No user returned from supabase.auth.getUser()");
+    return null;
+  }
 
-  const profile = await resolveProfile(user).catch(() => null);
-  if (!profile) return null;
+  const profile = await resolveProfile(user).catch((e) => {
+    console.error("[AUTH DEBUG] resolveProfile threw an error:", e);
+    return null;
+  });
+  if (!profile) {
+    console.log("[AUTH DEBUG] resolveProfile returned null for user:", user.email);
+    return null;
+  }
+
+  let finalProfile = profile;
+
+  // Impersonation logic for SUPER_ADMIN
+  if (profile.role === "SUPER_ADMIN") {
+    const impersonateId = (await cookies()).get("impersonate_id")?.value;
+    if (impersonateId) {
+      const targetProfile = await prisma.user.findUnique({
+        where: { id: impersonateId },
+        select: PROFILE_SELECT,
+      });
+      if (targetProfile) {
+        finalProfile = targetProfile;
+      }
+    }
+  }
 
   return {
     user: {
-      id: profile.id,
-      displayId: profile.displayId,
-      authId: user.id,
-      email: profile.email,
-      name: profile.name,
-      image: profile.image,
-      role: profile.role,
-      status: profile.status,
-      emailVerified: profile.emailVerified,
+      id: finalProfile.id,
+      displayId: finalProfile.displayId,
+      authId: finalProfile.authId ?? user.id,
+      email: finalProfile.email,
+      name: finalProfile.name,
+      image: finalProfile.image,
+      role: finalProfile.role,
+      status: finalProfile.status,
+      emailVerified: finalProfile.emailVerified,
+      isSystemAccount: finalProfile.isSystemAccount,
+      staffDepartment: finalProfile.staffDepartment,
+      // Pass along the original admin's ID if impersonating
+      ...(finalProfile.id !== profile.id ? { originalAdminId: profile.id } : {}),
     },
   };
 });

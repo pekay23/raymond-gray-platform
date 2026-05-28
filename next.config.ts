@@ -1,8 +1,8 @@
-/** @type {import('next').NextConfig} */
+import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
-const nextConfig = {
+const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.8.173", "192.168.100.218", "192.168.8.202", "192.168.8.48", "192.168.8.77"],
   images: {
     remotePatterns: [
@@ -55,4 +55,12 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+import withSerwistInit from "@serwist/next";
+
+const withSerwist = withSerwistInit({
+  swSrc: "src/app/sw.ts",
+  swDest: "public/sw.js",
+  disable: process.env.NODE_ENV === "development",
+});
+
+export default withSerwist(nextConfig);
