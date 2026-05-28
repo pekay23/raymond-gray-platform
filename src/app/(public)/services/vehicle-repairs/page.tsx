@@ -72,7 +72,7 @@ export default function VehicleRepairsPage() {
       <SplitFeature
         screenLabel="EV Sales"
         eyebrow="EV Sales — Independent Advice"
-        title={<>The right vehicle — <em>not</em> the one we&apos;re paid to sell.sell.sell.</>}
+        title={<>The right vehicle — <em>not</em> the one we&apos;re paid to sell.</>}
         body="We're not tied to any manufacturer or dealer. We assess your real usage, compare honestly, and project the true cost of ownership — then coordinate procurement, delivery, and charging setup."
         image={{ src: "/images/services/ev-portrait.webp", alt: "Independent EV sales advice" }}
         points={[

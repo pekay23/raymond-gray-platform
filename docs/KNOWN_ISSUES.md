@@ -161,3 +161,11 @@ Portal IA and shell chrome are implemented, but several polish flows remain: com
 **Problem**: Throwaway scripts (like `gemma_api.py`) contained live Google API keys.
 
 **Rule**: Never commit live API keys or credentials. Use `.env` variables and verify `.gitignore` covers all secret files.
+
+## Resolved: Vercel Deployments Failing on Push
+
+**Problem**: Commits were pushed to GitHub but were being completely rejected by Vercel before the build started, with the error `Hobby accounts are limited to daily cron jobs.`.
+
+**Resolution**: The cron job schedule in `vercel.json` was updated from `*/15 * * * *` to `0 0 * * *` (once a day) to comply with Vercel's Hobby plan restrictions.
+
+**Rule**: Do not schedule `vercel.json` crons to run more frequently than once a day on the Hobby tier. If higher frequency is required, trigger the API endpoint via external services (like GitHub Actions, cron-job.org) or upgrade to Vercel Pro.

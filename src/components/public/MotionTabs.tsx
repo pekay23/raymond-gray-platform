@@ -39,7 +39,7 @@ export function MotionTabs({
       role="tablist"
       onMouseLeave={() => setHoveredTab(null)}
       className={cn(
-        'inline-flex items-center gap-0.5 rounded-full p-1 border border-rg-line',
+        'inline-flex items-center gap-0.5 rounded-full p-1 border border-rg-line max-w-full overflow-x-auto no-scrollbar',
         className
       )}
       style={{ background: 'var(--rg-bg-2)', ...style }}
@@ -56,7 +56,7 @@ export function MotionTabs({
             onClick={() => onChange(tab.id)}
             onMouseEnter={() => setHoveredTab(tab.id)}
             className={cn(
-              'relative flex items-center justify-center gap-2 rounded-full transition-colors duration-300',
+              'relative flex items-center justify-center gap-2 rounded-full transition-colors duration-300 shrink-0 min-h-[44px]',
               isActive 
                 ? 'text-rg-bg' 
                 : 'text-rg-ink-soft hover:text-rg-ink'

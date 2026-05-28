@@ -53,11 +53,11 @@ export function HeroSection() {
                 One accountable partner. Three coordinated service pillars. One standard of excellence — applied across engineering, workplace operations, and hospitality throughout your entire facility.
               </p>
             </Reveal>
-            <Reveal delay={600} className="flex flex-wrap lg:justify-end gap-3 md:gap-4">
-              <Link href="/services/ifm" className="rg-btn rg-btn-filled">
+            <Reveal delay={600} className="flex flex-col sm:flex-row flex-wrap lg:justify-end gap-3 md:gap-4">
+              <Link href="/services/ifm" className="rg-btn rg-btn-filled w-full sm:w-auto justify-center">
                 <span>Explore IFM</span><span>→</span>
               </Link>
-              <Link href="/discovery" className="rg-btn rg-btn-outline text-white border-white">
+              <Link href="/discovery" className="rg-btn rg-btn-outline text-white border-white w-full sm:w-auto justify-center">
                 <span>Schedule Assessment</span><span>→</span>
               </Link>
             </Reveal>

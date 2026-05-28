@@ -29,9 +29,14 @@ export const updateSession = async (request: NextRequest) => {
   });
 
   // IMPORTANT: do not run logic between creating the client and getUser().
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let user = null;
+  try {
+    const { data } = await supabase.auth.getUser();
+    user = data.user ?? null;
+  } catch {
+    // refresh_token_not_found or expired — gracefully return no user
+    user = null;
+  }
 
   return { supabaseResponse, user };
 };

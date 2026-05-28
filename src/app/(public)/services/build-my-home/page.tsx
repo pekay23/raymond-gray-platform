@@ -10,54 +10,54 @@ import {
 import { FinalCtaSection } from "@/components/public/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "BUILD MY HOME FOR ME® | Raymond Gray",
+  title: "BUILD MY HOME FOR ME®",
   description:
     "Your complete home-building journey, managed for you. A single point of accountability from planning to handover — every phase fully costed, paid in advance, and signed off before the next begins.",
 };
 
 const PHASE_OPTIONS: FeatureItem[] = [
-  { id: "5", title: "Five-Phase | Raymond Gray", desc: "Ideal for most residential builds — broad milestones, fewer sign-off gates." },
-  { id: "8", title: "Eight-Phase | Raymond Gray", desc: "More financial and budget flexibility across the build." },
-  { id: "12", title: "Twelve-Phase | Raymond Gray", desc: "The smallest financial commitment per phase, with the most gates." },
+  { id: "5", title: "Five-Phase", desc: "Ideal for most residential builds — broad milestones, fewer sign-off gates." },
+  { id: "8", title: "Eight-Phase", desc: "More financial and budget flexibility across the build." },
+  { id: "12", title: "Twelve-Phase", desc: "The smallest financial commitment per phase, with the most gates." },
 ];
 
 const PHASES: TimelineStep[] = [
   {
     phase: "Phase 01",
-    title: "Planning & Pre-Construction | Raymond Gray",
+    title: "Planning & Pre-Construction",
     desc: "Brief, feasibility, concept and full design, planning and permitting, site setup. Closes on approved design, a permitting plan, and Notice to Proceed.",
   },
   {
     phase: "Phase 02",
-    title: "Groundworks & Foundations | Raymond Gray",
+    title: "Groundworks & Foundations",
     desc: "Setting-out, excavation, foundations, substructure, ground slab, underground services. Closes on a foundation inspection sign-off with photographic and structural record — before any concrete above ground.",
   },
   {
     phase: "Phase 03",
-    title: "Superstructure to Roof — Weather-Tight Shell | Raymond Gray",
+    title: "Superstructure to Roof — Weather-Tight Shell",
     desc: "Frame, walls, upper floors, roof structure, openings, and full waterproofing. Closes on structural and roof/waterproofing sign-off — sealed against the elements.",
   },
   {
     phase: "Phase 04",
-    title: "First Fix to Finishes | Raymond Gray",
+    title: "First Fix to Finishes",
     desc: "MEP and ELV rough-in, plastering, screeds, ceilings, tiling prep, joinery first fix, external render. Closes on first-fix and wet-area waterproofing sign-offs — before walls are closed.",
   },
   {
     phase: "Phase 05",
-    title: "Close-Out & Handover | Raymond Gray",
+    title: "Close-Out & Handover",
     desc: "Second fix, final finishes, commissioning, snagging, deep clean, and full documentation. Closes on practical completion and client handover — followed by 180 days of free call-outs.",
   },
 ];
 
 const TEAM: FeatureItem[] = [
-  { title: "Project Director | Raymond Gray", desc: "Overall accountability to the client." },
-  { title: "Project Manager | Raymond Gray", desc: "Day-to-day delivery, coordination, and reporting." },
-  { title: "Quantity Surveyor | Raymond Gray", desc: "Phase costing, procurement control, variation management." },
-  { title: "Site Engineer | Raymond Gray", desc: "Technical supervision and drawing compliance." },
-  { title: "QA / QC Inspector | Raymond Gray", desc: "Workmanship standards and mandatory quality gates." },
-  { title: "Procurement Lead | Raymond Gray", desc: "Supplier sourcing, deliveries, and site logistics." },
-  { title: "HSE Officer | Raymond Gray", desc: "Site safety and compliance." },
-  { title: "Document Controller | Raymond Gray", desc: "Drawings, checklists, approvals, warranties, handover pack." },
+  { title: "Project Director", desc: "Overall accountability to the client." },
+  { title: "Project Manager", desc: "Day-to-day delivery, coordination, and reporting." },
+  { title: "Quantity Surveyor", desc: "Phase costing, procurement control, variation management." },
+  { title: "Site Engineer", desc: "Technical supervision and drawing compliance." },
+  { title: "QA / QC Inspector", desc: "Workmanship standards and mandatory quality gates." },
+  { title: "Procurement Lead", desc: "Supplier sourcing, deliveries, and site logistics." },
+  { title: "HSE Officer", desc: "Site safety and compliance." },
+  { title: "Document Controller", desc: "Drawings, checklists, approvals, warranties, handover pack." },
 ];
 
 export default function BuildMyHomePage() {

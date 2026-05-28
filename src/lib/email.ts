@@ -167,7 +167,7 @@ export async function sendCustomerConfirmation(
     await resend.emails.send({
       from: FROM_EMAIL,
       to: booking.email,
-      subject: `Booking Confirmed — ${escapeHtml(booking.jobId)} | Raymond Gray`,
+      subject: `Booking Confirmed — ${escapeHtml(booking.jobId)}`,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: #0f172a; color: white; padding: 24px; border-radius: 12px 12px 0 0;">

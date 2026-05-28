@@ -12,9 +12,10 @@ interface OverlayMenuProps {
 const NAV_LINKS = [
   { href: "/", label: "Home", num: "01" },
   { href: "/services", label: "Services", num: "02" },
-  { href: "/about", label: "About", num: "03" },
-  { href: "/updates", label: "Updates", num: "04" },
-  { href: "/contact", label: "Contact", num: "05" },
+  { href: "/industries", label: "Industries", num: "03" },
+  { href: "/about", label: "About", num: "04" },
+  { href: "/updates", label: "Updates", num: "05" },
+  { href: "/contact", label: "Contact", num: "06" },
 ];
 
 const SERVICE_LINKS = [
@@ -23,6 +24,7 @@ const SERVICE_LINKS = [
   { href: "/services/workplace", label: "Workplace Support" },
   { href: "/services/hospitality", label: "Hospitality & Housekeeping" },
   { href: "/services/vehicle-repairs", label: "EV & Automotive" },
+  { href: "/services/residential", label: "Residential Facility Management" },
   { href: "/services/specialist", label: "Specialist & Bespoke" },
 ];
 

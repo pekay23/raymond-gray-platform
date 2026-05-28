@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raymond Gray | Industries & Residential FM</title>
+  <style>
+    :root {
+      --teal:#025575;
+      --coral:#C95B55;
+      --navy:#1B314C;
+      --slate:#5F7081;
+      --silver:#D1D4D8;
+      --white:#FFFFFF;
+      --dark:#062733;
+      --soft:#F5F7F8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.55;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--silver);
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7vw;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--teal);
+      font-size: 22px;
+      line-height: 0.9;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      background: var(--coral);
+      transform: rotate(45deg);
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .mark:after {
+      content: "RG";
+      position: absolute;
+      inset: 0;
+      transform: rotate(-45deg);
+      color: white;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    nav {
+      display: flex;
+      gap: 34px;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-cta {
+      background: var(--teal);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: var(--dark);
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      padding: 8vw 7vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 22px;
+      color: var(--silver);
+    }
+
+    h1 {
+      font-size: clamp(44px, 6vw, 84px);
+      line-height: 0.95;
+      letter-spacing: -3px;
+      margin-bottom: 28px;
+      color: white;
+    }
+
+    .accent {
+      color: #1e90a8;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero p {
+      max-width: 720px;
+      font-size: 20px;
+      color: rgba(255,255,255,0.84);
+      margin-bottom: 34px;
+    }
+
+    .buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 15px 23px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary { background: var(--teal); color: white; }
+    .btn-secondary { border: 1px solid rgba(255,255,255,0.55); color: white; }
+
+    .hero-image {
+      min-height: 610px;
+      background: linear-gradient(90deg, rgba(6,39,51,0.9), rgba(6,39,51,0.1)), url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=80') center/cover;
+    }
+
+    .residential .hero-image {
+      background: linear-gradient(90deg, rgba(6,39,51,0.9), rgba(6,39,51,0.05)), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80') center/cover;
+    }
+
+    section { padding: 72px 7vw; }
+
+    .section-head {
+      max-width: 900px;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 4vw, 58px);
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .section-head p { color: var(--slate); font-size: 19px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      border: 1px solid var(--silver);
+      background: white;
+      padding: 34px;
+      min-height: 285px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(27,49,76,0.1);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 22px;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .card p { color: var(--slate); font-size: 15px; }
+
+    .mini-link {
+      margin-top: 28px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .dark-band {
+      background: var(--dark);
+      color: white;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .dark-band h2 {
+      color: white;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .dark-band p { color: rgba(255,255,255,0.78); }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .feature {
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding: 18px 0;
+      color: rgba(255,255,255,0.9);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 52px;
+      align-items: start;
+      background: var(--soft);
+    }
+
+    .split-card {
+      background: white;
+      border: 1px solid var(--silver);
+      padding: 34px;
+    }
+
+    .split-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      margin-bottom: 24px;
+    }
+
+    .difference-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .difference {
+      border-top: 1px solid var(--silver);
+      padding-top: 18px;
+      font-weight: 800;
+    }
+
+    .final-cta {
+      background: var(--dark);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+
+    .final-cta h2 { color: white; font-size: 32px; line-height: 1.1; }
+    .final-cta p { color: rgba(255,255,255,0.72); max-width: 660px; }
+
+    .page-divider {
+      height: 16px;
+      background: var(--teal);
+    }
+
+    ul { padding-left: 18px; color: var(--slate); font-size: 15px; }
+
+    @media (max-width: 950px) {
+      nav { display: none; }
+      .hero, .dark-band, .split { grid-template-columns: 1fr; }
+      .hero-image { min-height: 340px; }
+      .grid, .feature-grid, .difference-grid { grid-template-columns: 1fr; }
+      .final-cta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="mark"></div><div>RAYMOND<br>GRAY</div></div>
+    <nav>
+      <a href="#">Approach</a>
+      <a href="#">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#residential">Residential FM</a>
+      <a href="#">Portal</a>
+      <a class="nav-cta" href="#">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- INDUSTRIES PAGE -->
+  <main id="industries">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Industries We Serve</div>
+        <h1>Built for complex operations across <span class="accent">every industry.</span></h1>
+        <p>From supermarkets and food manufacturing plants to aviation facilities, industrial operations, oil & gas sites, and corporate estates, Raymond Gray delivers engineering-led FM, workplace support, and operational control.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#">Schedule Industry Assessment →</a>
+          <a class="btn btn-secondary" href="#">Download Capability Deck ↓</a>
+        </div>
+      </div>
+      <div class="hero-image"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="eyebrow">Industries We Serve</div>
+        <h2>One operating model. Adapted to your environment.</h2>
+        <p>Every industry operates differently. Raymond Gray adapts its Integrated Facility Management model to each site’s operational realities, compliance requirements, and customer expectations.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card"><div><div class="icon">🍽</div><h3>Restaurants & Fast Food Chains</h3><p>Kitchen maintenance, hygiene, HVAC, extraction systems, waste handling, dining-area housekeeping, and compliance inspections.</p></div><a class="mini-link">View Solutions →</a></article>
+        <article class="card"><div><div class="icon">🛒</div><h3>Supermarkets & Retail</h3><p>Refrigeration, backup power, janitorial services, waste programs, customer comfort, car parks, and external grounds upkeep.</p></div><a class="mini-link">View Solutions →</a></article>
+        <article class="card"><div><div class="icon">🏭</div><h3>Industrial & Manufacturing</h3><p>Utilities, HSE compliance, planned maintenance, industrial cleaning, technical manpower support, and asset management.</p></div><a class="mini-link">View Solutions →</a></article>
+        <article class="card"><div><div class="icon">🥫</div><h3>Food Manufacturing</h3><p>Food-safe sanitation, water and drainage systems, controlled environments, waste segregation, utility management, and quality checks.</p></div><a class="mini-link">View Solutions →</a></article>
+        <article class="card"><div><div class="icon">✈</div><h3>Aviation Facilities</h3><p>Hangar maintenance, executive lounge support, technical infrastructure, power systems, operational logistics, and compliance coordination.</p></div><a class="mini-link">View Solutions →</a></article>
+        <article class="card"><div><div class="icon">💧</div><h3>Oil & Gas Facilities</h3><p>Camp FM, technical maintenance, generator management, HSE support, catering, housekeeping, access control, and reporting.</p></div><a class="mini-link">View Solutions →</a></article>
+        <article class="card"><div><div class="icon">🏢</div><h3>Corporate Offices & HQs</h3><p>Workplace support, reception, concierge, catering, cleaning, technical maintenance, space planning, and smart workplace systems.</p></div><a class="mini-link">View Solutions →</a></article>
+      </div>
+    </section>
+
+    <section class="dark-band">
+      <div>
+        <div class="eyebrow">Technology & Operational Control</div>
+        <h2>Technology-enabled operations with real-time accountability.</h2>
+        <p>We combine disciplined personnel with refined operational systems, digital workflows, inspection protocols, escalation procedures, and centralized reporting platforms to improve responsiveness, compliance, and asset performance.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">CAFM & Digital Workflows</div>
+        <div class="feature">Asset Lifecycle Management</div>
+        <div class="feature">Real-Time Dashboards</div>
+        <div class="feature">Preventive Maintenance Scheduling</div>
+        <div class="feature">Mobile Inspection & Reporting</div>
+        <div class="feature">Helpdesk & Escalation Management</div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div><h2>One operating model. Adapted for every industry.</h2><p>Wherever you operate, Raymond Gray delivers the systems, people, technology, and accountability required to keep your operations safe, efficient, and future-ready.</p></div>
+      <a class="btn btn-primary" href="#">Discuss Your Industry Requirements →</a>
+    </section>
+  </main>
+
+  <div class="page-divider"></div>
+
+  <!-- RESIDENTIAL PAGE -->
+  <main id="residential" class="residential">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Residential Facility Management</div>
+        <h1>Residential FM <span class="accent">designed for modern living.</span></h1>
+        <p>We manage apartment blocks, gated estates, company residences, and premium homes with technology-enabled systems, engineering-led maintenance, and hospitality-driven service delivery.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#">Request Residential Assessment →</a>
+          <a class="btn btn-secondary" href="#">Speak With Our Team →</a>
+        </div>
+      </div>
+      <div class="hero-image"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="eyebrow">Our Residential Services</div>
+        <h2>Structured management for estates, apartments and residences.</h2>
+        <p>Residential communities require more than maintenance. They need structure, responsiveness, operational visibility, and professional systems residents and property owners can trust.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card"><div><div class="icon">🏬</div><h3>Estate & Building Operations</h3><ul><li>Estate operations</li><li>Common-area maintenance</li><li>Lift & equipment coordination</li><li>Security coordination</li><li>Waste management</li></ul></div><a class="mini-link">Learn More →</a></article>
+        <article class="card"><div><div class="icon">🛠</div><h3>Technical Maintenance</h3><ul><li>Plumbing & drainage</li><li>Electrical systems</li><li>HVAC & ventilation</li><li>Generator servicing</li><li>Preventive maintenance</li></ul></div><a class="mini-link">Learn More →</a></article>
+        <article class="card"><div><div class="icon">🧹</div><h3>Cleaning & Housekeeping</h3><ul><li>Janitorial services</li><li>Common-area cleaning</li><li>Landscaping</li><li>Pool & recreation upkeep</li><li>Quality control checks</li></ul></div><a class="mini-link">Learn More →</a></article>
+        <article class="card"><div><div class="icon">👥</div><h3>Resident Support Services</h3><ul><li>Concierge & front desk</li><li>Visitor coordination</li><li>Service requests</li><li>Complaint management</li><li>Community communication</li></ul></div><a class="mini-link">Learn More →</a></article>
+        <article class="card"><div><div class="icon">🏠</div><h3>Company Residences & Executive Housing</h3><ul><li>Accommodation management</li><li>Housekeeping coordination</li><li>Catering support</li><li>Security coordination</li><li>Utility oversight</li></ul></div><a class="mini-link">Learn More →</a></article>
+      </div>
+    </section>
+
+    <section class="dark-band">
+      <div>
+        <div class="eyebrow">Smart Estate Management</div>
+        <h2>Smart estate management powered by systems & technology.</h2>
+        <p>We use structured systems, digital workflows, operational dashboards, and mobile reporting to manage facilities, residents, contractors, and daily operations with precision and accountability.</p>
+        <br><a class="btn btn-primary" href="#">Explore Our Systems →</a>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">Digital Complaint & Request Management</div>
+        <div class="feature">Asset & Maintenance Tracking</div>
+        <div class="feature">Real-Time Dashboards & Reporting</div>
+        <div class="feature">Visitor & Access Management</div>
+        <div class="feature">Inspection & Compliance Checklists</div>
+        <div class="feature">Resident Communication</div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="split-card">
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80" alt="Premium residence" />
+        <h3>BUILD MY HOME FOR ME®</h3>
+        <p>Our trademarked service manages the residential construction journey from planning and contractor coordination to finishing and handover, with budgeting, milestone reporting, inspections, and one accountable partner.</p>
+        <a class="mini-link">Learn More →</a>
+      </div>
+      <div>
+        <div class="section-head">
+          <div class="eyebrow">The Raymond Gray Difference</div>
+          <h2>Professional residential management with measurable control.</h2>
+        </div>
+        <div class="difference-grid">
+          <div class="difference">Hospitality-Level Standards</div>
+          <div class="difference">Engineering-Led Reliability</div>
+          <div class="difference">Technology-Driven Operations</div>
+          <div class="difference">Process-Driven Service Delivery</div>
+          <div class="difference">One Point of Accountability</div>
+          <div class="difference">Professional Estate Presentation</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div><h2>Residential environments deserve professional management.</h2><p>From estates and apartment blocks to company residences and premium homes, we deliver structured, reliable, technology-enabled residential FM.</p></div>
+      <a class="btn btn-primary" href="#">Schedule Residential Consultation →</a>
+    </section>
+  </main>
+</body>
+</html>

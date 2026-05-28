@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { createClient } from "@/utils/supabase/client";
+import type { RealtimeChannel } from "@supabase/supabase-js";
 
 interface Contact {
   id: string;
@@ -41,7 +42,7 @@ export function ChatInterface({ userId, userName, userRole }: ChatInterfaceProps
   
   const chunksRef = useRef<Blob[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const channelRef = useRef<any>(null);
+  const channelRef = useRef<RealtimeChannel | null>(null);
   const supabase = createClient();
 
   const selectedContact = contacts.find((c) => c.id === selectedContactId);

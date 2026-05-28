@@ -10,7 +10,7 @@ import {
 import { FinalCtaSection } from "@/components/public/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Construction Finishing & Interior Décor | Raymond Gray",
+  title: "Construction Finishing & Interior Décor",
   description:
     "The difference is in the detail. Engineering-grade discipline brought to interiors — design and space planning, specialist finishing works, and furnishing, fixtures, and styling.",
 };
@@ -41,17 +41,17 @@ const WORKS: Pillar[] = [
 const STANDARD: FeatureItem[] = [
   {
     id: "01",
-    title: "Meticulous Craftsmanship. | Raymond Gray",
+    title: "Meticulous Craftsmanship",
     desc: "Razor-sharp paint lines, perfectly aligned wallpaper seams, and impeccably laid flooring.",
   },
   {
     id: "02",
-    title: "Project Management Discipline. | Raymond Gray",
+    title: "Project Management Discipline",
     desc: "Clear timelines, rigorous quality checks at each stage, and clean, safe worksites.",
   },
   {
     id: "03",
-    title: "Cohesive Integration. | Raymond Gray",
+    title: "Cohesive Integration",
     desc: "The finishing team works with our engineers — lighting, HVAC, and data points designed in, never afterthoughts.",
   },
 ];

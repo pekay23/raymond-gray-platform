@@ -74,18 +74,20 @@ export const TopNav: React.FC = () => {
           opacity: isHidden ? 0 : 1,
         }}
       >
-        {/* iOS Safari Safe Area Hack: Fills the gap above the header if Safari bounds top:0 to the bottom of the status bar */}
+        {/* iOS Safe Area Fill: With viewport-fit=cover, fixed top:0 is at the physical screen top.
+             This div fills the notch/safe-area gap between the physical screen top and the visible header content,
+             preventing page content from bleeding into the notch area. */}
         <div 
           aria-hidden="true"
           style={{
             position: 'absolute',
-            bottom: '100%', 
+            top: 0,
             left: 0,
             right: 0,
-            height: '50vh',
-            backgroundColor: isMenuOpen ? 'transparent' : (isScrolled ? 'var(--rg-bg)' : 'transparent'),
+            height: 'calc(env(safe-area-inset-top, 0px) + 4px)',
+            backgroundColor: isMenuOpen ? 'transparent' : (isScrolled ? 'var(--rg-bg)' : 'var(--rg-invert-bg)'),
             pointerEvents: 'none',
-            zIndex: -1,
+            zIndex: 2,
           }}
         />
 
@@ -113,11 +115,11 @@ export const TopNav: React.FC = () => {
                 }}
               />
             </div>
-          ) : (isScrolled || isLegalPage) ? (
+          ) : (
             <div className="flex items-center" style={{ height: '32px', overflow: 'visible' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
-                src="/images/logos/RaymondgraylogoNoBG.png" 
+                src={isScrolled || isLegalPage ? "/images/logos/RaymondgraylogoNoBG.png" : "/images/logos/Raymondgraylogo169WhiteNoBG.png"}
                 alt="Raymond Gray" 
                 className="object-contain transition-opacity duration-300 transform scale-[1.5] md:scale-[1.8]"
                 style={{
@@ -128,16 +130,6 @@ export const TopNav: React.FC = () => {
                 }}
               />
             </div>
-          ) : (
-            <span style={{
-              fontFamily: 'var(--rg-display)',
-              fontWeight: 400,
-              fontSize: '18px',
-              letterSpacing: '-0.02em',
-              lineHeight: 1,
-            }}>
-              RAYMOND GRAY
-            </span>
           )}
         </Link>
 

@@ -19,10 +19,10 @@ export const metadata: Metadata = {
 };
 
 const ADVANTAGES: FeatureItem[] = [
-  { id: "01", title: "Single Accountability. | Raymond Gray", desc: "One manager owns performance across all three pillars — no gaps, no ambiguity." },
-  { id: "02", title: "Service Synergy. | Raymond Gray", desc: "Teams share one helpdesk — issues are logged, routed, and resolved together." },
-  { id: "03", title: "Governance & Reporting. | Raymond Gray", desc: "Audit trails, compliance schedules, and board-ready monthly reporting." },
-  { id: "04", title: "Consistent Standards. | Raymond Gray", desc: "The same UK-trained discipline applied across engineering, housekeeping, and hospitality." },
+  { id: "01", title: "Single Accountability.", desc: "One manager owns performance across all three pillars — no gaps, no ambiguity." },
+  { id: "02", title: "Service Synergy.", desc: "Teams share one helpdesk — issues are logged, routed, and resolved together." },
+  { id: "03", title: "Governance & Reporting.", desc: "Audit trails, compliance schedules, and board-ready monthly reporting." },
+  { id: "04", title: "Consistent Standards.", desc: "The same UK-trained discipline applied across engineering, housekeeping, and hospitality." },
 ];
 
 const PILLARS: Pillar[] = [
@@ -68,11 +68,11 @@ const PILLARS: Pillar[] = [
 ];
 
 const PHASES: TimelineStep[] = [
-  { phase: "Phase 01", title: "Discovery & Site Assessment | Raymond Gray", desc: "Confirming assets, areas, operating hours, and service volumes." },
-  { phase: "Phase 02", title: "Customised Proposal | Raymond Gray", desc: "Staffing matrix, SLA parameters, scope definition, and transparent pricing." },
-  { phase: "Phase 03", title: "Structured Mobilisation | Raymond Gray", desc: "Asset audits, team inductions, and systems setup for seamless go-live." },
-  { phase: "Phase 04", title: "Integrated Delivery | Raymond Gray", desc: "Live operations under one SLA, one helpdesk, one governance model." },
-  { phase: "Phase 05", title: "Monthly Reporting & Continuous Improvement | Raymond Gray", desc: "Performance data, compliance status, and forward capital outlook." },
+  { phase: "Phase 01", title: "Discovery & Site Assessment", desc: "Confirming assets, areas, operating hours, and service volumes." },
+  { phase: "Phase 02", title: "Customised Proposal", desc: "Staffing matrix, SLA parameters, scope definition, and transparent pricing." },
+  { phase: "Phase 03", title: "Structured Mobilisation", desc: "Asset audits, team inductions, and systems setup for seamless go-live." },
+  { phase: "Phase 04", title: "Integrated Delivery", desc: "Live operations under one SLA, one helpdesk, one governance model." },
+  { phase: "Phase 05", title: "Monthly Reporting & Continuous Improvement", desc: "Performance data, compliance status, and forward capital outlook." },
 ];
 
 const AUDIT_CHECKLIST = [

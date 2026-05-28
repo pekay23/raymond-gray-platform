@@ -9,6 +9,7 @@ const footerLinks = [
       { href: "/services/workplace", label: "Workplace Support" },
       { href: "/services/hospitality", label: "Hospitality & Housekeeping" },
       { href: "/services/vehicle-repairs", label: "EV & Automotive" },
+      { href: "/services/residential", label: "Residential Facility Management" },
       { href: "/services/specialist", label: "Specialist & Bespoke" },
     ],
   },
@@ -17,6 +18,7 @@ const footerLinks = [
     links: [
       { href: "/about", label: "About" },
       { href: "/services", label: "All Services" },
+      { href: "/industries", label: "Industries We Serve" },
       { href: "/portfolio", label: "Portfolio" },
       { href: "/updates", label: "Updates" },
       { href: "/faqs", label: "FAQs" },

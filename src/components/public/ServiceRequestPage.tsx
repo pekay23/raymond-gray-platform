@@ -104,7 +104,7 @@ export function ServiceRequestPage({
             <p className="rg-lede">{intro}</p>
           </Reveal>
           <Reveal delay={600}>
-            <Link href="/contact" className="rg-btn rg-btn-outline" style={{ width: "fit-content" }}>General Contact <span>→</span></Link>
+            <Link href="/contact" className="rg-btn rg-btn-outline w-full md:w-fit justify-center">General Contact <span>→</span></Link>
           </Reveal>
         </div>
       </section>
@@ -164,24 +164,24 @@ export function ServiceRequestPage({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-2">
                       <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Full Name *</label>
-                      <input name="name" value={formData.name} onChange={handleChange} required className="bg-rg-bg-2 border-b border-rg-line p-3 focus:border-rg-accent outline-none transition-colors" />
+                      <input name="name" value={formData.name} onChange={handleChange} required className="bg-rg-bg-2 border-b border-rg-line p-3 text-base focus:border-rg-accent outline-none transition-colors" />
                     </div>
                     <div className="flex flex-col gap-2">
                       <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Phone</label>
-                      <input name="phone" value={formData.phone} onChange={handleChange} className="bg-rg-bg-2 border-b border-rg-line p-3 focus:border-rg-accent outline-none transition-colors" />
+                      <input name="phone" value={formData.phone} onChange={handleChange} className="bg-rg-bg-2 border-b border-rg-line p-3 text-base focus:border-rg-accent outline-none transition-colors" />
                     </div>
                   </div>
                   <div className="flex flex-col gap-2">
                     <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Email Address *</label>
-                    <input name="email" type="email" value={formData.email} onChange={handleChange} required className="bg-rg-bg-2 border-b border-rg-line p-3 focus:border-rg-accent outline-none transition-colors" />
+                    <input name="email" type="email" value={formData.email} onChange={handleChange} required className="bg-rg-bg-2 border-b border-rg-line p-3 text-base focus:border-rg-accent outline-none transition-colors" />
                   </div>
                   <div className="flex flex-col gap-2">
                     <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Site / Location</label>
-                    <input name="address" value={formData.address} onChange={handleChange} className="bg-rg-bg-2 border-b border-rg-line p-3 focus:border-rg-accent outline-none transition-colors" />
+                    <input name="address" value={formData.address} onChange={handleChange} className="bg-rg-bg-2 border-b border-rg-line p-3 text-base focus:border-rg-accent outline-none transition-colors" />
                   </div>
                   <div className="flex flex-col gap-2">
                     <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Brief *</label>
-                    <textarea name="message" value={formData.message} onChange={handleChange} required placeholder="Describe the building, equipment, urgency, site condition, or support you need." className="bg-rg-bg-2 border-b border-rg-line p-3 min-h-[120px] focus:border-rg-accent outline-none transition-colors resize-none" />
+                    <textarea name="message" value={formData.message} onChange={handleChange} required placeholder="Describe the building, equipment, urgency, site condition, or support you need." className="bg-rg-bg-2 border-b border-rg-line p-3 text-base min-h-[120px] focus:border-rg-accent outline-none transition-colors resize-none" />
                   </div>
                   <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0, overflow: "hidden" }}>
                     <label htmlFor={`${serviceType}-website`}>Website</label>

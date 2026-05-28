@@ -6,7 +6,7 @@ import { SectionShell, DisplayHeading, Reveal } from "@/components/public";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
-  title: "Updates | Raymond Gray",
+  title: "Updates",
   description: "Stay informed with the latest news, project updates, and technical insights from Raymond Gray's facilities management and engineering teams.",
 };
 

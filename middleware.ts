@@ -34,12 +34,33 @@ export async function middleware(req: NextRequest) {
   );
 
   // IMPORTANT: do not run logic between client creation and getUser().
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const role = user?.app_metadata?.role as Role | undefined;
-  const status = user?.app_metadata?.status as string | undefined;
-  const isApproved = status === "APPROVED";
+  let user = null;
+  let role: Role | undefined;
+  let status: string | undefined;
+  let isApproved = false;
+
+  try {
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
+    role = user?.app_metadata?.role as Role | undefined;
+    status = user?.app_metadata?.status as string | undefined;
+    isApproved = status === "APPROVED";
+  } catch (err) {
+    const error = err as { code?: string; message?: string };
+    // If the refresh token is invalid, clear cookies and redirect to signin
+    if (error.code === "refresh_token_not_found" || error.message?.includes("Refresh Token Not Found")) {
+      const signInUrl = new URL("/signin", req.url);
+      res = NextResponse.redirect(signInUrl);
+      // We rely on the client redirecting and the signin page clearing local state, 
+      // but we can also attempt to clear the auth cookies explicitly.
+      req.cookies.getAll().forEach((cookie) => {
+        if (cookie.name.includes("sb-") && cookie.name.includes("-auth-token")) {
+          res.cookies.delete(cookie.name);
+        }
+      });
+      return res;
+    }
+  }
 
 
   // Authenticated user hitting /signin → send to their dashboard.

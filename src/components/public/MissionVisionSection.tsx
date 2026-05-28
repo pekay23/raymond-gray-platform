@@ -6,11 +6,11 @@ export function MissionVisionSection() {
     <SectionShell className="pt-0 pb-12!" data-screen-label="Mission & Vision">
       <div className="aspect-21/7 relative overflow-hidden mb-20">
         <Image
-          src="/images/sections/home/mission-vision-v2.webp"
-          alt="Cinematic macro photograph of a polished brass architectural compass on pristine drafting paper"
+          src="/images/sections/home/frontdeskwomansmiling.webp"
+          alt="Front desk woman smiling"
           fill
           sizes="100vw"
-          className="object-cover"
+          className="object-contain"
         />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-20">

@@ -55,7 +55,6 @@ export default function SettingsPage() {
   const [systemStatus, setSystemStatus] = useState<SystemStatus | null>(null);
   const [isStatusLoading, setIsStatusLoading] = useState(true);
 
-  const [financeLoading, setFinanceLoading] = useState(false);
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
   const [isAddingPayment, setIsAddingPayment] = useState(false);
   const [newPayment, setNewPayment] = useState<Partial<PaymentMethod>>({ type: 'BANK_TRANSFER' });
@@ -117,7 +116,6 @@ export default function SettingsPage() {
   };
 
   const handleSaveFinance = async (methodsToSave = paymentMethods) => {
-    setFinanceLoading(true);
     try {
       const res = await fetch("/api/admin/settings/finance", {
         method: "POST",
@@ -129,10 +127,8 @@ export default function SettingsPage() {
       } else {
         toast.error("Failed to save finance settings.");
       }
-    } catch (e) {
+    } catch {
       toast.error("An error occurred.");
-    } finally {
-      setFinanceLoading(false);
     }
   };
 

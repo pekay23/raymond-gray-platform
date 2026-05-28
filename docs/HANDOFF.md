@@ -156,6 +156,7 @@ Test logins (password `123`): `admin@raymondgray.com`, `tech@raymondgray.com`, `
 7. **Don't reintroduce the multi-preset theme system.** Two themes only. `src/app/api/admin/settings/theme/route.ts` + `src/lib/theme-defaults.ts` are dead and slated for removal (Phase 6).
 8. **Companies are optional.** Not every client is a company — individuals (one-off service) have `User.companyId = null`. `Task.companyId`, `Equipment.companyId` are all nullable. Keep company assignment optional in any new UI.
 9. **Env:** `.env` has `DATABASE_URL` (Supabase), `NEON_DATABASE_URL`, `SUPABASE_*`, `SUPABASE_SERVICE_ROLE_KEY`. `.env.local` has `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Scripts that need the public URL must load BOTH files (`dotenv` only loads `.env` by default — see the seed scripts).
+10. **Vercel Hobby Plan Limits:** Vercel Hobby accounts limit cron jobs to running once per day (e.g., `0 0 * * *`). Using a more frequent expression (like `*/15 * * * *`) in `vercel.json` will cause Vercel deployments to be completely rejected. If more frequent crons are needed, use an external service (GitHub Actions/cron-job.org) or upgrade to Vercel Pro.
 
 ---
 

@@ -114,9 +114,16 @@ async function resolveProfile(user: SupabaseUser): Promise<Profile | null> {
  */
 export const auth = cache(async (): Promise<AppSession | null> => {
   const supabase = createClient(await cookies());
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  
+  let user = null;
+  try {
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
+  } catch {
+    // Gracefully handle "refresh_token_not_found" or other auth errors by treating as unauthenticated
+    return null;
+  }
+
   if (!user) return null;
 
   const profile = await resolveProfile(user).catch(() => null);

@@ -134,6 +134,7 @@ export const clientConfig: PortalConfig = {
       label: "Client Portal",
       items: [
         { href: "/client/dashboard", label: "My Dashboard", icon: LayoutDashboard, exact: true },
+        { href: "/client/messages", label: "Messages", icon: MessageSquare },
         { href: "/client/requests", label: "My Requests", icon: FileText },
         { href: "/client/facilities", label: "My Facilities", icon: Building },
         { href: "/client/reports", label: "Service Reports", icon: BarChart3 },

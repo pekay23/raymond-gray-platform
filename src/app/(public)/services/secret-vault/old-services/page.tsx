@@ -35,62 +35,62 @@ interface VantaWindow extends Window {
 // Soft Services Data mapped to confirmed current webp assets
 const softServices = [
   { 
-    title: "Front desk and Help desk | Raymond Gray", 
+    title: "Front desk and Help desk", 
     desc: "Reception/front desk, visitor management, switchboard, helpdesk ticketing and concierge.",
     img: "/images/workethic.webp"
   },
   { 
-    title: "Manned security solutions | Raymond Gray", 
+    title: "Manned security solutions", 
     desc: "Uniformed guarding, reception security, patrols, keyholding, event security and 24/7 cover.",
     img: "/images/security.webp"
   },
   { 
-    title: "Canteen & corporate catering | Raymond Gray", 
+    title: "Canteen & corporate catering", 
     desc: "Staff canteens, boardroom/events catering, menu planning, HACCP-aligned operations.",
     img: "/images/catering.webp"
   },
   { 
-    title: "Landscaping & grounds maintenance | Raymond Gray", 
+    title: "Landscaping & grounds maintenance", 
     desc: "Lawn care, hedging, tree work, irrigation checks and paving upkeep.",
     img: "/images/landscaping.webp"
   },
   { 
-    title: "Waste Management | Raymond Gray", 
+    title: "Waste Management", 
     desc: "Segregation, bins & collections, recycling and compliant disposal.",
     img: "/images/waste.webp"
   },
   { 
-    title: "Travel management solutions | Raymond Gray", 
+    title: "Travel management solutions",
     desc: "Flights, hotels & apartments, visas, ground transport, group bookings and travel policy compliance.",
     img: "/images/travel.webp"
   },
   { 
-    title: "Events management & coordination | Raymond Gray", 
+    title: "Events management & coordination", 
     desc: "Venue sourcing, catering, AV/production, staffing, guest logistics and run-of-show coordination.",
     img: "/images/events.webp"
   },
   { 
-    title: "Pest control / fumigation | Raymond Gray", 
+    title: "Pest control / fumigation",
     desc: "Preventive treatments, targeted eradication, monitoring and proofing.",
     img: "/images/fumigation.webp"
   },
   { 
-    title: "Mail, dispatch & logistics | Raymond Gray", 
+    title: "Mail, dispatch & logistics",
     desc: "On-site mailroom, courier dispatch, inter-office pouch runs, last-mile deliveries and tracked errands.",
     img: "/images/msil.webp"
   },
   { 
-    title: "Real estate services | Raymond Gray", 
+    title: "Real estate services",
     desc: "Valuations, listings, tenanting and lease support for owners & investors.",
     img: "/images/realest.webp"
   },
   { 
-    title: "Insurance & risk management | Raymond Gray", 
+    title: "Insurance & risk management",
     desc: "Property & fleet insurance placement, renewals, claims handling and risk surveys.",
     img: "/images/insurance.webp"
   },
   { 
-    title: "Cleaning and janitorial | Raymond Gray", 
+    title: "Cleaning and janitorial",
     desc: "Daily & periodic cleaning, deep cleans, washroom hygiene and consumables.",
     img: "/images/cleaning.webp"
   },
@@ -155,7 +155,7 @@ export default function OldServicesPage() {
       )}
       
       {/* VAULT LOCKOUT BANNER */}
-      <div className="fixed top-0 left-0 w-full z-[100] bg-red-600 text-white text-center py-3 text-sm font-bold flex items-center justify-center gap-3 border-b border-red-700">
+      <div className="fixed top-0 left-0 w-full z-100 bg-red-600 text-white text-center py-3 text-sm font-bold flex items-center justify-center gap-3 border-b border-red-700">
         <AlertTriangle className="w-4 h-4" />
         RESTORED HISTORICAL INTERFACE: &quot;Old Services&quot; 
         <Link href="/services/secret-vault" className="underline ml-2 text-white hover:opacity-80">Return to Vault Dashboard</Link>

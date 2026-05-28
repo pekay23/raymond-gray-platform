@@ -19,12 +19,12 @@ export const metadata: Metadata = {
 const MISSION_VISION: FeatureItem[] = [
   {
     id: "Mission",
-    title: "Our Mission. | Raymond Gray",
+    title: "Our Mission.",
     desc: "Deliver end-to-end building services — from finishing to full lifecycle management — with uncompromising quality, innovation, and sustainability.",
   },
   {
     id: "Vision",
-    title: "Our Vision. | Raymond Gray",
+    title: "Our Vision.",
     desc: "Redefine facility management in Africa by providing integrated solutions that enhance safety, efficiency, and workplace experience.",
   },
 ];
