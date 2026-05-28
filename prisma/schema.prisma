@@ -139,6 +139,10 @@ model User {
 
   digitalCard      DigitalIdCard?
 
+  // Messaging
+  sentMessages     Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+
   @@index([companyId])
   @@index([baseFacilityId])
 }
@@ -181,6 +185,8 @@ model Notification {
   @@index([userId])
   @@index([read])
   @@index([createdAt])
+  // Serves the notification-center query (filter by userId, sort by createdAt desc).
+  @@index([userId, createdAt])
 }
 
 model Account {
@@ -634,4 +640,20 @@ model Invoice {
 
   @@index([taskId])
   @@index([status])
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  senderId   String
+  sender     User     @relation("SentMessages", fields: [senderId], references: [id])
+  receiverId String
+  receiver   User     @relation("ReceivedMessages", fields: [receiverId], references: [id])
+  type       String   @default("AUDIO") // AUDIO or TEXT
+  content    String   @db.Text
+  createdAt  DateTime @default(now())
+  read       Boolean  @default(false)
+
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([createdAt])
 }

@@ -117,19 +117,10 @@ export const auth = cache(async (): Promise<AppSession | null> => {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) {
-    console.log("[AUTH DEBUG] No user returned from supabase.auth.getUser()");
-    return null;
-  }
+  if (!user) return null;
 
-  const profile = await resolveProfile(user).catch((e) => {
-    console.error("[AUTH DEBUG] resolveProfile threw an error:", e);
-    return null;
-  });
-  if (!profile) {
-    console.log("[AUTH DEBUG] resolveProfile returned null for user:", user.email);
-    return null;
-  }
+  const profile = await resolveProfile(user).catch(() => null);
+  if (!profile) return null;
 
   let finalProfile = profile;
 

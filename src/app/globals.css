@@ -787,6 +787,14 @@
   background-color: color-mix(in oklch, var(--portal-accent), transparent 90%) !important;
 }
 
+.rg-portal .border-rg-accent-2\/20 {
+  border-color: color-mix(in oklch, var(--rg-accent-2), transparent 80%) !important;
+}
+
+.rg-portal .bg-rg-accent-2\/10 {
+  background-color: color-mix(in oklch, var(--rg-accent-2), transparent 90%) !important;
+}
+
 .rg-portal .hover\:bg-primary:hover {
   background-color: var(--portal-accent) !important;
 }

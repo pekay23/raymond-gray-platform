@@ -2,6 +2,50 @@
 
 _Last updated: 2026-05-28. **Gates now ALL GREEN: `bunx tsc --noEmit` 0 errors · `bun run lint` 0 errors (25 warnings) · `bun run test` 7/7 · `bun run build` green.** See the audit section directly below — the older snapshot's "all green / lint fixed / 2FA done" claims were inaccurate at the time and have since been genuinely resolved._
 
+## Back-nav + recommended follow-ups (2026-05-28, session 2)
+
+- **Back navigation on all portal sub-pages** — `PortalHeader` now renders an automatic back button on any non-root page (derived from the portal's nav config; root/dashboard pages don't get one), so every `new`/`[id]`/detail page can return. `router.back()`. Also fixed the latent `PageHeader.backHref` (it was accepted but never rendered).
+- **Edge-swipe-to-go-back** — new `EdgeSwipeBack` (mounted in `PortalShell`): a left-edge (<28px) rightward swipe triggers `router.back()`, for touch + standalone-PWA where the browser gesture is unavailable.
+- **Dialog a11y warnings cleared** — added `aria-describedby={undefined}` (Radix-sanctioned opt-out for self-describing form dialogs) to all 11 admin `DialogContent`s (companies, companies/[id], equipment, inventory, shifts, tasks, users, PublishedIdCardsTable).
+- **Pagination (client-side)** — new `usePagination` hook + `Pagination` component (clamps during render, no setState-in-effect). Applied to `companies`, `equipment`, `inquiries`, `inventory`. `users` and `vehicle-bookings` already had pagination. Caps rendered DOM rows (mobile perf); server-side payload reduction remains the documented upgrade in `PAGINATION_PLAN.md`.
+- **DB**: `prisma db push` ran clean — already in sync (notification index present).
+- Note: page-level **status badges** for domain statuses (company `ACTIVE/PROSPECT`, equipment `OPERATIONAL/DOWN`) were left as inline maps — they're not in the central `status-colors.ts` `STATUS_MAP`; routing them through the helper would require extending it (cosmetic, deferred).
+
+## Mobile / responsive + brand + a11y pass (2026-05-28)
+
+Worked over the whole `(portal)` after another agent's feature commit (`fd96a6a`). All gates green after.
+
+**Mobile ergonomics (systemic — affects every portal page)**
+- New thumb-zone **bottom nav** (`MobileBottomNav`, wired into `PortalShell`): 4 primary destinations + "More" (opens the drawer). Mobile/tablet only; desktop keeps the sidebar.
+- **44px touch targets** via a single `@media (pointer: coarse)` rule in `globals.css` scoped to `.rg-portal` (lifts the `Button` primitive + form controls on touch devices only; desktop stays compact).
+- **Safe-area insets** on the sticky header + bottom nav (`env(safe-area-inset-*)`); `<main>` gets `pb-24` on mobile so the bar never covers content.
+- `PageHeader` action row now wraps on narrow screens.
+
+**Nav cleanup (2026-05-28, follow-up)**
+- Removed the redundant top-left hamburger on mobile — the bottom-nav **"More" is now the single drawer trigger**.
+- Breadcrumbs are **desktop-only**; the mobile header shows the portal name for context.
+
+**Responsive list pages** — added the `hidden md:block` table + `md:hidden` card pattern to `admin/companies`, `equipment`, `inquiries`, `inventory`, `updates` (per-row `ConfirmModal`s consolidated to one shared modal). `admin/users`, `admin/vehicle-bookings`, `admin/discovery` already had mobile views. Detail pages (`client/requests/[id]`, `technician/jobs/[id]`, `vehicle-jobs/[id]`) use 2-col label/value tables — already mobile-friendly, left as-is.
+
+**Security**
+- TOTP secret **encrypted at rest** (AES-256-GCM, key derived from `NEXTAUTH_SECRET`; legacy plaintext passes through via an `enc:v1:` prefix so existing 2FA users keep working). Decrypt wired into setup/verify/login-verify/disable + `completeTwoFactorLogin`.
+- **Disable now re-verifies identity** — `/api/auth/totp/disable` requires a valid current code; `TotpSecurityCard` prompts for it.
+- Bonus: stop-impersonation redirect fixed (homepage → `/admin/dashboard`).
+
+**Brand tokens** — decorative off-brand colors mapped to semantic tokens: impersonation banner (`accent`), offline/sync chips (`warning`/`info`), security cards, tech/inquiry type badges, updates CTA + publish state, `ServiceDashboard` success metrics, `LiveMap` markers (`primary`/`info`/`destructive`), `technician-monitor`, `FiscalControls`, `AssignTech`, `StatusToggle`. **Preserved by design:** the multi-hue `status-colors.ts` palette and `ServiceDashboard`'s per-service-area `accentMap` (wayfinding + recharts hex).
+
+**A11y** — `aria-label`s added to icon-only buttons across companies/discovery/technician-monitor/updates/passkeys; `MobileSheet` got a `SheetDescription` (clears a Radix dialog warning).
+
+**Logo** — sidebar `<img>` → `next/image` with `priority` and intrinsic ratios; rendered size unchanged.
+
+**Perf** — added composite `Notification @@index([userId, createdAt])` for the notification-center query. **Run `bunx prisma db push` to apply.** Remaining `/api/notifications` latency (~1.7s in dev) is dev→remote-Supabase round-trips (`auth()` profile lookup + query), not the query itself.
+
+**Still open (documented, not done)**
+- **Pagination** for heavy admin tables — full design in `docs/plans/PAGINATION_PLAN.md` (not implemented; tables currently load all rows + client-filter).
+- **Admin form-dialog descriptions** — `companies`, `companies/[id]`, `equipment`, `inventory`, `shifts`, `tasks`, `users`, `PublishedIdCardsTable` dialogs still emit the dev-only `aria-describedby` warning when opened (add a `DialogDescription` to each).
+- Page-level status colors (e.g. `client/requests/[id]`, `billing`, `hse`) could adopt `statusBadgeClasses()` for consistency.
+- `prisma db push` pending for the new index.
+
 ## ⚠ Independent audit & corrections (2026-05-27)
 
 A full audit found the tree was **NOT green** as the snapshot further below claimed — `bun run build`, `bunx tsc --noEmit`, and `bun run test` were all FAILING. Fixed (all three now pass):

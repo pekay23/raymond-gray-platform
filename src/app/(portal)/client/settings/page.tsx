@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import { Mail, Shield } from "lucide-react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { AvatarUpload } from "@/components/portal/AvatarUpload";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { PasskeySecurityCard } from "@/components/portal/PasskeySecurityCard";
@@ -27,6 +27,8 @@ export default async function ClientSettingsPage() {
   if (!session) {
     redirect("/signin?callbackUrl=/client/settings");
   }
+
+  const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { image: true } });
 
   const discoveryReports = await prisma.discoveryReport.findMany({
     where: { clientId: session.user.id },
@@ -57,9 +59,7 @@ export default async function ClientSettingsPage() {
         <TabsContent value="account" className="space-y-6 animate-in fade-in-50 duration-500">
           <SectionCard title="Profile" icon={Shield}>
             <div className="flex items-center gap-4">
-              <Avatar className="h-16 w-16 text-xl font-bold bg-primary/10">
-                <AvatarFallback>{initials}</AvatarFallback>
-              </Avatar>
+              <AvatarUpload userId={session.user.id} initialImage={me?.image} initials={initials} />
               <div>
                 <h2 className="text-xl font-bold text-foreground">{session.user.name}</h2>
                 <div className="flex items-center gap-2 mt-1">

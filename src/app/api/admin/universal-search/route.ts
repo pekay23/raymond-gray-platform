@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import { HIDDEN_ROLES } from "@/lib/types";
+import { Role } from "@/generated/prisma";
 
 export async function GET(req: Request) {
   const session = await auth();
@@ -42,6 +44,7 @@ export async function GET(req: Request) {
       }),
       prisma.user.findMany({
         where: {
+          role: { notIn: HIDDEN_ROLES as Role[] },
           OR: [
             { name: { contains: query, mode: 'insensitive' } },
             { email: { contains: query, mode: 'insensitive' } }

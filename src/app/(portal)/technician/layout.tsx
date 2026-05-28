@@ -13,8 +13,9 @@ export default async function TechnicianLayout({ children }: { children: React.R
 
   return (
     <PortalShell 
-      portalType="technician" 
-      userName={session.user.name ?? "User"} 
+      portalType="technician"
+      userId={session.user.id}
+      userName={session.user.name ?? "User"}
       userRole={session.user.role}
       isImpersonating={!!session.user.originalAdminId}
       displayId={session.user.displayId ?? undefined}

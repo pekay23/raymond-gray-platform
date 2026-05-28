@@ -13,8 +13,9 @@ export default async function ClientLayout({ children }: { children: React.React
 
   return (
     <PortalShell 
-      portalType="client" 
-      userName={session.user.name ?? "User"} 
+      portalType="client"
+      userId={session.user.id}
+      userName={session.user.name ?? "User"}
       userRole={session.user.role}
       isImpersonating={!!session.user.originalAdminId}
       displayId={session.user.displayId ?? undefined}

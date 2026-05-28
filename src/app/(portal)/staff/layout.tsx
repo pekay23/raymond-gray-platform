@@ -13,8 +13,9 @@ export default async function StaffLayout({ children }: { children: React.ReactN
 
   return (
     <PortalShell 
-      portalType="staff" 
-      userName={session.user.name ?? "User"} 
+      portalType="staff"
+      userId={session.user.id}
+      userName={session.user.name ?? "User"}
       userRole={session.user.role}
       isImpersonating={!!session.user.originalAdminId}
       staffDepartment={session.user.staffDepartment}

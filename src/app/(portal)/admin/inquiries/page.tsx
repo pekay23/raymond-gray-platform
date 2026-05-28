@@ -8,6 +8,8 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import { Pagination } from "@/components/portal/Pagination";
+import { usePagination } from "@/hooks/usePagination";
 import { statusBadgeClasses } from "@/lib/status-colors";
 
 interface LedgerItem {
@@ -60,6 +62,8 @@ export default function MasterLedgerPage() {
     return matchesSearch && matchesFilter;
   });
 
+  const { page, setPage, totalPages, paged, total, pageSize } = usePagination(filteredLedger, 12);
+
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       {/* HEADER SECTION */}
@@ -69,74 +73,77 @@ export default function MasterLedgerPage() {
           <p className="text-muted-foreground font-medium mt-1">All facility and vehicle requests in one place.</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-          {/* Filter dropdown */}
-          <div className="relative">
-            <select 
-              className="h-10 pl-4 pr-8 rounded-xl border border-border bg-background text-sm font-bold text-foreground appearance-none cursor-pointer outline-none focus:ring-2 focus:ring-primary/20"
-              value={filterType}
-              onChange={(e) => setFilterType(e.target.value)}
-            >
-              <option value="ALL">All Service Types</option>
-              <option value="Facility Inquiry">Facilities</option>
-              <option value="Vehicle Service">Vehicles</option>
-            </select>
-            <Filter className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
-          </div>
-
-          <div className="relative flex-1 md:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
-            <Input
-              type="text"
-              placeholder="Search by keyword or ID..."
-              className="pl-10 h-10 rounded-xl"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
-          
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={fetchLedger}
-            disabled={isLoading}
-            className="rounded-xl"
-            aria-label="Refresh"
-          >
-            <RefreshCcw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
-          </Button>
-        </div>
+        <Button
+          variant="outline"
+          size="icon"
+          onClick={fetchLedger}
+          disabled={isLoading}
+          className="rounded-xl"
+          aria-label="Refresh"
+        >
+          <RefreshCcw className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
+        </Button>
       </div>
+
+      <div className="space-y-4">
+        <div className="flex gap-2 p-1.5 bg-muted/40 rounded-2xl overflow-x-auto md:flex-wrap md:overflow-visible no-scrollbar mb-4 w-fit md:w-auto">
+          {[
+            { value: "ALL", label: "All Service Types" },
+            { value: "Facility Inquiry", label: "Facilities" },
+            { value: "Vehicle Service", label: "Vehicles" }
+          ].map((tab) => (
+            <button
+              key={tab.value}
+              onClick={() => setFilterType(tab.value)}
+              className={`px-4 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all ${
+                filterType === tab.value 
+                  ? 'bg-background text-foreground shadow-sm ring-1 ring-border/50' 
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
 
       {isLoading ? (
         <div className="p-24 text-center">
           <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-50 mb-4" />
           <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading requests...</p>
         </div>
-      ) : filteredLedger.length === 0 ? (
-        <Card className="rounded-3xl p-20 text-center">
-          <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <ClipboardList className="w-8 h-8 text-muted-foreground/30" />
-          </div>
-          <h3 className="text-xl font-bold text-foreground">No Records Found</h3>
-          <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">Adjust filters or search criteria.</p>
-        </Card>
       ) : (
         <Card className="p-0 overflow-hidden shadow-sm border-border/60">
-          <div className="hidden overflow-x-auto md:block">
-            <Table className="min-w-[1000px]">
-              <TableHeader>
-                <TableRow className="border-b border-border/50 bg-muted/30 hover:bg-muted/30">
-                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">ID & Date</TableHead>
-                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Requestor</TableHead>
-                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Category</TableHead>
-                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Summary</TableHead>
-                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Status</TableHead>
-                  <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Review</TableHead>
-                </TableRow>
-              </TableHeader>
+          <div className="flex items-center gap-3 border-b border-border/60 px-5 py-4">
+            <div className="relative flex-1 max-w-sm">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
+              <Input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search by keyword or ID..." className="h-10 rounded-xl pl-10" />
+            </div>
+          </div>
+          
+          {filteredLedger.length === 0 ? (
+            <div className="p-16 text-center">
+              <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <ClipboardList className="w-8 h-8 text-muted-foreground/30" />
+              </div>
+              <h3 className="text-xl font-bold text-foreground">No Records Found</h3>
+              <p className="text-muted-foreground mt-2 font-medium max-w-xs mx-auto">Adjust filters or search criteria.</p>
+            </div>
+          ) : (
+            <>
+              <div className="hidden overflow-x-auto md:block">
+                <Table className="min-w-[1000px]">
+                  <TableHeader>
+                    <TableRow className="border-b border-border/50 bg-muted/30 hover:bg-muted/30">
+                      <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">ID & Date</TableHead>
+                      <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Requestor</TableHead>
+                      <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Category</TableHead>
+                      <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Summary</TableHead>
+                      <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Status</TableHead>
+                      <TableHead className="p-5 text-[11px] font-bold text-muted-foreground uppercase tracking-widest text-right">Review</TableHead>
+                    </TableRow>
+                  </TableHeader>
               <TableBody>
-                {filteredLedger.map((item) => (
+                {paged.map((item) => (
                   <TableRow key={item.id} className="group hover:bg-muted/30 transition-colors">
                     <TableCell className="p-5">
                       <div className="flex flex-col">
@@ -157,7 +164,7 @@ export default function MasterLedgerPage() {
                     <TableCell className="p-5">
                       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold border uppercase tracking-wide ${
                         item.type === "Vehicle Service" 
-                          ? "bg-accent/10 text-accent border-accent/20"
+                          ? "bg-indigo-500/10 text-indigo-500 border-indigo-500/20"
                           : "bg-primary/10 text-primary border-primary/20"
                       }`}>
                         {item.type === "Vehicle Service" ? <Car className="w-3 h-3" /> : <Building className="w-3 h-3" />}
@@ -195,16 +202,26 @@ export default function MasterLedgerPage() {
 
           {/* Mobile card list */}
           <div className="divide-y divide-border/60 md:hidden">
-            {filteredLedger.map((item) => (
+            {paged.map((item) => (
               <Link key={item.id} href={item.link} className="block p-4 hover:bg-muted/30">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-foreground">{item.name}</p>
                     <p className="truncate text-[11px] text-muted-foreground">{item.email}</p>
                   </div>
-                  <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase border tracking-wider ${statusBadgeClasses(item.status)}`}>
-                    {item.status}
-                  </span>
+                  <div className="flex flex-col items-end gap-1.5 shrink-0">
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase border tracking-wider ${statusBadgeClasses(item.status)}`}>
+                      {item.status}
+                    </span>
+                    <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-bold border uppercase tracking-wide ${
+                        item.type === "Vehicle Service" 
+                        ? "bg-indigo-500/10 text-indigo-500 border-indigo-500/20"
+                        : "bg-primary/10 text-primary border-primary/20"
+                    }`}>
+                      {item.type === "Vehicle Service" ? <Car className="w-2.5 h-2.5" /> : <Building className="w-2.5 h-2.5" />}
+                      {item.type}
+                    </span>
+                  </div>
                 </div>
                 <p className="mt-2 line-clamp-2 text-xs italic text-muted-foreground">&quot;{item.summary}&quot;</p>
                 <div className="mt-2 flex items-center justify-between gap-2 text-[10px]">
@@ -214,8 +231,14 @@ export default function MasterLedgerPage() {
               </Link>
             ))}
           </div>
+              <div className="p-4 pt-0">
+                <Pagination page={page} totalPages={totalPages} total={total} pageSize={pageSize} onPageChange={setPage} />
+              </div>
+            </>
+          )}
         </Card>
       )}
+      </div>
       
       <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-30 py-6">
         Request Log

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
+  ArrowLeft,
   Bell,
   Building,
   Car,
@@ -13,7 +14,6 @@ import {
   HardDrive,
   Inbox,
   Loader2,
-  Menu,
   Search,
   TrendingUp,
   User,
@@ -36,7 +36,8 @@ import type { NavItem, PortalConfig } from "./portal-config";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface PortalHeaderProps {
-  onMenuClick: () => void;
+  /** Retained for compatibility; the mobile menu now opens from the bottom-nav "More". */
+  onMenuClick?: () => void;
   config: PortalConfig;
   isImpersonating?: boolean;
   userName?: string;
@@ -106,7 +107,7 @@ function formatNotificationTime(value: string) {
   });
 }
 
-export function PortalHeader({ onMenuClick, config, isImpersonating, userName }: PortalHeaderProps) {
+export function PortalHeader({ config, isImpersonating, userName }: PortalHeaderProps) {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showCommand, setShowCommand] = useState(false);
@@ -117,6 +118,16 @@ export function PortalHeader({ onMenuClick, config, isImpersonating, userName }:
   const router = useRouter();
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
+
+  // Root (top-level nav) destinations don't get a back button; every other
+  // sub-page (new/[id]/detail) does. Keeps "back" available on all portal
+  // pages without editing each one.
+  const isRootPage = useMemo(() => {
+    const roots = new Set<string>([config.dashboardPath, config.settingsPath]);
+    config.navSections.forEach((section) => section.items.forEach((item) => roots.add(item.href)));
+    return roots.has(pathname);
+  }, [config, pathname]);
+  const showBack = !isRootPage && pathname.split("/").filter(Boolean).length > 1;
 
   const navItems = useMemo(
     () =>
@@ -253,20 +264,26 @@ export function PortalHeader({ onMenuClick, config, isImpersonating, userName }:
           </div>
         )}
         <div className="flex min-h-16 w-full items-center justify-between px-4 lg:px-6">
-          <div className="flex min-w-0 items-center gap-3 overflow-hidden">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-lg"
-            onClick={onMenuClick}
-            className="-ml-2 lg:hidden"
-            aria-label="Open navigation"
-          >
-            <Menu className="size-5" />
-          </Button>
-
-          <Breadcrumbs />
-        </div>
+          <div className="flex min-w-0 items-center gap-2 overflow-hidden sm:gap-3">
+            {showBack && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-lg"
+                onClick={() => router.back()}
+                className="-ml-2 shrink-0"
+                aria-label="Go back"
+              >
+                <ArrowLeft className="size-5" />
+              </Button>
+            )}
+            {/* Mobile: portal name for context (full menu lives in the bottom-nav "More").
+                Desktop: breadcrumb trail. */}
+            <span className="truncate font-(family-name:--portal-display) text-base font-bold text-foreground lg:hidden">
+              {config.portalName}
+            </span>
+            <Breadcrumbs className="hidden lg:flex" />
+          </div>
 
         <div className="flex shrink-0 items-center gap-2">
           <Button

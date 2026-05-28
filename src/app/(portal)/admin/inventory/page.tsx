@@ -15,6 +15,8 @@ import {
   Table, TableHeader, TableBody, TableRow, TableHead, TableCell
 } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Pagination } from "@/components/portal/Pagination";
+import { usePagination } from "@/hooks/usePagination";
 import { ConfirmModal } from "@/components/ConfirmModal";
 
 interface InventoryItem {
@@ -179,6 +181,8 @@ export default function InventoryVaultPage() {
     item.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
     item.category.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const { page, setPage, totalPages, paged, total, pageSize } = usePagination(filteredItems, 12);
 
   const lowStockCount = items.filter(i => i.quantity <= i.minQuantity).length;
   const totalValue = items.reduce((acc, item) => acc + ((item.quantity || 0) * (item.cost || 0)), 0);
@@ -359,7 +363,7 @@ export default function InventoryVaultPage() {
                 </TableRow>
               </TableHeader>
               <TableBody className="divide-y divide-border/30">
-                {filteredItems.map((item) => {
+                {paged.map((item) => {
                   const isLow = item.quantity <= item.minQuantity;
 
                   return (
@@ -425,7 +429,7 @@ export default function InventoryVaultPage() {
 
           {/* Mobile card list */}
           <div className="space-y-3 p-4 md:hidden">
-            {filteredItems.map((item) => {
+            {paged.map((item) => {
               const isLow = item.quantity <= item.minQuantity;
               return (
                 <div key={item.id} className="rounded-2xl border border-border bg-card p-4">
@@ -455,6 +459,10 @@ export default function InventoryVaultPage() {
               );
             })}
           </div>
+
+          <div className="px-4">
+            <Pagination page={page} totalPages={totalPages} total={total} pageSize={pageSize} onPageChange={setPage} />
+          </div>
           </>
         )}
 
@@ -470,7 +478,7 @@ export default function InventoryVaultPage() {
 
       {/* ADD ITEM DIALOG */}
       <Dialog open={showAddDialog} onOpenChange={(open) => { if (!open) setShowAddDialog(false); }}>
-        <DialogContent className="sm:max-w-lg p-0 gap-0 rounded-2xl" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-lg p-0 gap-0 rounded-2xl" showCloseButton={false}>
           <DialogHeader className="p-8 pb-0">
             <div className="flex justify-between items-center">
               <div>
@@ -514,7 +522,7 @@ export default function InventoryVaultPage() {
 
       {/* EDIT ITEM DIALOG */}
       <Dialog open={!!editingItem} onOpenChange={(open) => { if (!open) setEditingItem(null); }}>
-        <DialogContent className="sm:max-w-lg p-0 gap-0 rounded-2xl" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-lg p-0 gap-0 rounded-2xl" showCloseButton={false}>
           <DialogHeader className="p-8 pb-0">
             <div className="flex justify-between items-center">
               <div>

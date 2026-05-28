@@ -64,17 +64,17 @@ export function FiscalControls({
 
   return (
     <Card className="overflow-hidden border-border/50 shadow-xl bg-card group">
-      <CardHeader className="bg-emerald-500/5 border-b border-border/50 p-5 flex flex-row items-center justify-between">
+      <CardHeader className="bg-success/5 border-b border-border/50 p-5 flex flex-row items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-xl bg-success/10 text-success flex items-center justify-center group-hover:scale-105 transition-transform">
             <Wallet className="w-5 h-5" />
           </div>
           <CardTitle className="text-xs font-black uppercase tracking-widest text-foreground">Financial Details</CardTitle>
         </div>
         
         <div className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${
-          paymentStatus === "PAID" ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-600" :
-          paymentStatus === "PARTIAL" ? "bg-amber-500/10 border-amber-500/20 text-amber-600" :
+          paymentStatus === "PAID" ? "bg-success/10 border-success/20 text-success" :
+          paymentStatus === "PARTIAL" ? "bg-warning/10 border-warning/20 text-warning" :
           "bg-slate-500/10 border-slate-500/20 text-slate-500"
         }`}>
           {paymentStatus}
@@ -155,7 +155,7 @@ export function FiscalControls({
         <Button
           onClick={handleSave}
           disabled={isLoading}
-          className="w-full h-11 rounded-xl gap-2 font-black uppercase tracking-widest text-xs shadow-xl shadow-emerald-500/20 hover:bg-emerald-600 transition-all active:scale-[0.98]"
+          className="w-full h-11 rounded-xl gap-2 font-black uppercase tracking-widest text-xs shadow-xl shadow-success/20 hover:bg-success transition-all active:scale-[0.98]"
         >
           {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           Save Details

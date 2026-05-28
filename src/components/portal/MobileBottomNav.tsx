@@ -37,10 +37,10 @@ export function MobileBottomNav({ config, onMenuClick }: MobileBottomNavProps) {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium leading-tight transition-colors",
+              "flex min-h-12 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 mx-1 my-1 rounded-2xl text-[10px] font-medium leading-tight transition-colors",
               active
-                ? "text-primary"
-                : "text-sidebar-foreground/60 hover:text-sidebar-foreground"
+                ? "bg-primary/10 text-primary"
+                : "text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/50"
             )}
           >
             <item.icon className="size-5 shrink-0" />
@@ -51,7 +51,7 @@ export function MobileBottomNav({ config, onMenuClick }: MobileBottomNavProps) {
       <button
         type="button"
         onClick={onMenuClick}
-        className="flex min-h-14 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-[10px] font-medium leading-tight text-sidebar-foreground/60 transition-colors hover:text-sidebar-foreground"
+        className="flex min-h-12 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 mx-1 my-1 rounded-2xl text-[10px] font-medium leading-tight text-sidebar-foreground/60 transition-colors hover:text-sidebar-foreground hover:bg-sidebar-accent/50"
         aria-label="Open full menu"
       >
         <Menu className="size-5 shrink-0" />

@@ -25,9 +25,9 @@ function createLucideIcon(lucideComponent: React.ReactNode, colorClass: string) 
 }
 
 const icons = {
-  FACILITY: createLucideIcon(<Building className="w-4 h-4" />, "bg-emerald-600"),
-  VEHICLE: createLucideIcon(<Car className="w-4 h-4" />, "bg-indigo-600"),
-  TECH_LOCATION: createLucideIcon(<Navigation className="w-4 h-4 rotate-45" />, "bg-red-500"),
+  FACILITY: createLucideIcon(<Building className="w-4 h-4" />, "bg-primary"),
+  VEHICLE: createLucideIcon(<Car className="w-4 h-4" />, "bg-info"),
+  TECH_LOCATION: createLucideIcon(<Navigation className="w-4 h-4 rotate-45" />, "bg-destructive"),
   DEFAULT: createLucideIcon(<MapPin className="w-4 h-4" />, "bg-slate-600")
 };
 
@@ -107,9 +107,9 @@ export default function LiveMap() {
 
       {/* Overlays */}
       <div className="absolute bottom-4 right-4 z-1000 flex flex-col gap-2 bg-background/90 backdrop-blur-md px-3 py-2 rounded-xl border border-border/60 shadow-lg text-[10px] font-black uppercase tracking-widest">
-        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-emerald-600"></div> Facility Request</div>
-        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-indigo-600"></div> Vehicle Service</div>
-        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-red-500"></div> Technician</div>
+        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-primary"></div> Facility Request</div>
+        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-info"></div> Vehicle Service</div>
+        <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-destructive"></div> Technician</div>
       </div>
     </Card>
   );

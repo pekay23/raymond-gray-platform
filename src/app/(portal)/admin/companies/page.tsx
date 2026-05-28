@@ -7,6 +7,8 @@ import { toast } from "sonner";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { KpiCard } from "@/components/portal/KpiCard";
 import { SectionCard } from "@/components/portal/SectionCard";
+import { Pagination } from "@/components/portal/Pagination";
+import { usePagination } from "@/hooks/usePagination";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -87,6 +89,8 @@ export default function AdminCompaniesPage() {
     return matchesText && (!statusFilter || c.status === statusFilter);
   });
 
+  const { page, setPage, totalPages, paged, total, pageSize } = usePagination(filtered, 12);
+
   const totals = {
     companies: companies.length,
     active: companies.filter((c) => c.status === "ACTIVE").length,
@@ -110,7 +114,7 @@ export default function AdminCompaniesPage() {
       </div>
 
       <div className="space-y-4">
-        <div className="flex gap-2 overflow-x-auto pb-2 -mb-2 no-scrollbar">
+        <div className="flex gap-2 overflow-x-auto md:flex-wrap md:overflow-visible pb-2 -mb-2 md:pb-0 md:mb-0 no-scrollbar">
           {[
             { value: "", label: "All Companies" },
             { value: "ACTIVE", label: "Active" },
@@ -163,7 +167,7 @@ export default function AdminCompaniesPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filtered.map((c) => (
+                {paged.map((c) => (
                   <TableRow key={c.id} className="group">
                     <TableCell className="pl-5">
                       <Link href={`/admin/companies/${c.id}`} className="flex items-center gap-3">
@@ -198,7 +202,7 @@ export default function AdminCompaniesPage() {
 
           {/* Mobile card list */}
           <div className="space-y-3 md:hidden">
-            {filtered.map((c) => (
+            {paged.map((c) => (
               <div key={c.id} className="rounded-2xl border border-border bg-card p-4">
                 <div className="flex items-start justify-between gap-3">
                   <Link href={`/admin/companies/${c.id}`} className="flex min-w-0 items-center gap-3">
@@ -228,6 +232,8 @@ export default function AdminCompaniesPage() {
               </div>
             ))}
           </div>
+
+          <Pagination page={page} totalPages={totalPages} total={total} pageSize={pageSize} onPageChange={setPage} />
           </>
         )}
         </SectionCard>
@@ -246,7 +252,7 @@ export default function AdminCompaniesPage() {
       </div>
 
       <Dialog open={showForm} onOpenChange={setShowForm}>
-        <DialogContent className="sm:max-w-lg rounded-2xl" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-lg rounded-2xl" showCloseButton={false}>
           <DialogHeader className="flex-row items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold"><Building className="h-5 w-5 text-primary" /> New Company</DialogTitle>
             <Button variant="ghost" size="icon" onClick={() => setShowForm(false)} className="rounded-xl"><X className="h-4 w-4" /></Button>

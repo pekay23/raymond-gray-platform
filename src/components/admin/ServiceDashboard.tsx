@@ -122,8 +122,8 @@ export function ServiceDashboard({
         {[
           { label: "Total Requests", value: stats.total, icon: FileText, color: "text-foreground" },
           { label: "In Progress", value: stats.active, icon: Clock, color: theme.text },
-          { label: "Revenue", value: stats.revenue ? `GHS ${stats.revenue.toLocaleString()}` : "—", icon: Zap, color: "text-emerald-500" },
-          { label: "Completed", value: stats.resolved, icon: CheckCircle, color: "text-emerald-500" },
+          { label: "Revenue", value: stats.revenue ? `GHS ${stats.revenue.toLocaleString()}` : "—", icon: Zap, color: "text-success" },
+          { label: "Completed", value: stats.resolved, icon: CheckCircle, color: "text-success" },
         ].map((item, i) => (
           <div key={i} className="bg-card border border-border/60 rounded-xl p-5 shadow-sm flex items-center gap-4">
             <div className="w-10 h-10 rounded-full bg-muted/50 flex items-center justify-center">
@@ -148,7 +148,7 @@ export function ServiceDashboard({
           </div>
           <div className="h-[280px] w-full min-w-0">
             {isMounted ? (
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                 <BarChart data={timelineData}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" opacity={0.3} />
                   <XAxis dataKey="date" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />

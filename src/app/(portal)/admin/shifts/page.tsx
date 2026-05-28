@@ -75,7 +75,7 @@ export default function AdminShiftsPage() {
 
   return (
     <div className="space-y-6 pb-12">
-      <PageHeader title="Shift Rota" subtitle="Schedule technicians to facilities and track coverage.">
+      <PageHeader title="Shift Schedule" subtitle="Schedule technicians to facilities and track coverage.">
         <Button onClick={() => setShowForm(true)} className="gap-2 rounded-xl font-bold"><Plus className="h-4 w-4" /> Schedule shift</Button>
       </PageHeader>
 
@@ -113,7 +113,7 @@ export default function AdminShiftsPage() {
       )}
 
       <Dialog open={showForm} onOpenChange={setShowForm}>
-        <DialogContent className="sm:max-w-md rounded-2xl" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-md rounded-2xl" showCloseButton={false}>
           <DialogHeader className="flex-row items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold"><Calendar className="h-5 w-5 text-primary" /> Schedule shift</DialogTitle>
             <Button variant="ghost" size="icon" onClick={() => setShowForm(false)} className="rounded-xl"><X className="h-4 w-4" /></Button>

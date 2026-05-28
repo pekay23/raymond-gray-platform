@@ -1,6 +1,6 @@
 "use client";
 
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 
 interface MobileSheetProps {
@@ -18,6 +18,7 @@ export function MobileSheet({ isOpen, onClose, children }: MobileSheetProps) {
       >
         <VisuallyHidden>
           <SheetTitle>Navigation</SheetTitle>
+          <SheetDescription>Portal navigation menu</SheetDescription>
         </VisuallyHidden>
         {children}
       </SheetContent>

@@ -3,11 +3,13 @@
 import { useEffect, useState, useCallback } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   MapPin, HardDrive, Users as UsersIcon, ClipboardList, Plus, Loader2,
-  ArrowLeft, Mail, Phone, X,
+  ArrowLeft, Mail, Phone, X, Upload,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useUpload } from "@/hooks/useUpload";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { KpiCard } from "@/components/portal/KpiCard";
 import { SectionCard } from "@/components/portal/SectionCard";
@@ -23,6 +25,7 @@ interface Task { id: string; ref: string; title: string; status: string; priorit
 interface Company {
   id: string; name: string; slug: string; industry: string | null; status: string;
   email: string | null; phone: string | null; address: string | null; notes: string | null;
+  logoUrl: string | null;
   facilities: Facility[]; equipment: Equipment[]; members: Member[]; tasks: Task[];
   _count: { facilities: number; equipment: number; members: number; tasks: number };
 }
@@ -56,6 +59,21 @@ export default function CompanyProfilePage() {
     const timer = setTimeout(() => load(), 0);
     return () => clearTimeout(timer);
   }, [load]);
+
+  const { upload: uploadLogo, uploading: logoUploading } = useUpload("company-logos", id);
+  const onLogoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = await uploadLogo(file);
+    if (!url) return;
+    const res = await fetch(`/api/admin/companies/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ logoUrl: url }),
+    });
+    if (res.ok) { toast.success("Logo updated"); load(); }
+    else toast.error("Failed to save logo");
+  };
 
   const addFacility = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,12 +116,27 @@ export default function CompanyProfilePage() {
         <ArrowLeft className="h-3.5 w-3.5" /> Companies
       </Link>
 
+      <div className="flex items-center gap-4">
+        <label className="group relative h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-border bg-muted" aria-label="Upload company logo">
+          <input type="file" accept="image/*" className="hidden" disabled={logoUploading} onChange={onLogoChange} />
+          {company.logoUrl ? (
+            <Image src={company.logoUrl} alt={company.name} width={64} height={64} className="h-full w-full object-cover" />
+          ) : (
+            <span className="flex h-full w-full items-center justify-center text-lg font-bold text-primary">{company.name[0]?.toUpperCase()}</span>
+          )}
+          <span className="absolute inset-0 flex items-center justify-center bg-foreground/50 text-background opacity-0 transition-opacity group-hover:opacity-100">
+            {logoUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+          </span>
+        </label>
+        <div className="flex-1 min-w-0">
       <PageHeader title={company.name} subtitle={[company.industry, company.address].filter(Boolean).join(" · ") || "Corporate client"}>
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           {company.email && <a href={`mailto:${company.email}`} className="inline-flex items-center gap-1.5 hover:text-primary"><Mail className="h-3.5 w-3.5" />{company.email}</a>}
           {company.phone && <span className="inline-flex items-center gap-1.5"><Phone className="h-3.5 w-3.5" />{company.phone}</span>}
         </div>
       </PageHeader>
+        </div>
+      </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <KpiCard label="Facilities" value={company._count.facilities} icon={MapPin} tone="info" />
@@ -208,7 +241,7 @@ export default function CompanyProfilePage() {
 
       {/* Add facility */}
       <Dialog open={facDialog} onOpenChange={setFacDialog}>
-        <DialogContent className="sm:max-w-md rounded-2xl" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-md rounded-2xl" showCloseButton={false}>
           <DialogHeader className="flex-row items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold"><MapPin className="h-5 w-5 text-info" /> Add facility</DialogTitle>
             <Button variant="ghost" size="icon" onClick={() => setFacDialog(false)} className="rounded-xl" aria-label="Close"><X className="h-4 w-4" /></Button>
@@ -234,7 +267,7 @@ export default function CompanyProfilePage() {
 
       {/* Add equipment */}
       <Dialog open={eqDialog} onOpenChange={setEqDialog}>
-        <DialogContent className="sm:max-w-md rounded-2xl" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-md rounded-2xl" showCloseButton={false}>
           <DialogHeader className="flex-row items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold"><HardDrive className="h-5 w-5 text-warning" /> Add asset</DialogTitle>
             <Button variant="ghost" size="icon" onClick={() => setEqDialog(false)} className="rounded-xl" aria-label="Close"><X className="h-4 w-4" /></Button>

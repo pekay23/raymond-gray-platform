@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import type { DigitalIdCard } from "@/generated/prisma/client";
+import { useUpload } from "@/hooks/useUpload";
 import { IdCardFront, type IdCardData } from "./IdCardFront";
 import { IdCardBack } from "./IdCardBack";
 import { useIdCardExport } from "./useIdCardExport";
@@ -154,25 +155,18 @@ export function IdCardGenerator({
     }
   }, [editUserId, users, handleUserSelect, onEditComplete]);
 
-  // Handle photo upload
+  const { upload: uploadPhoto, uploading: photoUploading } = useUpload("id-photos", "cards");
+
+  // Handle photo upload — store in Supabase Storage and keep the public URL
+  // (no more base64 in the DB).
   const handlePhotoUpload = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
+    async (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        toast.error("Please select an image file");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const result = ev.target?.result;
-        if (typeof result === "string") {
-          setData((prev) => ({ ...prev, photoSrc: result }));
-        }
-      };
-      reader.readAsDataURL(file);
+      const url = await uploadPhoto(file);
+      if (url) setData((prev) => ({ ...prev, photoSrc: url }));
     },
-    []
+    [uploadPhoto]
   );
 
   const clearPhoto = () => {
@@ -317,10 +311,15 @@ export function IdCardGenerator({
                     variant="outline"
                     size="sm"
                     className="h-7 text-xs"
+                    disabled={photoUploading}
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    <Upload className="mr-1.5 size-3" />
-                    Upload Photo
+                    {photoUploading ? (
+                      <Loader2 className="mr-1.5 size-3 animate-spin" />
+                    ) : (
+                      <Upload className="mr-1.5 size-3" />
+                    )}
+                    {photoUploading ? "Uploading..." : "Upload Photo"}
                   </Button>
                   {data.photoSrc && (
                     <Button

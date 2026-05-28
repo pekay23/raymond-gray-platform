@@ -80,6 +80,7 @@ export async function completeTwoFactorLogin(
   }
 
   // Clear any existing impersonation state upon successful login
+  const cookieStore = await cookies();
   cookieStore.delete("impersonate_id");
 
   redirect(destinationForRole(user.role, callbackUrl));

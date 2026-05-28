@@ -13,8 +13,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <PortalShell 
-      portalType="admin" 
-      userName={session.user.name ?? "User"} 
+      portalType="admin"
+      userId={session.user.id}
+      userName={session.user.name ?? "User"}
       userRole={session.user.role}
       isImpersonating={!!session.user.originalAdminId}
       displayId={session.user.displayId ?? undefined}

@@ -11,13 +11,9 @@ import {
   Shield,
   Coffee,
   ClipboardCheck,
-  Zap,
-  Flame,
   Bell,
   BarChart3,
   HardHat,
-  Briefcase,
-  Snowflake,
   Building,
   ClipboardList,
   Calendar,
@@ -26,6 +22,7 @@ import {
   Users,
   User,
   Camera,
+  MessageSquare,
 } from "lucide-react";
 
 export interface NavItem {
@@ -82,6 +79,7 @@ export const adminConfig: PortalConfig = {
     {
       label: "Operations",
       items: [
+        { href: "/admin/messages", label: "Messages", icon: MessageSquare },
         { href: "/admin/entries", label: "Entries", icon: ClipboardList },
         { href: "/admin/users", label: "Users", icon: Users },
         { href: "/admin/reports", label: "Reports", icon: BarChart3 },
@@ -90,13 +88,9 @@ export const adminConfig: PortalConfig = {
     {
       label: "Service Areas",
       items: [
-        { href: "/admin/service-areas/engineering", label: "M&E Engineering", icon: Wrench },
-        { href: "/admin/service-areas/bms", label: "BMS & HVAC", icon: Snowflake },
-        { href: "/admin/service-areas/energy", label: "Energy & Power", icon: Zap },
-        { href: "/admin/service-areas/safety", label: "Fire & Safety", icon: Flame },
-        { href: "/admin/service-areas/workplace", label: "Workplace", icon: Briefcase },
-        { href: "/admin/service-areas/hospitality", label: "Hospitality", icon: Coffee },
-        { href: "/admin/service-areas/security", label: "Security", icon: Shield },
+        { href: "/admin/service-areas/engineering", label: "Engineering & Technical", icon: Wrench },
+        { href: "/admin/service-areas/facilities", label: "Facilities & Workplace", icon: Coffee },
+        { href: "/admin/service-areas/security", label: "Security & Safety", icon: Shield },
       ],
     },
     {
@@ -111,7 +105,7 @@ export const adminConfig: PortalConfig = {
       items: [
         { href: "/admin/updates", label: "Public Broadcasts", icon: Bell },
         { href: "/admin/discovery", label: "Site Audits", icon: Compass },
-        { href: "/admin/shifts", label: "Shift Rota", icon: Calendar },
+        { href: "/admin/shifts", label: "Shift Schedule", icon: Calendar },
         { href: "/admin/skills", label: "Skill Categories", icon: Tag },
       ],
     },
@@ -166,6 +160,7 @@ export const technicianConfig: PortalConfig = {
       label: "Field Work",
       items: [
         { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
+        { href: "/technician/messages", label: "Messages", icon: MessageSquare },
         { href: "/technician/jobs", label: "Work Orders", icon: CheckSquare },
         { href: "/technician/vehicle-jobs", label: "Vehicle Jobs", icon: Car },
         { href: "/technician/hse", label: "Safety Form", icon: HardHat },
@@ -198,6 +193,7 @@ export const staffConfig: PortalConfig = {
       label: "Staff Portal",
       items: [
         { href: "/staff/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
+        { href: "/staff/messages", label: "Messages", icon: MessageSquare },
         { href: "/staff/directory", label: "Directory", icon: Users },
       ],
     },

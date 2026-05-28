@@ -24,17 +24,30 @@ export function ThreeDCard({
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["15deg", "-15deg"]);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-15deg", "15deg"]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleInteraction = (clientX: number, clientY: number) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
+    const mouseX = clientX - rect.left;
+    const mouseY = clientY - rect.top;
+    
+    // Clamp the percentage to prevent over-rotation on touch drag
+    const xPct = Math.max(-0.5, Math.min(0.5, mouseX / width - 0.5));
+    const yPct = Math.max(-0.5, Math.min(0.5, mouseY / height - 0.5));
+    
     x.set(xPct);
     y.set(yPct);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    handleInteraction(e.clientX, e.clientY);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length > 0) {
+      handleInteraction(e.touches[0].clientX, e.touches[0].clientY);
+    }
   };
 
   const handleMouseLeave = () => {
@@ -53,6 +66,10 @@ export function ThreeDCard({
         ref={ref}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
+        onTouchStart={handleTouchMove}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleMouseLeave}
+        onTouchCancel={handleMouseLeave}
         style={{
           rotateY,
           rotateX,

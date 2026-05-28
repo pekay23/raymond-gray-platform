@@ -7,6 +7,7 @@ import { PortalSidebar } from "./PortalSidebar";
 import { PortalHeader } from "./PortalHeader";
 import { MobileSheet } from "./MobileSheet";
 import { MobileBottomNav } from "./MobileBottomNav";
+import { EdgeSwipeBack } from "./EdgeSwipeBack";
 
 import { LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import { Button } from "@/components/ui/button";
 interface PortalShellProps {
   portalType: PortalType;
   children: React.ReactNode;
+  userId: string;
   userName: string;
   userRole: string;
   isImpersonating?: boolean;
@@ -21,7 +23,7 @@ interface PortalShellProps {
   displayId?: string;
 }
 
-export function PortalShell({ portalType, children, userName, userRole, isImpersonating, staffDepartment, displayId }: PortalShellProps) {
+export function PortalShell({ portalType, children, userId, userName, userRole, isImpersonating, staffDepartment, displayId }: PortalShellProps) {
   const config = getPortalConfig(portalType, staffDepartment);
 
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -101,6 +103,9 @@ export function PortalShell({ portalType, children, userName, userRole, isImpers
 
         {/* Thumb-zone navigation (mobile/tablet only) */}
         <MobileBottomNav config={config} onMenuClick={() => setIsMobileOpen(true)} />
+
+        {/* Left-edge swipe-to-go-back (touch / PWA) */}
+        <EdgeSwipeBack />
       </div>
     </>
   );

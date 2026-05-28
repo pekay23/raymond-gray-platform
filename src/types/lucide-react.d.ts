@@ -75,6 +75,7 @@ declare module "lucide-react" {
   export const Menu: LucideIcon;
   export const MessageCircle: LucideIcon;
   export const MessageSquare: LucideIcon;
+  export const Mic: LucideIcon;
   export const Minus: LucideIcon;
   export const Monitor: LucideIcon;
   export const Moon: LucideIcon;
@@ -95,6 +96,7 @@ declare module "lucide-react" {
   export const Ruler: LucideIcon;
   export const Save: LucideIcon;
   export const Search: LucideIcon;
+  export const Send: LucideIcon;
   export const Settings: LucideIcon;
   export const Shield: LucideIcon;
   export const ShieldAlert: LucideIcon;
@@ -102,6 +104,7 @@ declare module "lucide-react" {
   export const Smartphone: LucideIcon;
   export const Snowflake: LucideIcon;
   export const Sparkles: LucideIcon;
+  export const Square: LucideIcon;
   export const Sun: LucideIcon;
   export const Thermometer: LucideIcon;
   export const Trash2: LucideIcon;

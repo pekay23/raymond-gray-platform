@@ -337,7 +337,7 @@ export default function AdminUsersPage() {
 
       {/* USERS TABLE */}
       <div className="space-y-4">
-        <div className="flex gap-2 overflow-x-auto pb-2 -mb-2 no-scrollbar">
+        <div className="flex gap-2 overflow-x-auto md:flex-wrap md:overflow-visible pb-2 -mb-2 md:pb-0 md:mb-0 no-scrollbar">
           {[
             { value: "ALL", label: "All Users" },
             { value: "ADMIN", label: "Admins" },
@@ -728,7 +728,7 @@ export default function AdminUsersPage() {
 
       {/* EDIT USER MODAL */}
       <Dialog open={!!editingUser} onOpenChange={(open) => !open && setEditingUser(null)}>
-        <DialogContent className="sm:max-w-lg p-0 gap-0 rounded-2xl max-h-[90vh] overflow-y-auto" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-lg p-0 gap-0 rounded-2xl max-h-[90vh] overflow-y-auto" showCloseButton={false}>
           <DialogHeader className="p-8 pb-0">
             <div className="flex justify-between items-center">
               <div>

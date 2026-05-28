@@ -62,7 +62,7 @@ This document serves as the master checklist and roadmap for upcoming features, 
 
 ### Unified Communications
 - [ ] **In-App Realtime Chat**: Integrate Supabase Realtime chat attached directly to `tasks` for context-specific communication.
-- [ ] **Push-to-Talk (WebRTC)**: Implement a walkie-talkie style feature for instant admin-to-field voice communication.
+- [x] **Push-to-Talk**: Hold-to-talk walkie-talkie for admin/dispatch ↔ field voice. Implemented via Supabase Realtime broadcast of short Opus clips (`src/components/portal/PushToTalk.tsx`) rather than raw WebRTC — avoids paid TURN servers while keeping the same hold-to-talk UX. Floating button in the portal shell for ADMIN/SUPER_ADMIN/STAFF/TECHNICIAN (not clients).
 
 ### IoT & Predictive Maintenance
 - [ ] **BMS / Sensor Integration**: Connect the `bms` and `energy` modules to real-time IoT sensors via WebHooks/MQTT. Provide manual override capabilities so admin/staff can easily edit or create tasks when sensors are inaccurate or offline.

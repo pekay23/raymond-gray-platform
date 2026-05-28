@@ -6,7 +6,15 @@ export type StorageBucket =
   | "avatars"
   | "company-logos"
   | "equipment-docs"
-  | "job-photos";
+  | "job-photos"
+  | "id-photos";
+
+/** Build a collision-safe object path: `<prefix>/<uuid>.<ext>`. */
+export function storagePath(prefix: string, file: File): string {
+  const ext = file.name.includes(".") ? file.name.split(".").pop() : "bin";
+  const id = (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  return `${prefix.replace(/\/+$/, "")}/${id}.${ext}`;
+}
 
 /**
  * Upload a file to a Supabase Storage bucket and return its public URL.

@@ -177,11 +177,11 @@ function TechCard({ tech, isExpanded, onToggle }: { tech: TechStats, isExpanded:
 
           <div>
             {tech.activeCount > 0 ? (
-              <Badge className="bg-amber-500/10 text-amber-500 border-amber-500/20 hover:bg-amber-500/10 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
+              <Badge className="bg-warning/10 text-warning border-warning/20 hover:bg-warning/10 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
                 Occupied
               </Badge>
             ) : (
-              <Badge className="bg-green-500/10 text-green-500 border-green-500/20 hover:bg-green-500/10 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
+              <Badge className="bg-success/10 text-success border-success/20 hover:bg-success/10 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
                 Available
               </Badge>
             )}
@@ -213,8 +213,8 @@ function TechCard({ tech, isExpanded, onToggle }: { tech: TechStats, isExpanded:
                    </div>
                 </div>
                 <div className="p-6 flex items-center gap-4 border-r border-border/50">
-                   <div className="w-10 h-10 rounded-xl bg-emerald-500/5 flex items-center justify-center border border-emerald-500/10">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                   <div className="w-10 h-10 rounded-xl bg-success/5 flex items-center justify-center border border-success/10">
+                      <CheckCircle2 className="w-5 h-5 text-success" />
                    </div>
                    <div>
                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-60">Completed</p>
@@ -222,8 +222,8 @@ function TechCard({ tech, isExpanded, onToggle }: { tech: TechStats, isExpanded:
                    </div>
                 </div>
                 <div className="p-6 flex items-center gap-4">
-                   <div className="w-10 h-10 rounded-xl bg-indigo-500/5 flex items-center justify-center border border-indigo-500/10">
-                      <Activity className="w-5 h-5 text-indigo-500" />
+                   <div className="w-10 h-10 rounded-xl bg-info/5 flex items-center justify-center border border-info/10">
+                      <Activity className="w-5 h-5 text-info" />
                    </div>
                    <div>
                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground opacity-60">Last Activity</p>
@@ -243,8 +243,8 @@ function TechCard({ tech, isExpanded, onToggle }: { tech: TechStats, isExpanded:
                     return (
                       <div key={job.id} className="group relative flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl bg-background border border-border/50 hover:border-primary/30 transition-all shadow-sm">
                         <div className="flex items-center gap-4">
-                          <div className={`w-10 h-10 rounded-lg flex items-center justify-center border shrink-0 ${isPending ? 'bg-amber-500/5 border-amber-500/20' : 'bg-primary/5 border-primary/20'}`}>
-                             <Car className={`w-5 h-5 ${isPending ? 'text-amber-500' : 'text-primary'}`} />
+                          <div className={`w-10 h-10 rounded-lg flex items-center justify-center border shrink-0 ${isPending ? 'bg-warning/5 border-warning/20' : 'bg-primary/5 border-primary/20'}`}>
+                             <Car className={`w-5 h-5 ${isPending ? 'text-warning' : 'text-primary'}`} />
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
@@ -260,9 +260,9 @@ function TechCard({ tech, isExpanded, onToggle }: { tech: TechStats, isExpanded:
 
                         <div className="flex items-center gap-4 justify-between md:justify-end">
                            {isPending && (
-                             <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-amber-500/10 border border-amber-500/20 animate-pulse">
-                               <AlertCircle className="w-3 h-3 text-amber-500" />
-                               <span className="text-[9px] font-black uppercase tracking-widest text-amber-500">Waiting</span>
+                             <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-warning/10 border border-warning/20 animate-pulse">
+                               <AlertCircle className="w-3 h-3 text-warning" />
+                               <span className="text-[9px] font-black uppercase tracking-widest text-warning">Waiting</span>
                              </div>
                            )}
                            

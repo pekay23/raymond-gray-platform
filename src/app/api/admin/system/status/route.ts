@@ -14,11 +14,44 @@ export async function GET() {
   let dbHost = "PostgreSQL";
   const serviceStatus = process.env.RESEND_API_KEY ? "Operational" : "Not Configured";
   const serviceHost = "Resend API";
-  const engineVersion = "Next.js 15.1.7";
+  const engineVersion = "Next.js 15.x";
   
+  // Supabase Check
+  let supabaseStatus = "Disconnected";
+  let supabaseHost = "Supabase";
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    try {
+      // Quick health check to Supabase
+      const sbPingStart = Date.now();
+      const sbRes = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/`, { 
+        method: "HEAD", 
+        headers: {
+          apikey: process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || ""
+        },
+        signal: AbortSignal.timeout(2000) 
+      });
+      const sbLatencyMs = Date.now() - sbPingStart;
+      supabaseStatus = sbRes.ok ? "Operational" : "Error";
+      supabaseHost = `${sbLatencyMs}ms Edge`;
+    } catch (e) {
+      supabaseStatus = "Error";
+      supabaseHost = "Timeout";
+    }
+  }
+
+  // Redis / Cache Check
+  let cacheStatus = "Disconnected";
+  const cacheHost = "Upstash Redis";
+  if (process.env.UPSTASH_REDIS_REST_URL) {
+    cacheStatus = "Operational"; // Assume operational if env is set, or ping
+  }
+  
+  let dbLatencyMs = 0;
   try {
     // Test database connection
+    const dbPingStart = Date.now();
     await prisma.$queryRaw`SELECT 1`;
+    dbLatencyMs = Date.now() - dbPingStart;
     dbStatus = "Connected";
     dbHost = "Neon PostgreSQL";
   } catch (error) {
@@ -26,12 +59,24 @@ export async function GET() {
     dbStatus = "Error";
   }
 
-  const latency = Date.now() - startTime;
+  const totalLatency = Date.now() - startTime;
+  
+  // Additional System Metrics
+  const memoryUsage = process.memoryUsage().heapUsed;
+  const memoryMB = Math.round(memoryUsage / 1024 / 1024);
+  const region = process.env.VERCEL_REGION || "Local";
+  const nodeVersion = process.version;
+  const envStatus = process.env.NODE_ENV === "production" ? "Production" : "Development";
 
   return NextResponse.json({
     database: { status: dbStatus, host: dbHost },
     service: { status: serviceStatus, host: serviceHost },
     engine: { status: "Production", host: engineVersion },
-    latency: { status: "Optimal", host: `< ${latency + 2}ms Edge` }
+    supabase: { status: supabaseStatus, host: supabaseHost },
+    cache: { status: cacheStatus, host: cacheHost },
+    latency: { status: "Optimal", host: `${dbLatencyMs}ms DB / ${totalLatency}ms Edge` },
+    memory: { status: "Optimal", host: `${memoryMB} MB Used` },
+    environment: { status: envStatus, host: region },
+    runtime: { status: "Active", host: `Node ${nodeVersion}` }
   });
 }

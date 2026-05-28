@@ -4,11 +4,13 @@ import { SectionShell, DisplayHeading, Reveal } from "@/components/public";
 import { prisma } from "@/lib/prisma";
 
 export async function UpdatesSection() {
-  const liveUpdates = await prisma.newsUpdate.findMany({
-    where: { published: true },
-    orderBy: { createdAt: "desc" },
-    take: 5
-  });
+  // Public marketing page — a transient DB error at build/prerender time must
+  // not break the whole build. Degrade to no updates instead.
+  const liveUpdates = await prisma.newsUpdate
+    .findMany({ where: { published: true }, orderBy: { createdAt: "desc" }, take: 5 })
+    .catch(() => [] as Awaited<ReturnType<typeof prisma.newsUpdate.findMany>>);
+
+  if (liveUpdates.length === 0) return null;
 
   return (
     <SectionShell className="pt-0 pb-32" data-screen-label="Updates">

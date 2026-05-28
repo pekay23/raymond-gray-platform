@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useOfflineQueue } from "@/hooks/useOfflineQueue";
-import { AlertCircle, RefreshCcw } from "lucide-react";
+import { AlertCircle, ArrowLeft, RefreshCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export interface PageHeaderProps {
   title: string;
@@ -17,6 +19,11 @@ export function PageHeader({ title, subtitle, backHref, children }: PageHeaderPr
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0 flex items-center gap-3">
+        {backHref && (
+          <Button asChild variant="outline" size="icon" className="shrink-0 rounded-xl" aria-label="Back">
+            <Link href={backHref}><ArrowLeft className="h-4 w-4" /></Link>
+          </Button>
+        )}
         <div>
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>

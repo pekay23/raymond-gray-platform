@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import type { PortalConfig } from "./portal-config";
 import { PortalNavItem } from "./PortalNavItem";
 import { UserMenu } from "./UserMenu";
@@ -28,9 +29,27 @@ export function PortalSidebar({
   userRole,
   displayId,
 }: PortalSidebarProps) {
+  const [collapsedSections, setCollapsedSections] = useState<Record<string, boolean>>(() => {
+    const initial: Record<string, boolean> = {};
+    config.navSections.forEach(section => {
+      if (section.label && section.label !== "Overview") {
+        initial[section.label] = true;
+      }
+    });
+    return initial;
+  });
+
   const handleNavClick = () => {
     onMobileClose?.();
   };
+
+  const toggleSection = (label: string) => {
+    setCollapsedSections(prev => ({
+      ...prev,
+      [label]: !prev[label]
+    }));
+  };
+
   const QuickActionIcon = config.quickAction?.icon;
 
   return (
@@ -136,24 +155,36 @@ export function PortalSidebar({
           {config.navSections.map((section, i) => (
             <div key={i} className={i > 0 ? "mt-5" : ""}>
               {section.label && !isCollapsed && (
-                <p className="px-3 mb-2 text-[10px] font-medium uppercase text-sidebar-foreground/50">
-                  {section.label}
-                </p>
+                section.label === "Overview" ? (
+                  <div className="w-full flex items-center justify-between px-3 mb-2">
+                    <span className="text-[10px] font-medium uppercase text-sidebar-foreground/50">{section.label}</span>
+                  </div>
+                ) : (
+                  <button 
+                    onClick={() => toggleSection(section.label!)}
+                    className="w-full flex items-center justify-between px-3 mb-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
+                  >
+                    <span className="text-[10px] font-medium uppercase text-sidebar-foreground/50 group-hover:text-sidebar-foreground transition-colors">{section.label}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 text-sidebar-foreground/30 group-hover:text-sidebar-foreground transition-all duration-200 ${collapsedSections[section.label!] ? "-rotate-90" : ""}`} />
+                  </button>
+                )
               )}
               {section.label && isCollapsed && i > 0 && (
                 <div className="mx-auto my-3 h-px w-8 bg-sidebar-border" aria-hidden="true" />
               )}
-              <div className="space-y-0.5">
-                {section.items.map((item) => (
-                  <PortalNavItem
-                    key={item.href}
-                    item={item}
-                    isCollapsed={isCollapsed}
-                    accentColor={config.accentColor}
-                    onClick={handleNavClick}
-                  />
-                ))}
-              </div>
+              {(!section.label || !collapsedSections[section.label] || isCollapsed) && (
+                <div className="space-y-0.5">
+                  {section.items.map((item) => (
+                    <PortalNavItem
+                      key={item.href}
+                      item={item}
+                      isCollapsed={isCollapsed}
+                      accentColor={config.accentColor}
+                      onClick={handleNavClick}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </nav>

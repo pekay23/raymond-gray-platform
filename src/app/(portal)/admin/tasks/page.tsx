@@ -279,7 +279,7 @@ export default function AdminTasksPage() {
       )}
 
       <Dialog open={showForm} onOpenChange={setShowForm}>
-        <DialogContent className="sm:max-w-lg rounded-2xl" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-lg rounded-2xl" showCloseButton={false}>
           <DialogHeader className="flex-row items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold"><ClipboardList className="h-5 w-5 text-primary" /> {editingId ? "Edit work order" : "New work order"}</DialogTitle>
             <Button variant="ghost" size="icon" onClick={() => setShowForm(false)} className="rounded-xl"><X className="h-4 w-4" /></Button>

@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default async function UpdatesPage() {
-  // Dynamic harvesting of published news updates directly from DB layer
-  const liveUpdates = await prisma.newsUpdate.findMany({
-    where: { published: true },
-    orderBy: { createdAt: "desc" }
-  });
+  // Dynamic harvesting of published news updates. A transient DB error at
+  // build/prerender time must not break the build — degrade to an empty list.
+  const liveUpdates = await prisma.newsUpdate
+    .findMany({ where: { published: true }, orderBy: { createdAt: "desc" } })
+    .catch(() => [] as Awaited<ReturnType<typeof prisma.newsUpdate.findMany>>);
 
   return (
     <main className="bg-rg-bg min-h-screen relative">

@@ -4,6 +4,30 @@ All notable changes to the Raymond Gray Platform are documented here.
 
 ---
 
+## [Unreleased] - 2026-05-28
+
+### Added
+- **Mobile bottom nav** (`MobileBottomNav`): thumb-zone navigation with primary destinations + "More" (single drawer trigger). Desktop keeps the sidebar.
+- **44px touch-target floor** on coarse pointers (scoped to `.rg-portal`), preserving compact desktop density.
+- Mobile **card views** for `admin/companies`, `equipment`, `inquiries`, `inventory`, `updates` list pages.
+- TOTP secret **encryption at rest** (AES-256-GCM, backward-compatible with legacy plaintext).
+- `docs/plans/PAGINATION_PLAN.md` — design for server-side pagination of heavy tables.
+- Composite DB index `Notification(userId, createdAt)` (run `prisma db push`).
+
+### Changed
+- Mobile header: removed the redundant hamburger (bottom-nav "More" replaces it); breadcrumbs are desktop-only; mobile shows the portal name.
+- Sidebar logo → `next/image` (rendered size unchanged).
+- Decorative off-brand colors → semantic tokens across shared components + domain dashboards (status palette + per-area accents preserved).
+- Safe-area insets on header + bottom nav; `PageHeader` actions wrap on mobile.
+
+### Fixed
+- **TOTP disable** now re-verifies a current code (a hijacked session can't strip 2FA).
+- Stop-impersonation redirect (homepage → `/admin/dashboard`).
+- `MobileSheet` missing dialog description (Radix a11y warning).
+- `aria-label`s added to icon-only buttons across several admin pages.
+
+---
+
 ## [Unreleased] - 2026-05-26
 
 ### Fixed & Changed — Mobile UX & Infrastructure

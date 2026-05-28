@@ -10,67 +10,41 @@ export interface ServiceAreaConfig {
 
 export const SERVICE_AREA_CONFIGS: Record<string, ServiceAreaConfig> = {
   engineering: {
-    label: "M&E Engineering",
-    title: "M&E Engineering",
-    kicker: "Maintenance",
-    keywords: ["engineering", "m&e", "mechanical", "electrical", "plumbing", "generator", "repair"],
+    label: "Engineering & Technical",
+    title: "Engineering & Technical",
+    kicker: "Hard Services",
+    keywords: [
+      "engineering", "m&e", "mechanical", "electrical", "plumbing", "generator", "repair",
+      "bms", "hvac", "air", "cooling", "ac", "ventilation", "control", "temperature",
+      "energy", "power", "solar", "battery", "electricity", "grid", "ups"
+    ],
     accent: "blue",
     iconName: "wrench",
-    description: "Technical engineering service area",
+    description: "Technical, energy, and building management systems",
   },
-  hospitality: {
-    label: "Hospitality",
-    title: "Hospitality",
+  facilities: {
+    label: "Facilities & Workplace",
+    title: "Facilities & Workplace",
     kicker: "Soft Services",
-    keywords: ["hospitality", "clean", "catering", "event", "canteen", "coffee", "janitor", "waste", "sanitization"],
-    accent: "pink",
+    keywords: [
+      "hospitality", "clean", "catering", "event", "canteen", "coffee", "janitor", "waste", "sanitization",
+      "workplace", "office", "relocation", "desk", "furniture", "space", "fitout", "chair"
+    ],
+    accent: "violet",
     iconName: "coffee",
-    description: "Hospitality service area",
-  },
-  energy: {
-    label: "Energy & Power",
-    title: "Energy & Power",
-    kicker: "Maintenance",
-    keywords: ["energy", "power", "solar", "battery", "electricity", "grid", "ups", "generator"],
-    accent: "green",
-    iconName: "zap",
-    description: "Energy and power service area",
-  },
-  bms: {
-    label: "BMS & HVAC",
-    title: "BMS & HVAC",
-    kicker: "Maintenance",
-    keywords: ["bms", "hvac", "air", "cooling", "ac", "ventilation", "control", "temperature"],
-    accent: "amber",
-    iconName: "bms",
-    description: "Building systems service area",
-  },
-  safety: {
-    label: "Fire & Safety",
-    title: "Fire & Safety",
-    kicker: "Compliance",
-    keywords: ["fire", "safety", "alarm", "drill", "smoke", "emergency", "hazard", "extinguisher"],
-    accent: "red",
-    iconName: "flame",
-    description: "Fire and safety service area",
+    description: "Workplace support and hospitality services",
   },
   security: {
-    label: "Security",
-    title: "Security",
-    kicker: "Protection",
-    keywords: ["security", "guard", "cctv", "access", "patrol", "gate", "lock", "perimeter", "intrusion"],
+    label: "Security & Safety",
+    title: "Security & Safety",
+    kicker: "Protection & Compliance",
+    keywords: [
+      "security", "guard", "cctv", "access", "patrol", "gate", "lock", "perimeter", "intrusion",
+      "fire", "safety", "alarm", "drill", "smoke", "emergency", "hazard", "extinguisher"
+    ],
     accent: "emerald",
     iconName: "shield",
-    description: "Security service area",
-  },
-  workplace: {
-    label: "Workplace",
-    title: "Workplace",
-    kicker: "Support",
-    keywords: ["workplace", "office", "relocation", "desk", "furniture", "space", "fitout", "chair"],
-    accent: "violet",
-    iconName: "briefcase",
-    description: "Workplace service area",
+    description: "Physical security, fire, and safety compliance",
   },
 };
 

@@ -154,7 +154,7 @@ export function PublishedIdCardsTable({ onEditCard }: { onEditCard?: (userId: st
       </div>
 
       <Dialog open={!!selectedCard} onOpenChange={(open) => !open && setSelectedCard(null)}>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent aria-describedby={undefined} className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>ID Card Preview</DialogTitle>
           </DialogHeader>

@@ -77,9 +77,9 @@ export function AssignTech({
 
   if (isAssigned) {
     return (
-      <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-2xl flex items-center justify-between group animate-in fade-in" aria-live="polite">
-        <div className="flex items-center gap-3 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-widest">
-          <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+      <div className="bg-success/10 border border-success/20 p-4 rounded-2xl flex items-center justify-between group animate-in fade-in" aria-live="polite">
+        <div className="flex items-center gap-3 text-success text-xs font-black uppercase tracking-widest">
+          <div className="w-8 h-8 rounded-full bg-success/20 flex items-center justify-center group-hover:scale-110 transition-transform">
             <Check className="w-4 h-4" />
           </div>
           <span>Dispatched & Active</span>
@@ -97,7 +97,7 @@ export function AssignTech({
         <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-70">
           {autoSuggested ? "Review Recommendation" : "Smart Dispatch"}
         </p>
-        <div className="flex items-center gap-1 text-[9px] font-black text-amber-500 uppercase tracking-widest bg-amber-500/10 px-2 py-0.5 rounded">
+        <div className="flex items-center gap-1 text-[9px] font-black text-warning uppercase tracking-widest bg-warning/10 px-2 py-0.5 rounded">
           <Sparkles className="w-3 h-3" /> {autoSuggested ? "Auto-Calculated" : "Intelligent Ranking"}
         </div>
       </div>
@@ -106,7 +106,7 @@ export function AssignTech({
         <div className="relative">
           <select
             className={`h-12 border rounded-xl px-4 text-sm font-bold bg-background text-foreground focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none w-full transition-all cursor-pointer appearance-none shadow-sm ${
-              isUnchangedRec ? "border-amber-500/40 text-amber-700 dark:text-amber-400" : "border-border"
+              isUnchangedRec ? "border-warning/40 text-warning" : "border-border"
             }`}
             value={selectedTech}
             onChange={(e) => setSelectedTech(e.target.value)}
@@ -133,7 +133,7 @@ export function AssignTech({
           size="lg"
           className={`h-12 gap-3 w-full font-black uppercase tracking-widest text-xs transition-all active:scale-[0.98] ${
             isUnchangedRec 
-              ? "bg-amber-600 hover:bg-amber-700 text-white shadow-xl shadow-amber-500/20" 
+              ? "bg-warning hover:bg-warning/90 text-warning-foreground shadow-xl shadow-warning/20"
               : isOverridden
                 ? "bg-destructive hover:bg-destructive/90 text-white shadow-xl shadow-destructive/20"
                 : "shadow-xl shadow-primary/20"

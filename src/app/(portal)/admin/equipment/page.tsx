@@ -7,6 +7,8 @@ import { QRCodeSVG } from "qrcode.react";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { KpiCard } from "@/components/portal/KpiCard";
 import { SectionCard } from "@/components/portal/SectionCard";
+import { Pagination } from "@/components/portal/Pagination";
+import { usePagination } from "@/hooks/usePagination";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -74,6 +76,7 @@ export default function AdminEquipmentPage() {
     const matchesText = [e.name, e.category, e.assetTag, e.company?.name, e.facility?.name].filter(Boolean).join(" ").toLowerCase().includes(search.toLowerCase());
     return matchesText && (!statusFilter || e.status === statusFilter);
   });
+  const { page, setPage, totalPages, paged, total, pageSize } = usePagination(filtered, 12);
   const formFacilities = form.companyId ? facilities.filter((f) => f.company?.id === form.companyId) : facilities;
   const counts = {
     total: equipment.length,
@@ -115,7 +118,7 @@ export default function AdminEquipmentPage() {
       </div>
 
       <div className="space-y-4">
-        <div className="flex gap-2 overflow-x-auto pb-2 -mb-2 no-scrollbar">
+        <div className="flex gap-2 overflow-x-auto md:flex-wrap md:overflow-visible pb-2 -mb-2 md:pb-0 md:mb-0 no-scrollbar">
           {[
             { value: "", label: "All Assets" },
             { value: "OPERATIONAL", label: "Operational" },
@@ -165,7 +168,7 @@ export default function AdminEquipmentPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filtered.map((e) => (
+                {paged.map((e) => (
                   <TableRow key={e.id}>
                     <TableCell className="pl-5">
                       <p className="text-sm font-bold text-foreground">{e.name}</p>
@@ -189,7 +192,7 @@ export default function AdminEquipmentPage() {
 
           {/* Mobile card list */}
           <div className="space-y-3 md:hidden">
-            {filtered.map((e) => (
+            {paged.map((e) => (
               <div key={e.id} className="rounded-2xl border border-border bg-card p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -210,13 +213,15 @@ export default function AdminEquipmentPage() {
               </div>
             ))}
           </div>
+
+          <Pagination page={page} totalPages={totalPages} total={total} pageSize={pageSize} onPageChange={setPage} />
           </>
         )}
       </SectionCard>
       </div>
 
       <Dialog open={showForm} onOpenChange={setShowForm}>
-        <DialogContent className="sm:max-w-md rounded-2xl" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-md rounded-2xl" showCloseButton={false}>
           <DialogHeader className="flex-row items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold"><HardDrive className="h-5 w-5 text-primary" /> Add asset</DialogTitle>
             <Button variant="ghost" size="icon" onClick={() => setShowForm(false)} className="rounded-xl"><X className="h-4 w-4" /></Button>
@@ -259,7 +264,7 @@ export default function AdminEquipmentPage() {
       </Dialog>
 
       <Dialog open={!!qrModal} onOpenChange={(open) => !open && setQrModal(null)}>
-        <DialogContent className="sm:max-w-xs rounded-3xl" showCloseButton={false}>
+        <DialogContent aria-describedby={undefined} className="sm:max-w-xs rounded-3xl" showCloseButton={false}>
           <DialogHeader className="flex-row items-center justify-between">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold"><Grid className="h-5 w-5 text-primary" /> Asset QR</DialogTitle>
             <Button variant="ghost" size="icon" onClick={() => setQrModal(null)} className="rounded-xl"><X className="h-4 w-4" /></Button>
