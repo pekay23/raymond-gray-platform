@@ -15,17 +15,57 @@ export async function GET(req: Request) {
   const sp = new URL(req.url).searchParams;
   const companyId = sp.get("companyId") || undefined;
   const facilityId = sp.get("facilityId") || undefined;
+  const baseWhere = { ...(companyId && { companyId }), ...(facilityId && { facilityId }) };
+  const include = {
+    company: { select: { id: true, name: true } },
+    facility: { select: { id: true, name: true } },
+    _count: { select: { tasks: true } },
+  } as const;
+  const pageParam = sp.get("page");
+
   try {
-    const equipment = await prisma.equipment.findMany({
-      where: { ...(companyId && { companyId }), ...(facilityId && { facilityId }) },
-      orderBy: { createdAt: "desc" },
-      include: {
-        company: { select: { id: true, name: true } },
-        facility: { select: { id: true, name: true } },
-        _count: { select: { tasks: true } },
+    // Legacy/scoped callers (e.g. company profile) without ?page get the full list.
+    if (!pageParam) {
+      const equipment = await prisma.equipment.findMany({ where: baseWhere, orderBy: { createdAt: "desc" }, include });
+      return NextResponse.json(equipment);
+    }
+
+    const page = Math.max(1, parseInt(pageParam, 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(sp.get("limit") || "12", 10) || 12));
+    const q = sp.get("q")?.trim();
+    const status = sp.get("status")?.trim();
+    const where = {
+      ...baseWhere,
+      ...(status && status !== "ALL" ? { status: status as never } : {}),
+      ...(q
+        ? {
+            OR: [
+              { name: { contains: q, mode: "insensitive" as const } },
+              { assetTag: { contains: q, mode: "insensitive" as const } },
+              { category: { contains: q, mode: "insensitive" as const } },
+              { company: { is: { name: { contains: q, mode: "insensitive" as const } } } },
+              { facility: { is: { name: { contains: q, mode: "insensitive" as const } } } },
+            ],
+          }
+        : {}),
+    };
+
+    const [data, total, grouped] = await Promise.all([
+      prisma.equipment.findMany({ where, orderBy: { createdAt: "desc" }, skip: (page - 1) * limit, take: limit, include }),
+      prisma.equipment.count({ where }),
+      prisma.equipment.groupBy({ by: ["status"], where: baseWhere, _count: true }),
+    ]);
+
+    const counts = grouped.reduce(
+      (acc, g) => {
+        acc[g.status] = g._count;
+        acc.total += g._count;
+        return acc;
       },
-    });
-    return NextResponse.json(equipment);
+      { total: 0 } as Record<string, number>
+    );
+
+    return NextResponse.json({ data, total, page, limit, counts });
   } catch (e) {
     return apiError("Failed to fetch equipment", 500, e);
   }

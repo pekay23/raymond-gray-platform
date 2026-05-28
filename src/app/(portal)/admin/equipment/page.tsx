@@ -8,7 +8,8 @@ import { PageHeader } from "@/components/portal/PageHeader";
 import { KpiCard } from "@/components/portal/KpiCard";
 import { SectionCard } from "@/components/portal/SectionCard";
 import { Pagination } from "@/components/portal/Pagination";
-import { usePagination } from "@/hooks/usePagination";
+import { ListLoadingBar } from "@/components/portal/ListLoadingBar";
+import { usePaginatedList } from "@/hooks/usePaginatedList";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,30 +30,32 @@ const STATUS_STYLE: Record<string, string> = {
   RETIRED: "bg-muted text-muted-foreground border-border",
 };
 const EMPTY = { name: "", category: "", status: "OPERATIONAL", companyId: "", facilityId: "", assetTag: "", serial: "" };
+const PAGE_SIZE = 12;
 
 export default function AdminEquipmentPage() {
-  const [equipment, setEquipment] = useState<Equipment[]>([]);
   const [companies, setCompanies] = useState<Company[]>([]);
   const [facilities, setFacilities] = useState<Facility[]>([]);
-  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
+  const [page, setPage] = useState(1);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
   const [qrModal, setQrModal] = useState<Equipment | null>(null);
   const qrRef = useRef<SVGSVGElement>(null);
 
-  const load = async () => {
-    const [e, c, f] = await Promise.all([fetch("/api/admin/equipment"), fetch("/api/admin/companies"), fetch("/api/admin/facilities")]);
-    if (e.ok) setEquipment(await e.json());
-    if (c.ok) setCompanies(await c.json());
-    if (f.ok) setFacilities(await f.json());
-    setLoading(false);
-  };
-  useEffect(() => { 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    load(); 
+  const { data: equipment, total, totalPages, loading, refetch, meta } = usePaginatedList<Equipment>(
+    "/api/admin/equipment",
+    { page, limit: PAGE_SIZE, q: search, status: statusFilter || undefined }
+  );
+
+  // Form dropdown data — loaded once
+  useEffect(() => {
+    (async () => {
+      const [c, f] = await Promise.all([fetch("/api/admin/companies"), fetch("/api/admin/facilities")]);
+      if (c.ok) setCompanies(await c.json());
+      if (f.ok) setFacilities(await f.json());
+    })();
   }, []);
 
   const create = async (ev: React.FormEvent) => {
@@ -63,26 +66,22 @@ export default function AdminEquipmentPage() {
       body: JSON.stringify({ ...form, companyId: form.companyId || null, facilityId: form.facilityId || null }),
     });
     setSaving(false);
-    if (res.ok) { setShowForm(false); setForm(EMPTY); load(); toast.success("Asset added"); }
+    if (res.ok) { setShowForm(false); setForm(EMPTY); refetch(); toast.success("Asset added"); }
     else toast.error("Failed to add asset");
   };
 
   const remove = async (id: string) => {
     const res = await fetch(`/api/admin/equipment/${id}`, { method: "DELETE" });
-    if (res.ok) { load(); toast.success("Asset removed"); } else toast.error("Failed to remove");
+    if (res.ok) { refetch(); toast.success("Asset removed"); } else toast.error("Failed to remove");
   };
 
-  const filtered = equipment.filter((e) => {
-    const matchesText = [e.name, e.category, e.assetTag, e.company?.name, e.facility?.name].filter(Boolean).join(" ").toLowerCase().includes(search.toLowerCase());
-    return matchesText && (!statusFilter || e.status === statusFilter);
-  });
-  const { page, setPage, totalPages, paged, total, pageSize } = usePagination(filtered, 12);
   const formFacilities = form.companyId ? facilities.filter((f) => f.company?.id === form.companyId) : facilities;
-  const counts = {
-    total: equipment.length,
-    attention: equipment.filter((e) => e.status === "NEEDS_ATTENTION").length,
-    down: equipment.filter((e) => e.status === "DOWN").length,
-    operational: equipment.filter((e) => e.status === "OPERATIONAL").length,
+  const counts = (meta.counts as Record<string, number> | undefined) ?? {};
+  const kpi = {
+    total: counts.total ?? total,
+    operational: counts.OPERATIONAL ?? 0,
+    attention: counts.NEEDS_ATTENTION ?? 0,
+    down: counts.DOWN ?? 0,
   };
 
   const downloadQr = () => {
@@ -111,10 +110,10 @@ export default function AdminEquipmentPage() {
       </PageHeader>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <KpiCard label="Total assets" value={counts.total} icon={HardDrive} tone="accent" />
-        <KpiCard label="Operational" value={counts.operational} icon={HardDrive} tone="success" />
-        <KpiCard label="Needs attention" value={counts.attention} icon={HardDrive} tone="warning" />
-        <KpiCard label="Down" value={counts.down} icon={HardDrive} tone="danger" />
+        <KpiCard label="Total assets" value={kpi.total} icon={HardDrive} tone="accent" />
+        <KpiCard label="Operational" value={kpi.operational} icon={HardDrive} tone="success" />
+        <KpiCard label="Needs attention" value={kpi.attention} icon={HardDrive} tone="warning" />
+        <KpiCard label="Down" value={kpi.down} icon={HardDrive} tone="danger" />
       </div>
 
       <div className="space-y-4">
@@ -129,10 +128,10 @@ export default function AdminEquipmentPage() {
             <Button
               key={tab.value}
               variant={statusFilter === tab.value ? "default" : "ghost"}
-              onClick={() => setStatusFilter(tab.value)}
+              onClick={() => { setStatusFilter(tab.value); setPage(1); }}
               className={`rounded-full px-5 whitespace-nowrap font-bold transition-all ${
-                statusFilter === tab.value 
-                  ? 'shadow-md shadow-primary/20' 
+                statusFilter === tab.value
+                  ? 'shadow-md shadow-primary/20'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >
@@ -141,17 +140,18 @@ export default function AdminEquipmentPage() {
           ))}
         </div>
 
-        <SectionCard bodyClassName="p-0">
+        <SectionCard className="relative" bodyClassName="p-0">
+          <ListLoadingBar active={loading} />
           <div className="flex flex-wrap items-center gap-3 border-b border-border/60 px-5 py-4">
             <div className="relative flex-1 min-w-[200px] max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
-              <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search assets..." className="h-10 rounded-xl pl-10" />
+              <Input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search assets..." className="h-10 rounded-xl pl-10" />
             </div>
           </div>
 
-        {loading ? (
+        {loading && equipment.length === 0 ? (
           <div className="p-16 text-center"><Loader2 className="mx-auto h-7 w-7 animate-spin text-primary/40" /></div>
-        ) : filtered.length === 0 ? (
+        ) : equipment.length === 0 ? (
           <div className="p-16 text-center"><HardDrive className="mx-auto mb-3 h-10 w-10 text-muted-foreground/30" /><p className="text-sm text-muted-foreground">No assets found.</p></div>
         ) : (
           <>
@@ -168,7 +168,7 @@ export default function AdminEquipmentPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {paged.map((e) => (
+                {equipment.map((e) => (
                   <TableRow key={e.id}>
                     <TableCell className="pl-5">
                       <p className="text-sm font-bold text-foreground">{e.name}</p>
@@ -192,7 +192,7 @@ export default function AdminEquipmentPage() {
 
           {/* Mobile card list */}
           <div className="space-y-3 md:hidden">
-            {paged.map((e) => (
+            {equipment.map((e) => (
               <div key={e.id} className="rounded-2xl border border-border bg-card p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -214,7 +214,7 @@ export default function AdminEquipmentPage() {
             ))}
           </div>
 
-          <Pagination page={page} totalPages={totalPages} total={total} pageSize={pageSize} onPageChange={setPage} />
+          <Pagination page={page} totalPages={totalPages} total={total} pageSize={PAGE_SIZE} onPageChange={setPage} />
           </>
         )}
       </SectionCard>

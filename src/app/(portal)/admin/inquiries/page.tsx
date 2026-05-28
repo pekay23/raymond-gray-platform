@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { format } from "date-fns";
 import { Search, Loader2, RefreshCcw, Eye, ClipboardList, Filter, Building, Car } from "lucide-react";
 import Link from "next/link";
@@ -9,7 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { Pagination } from "@/components/portal/Pagination";
-import { usePagination } from "@/hooks/usePagination";
+import { ListLoadingBar } from "@/components/portal/ListLoadingBar";
+import { usePaginatedList } from "@/hooks/usePaginatedList";
 import { statusBadgeClasses } from "@/lib/status-colors";
 
 interface LedgerItem {
@@ -26,43 +27,16 @@ interface LedgerItem {
 }
 
 export default function MasterLedgerPage() {
-  const [ledger, setLedger] = useState<LedgerItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState<string>("ALL");
+  const [page, setPage] = useState(1);
 
-  const fetchLedger = async () => {
-    setIsLoading(true);
-    try {
-      const res = await fetch("/api/admin/unified-ledger");
-      if (res.ok) {
-        const data = await res.json();
-        setLedger(data);
-      }
-    } catch {
-      // silences networking issues
-    }
-    setIsLoading(false);
-  };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    fetchLedger();
-  }, []);
-
-  const filteredLedger = ledger.filter((item) => {
-    const matchesSearch = 
-      item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.summary.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.id.toLowerCase().includes(searchTerm.toLowerCase());
-      
-    const matchesFilter = filterType === "ALL" || item.type === filterType;
-    
-    return matchesSearch && matchesFilter;
-  });
-
-  const { page, setPage, totalPages, paged, total, pageSize } = usePagination(filteredLedger, 12);
+  const PAGE_SIZE = 12;
+  const { data: ledger, total, totalPages, loading: isLoading, refetch } = usePaginatedList<LedgerItem>(
+    "/api/admin/unified-ledger",
+    { page, limit: PAGE_SIZE, q: searchTerm, type: filterType === "ALL" ? undefined : filterType }
+  );
+  const fetchLedger = refetch;
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -94,7 +68,7 @@ export default function MasterLedgerPage() {
           ].map((tab) => (
             <button
               key={tab.value}
-              onClick={() => setFilterType(tab.value)}
+              onClick={() => { setFilterType(tab.value); setPage(1); }}
               className={`px-4 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all ${
                 filterType === tab.value 
                   ? 'bg-background text-foreground shadow-sm ring-1 ring-border/50' 
@@ -106,21 +80,22 @@ export default function MasterLedgerPage() {
           ))}
         </div>
 
-      {isLoading ? (
+      {isLoading && ledger.length === 0 ? (
         <div className="p-24 text-center">
           <Loader2 className="w-10 h-10 animate-spin mx-auto text-primary opacity-50 mb-4" />
           <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Loading requests...</p>
         </div>
       ) : (
-        <Card className="p-0 overflow-hidden shadow-sm border-border/60">
+        <Card className="relative p-0 overflow-hidden shadow-sm border-border/60">
+          <ListLoadingBar active={isLoading} />
           <div className="flex items-center gap-3 border-b border-border/60 px-5 py-4">
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
-              <Input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search by keyword or ID..." className="h-10 rounded-xl pl-10" />
+              <Input value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }} placeholder="Search by keyword or ID..." className="h-10 rounded-xl pl-10" />
             </div>
           </div>
           
-          {filteredLedger.length === 0 ? (
+          {ledger.length === 0 ? (
             <div className="p-16 text-center">
               <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-6">
                 <ClipboardList className="w-8 h-8 text-muted-foreground/30" />
@@ -143,7 +118,7 @@ export default function MasterLedgerPage() {
                     </TableRow>
                   </TableHeader>
               <TableBody>
-                {paged.map((item) => (
+                {ledger.map((item) => (
                   <TableRow key={item.id} className="group hover:bg-muted/30 transition-colors">
                     <TableCell className="p-5">
                       <div className="flex flex-col">
@@ -202,7 +177,7 @@ export default function MasterLedgerPage() {
 
           {/* Mobile card list */}
           <div className="divide-y divide-border/60 md:hidden">
-            {paged.map((item) => (
+            {ledger.map((item) => (
               <Link key={item.id} href={item.link} className="block p-4 hover:bg-muted/30">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -232,7 +207,7 @@ export default function MasterLedgerPage() {
             ))}
           </div>
               <div className="p-4 pt-0">
-                <Pagination page={page} totalPages={totalPages} total={total} pageSize={pageSize} onPageChange={setPage} />
+                <Pagination page={page} totalPages={totalPages} total={total} pageSize={PAGE_SIZE} onPageChange={setPage} />
               </div>
             </>
           )}

@@ -232,6 +232,7 @@ export default function ResidentialPage() {
           </span>
         }
         ctas={[{ label: "Explore Build My Home For Me", href: "/services/build-my-home", variant: "filled" as const }]}
+        priority
       />
 
       <FeatureGrid

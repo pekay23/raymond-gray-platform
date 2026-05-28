@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { roleBadgeClasses, statusBadgeClasses } from "@/lib/status-colors";
+import { usePaginatedList } from "@/hooks/usePaginatedList";
+import { ListLoadingBar } from "@/components/portal/ListLoadingBar";
 
 interface UserRecord {
   id: string;
@@ -49,15 +51,12 @@ interface FacilityOption {
 }
 
 export default function AdminUsersPage() {
-  const [users, setUsers] = useState<UserRecord[]>([]);
   const [companies, setCompanies] = useState<CompanyOption[]>([]);
   const [facilities, setFacilities] = useState<FacilityOption[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("ALL");
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
-  const [currentUserRole, setCurrentUserRole] = useState<string | null>(null);
   const [sortColumn, setSortColumn] = useState<string>("name");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
@@ -84,40 +83,33 @@ export default function AdminUsersPage() {
     displayId: "",
   });
 
-  const fetchUsers = async () => {
-    try {
-      const res = await fetch("/api/admin/users");
-      if (res.ok) {
-        const data = await res.json();
-        setUsers(data.users || data);
-        if (data.currentUserRole) setCurrentUserRole(data.currentUserRole);
-      }
-    } catch {
-      // silently handle fetch errors
+  const { data: users, total, totalPages, loading: isLoading, refetch, meta } = usePaginatedList<UserRecord>(
+    "/api/admin/users",
+    {
+      page: currentPage,
+      limit: pageSize,
+      q: searchTerm,
+      role: activeTab === "ALL" ? undefined : activeTab,
+      sort: sortColumn,
+      dir: sortDirection,
     }
-    setIsLoading(false);
-  };
+  );
+  const currentUserRole = (meta.currentUserRole as string | null) ?? null;
+  const fetchUsers = refetch;
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const [usersRes, companiesRes, facilitiesRes] = await Promise.all([
-          fetch("/api/admin/users"),
+        const [companiesRes, facilitiesRes] = await Promise.all([
           fetch("/api/admin/companies"),
           fetch("/api/admin/facilities"),
         ]);
-        if (usersRes.ok && !cancelled) {
-          const data = await usersRes.json();
-          setUsers(data.users || data);
-          if (data.currentUserRole) setCurrentUserRole(data.currentUserRole);
-        }
         if (companiesRes.ok && !cancelled) setCompanies(await companiesRes.json());
         if (facilitiesRes.ok && !cancelled) setFacilities(await facilitiesRes.json());
       } catch {
         // silently handle fetch errors
       }
-      if (!cancelled) setIsLoading(false);
     })();
     return () => { cancelled = true; };
   }, []);
@@ -206,42 +198,7 @@ export default function AdminUsersPage() {
     (facility) => !editFormData.companyId || facility.companyId === editFormData.companyId
   );
 
-  // Filter Logic
-  const filteredUsers = users.filter((user) => {
-    const matchesSearch = user.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.role?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.displayId?.toLowerCase().includes(searchTerm.toLowerCase());
-      
-    const matchesTab = activeTab === "ALL" || user.role === activeTab;
-    
-    return matchesSearch && matchesTab;
-  });
-
-  // Sort Logic
-  filteredUsers.sort((a, b) => {
-    let aVal: unknown = a[sortColumn as keyof UserRecord];
-    let bVal: unknown = b[sortColumn as keyof UserRecord];
-
-    if (sortColumn === "company") {
-      aVal = a.company?.name || "";
-      bVal = b.company?.name || "";
-    } else if (sortColumn === "department") {
-      aVal = a.role === "STAFF" ? (a.staffDepartment || "") : (a.specialty || "");
-      bVal = b.role === "STAFF" ? (b.staffDepartment || "") : (b.specialty || "");
-    }
-
-    if (aVal === null || aVal === undefined) aVal = "";
-    if (bVal === null || bVal === undefined) bVal = "";
-
-    const aString = String(aVal).toLowerCase();
-    const bString = String(bVal).toLowerCase();
-
-    if (aString < bString) return sortDirection === "asc" ? -1 : 1;
-    if (aString > bString) return sortDirection === "asc" ? 1 : -1;
-    return 0;
-  });
-
+  // Filtering, sorting and pagination are handled server-side via usePaginatedList.
   const handleSort = (column: string) => {
     if (sortColumn === column) {
       setSortDirection(sortDirection === "asc" ? "desc" : "asc");
@@ -258,8 +215,6 @@ export default function AdminUsersPage() {
   };
 
   // Pagination
-  const totalPages = Math.max(1, Math.ceil(filteredUsers.length / pageSize));
-  const paginatedUsers = filteredUsers.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -360,7 +315,8 @@ export default function AdminUsersPage() {
           ))}
         </div>
         
-        <Card className="overflow-hidden">
+        <Card className="relative overflow-hidden">
+        <ListLoadingBar active={isLoading} />
         {/* Desktop View */}
         <div className="hidden md:block">
           <Table className="min-w-[950px]">
@@ -393,11 +349,11 @@ export default function AdminUsersPage() {
             <TableBody>
               {isLoading ? (
                 <TableRow><TableCell colSpan={8} className="p-16 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></TableCell></TableRow>
-              ) : filteredUsers.length === 0 ? (
+              ) : users.length === 0 ? (
                 <TableRow><TableCell colSpan={8} className="p-16 text-center text-muted-foreground font-medium italic">No matches found for &quot;{searchTerm}&quot;</TableCell></TableRow>
               ) : (
                 <TooltipProvider delayDuration={200}>
-                  {paginatedUsers.map(user => (
+                  {users.map(user => (
                     <TableRow key={user.id} className="group hover:bg-muted/30">
                       <TableCell className="p-5">
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-muted/50 border border-border/50 text-foreground">
@@ -563,10 +519,10 @@ export default function AdminUsersPage() {
         <div className="md:hidden p-4 space-y-4">
           {isLoading ? (
             <div className="p-12 text-center"><Loader2 className="w-8 h-8 animate-spin mx-auto text-primary opacity-50" /></div>
-          ) : filteredUsers.length === 0 ? (
+          ) : users.length === 0 ? (
             <div className="p-12 text-center text-muted-foreground text-sm italic">No matches found for &quot;{searchTerm}&quot;</div>
           ) : (
-            paginatedUsers.map(user => (
+            users.map(user => (
               <div key={user.id} className="p-4 rounded-2xl bg-muted/20 border border-border/50 relative overflow-hidden">
                 <div className="flex justify-between items-start mb-3">
                   <div className="flex items-center gap-3">
@@ -685,7 +641,7 @@ export default function AdminUsersPage() {
         {totalPages > 1 && (
           <div className="flex items-center justify-between px-5 py-4 border-t border-border/50 bg-muted/10">
             <p className="text-xs font-bold text-muted-foreground">
-              Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredUsers.length)} of {filteredUsers.length}
+              Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, total)} of {total}
             </p>
             <div className="flex items-center gap-2">
               <Button

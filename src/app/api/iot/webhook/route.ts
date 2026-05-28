@@ -9,7 +9,9 @@ export async function POST(request: Request) {
     const authHeader = request.headers.get("authorization");
     const IOT_SECRET = process.env.IOT_WEBHOOK_SECRET;
 
-    if (IOT_SECRET && authHeader !== `Bearer ${IOT_SECRET}`) {
+    // Fail closed: if the secret isn't configured, reject everything rather than
+    // leaving the endpoint open to anonymous issue creation.
+    if (!IOT_SECRET || authHeader !== `Bearer ${IOT_SECRET}`) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

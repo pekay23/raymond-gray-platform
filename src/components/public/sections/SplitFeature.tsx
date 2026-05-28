@@ -15,6 +15,8 @@ interface SplitFeatureProps {
   reverse?: boolean;
   variant?: "light" | "muted" | "warm";
   screenLabel?: string;
+  /** Marks this image as above-the-fold for LCP optimization. */
+  priority?: boolean;
 }
 
 /** Text paired with a large image slot. Alternates sides via `reverse`. */
@@ -28,6 +30,7 @@ export function SplitFeature({
   reverse = false,
   variant = "light",
   screenLabel,
+  priority = false,
 }: SplitFeatureProps) {
   return (
     <SectionShell
@@ -38,7 +41,7 @@ export function SplitFeature({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
         <Reveal variant="img" className={cn("relative", reverse ? "lg:order-2" : "lg:order-1")}>
           <div className="relative aspect-4/3 w-full overflow-hidden rounded-sm bg-rg-bg-3">
-            <Image src={image.src} alt={image.alt} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            <Image src={image.src} alt={image.alt} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" priority={priority} />
           </div>
         </Reveal>
 

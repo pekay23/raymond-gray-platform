@@ -10,26 +10,64 @@ function slugify(s: string) {
   );
 }
 
-export async function GET() {
+export async function GET(req: Request) {
   const r = await requireRole("STAFF");
   if ("error" in r) return r.error;
+  const sp = new URL(req.url).searchParams;
+  const select = {
+    id: true,
+    name: true,
+    slug: true,
+    logoUrl: true,
+    industry: true,
+    status: true,
+    email: true,
+    phone: true,
+    createdAt: true,
+    _count: { select: { facilities: true, equipment: true, members: true, tasks: true } },
+  } as const;
+  const pageParam = sp.get("page");
+
   try {
-    const companies = await prisma.company.findMany({
-      orderBy: { name: "asc" },
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        logoUrl: true,
-        industry: true,
-        status: true,
-        email: true,
-        phone: true,
-        createdAt: true,
-        _count: { select: { facilities: true, equipment: true, members: true, tasks: true } },
-      },
+    // Legacy/dropdown callers without ?page get the full list.
+    if (!pageParam) {
+      const companies = await prisma.company.findMany({ orderBy: { name: "asc" }, select });
+      return NextResponse.json(companies);
+    }
+
+    const page = Math.max(1, parseInt(pageParam, 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(sp.get("limit") || "12", 10) || 12));
+    const q = sp.get("q")?.trim();
+    const status = sp.get("status")?.trim();
+    const where = {
+      ...(status && status !== "ALL" ? { status: status as never } : {}),
+      ...(q
+        ? {
+            OR: [
+              { name: { contains: q, mode: "insensitive" as const } },
+              { industry: { contains: q, mode: "insensitive" as const } },
+              { email: { contains: q, mode: "insensitive" as const } },
+            ],
+          }
+        : {}),
+    };
+
+    const [data, total, activeCount, facilities, equipment] = await Promise.all([
+      prisma.company.findMany({ where, orderBy: { name: "asc" }, skip: (page - 1) * limit, take: limit, select }),
+      prisma.company.count({ where }),
+      prisma.company.count({ where: { status: "ACTIVE" } }),
+      prisma.facility.count(),
+      prisma.equipment.count(),
+    ]);
+
+    const companiesTotal = await prisma.company.count();
+    return NextResponse.json({
+      data,
+      total,
+      page,
+      limit,
+      counts: { companies: companiesTotal, active: activeCount, facilities, equipment },
     });
-    return NextResponse.json(companies);
   } catch (e) {
     return apiError("Failed to fetch companies", 500, e);
   }

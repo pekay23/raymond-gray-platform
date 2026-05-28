@@ -42,7 +42,46 @@ function getRoleClearFields(newRole: string) {
   return clear;
 }
 
-export async function GET() {
+const USER_SELECT = {
+  id: true,
+  displayId: true,
+  name: true,
+  email: true,
+  role: true,
+  status: true,
+  specialty: true,
+  image: true,
+  companyId: true,
+  baseFacilityId: true,
+  staffDepartment: true,
+  isSystemAccount: true,
+  digitalCard: true,
+  company: { select: { id: true, name: true } },
+  baseFacility: { select: { id: true, name: true, companyId: true } },
+  emailVerified: true,
+  _count: { select: { vehicleJobs: true, assignedJobs: true } },
+} as const;
+
+function userOrderBy(sort: string, dir: "asc" | "desc"): Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[] {
+  switch (sort) {
+    case "company":
+      return { company: { name: dir } };
+    // "department" is computed per-role (STAFF→staffDepartment, else specialty);
+    // approximate it by ordering on both (one is null per row).
+    case "department":
+      return [{ staffDepartment: dir }, { specialty: dir }];
+    case "email":
+    case "role":
+    case "status":
+    case "displayId":
+      return { [sort]: dir };
+    case "name":
+    default:
+      return { name: dir };
+  }
+}
+
+export async function GET(req: Request) {
   const session = await auth();
 
   if (!session?.user || !["ADMIN", "SUPER_ADMIN", "STAFF"].includes(session.user.role)) {
@@ -50,44 +89,42 @@ export async function GET() {
   }
 
   try {
-    // SUPER_ADMIN can see all users; ADMIN cannot see SUPER_ADMIN accounts
-    const whereClause: Prisma.UserWhereInput = session.user.role === "SUPER_ADMIN"
-      ? {}
-      : { role: { notIn: HIDDEN_ROLES as unknown as Role[] } };
+    // SUPER_ADMIN can see all users; ADMIN/STAFF cannot see SUPER_ADMIN accounts.
+    const baseWhere: Prisma.UserWhereInput =
+      session.user.role === "SUPER_ADMIN" ? {} : { role: { notIn: HIDDEN_ROLES as unknown as Role[] } };
 
-    const users = await prisma.user.findMany({
-      where: whereClause,
-      orderBy: { role: 'asc' },
-      select: { 
-        id: true,
-        displayId: true,
-        name: true, 
-        email: true, 
-        role: true, 
-        status: true,
-        specialty: true,
-        image: true,
-        companyId: true,
-        baseFacilityId: true,
-        staffDepartment: true,
-        isSystemAccount: true,
-        digitalCard: true,
-        company: { select: { id: true, name: true } },
-        baseFacility: { select: { id: true, name: true, companyId: true } },
-        emailVerified: true,
-        _count: {
-          select: {
-            vehicleJobs: true,
-            assignedJobs: true,
-          }
-        }
-      }
-    });
+    const sp = new URL(req.url).searchParams;
+    const pageParam = sp.get("page");
 
-    return NextResponse.json({ 
-      users,
-      currentUserRole: session.user.role 
-    });
+    // Legacy/embedded callers (e.g. ID-card generator) without ?page get the full list.
+    if (!pageParam) {
+      const users = await prisma.user.findMany({ where: baseWhere, orderBy: { role: "asc" }, select: USER_SELECT });
+      return NextResponse.json({ users, currentUserRole: session.user.role });
+    }
+
+    const page = Math.max(1, parseInt(pageParam, 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(sp.get("limit") || "10", 10) || 10));
+    const q = sp.get("q")?.trim();
+    const role = sp.get("role")?.trim();
+    const sort = sp.get("sort") || "name";
+    const dir = sp.get("dir") === "desc" ? "desc" : "asc";
+
+    const where: Prisma.UserWhereInput = { ...baseWhere };
+    if (role && role !== "ALL") where.role = role as Role;
+    if (q) {
+      where.OR = [
+        { name: { contains: q, mode: "insensitive" } },
+        { email: { contains: q, mode: "insensitive" } },
+        { displayId: { contains: q, mode: "insensitive" } },
+      ];
+    }
+
+    const [data, total] = await Promise.all([
+      prisma.user.findMany({ where, orderBy: userOrderBy(sort, dir), skip: (page - 1) * limit, take: limit, select: USER_SELECT }),
+      prisma.user.count({ where }),
+    ]);
+
+    return NextResponse.json({ data, total, page, limit, currentUserRole: session.user.role });
   } catch (error) {
     console.error("[Admin Users GET]", error);
     return NextResponse.json({ error: "Failed to fetch users" }, { status: 500 });

@@ -1,46 +1,18 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { createClient } from "@/utils/supabase/server";
-import { cookies } from "next/headers";
+import { requireAuth } from "@/lib/api-helpers";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
+  const r = await requireAuth();
+  if ("error" in r) return r.error;
+
   try {
-    const supabase = await createClient(await cookies());
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-
-    if (authError || !user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    let dbUser = await prisma.user.findUnique({
-      where: { authId: user.id },
-      select: { id: true, email: true }
-    });
-
-
-    if (!dbUser && user.email) {
-      dbUser = await prisma.user.findFirst({
-        where: { email: { equals: user.email, mode: "insensitive" } },
-        select: { id: true, email: true }
-      });
-    }
-
-    if (!dbUser) {
-      return NextResponse.json({ success: true, data: null });
-    }
-
     const idCard = await prisma.digitalIdCard.findUnique({
-      where: { userId: dbUser.id },
+      where: { userId: r.session.user.id },
     });
-
-
-    if (!idCard) {
-      return NextResponse.json({ success: true, data: null });
-    }
-
-    return NextResponse.json({ success: true, data: idCard });
+    return NextResponse.json({ success: true, data: idCard ?? null });
   } catch (error) {
     console.error("Error fetching ID card:", error);
     return NextResponse.json(

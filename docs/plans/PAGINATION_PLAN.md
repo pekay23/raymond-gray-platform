@@ -1,6 +1,17 @@
 # Pagination Plan — heavy portal tables
 
-_Status: design only (not yet implemented). Author: audit pass 2026-05-28._
+_Status: **implemented (hybrid)** 2026-05-28._
+
+## Outcome (hybrid)
+Server-side pagination/search was applied to the **high-volume / unbounded** tables; small bounded reference tables stay **client-side** (snappier, no page-change flicker).
+
+- **Server-side:** `users`, `inquiries` (unified ledger), `equipment`, plus `vehicle-bookings` and `discovery` which already were. Endpoints return `{ data, total, page, limit, ... }`; the shared `usePaginatedList` hook (`src/hooks/usePaginatedList.ts`) drives them (debounced search, `refetch()` after mutations, exposes response `meta` for KPI counts). List endpoints paginate **only when `?page` is sent** so other consumers (dropdowns, ID-card generator, company profile) keep getting the full array.
+- **Client-side (intentional):** `companies`, `inventory`, `updates` — bounded datasets where instant client filtering is the better UX.
+- The `users` sort is server-side; the computed "department" column is approximated by `orderBy: [{ staffDepartment }, { specialty }]`.
+
+---
+
+_Original design below._
 
 ## Problem
 Several admin list pages fetch **all** rows in one request and filter/sort/search **in memory** on the client. At small data volumes this is fine, but it means: a growing payload, a slow first paint, and render jank on low-end mobile devices (the Mobile Design System skill flags un-virtualized long lists). Affected pages:

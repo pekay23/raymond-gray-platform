@@ -21,8 +21,6 @@ const eslintConfig = defineConfig([
     "raymond-gray-handoff/**",
     // Generated service worker (Serwist/Workbox output) + local scratch/debug files
     "public/sw.js",
-    "scratch_query.js",
-    "test-prisma.ts",
   ]),
 ]);
 
