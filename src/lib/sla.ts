@@ -24,8 +24,7 @@ export function getSLADeadline(createdAt: Date, priority: TaskPriority): Date {
 export function getSLAStatus(
   createdAt: Date,
   priority: TaskPriority,
-  status: TaskStatus,
-  completedAt: Date | null
+  status: TaskStatus
 ): SLAStatus {
   // If the task is completed, we could check if it breached *before* completion.
   // For now, if it's completed, we just mark it as COMPLETED.

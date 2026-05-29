@@ -43,12 +43,12 @@ export default function ScanEquipmentPage() {
                 // Treat it as a direct ID
                 router.push(`/portal/equipment/${decodedText}`);
               }
-            } catch (err) {
+            } catch {
               // If not a valid URL but looks like an ID
               router.push(`/portal/equipment/${decodedText}`);
             }
           },
-          (errorMessage: string) => {
+          () => {
             // Ignore normal scanning errors (e.g., QR not found in frame)
             // console.warn(errorMessage);
           }

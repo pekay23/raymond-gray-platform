@@ -3,8 +3,9 @@
 import { useState, useEffect } from "react";
 import {
   Save, Loader2, ShieldAlert, Info,
-  Cpu, HardDrive, Globe, Zap
+  Cpu, HardDrive, Globe, Zap, Sparkles
 } from "lucide-react";
+import { AiProviderSettings } from "@/components/admin/AiProviderSettings";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,6 +21,7 @@ interface SystemStatus {
   engine: { status: string; host: string };
   latency: { status: string; host: string };
   supabase?: { status: string; host: string };
+  ai?: { status: string; host: string };
   cache?: { status: string; host: string };
   memory?: { status: string; host: string };
   environment?: { status: string; host: string };
@@ -508,6 +510,13 @@ export default function SettingsPage() {
                 isLoading={isStatusLoading}
               />
               <StatusItem
+                icon={<Sparkles className="w-4 h-4" />}
+                label="AI Provider"
+                value={isStatusLoading ? "Syncing..." : systemStatus?.ai?.status ?? "Not Configured"}
+                host={isStatusLoading ? "Measuring..." : systemStatus?.ai?.host ?? "No provider"}
+                isLoading={isStatusLoading}
+              />
+              <StatusItem
                 icon={<Server className="w-4 h-4" />}
                 label="Cache"
                 value={isStatusLoading ? "Syncing..." : systemStatus?.cache?.status ?? "Offline"}
@@ -558,6 +567,8 @@ export default function SettingsPage() {
               />
             </div>
           </SectionCard>
+
+          <AiProviderSettings />
         </TabsContent>
       </Tabs>
 

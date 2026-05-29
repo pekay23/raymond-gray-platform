@@ -21,9 +21,10 @@ import {
   FileImage,
   Users,
   User,
-  Camera,
   MessageSquare,
+  Compass as CompassIcon,
 } from "lucide-react";
+import { staffCapabilities, type Capability } from "@/lib/staff-access";
 
 export interface NavItem {
   href: string;
@@ -86,6 +87,17 @@ export const adminConfig: PortalConfig = {
       ],
     },
     {
+      label: "Estate Operations",
+      items: [
+        { href: "/admin/estate-dashboard", label: "Estate Dashboard", icon: LayoutDashboard },
+        { href: "/admin/complaints", label: "Complaints Register", icon: MessageSquare },
+        { href: "/admin/work-orders", label: "Work Orders", icon: ClipboardCheck },
+        { href: "/admin/pm-schedule", label: "PM Schedule", icon: Calendar },
+        { href: "/admin/dispatch", label: "Dispatch", icon: Compass },
+        { href: "/admin/ai-report", label: "AI Report", icon: FileText },
+      ],
+    },
+    {
       label: "Service Areas",
       items: [
         { href: "/admin/service-areas/engineering", label: "Engineering & Technical", icon: Wrench },
@@ -125,8 +137,8 @@ export const clientConfig: PortalConfig = {
   dashboardPath: "/client/dashboard",
   allowedRoles: ["CLIENT", "ADMIN"],
   quickAction: {
-    href: "/client/requests/new",
-    label: "New Request",
+    href: "/client/log-complaint",
+    label: "Log Complaint",
     icon: PlusCircle,
   },
   navSections: [
@@ -135,6 +147,9 @@ export const clientConfig: PortalConfig = {
       items: [
         { href: "/client/dashboard", label: "My Dashboard", icon: LayoutDashboard, exact: true },
         { href: "/client/messages", label: "Messages", icon: MessageSquare },
+        { href: "/client/complaints", label: "My Complaints", icon: MessageSquare },
+        { href: "/client/verify-staff", label: "Verify Staff", icon: Shield },
+        { href: "/client/pm-schedule", label: "PM Schedule", icon: Calendar },
         { href: "/client/requests", label: "My Requests", icon: FileText },
         { href: "/client/facilities", label: "My Facilities", icon: Building },
         { href: "/client/reports", label: "Service Reports", icon: BarChart3 },
@@ -163,6 +178,7 @@ export const technicianConfig: PortalConfig = {
         { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
         { href: "/technician/messages", label: "Messages", icon: MessageSquare },
         { href: "/technician/jobs", label: "Work Orders", icon: CheckSquare },
+        { href: "/technician/pm", label: "PM Tasks", icon: Calendar },
         { href: "/technician/vehicle-jobs", label: "Vehicle Jobs", icon: Car },
         { href: "/technician/hse", label: "Safety Form", icon: HardHat },
         { href: "/technician/discovery", label: "Discovery Form", icon: FileText },
@@ -218,31 +234,52 @@ export const portalConfigs = {
 
 export type PortalType = keyof typeof portalConfigs;
 
+// Staff estate-ops nav items, each gated by a capability (plan decision #1).
+// They link to /staff/* wrappers so middleware (which gates /admin to admins) allows them.
+const STAFF_CAPABILITY_ITEMS: { capability: Capability; section: string; item: NavItem }[] = [
+  { capability: "estate", section: "Estate Operations", item: { href: "/staff/estate-dashboard", label: "Estate Dashboard", icon: LayoutDashboard } },
+  { capability: "estate", section: "Estate Operations", item: { href: "/staff/complaints", label: "Complaints", icon: MessageSquare } },
+  { capability: "work-orders", section: "Estate Operations", item: { href: "/staff/work-orders", label: "Work Orders", icon: ClipboardCheck } },
+  { capability: "pm", section: "Estate Operations", item: { href: "/staff/pm-schedule", label: "PM Schedule", icon: Calendar } },
+  { capability: "dispatch", section: "Estate Operations", item: { href: "/staff/dispatch", label: "Dispatch", icon: CompassIcon } },
+  { capability: "assets", section: "Estate Operations", item: { href: "/staff/equipment", label: "Asset Register", icon: Building } },
+  { capability: "reports", section: "Insights", item: { href: "/staff/ai-report", label: "AI Report", icon: FileText } },
+  { capability: "people", section: "People", item: { href: "/staff/hr/users", label: "Users & HR", icon: Users } },
+];
+
 export function getPortalConfig(portalType: PortalType, staffDepartment?: string | null): PortalConfig {
   const baseConfig = portalConfigs[portalType];
-  
-  if (portalType === "staff" && staffDepartment) {
-    const slug = staffDepartment.toLowerCase().replace(/\s+/g, '-');
-    const depPath = `/staff/${slug}/dashboard`;
-    
-    return {
-      ...baseConfig,
-      dashboardPath: depPath,
-      navSections: baseConfig.navSections.map(section => {
-        if (section.label === "Staff Portal") {
-          return {
-            ...section,
-            items: section.items.map(item => {
-              if (item.label === "Dashboard") {
-                return { ...item, href: depPath };
-              }
-              return item;
-            })
-          };
-        }
-        return section;
-      })
-    };
+
+  if (portalType === "staff") {
+    const slug = staffDepartment ? staffDepartment.toLowerCase().replace(/\s+/g, '-') : null;
+    const depPath = slug ? `/staff/${slug}/dashboard` : baseConfig.dashboardPath;
+    const caps = staffCapabilities(staffDepartment);
+
+    // Base sections (dashboard points to the department dashboard when present)
+    const baseSections = baseConfig.navSections.map((section) => {
+      if (section.label === "Staff Portal") {
+        return {
+          ...section,
+          items: section.items.map((item) => (item.label === "Dashboard" ? { ...item, href: depPath } : item)),
+        };
+      }
+      return section;
+    });
+
+    // Build capability-gated sections, preserving declaration order.
+    const grouped = new Map<string, NavItem[]>();
+    for (const { capability, section, item } of STAFF_CAPABILITY_ITEMS) {
+      if (!caps.has(capability)) continue;
+      if (!grouped.has(section)) grouped.set(section, []);
+      grouped.get(section)!.push(item);
+    }
+    const capSections: NavSection[] = [...grouped.entries()].map(([label, items]) => ({ label, items }));
+
+    // Insert capability sections before the trailing "Verification" section.
+    const verification = baseSections.filter((s) => s.label === "Verification");
+    const rest = baseSections.filter((s) => s.label !== "Verification");
+
+    return { ...baseConfig, dashboardPath: depPath, navSections: [...rest, ...capSections, ...verification] };
   }
 
   return baseConfig;

@@ -42,7 +42,9 @@ export async function POST(req: Request) {
       expectedChallenge: storedChallenge.challenge,
       expectedOrigin: rpConfig.origin as string[],
       expectedRPID: rpConfig.rpID,
-      requireUserVerification: true,
+      // Must match the 'preferred' policy used in register-options so older
+      // authenticators that skip user verification can still enrol.
+      requireUserVerification: false,
     });
 
     if (!verification.verified || !verification.registrationInfo) {

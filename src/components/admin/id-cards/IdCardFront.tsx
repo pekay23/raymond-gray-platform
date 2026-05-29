@@ -198,6 +198,7 @@ export const IdCardFront = React.forwardRef<HTMLDivElement, IdCardFrontProps>(
         <div style={styles.leftCol}>
           <div style={styles.photoFrame}>
             {data.photoSrc ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 src={data.photoSrc}
                 alt={`Staff photo of ${data.name}`}

@@ -8,8 +8,6 @@ import {
   ClipboardList,
   FileText,
   HardDrive,
-  LayoutGrid,
-  Users,
 } from "lucide-react";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { Button } from "@/components/ui/button";

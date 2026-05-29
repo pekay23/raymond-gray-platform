@@ -64,7 +64,10 @@ export async function POST(req: Request) {
         publicKey: new Uint8Array(passkey.publicKey),
         counter: Number(passkey.counter),
       },
-      requireUserVerification: true,
+      // Must match the 'preferred' policy used in login-options. Setting this to
+      // true rejects older/roaming authenticators that don't perform user
+      // verification, breaking sign-in on those devices.
+      requireUserVerification: false,
     })
 
     if (!verification.verified || !verification.authenticationInfo) {

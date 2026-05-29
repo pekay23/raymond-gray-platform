@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { HardHat, CheckCircle, AlertTriangle } from "lucide-react";
+import { CheckCircle, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { SectionCard } from "@/components/portal/SectionCard";

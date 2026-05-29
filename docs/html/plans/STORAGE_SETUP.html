@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Supabase Storage — bucket + RLS setup · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/system-overview.html">Architecture</a>
+    <a href="../guides/setup.html">Guides</a>
+    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
+    <a href="../plans/future-plans.html">Plans</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Plans</p>
+  <h1 class="he-title">Supabase Storage — bucket + RLS setup</h1>
+  <p class="he-deck">The app uploads via <code>uploadToBucket()</code> (<code>src/lib/supabase/storage.ts</code>) using the <strong>browser</strong> Supabase client, so the signed-in user&#39;s RLS policies apply.</p>
+</header>
+
+<section class="he-section" id="buckets">
+  <div class="he-section__num">01 · Buckets</div>
+  <h2 class="he-section__title">Buckets</h2><table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th>Used by</th>
+<th>Public?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id-photos</code></td>
+<td>Digital ID-card portraits (<code>IdCardGenerator</code>)</td>
+<td>yes (read)</td>
+</tr>
+<tr>
+<td><code>avatars</code></td>
+<td>User profile photos (settings)</td>
+<td>yes (read)</td>
+</tr>
+<tr>
+<td><code>company-logos</code></td>
+<td>Company logos (admin)</td>
+<td>yes (read)</td>
+</tr>
+<tr>
+<td><code>equipment-docs</code></td>
+<td>Equipment manuals/docs (admin)</td>
+<td>yes (read)</td>
+</tr>
+<tr>
+<td><code>job-photos</code></td>
+<td>Vehicle/job photos (technician)</td>
+<td>yes (read)</td>
+</tr>
+</tbody></table>
+<p>All are <strong>public-read</strong> (the app stores <code>getPublicUrl()</code> and renders it directly). Writes are restricted to authenticated users by RLS.</p>
+
+<section class="he-section" id="create-buckets-dashboard-storage-new-bucket">
+  <div class="he-section__num">02 · Create buckets (Dashboard → Storage → New bucket)</div>
+  <h2 class="he-section__title">Create buckets (Dashboard → Storage → New bucket)</h2><p>Create each of the five names above with <strong>Public bucket = ON</strong>. Or via SQL:</p>
+<pre><code class="language-sql">insert into storage.buckets (id, name, public)
+values
+  (&#39;id-photos&#39;,&#39;id-photos&#39;, true),
+  (&#39;avatars&#39;,&#39;avatars&#39;, true),
+  (&#39;company-logos&#39;,&#39;company-logos&#39;, true),
+  (&#39;equipment-docs&#39;,&#39;equipment-docs&#39;, true),
+  (&#39;job-photos&#39;,&#39;job-photos&#39;, true)
+on conflict (id) do nothing;
+</code></pre>
+
+<section class="he-section" id="rls-policies-storage-policies-or-sql">
+  <div class="he-section__num">03 · RLS policies (Storage → Policies, or SQL)</div>
+  <h2 class="he-section__title">RLS policies (Storage → Policies, or SQL)</h2><p>Public read + authenticated write/update/delete on these buckets:</p>
+<pre><code class="language-sql">-- Public read for the five app buckets
+create policy &quot;rg public read&quot;
+on storage.objects for select
+to public
+using (bucket_id in (&#39;id-photos&#39;,&#39;avatars&#39;,&#39;company-logos&#39;,&#39;equipment-docs&#39;,&#39;job-photos&#39;));
+
+-- Authenticated users may upload
+create policy &quot;rg auth insert&quot;
+on storage.objects for insert
+to authenticated
+with check (bucket_id in (&#39;id-photos&#39;,&#39;avatars&#39;,&#39;company-logos&#39;,&#39;equipment-docs&#39;,&#39;job-photos&#39;));
+
+-- Authenticated users may overwrite / delete (upsert is used)
+create policy &quot;rg auth update&quot;
+on storage.objects for update
+to authenticated
+using (bucket_id in (&#39;id-photos&#39;,&#39;avatars&#39;,&#39;company-logos&#39;,&#39;equipment-docs&#39;,&#39;job-photos&#39;));
+
+create policy &quot;rg auth delete&quot;
+on storage.objects for delete
+to authenticated
+using (bucket_id in (&#39;id-photos&#39;,&#39;avatars&#39;,&#39;company-logos&#39;,&#39;equipment-docs&#39;,&#39;job-photos&#39;));
+</code></pre>
+<blockquote><p>Tighten later if needed (e.g. avatars writable only under a user&#39;s own <code>auth.uid()</code> prefix). Current policy is &quot;any authenticated user can write to app buckets&quot;, which matches the staff/admin tooling.</p>
+</blockquote>
+<section class="he-section" id="notes">
+  <div class="he-section__num">04 · Notes</div>
+  <h2 class="he-section__title">Notes</h2><ul>
+<li>Object paths are <code>&lt;prefix&gt;/&lt;uuid&gt;.&lt;ext&gt;</code> via <code>storagePath()</code> (collision-safe). Prefixes used: ID cards <code>cards/</code>, avatars <code>&lt;userId&gt;/</code>, logos <code>&lt;companyId&gt;/</code>, equipment <code>&lt;equipmentId&gt;/</code>, job photos <code>&lt;bookingId&gt;/</code>.</li>
+<li>Supabase serves storage objects with <code>Access-Control-Allow-Origin: *</code>, so the html-to-image ID-card PNG/PDF export still works with remote photo URLs.</li>
+<li>Legacy ID cards stored a base64 data URL in <code>DigitalIdCard.photoUrl</code>; those keep rendering. New uploads store a bucket URL.</li>
+</ul>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#buckets">Buckets</a></li>
+    <li class="he-toc__l2"><a href="#create-buckets-dashboard-storage-new-bucket">Create buckets (Dashboard → Storage → New bucket)</a></li>
+    <li class="he-toc__l2"><a href="#rls-policies-storage-policies-or-sql">RLS policies (Storage → Policies, or SQL)</a></li>
+    <li class="he-toc__l2"><a href="#notes">Notes</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

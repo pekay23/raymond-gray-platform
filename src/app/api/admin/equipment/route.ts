@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireRole, apiError } from "@/lib/api-helpers";
+import { requireRole, requireStaffCapability, apiError } from "@/lib/api-helpers";
 import { equipmentCreateSchema } from "@/lib/validations/fm";
 
 function toDate(s?: string | null) {
@@ -10,7 +10,7 @@ function toDate(s?: string | null) {
 }
 
 export async function GET(req: Request) {
-  const r = await requireRole("ADMIN");
+  const r = await requireStaffCapability("assets");
   if ("error" in r) return r.error;
   const sp = new URL(req.url).searchParams;
   const companyId = sp.get("companyId") || undefined;
@@ -34,9 +34,11 @@ export async function GET(req: Request) {
     const limit = Math.min(100, Math.max(1, parseInt(sp.get("limit") || "12", 10) || 12));
     const q = sp.get("q")?.trim();
     const status = sp.get("status")?.trim();
+    const condition = sp.get("condition")?.trim();
     const where = {
       ...baseWhere,
       ...(status && status !== "ALL" ? { status: status as never } : {}),
+      ...(condition && condition !== "ALL" ? { condition: { equals: condition, mode: "insensitive" as const } } : {}),
       ...(q
         ? {
             OR: [

@@ -9,9 +9,6 @@ import { MobileSheet } from "./MobileSheet";
 import { MobileBottomNav } from "./MobileBottomNav";
 import { EdgeSwipeBack } from "./EdgeSwipeBack";
 
-import { LogOut, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
-
 interface PortalShellProps {
   portalType: PortalType;
   children: React.ReactNode;
@@ -23,7 +20,7 @@ interface PortalShellProps {
   displayId?: string;
 }
 
-export function PortalShell({ portalType, children, userId, userName, userRole, isImpersonating, staffDepartment, displayId }: PortalShellProps) {
+export function PortalShell({ portalType, children, userName, userRole, isImpersonating, staffDepartment, displayId }: PortalShellProps) {
   const config = getPortalConfig(portalType, staffDepartment);
 
   const [isCollapsed, setIsCollapsed] = useState(false);

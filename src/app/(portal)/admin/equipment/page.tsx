@@ -19,6 +19,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@
 interface Equipment {
   id: string; name: string; category: string | null; status: string; assetTag: string | null;
   company: { id: string; name: string } | null; facility: { id: string; name: string } | null;
+  condition: string | null; lastPmDate: string | null;
 }
 interface Company { id: string; name: string; }
 interface Facility { id: string; name: string; company: { id: string } | null; }
@@ -164,6 +165,8 @@ export default function AdminEquipmentPage() {
                   <TableHead>Company</TableHead>
                   <TableHead>Facility</TableHead>
                   <TableHead>Status</TableHead>
+                  <TableHead>Condition</TableHead>
+                  <TableHead>Last PM</TableHead>
                   <TableHead className="pr-5" />
                 </TableRow>
               </TableHeader>
@@ -178,6 +181,12 @@ export default function AdminEquipmentPage() {
                     <TableCell className="text-sm text-muted-foreground">{e.company?.name || "—"}</TableCell>
                     <TableCell className="text-sm text-muted-foreground">{e.facility?.name || "—"}</TableCell>
                     <TableCell><span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${STATUS_STYLE[e.status] ?? STATUS_STYLE.RETIRED}`}>{e.status.replace("_", " ")}</span></TableCell>
+                    <TableCell>
+                      {e.condition ? (
+                        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${e.condition === 'Good' ? 'bg-success/10 text-success border-success/30' : e.condition === 'Fair' ? 'bg-warning/10 text-warning border-warning/30' : e.condition === 'Poor' ? 'bg-destructive/10 text-destructive border-destructive/30' : 'bg-muted text-muted-foreground border-border'}`}>{e.condition}</span>
+                      ) : "—"}
+                    </TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{e.lastPmDate ? new Date(e.lastPmDate).toLocaleDateString() : "—"}</TableCell>
                     <TableCell className="pr-5 text-right">
                       <div className="flex justify-end gap-1">
                         <button onClick={() => setQrModal(e)} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary" aria-label="View QR Code"><Grid className="h-3.5 w-3.5" /></button>
@@ -201,10 +210,16 @@ export default function AdminEquipmentPage() {
                   </div>
                   <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${STATUS_STYLE[e.status] ?? STATUS_STYLE.RETIRED}`}>{e.status.replace("_", " ")}</span>
                 </div>
-                <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
                   <div><dt className="text-[10px] uppercase text-muted-foreground">Category</dt><dd className="truncate font-medium text-foreground">{e.category || "—"}</dd></div>
                   <div><dt className="text-[10px] uppercase text-muted-foreground">Company</dt><dd className="truncate font-medium text-foreground">{e.company?.name || "—"}</dd></div>
                   <div><dt className="text-[10px] uppercase text-muted-foreground">Facility</dt><dd className="truncate font-medium text-foreground">{e.facility?.name || "—"}</dd></div>
+                  <div><dt className="text-[10px] uppercase text-muted-foreground">Condition</dt><dd className="truncate font-medium text-foreground">
+                    {e.condition ? (
+                      <span className={`inline-flex rounded-full border px-2 py-0.5 text-[9px] font-bold ${e.condition === 'Good' ? 'bg-success/10 text-success border-success/30' : e.condition === 'Fair' ? 'bg-warning/10 text-warning border-warning/30' : e.condition === 'Poor' ? 'bg-destructive/10 text-destructive border-destructive/30' : 'bg-muted text-muted-foreground border-border'}`}>{e.condition}</span>
+                    ) : "—"}
+                  </dd></div>
+                  <div><dt className="text-[10px] uppercase text-muted-foreground">Last PM</dt><dd className="truncate font-medium text-foreground">{e.lastPmDate ? new Date(e.lastPmDate).toLocaleDateString() : "—"}</dd></div>
                 </dl>
                 <div className="mt-3 flex items-center justify-end gap-2">
                   <Button variant="outline" size="sm" onClick={() => setQrModal(e)} className="rounded-lg gap-1.5"><Grid className="h-3.5 w-3.5" /> QR</Button>

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
-import { HardDrive, AlertCircle, Calendar, Settings, FileText, Activity, MapPin, Building, Wrench } from "lucide-react";
+import { HardDrive, AlertCircle, Settings, FileText, Activity, MapPin, Building, Wrench } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { SectionCard } from "@/components/portal/SectionCard";

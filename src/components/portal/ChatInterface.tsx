@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Mic, Send, User, Search, Play, Square, AlertCircle } from "lucide-react";
+import { Mic, Send, User, Search, Square, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -30,7 +30,7 @@ interface ChatInterfaceProps {
   userRole: string;
 }
 
-export function ChatInterface({ userId, userName, userRole }: ChatInterfaceProps) {
+export function ChatInterface({ userId }: ChatInterfaceProps) {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [selectedContactId, setSelectedContactId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);

@@ -38,8 +38,7 @@ export async function GET(request: Request) {
       const currentSlaStatus = getSLAStatus(
         task.createdAt,
         task.priority,
-        task.status,
-        task.completedAt
+        task.status
       );
 
       // If the SLA status has changed to a warning state (AT_RISK or BREACHED)

@@ -37,7 +37,7 @@ export default function ContactPage() {
     serviceType: "General Inquiry",
     message: "",
   });
-  const [honeypot, _setHoneypot] = useState("");
+  const [honeypot] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const formLoadedAt = useRef(0);
 

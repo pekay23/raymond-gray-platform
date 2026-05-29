@@ -4,8 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Html5QrcodeScanner } from "html5-qrcode";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { CheckCircle2, XCircle, Search, Camera } from "lucide-react";
+import { CheckCircle2, XCircle, Search } from "lucide-react";
 import { toast } from "sonner";
 
 export function QrScanner() {
@@ -13,6 +12,7 @@ export function QrScanner() {
   const [manualCode, setManualCode] = useState("");
   const [isVerifying, setIsVerifying] = useState(false);
   const [verificationStatus, setVerificationStatus] = useState<"success" | "error" | null>(null);
+  const [verifiedStaff, setVerifiedStaff] = useState<{ name: string; staffId: string; role: string; position: string } | null>(null);
 
   const handleVerification = useCallback(async (code: string) => {
     setIsVerifying(true);
@@ -40,6 +40,7 @@ export function QrScanner() {
       if (res.ok) {
         const data = await res.json();
         if (data.verified) {
+          setVerifiedStaff(data.staff);
           setVerificationStatus("success");
           toast.success(`Verified: ${data.staff.name}`);
         } else {
@@ -98,6 +99,7 @@ export function QrScanner() {
     setScanResult(null);
     setManualCode("");
     setVerificationStatus(null);
+    setVerifiedStaff(null);
   };
 
   return (
@@ -148,6 +150,15 @@ export function QrScanner() {
                 <CheckCircle2 className="size-8" />
               </div>
               <h3 className="text-xl font-semibold text-emerald-600">Verified Staff</h3>
+              {verifiedStaff && (
+                <div className="w-full rounded-lg border bg-muted/30 p-4 text-left space-y-1.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-semibold">{verifiedStaff.name}</span>
+                    <span className="font-mono text-xs font-bold text-primary">{verifiedStaff.staffId}</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">{verifiedStaff.position} · {verifiedStaff.role}</p>
+                </div>
+              )}
               <p className="text-sm text-muted-foreground">
                 This individual is an authorized staff member assigned to your site.
               </p>

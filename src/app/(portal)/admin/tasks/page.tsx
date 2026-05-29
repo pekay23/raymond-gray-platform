@@ -46,6 +46,7 @@ export default function AdminTasksPage() {
   const [loading, setLoading] = useState(true);
   const [live, setLive] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [view, setView] = useState<"BOARD" | "TABLE">("BOARD");
   const [form, setForm] = useState(EMPTY);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -158,7 +159,7 @@ export default function AdminTasksPage() {
     active: tasks.filter((t) => t.status === "IN_PROGRESS").length,
     urgent: tasks.filter((t) => t.priority === "URGENT" && !["COMPLETED", "CANCELLED"].includes(t.status)).length,
     done: tasks.filter((t) => t.status === "COMPLETED").length,
-    breaches: tasks.filter((t) => getSLAStatus(new Date(t.createdAt), t.priority, t.status, t.completedAt ? new Date(t.completedAt) : null) === "BREACHED" && !["COMPLETED", "CANCELLED"].includes(t.status)).length,
+    breaches: tasks.filter((t) => getSLAStatus(new Date(t.createdAt), t.priority, t.status) === "BREACHED" && !["COMPLETED", "CANCELLED"].includes(t.status)).length,
   };
   const formFacilities = form.companyId ? facilities.filter((f) => f.company?.id === form.companyId) : facilities;
 
@@ -166,6 +167,10 @@ export default function AdminTasksPage() {
     <div className="space-y-6 pb-12">
       <PageHeader title="Work Orders" subtitle="Create, assign, and dispatch maintenance work across clients and facilities.">
         <div className="flex items-center gap-3">
+          <div className="flex bg-muted/50 p-1 rounded-lg">
+            <button onClick={() => setView("BOARD")} className={`px-3 py-1.5 text-[11px] uppercase tracking-widest font-bold rounded-md transition-colors ${view === "BOARD" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}>Board</button>
+            <button onClick={() => setView("TABLE")} className={`px-3 py-1.5 text-[11px] uppercase tracking-widest font-bold rounded-md transition-colors ${view === "TABLE" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}>Table</button>
+          </div>
           <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest ${live ? "border-success/30 bg-success/10 text-success" : "border-border bg-card text-muted-foreground"}`}>
             <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-success animate-pulse" : "bg-muted-foreground/40"}`} /> {live ? "Live" : "Idle"}
           </span>
@@ -183,7 +188,7 @@ export default function AdminTasksPage() {
 
       {loading ? (
         <div className="p-16 text-center"><Loader2 className="mx-auto h-7 w-7 animate-spin text-primary/40" /></div>
-      ) : (
+      ) : view === "BOARD" ? (
         <div className="flex gap-4 overflow-x-auto pb-2">
           {STATUSES.map((status) => {
             const col = tasks.filter((t) => t.status === status);
@@ -195,7 +200,7 @@ export default function AdminTasksPage() {
                 </div>
                 <div className="space-y-3">
                   {col.map((t) => {
-                    const sla = t.status !== "COMPLETED" && t.status !== "CANCELLED" ? getSLAStatus(new Date(t.createdAt), t.priority, t.status, t.completedAt ? new Date(t.completedAt) : null) : "ON_TRACK";
+                    const sla = t.status !== "COMPLETED" && t.status !== "CANCELLED" ? getSLAStatus(new Date(t.createdAt), t.priority, t.status) : "ON_TRACK";
                     const isBreached = sla === "BREACHED";
                     const isAtRisk = sla === "AT_RISK";
                     const borderClass = isBreached ? "border-red-500/50 shadow-sm shadow-red-500/20" : isAtRisk ? "border-amber-500/50 shadow-sm shadow-amber-500/20" : "border-border shadow-sm";
@@ -211,7 +216,7 @@ export default function AdminTasksPage() {
                         <div className="flex items-center gap-1.5">
                           {(() => {
                             if (t.status === "CANCELLED" || t.status === "COMPLETED") return null;
-                            const sla = getSLAStatus(new Date(t.createdAt), t.priority, t.status, t.completedAt ? new Date(t.completedAt) : null);
+                            const sla = getSLAStatus(new Date(t.createdAt), t.priority, t.status);
                             const style = getSLAStyle(sla);
                             return (
                               <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase ${style.bg} ${style.color}`}>
@@ -275,6 +280,68 @@ export default function AdminTasksPage() {
               </div>
             );
           })}
+        </div>
+      ) : (
+        <div className="rounded-xl border bg-card overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b bg-muted/50 text-[10px] uppercase tracking-widest text-muted-foreground">
+                <tr>
+                  <th className="px-5 py-3 font-bold">WO#</th>
+                  <th className="px-5 py-3 font-bold">Title</th>
+                  <th className="px-5 py-3 font-bold">Asset</th>
+                  <th className="px-5 py-3 font-bold">Assigned</th>
+                  <th className="px-5 py-3 font-bold">Due</th>
+                  <th className="px-5 py-3 font-bold">Priority</th>
+                  <th className="px-5 py-3 font-bold">Status</th>
+                  <th className="px-5 py-3 font-bold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {tasks.map((t) => (
+                  <tr key={t.id} className="hover:bg-muted/30">
+                    <td className="px-5 py-3 font-mono text-[11px] font-bold text-muted-foreground">{t.ref}</td>
+                    <td className="px-5 py-3 font-bold">{t.title}</td>
+                    <td className="px-5 py-3 text-xs text-muted-foreground">{[t.company?.name, t.facility?.name].filter(Boolean).join(" · ") || "—"}</td>
+                    <td className="px-5 py-3">
+                      <select
+                        value={t.assignee?.id ?? ""}
+                        onChange={(e) => patch(t.id, { assigneeId: e.target.value || null })}
+                        className="h-8 rounded-lg border border-border bg-transparent px-2 text-xs outline-none focus:ring-2 focus:ring-primary/20"
+                      >
+                        <option value="">Unassigned</option>
+                        {techs.map((te) => <option key={te.id} value={te.id}>{te.name ?? "Tech"}</option>)}
+                      </select>
+                    </td>
+                    <td className="px-5 py-3 text-xs text-muted-foreground">{t.dueDate ? new Date(t.dueDate).toLocaleDateString() : "—"}</td>
+                    <td className="px-5 py-3">
+                      <span className={`rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase ${PRIORITY_STYLE[t.priority]}`}>{t.priority}</span>
+                    </td>
+                    <td className="px-5 py-3">
+                      <select
+                        value={t.status}
+                        onChange={(e) => patch(t.id, { status: e.target.value })}
+                        className="h-8 rounded-lg border border-border bg-transparent px-2 text-xs outline-none focus:ring-2 focus:ring-primary/20"
+                      >
+                        {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
+                        <option value="CANCELLED">Cancelled</option>
+                      </select>
+                    </td>
+                    <td className="px-5 py-3 text-right">
+                      <button onClick={() => openEditForm(t)} className="text-muted-foreground hover:text-primary transition-colors">
+                        <Edit2 className="h-4 w-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {tasks.length === 0 && (
+                  <tr>
+                    <td colSpan={8} className="px-5 py-8 text-center text-sm text-muted-foreground">No work orders found.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

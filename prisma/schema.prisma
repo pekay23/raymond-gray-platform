@@ -143,6 +143,9 @@ model User {
   sentMessages     Message[] @relation("SentMessages")
   receivedMessages Message[] @relation("ReceivedMessages")
 
+  // Presence / on-site check-ins
+  checkIns         CheckIn[]
+
   @@index([companyId])
   @@index([baseFacilityId])
 }
@@ -459,6 +462,8 @@ model Company {
   facilities Facility[]
   equipment  Equipment[]
   tasks      Task[]
+  complaints  Complaint[]
+  pmSchedules PreventiveMaintenance[]
 
   @@index([status])
   @@index([name])
@@ -482,8 +487,37 @@ model Facility {
   tasks          Task[]
   shifts         Shift[]
   stationedTechs User[]      @relation("FacilityTechs")
+  complaints     Complaint[]
+  pmSchedules    PreventiveMaintenance[]
+  checkIns       CheckIn[]
 
   @@index([companyId])
+}
+
+/**
+ * On-site presence record. A technician checks in on arrival; the browser
+ * geolocation is validated server-side against the facility's lat/long radius
+ * (plan decision #4). `checkOutAt` null = currently on site.
+ */
+model CheckIn {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  facilityId  String?
+  facility    Facility? @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+
+  checkInAt      DateTime  @default(now())
+  checkOutAt     DateTime?
+  latitude       Float?
+  longitude      Float?
+  distanceM      Int?     // measured distance (metres) from the facility at check-in
+  manualOverride Boolean  @default(false) // geofence bypassed (poor GPS)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([facilityId])
+  @@index([checkOutAt])
 }
 
 model Equipment {
@@ -507,6 +541,8 @@ model Equipment {
   updatedAt   DateTime        @updatedAt
 
   tasks Task[]
+  pmSchedules PreventiveMaintenance[]
+  lastPmDate  DateTime?
 
   @@index([companyId])
   @@index([facilityId])
@@ -548,6 +584,7 @@ model Task {
 
   source TaskSource @default(MANUAL)
   invoice Invoice?
+  complaints Complaint[]
 
   @@index([status])
   @@index([priority])
@@ -620,6 +657,18 @@ model PasskeyChallenge {
 model SystemSettings {
   id             String   @id @default("singleton")
   paymentDetails Json?    // e.g. { bankName, accNo, routingNo, instructions }
+
+  // AI provider configuration (managed from admin Settings → Infrastructure).
+  // API keys are stored encrypted at rest (AES-256-GCM, see src/lib/crypto.ts).
+  aiProvider         String? // primary: "gemini" | "openrouter" | "openai"
+  aiFallbackProvider String? // fallback provider
+  aiGeminiKey        String? // encrypted
+  aiGeminiModel      String?
+  aiOpenRouterKey    String? // encrypted
+  aiOpenRouterModel  String?
+  aiOpenAIKey        String? // encrypted
+  aiOpenAIModel      String?
+
   updatedAt      DateTime @updatedAt
 }
 
@@ -656,4 +705,104 @@ model Message {
   @@index([senderId])
   @@index([receiverId])
   @@index([createdAt])
+}
+
+// ============================================================
+// Smart Estate — Complaint Management & Preventive Maintenance
+// ============================================================
+
+enum ComplaintPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum ComplaintStatus {
+  OPEN
+  IN_PROGRESS
+  PENDING_APPROVAL
+  RESOLVED
+  CLOSED
+}
+
+model Complaint {
+  id          String            @id @default(cuid())
+  ref         String            @unique  // "CMP-001"
+  title       String
+  description String?           @db.Text
+  location    String?           // "Block B · Ground Floor"
+  type        String?           // "Plumbing", "Electrical" — AI-classified
+  priority    ComplaintPriority  @default(MEDIUM)
+  status      ComplaintStatus    @default(OPEN)
+
+  // Reporter
+  reporterName  String?
+  reporterUnit  String?         // "Unit 4B"
+  reporterEmail String?
+
+  // AI Classification
+  aiScore       Int?            // 0-100 confidence
+  aiAction      String?         @db.Text  // recommended action
+  aiDepartment  String?         // assigned department
+  aiSla         String?         // e.g. "4 hours"
+
+  // Relations
+  facilityId    String?
+  facility      Facility?       @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+  companyId     String?
+  company       Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  // Work Order link
+  taskId        String?
+  task          Task?           @relation(fields: [taskId], references: [id], onDelete: SetNull)
+
+  photoUrls         String[]
+  supervisorNotes   String?     @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([priority])
+  @@index([facilityId])
+  @@index([companyId])
+  @@index([createdAt])
+}
+
+enum PmStatus {
+  SCHEDULED
+  DUE_SOON
+  OVERDUE
+  IN_PROGRESS
+  DONE
+  CANCELLED
+}
+
+model PreventiveMaintenance {
+  id          String   @id @default(cuid())
+  ref         String   @unique  // "PM-001"
+
+  equipmentId String?
+  equipment   Equipment? @relation(fields: [equipmentId], references: [id], onDelete: SetNull)
+  facilityId  String?
+  facility    Facility?  @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+  companyId   String?
+  company     Company?   @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  type        String    // "Monthly Service", "Quarterly Inspection"
+  dueDate     DateTime
+  assignedTo  String?   // Name or user reference
+  status      PmStatus  @default(SCHEDULED)
+  notes       String?   @db.Text
+
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status])
+  @@index([dueDate])
+  @@index([equipmentId])
+  @@index([facilityId])
+  @@index([companyId])
 }

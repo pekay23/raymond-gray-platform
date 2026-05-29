@@ -2,7 +2,7 @@
 
 import { useEffect, useState, use, useRef } from "react";
 import { PageHeader } from "@/components/portal/PageHeader";
-import { Loader2, FileText, Download, CheckCircle2, AlertCircle, Edit2 as Pencil } from "lucide-react";
+import { Loader2, Download, CheckCircle2, AlertCircle, Edit2 as Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";

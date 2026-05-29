@@ -186,18 +186,31 @@
 <pre><code>grid grid-cols-2 lg:grid-cols-3 gap-4
 </code></pre>
 <p>— or <code>grid-cols-3</code> if 3 stats, <code>grid-cols-2 lg:grid-cols-4</code> if 4 stats</p>
-<p>Each stat card:</p>
-<pre><code class="language-html">&lt;Card&gt;
-  &lt;CardContent class=&quot;p-5 flex items-center gap-4&quot;&gt;
-    &lt;div class=&quot;w-11 h-11 bg-{color}-500/10 rounded-xl flex items-center justify-center shrink-0 border border-{color}-500/20&quot;&gt;
-      &lt;Icon class=&quot;w-5 h-5 text-{color}-500&quot; /&gt;
-    &lt;/div&gt;
-    &lt;div&gt;
-      &lt;p class=&quot;text-xs text-muted-foreground font-medium&quot;&gt;Label&lt;/p&gt;
-      &lt;p class=&quot;text-2xl font-extrabold text-foreground tabular-nums&quot;&gt;42&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/CardContent&gt;
-&lt;/Card&gt;
+<p>Each stat card (SummaryCard):</p>
+<pre><code class="language-tsx">function SummaryCard({ title, value, icon, color }: { title: string; value: string; icon: React.ReactNode; color: string }) {
+  const colorMap: Record&lt;string, string&gt; = {
+    emerald: &quot;bg-emerald-500/10 text-emerald-600 border-emerald-500/20&quot;,
+    blue: &quot;bg-blue-500/10 text-blue-600 border-blue-500/20&quot;,
+    slate: &quot;bg-slate-900/5 text-slate-800 border-slate-900/10&quot;
+  };
+  
+  return (
+    &lt;Card className=&quot;border-border/60 bg-card shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow duration-500&quot;&gt;
+      &lt;div className=&quot;absolute top-1/2 -translate-y-1/2 right-2 opacity-5 group-hover:scale-110 group-hover:opacity-10 transition-transform pointer-events-none&quot;&gt;
+         &lt;div className=&quot;w-16 h-16&quot;&gt;{icon}&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;CardContent className=&quot;p-4 sm:p-5 flex items-center gap-4 relative z-10&quot;&gt;
+        &lt;div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 border ${colorMap[color]}`}&gt;
+          {icon}
+        &lt;/div&gt;
+        &lt;div className=&quot;flex flex-col justify-center&quot;&gt;
+           &lt;p className=&quot;text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1 opacity-70 line-clamp-1&quot;&gt;{title}&lt;/p&gt;
+           &lt;h3 className=&quot;text-lg sm:text-xl font-black text-foreground tracking-tight leading-none&quot;&gt;{value}&lt;/h3&gt;
+        &lt;/div&gt;
+      &lt;/CardContent&gt;
+    &lt;/Card&gt;
+  );
+}
 </code></pre>
 <p><strong>Color assignments for stat icons:</strong></p>
 <ul>
@@ -374,6 +387,29 @@
     &lt;p class=&quot;text-sm text-muted-foreground mt-1&quot;&gt;Timestamp&lt;/p&gt;
   &lt;/CardContent&gt;
 &lt;/Card&gt;
+</code></pre>
+<hr>
+<h3 id="4d-settings-page-tabbed-navigation">4d. Settings Page / Tabbed Navigation</h3><p><strong>Pill-Styled Tabs:</strong>
+Use the following pattern for tabs in settings pages or wherever horizontal tab navigation is required. This ensures tabs are responsive and maintain a pill shape.</p>
+<pre><code class="language-tsx">&lt;Tabs defaultValue=&quot;general&quot; className=&quot;space-y-8&quot;&gt;
+  &lt;TabsList className=&quot;inline-flex flex-wrap items-center gap-1 rounded-[2rem] bg-muted/50 p-1 h-auto w-auto max-w-full mb-6&quot;&gt;
+    &lt;TabsTrigger 
+      value=&quot;general&quot; 
+      className=&quot;rounded-full px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-semibold data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all&quot;
+    &gt;
+      General
+    &lt;/TabsTrigger&gt;
+    &lt;TabsTrigger 
+      value=&quot;security&quot; 
+      className=&quot;rounded-full px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-semibold data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all&quot;
+    &gt;
+      Security
+    &lt;/TabsTrigger&gt;
+  &lt;/TabsList&gt;
+  &lt;TabsContent value=&quot;general&quot;&gt;
+    {/* Content */}
+  &lt;/TabsContent&gt;
+&lt;/Tabs&gt;
 </code></pre>
 <hr>
 
@@ -568,6 +604,12 @@ const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
 <li>Dashboard content: <code>lg:grid-cols-3</code> with card spanning <code>col-span-2</code> for main content</li>
 </ul>
 <p><strong>Every data table MUST have a mobile card equivalent.</strong> Desktop tables use <code>hidden md:block</code>, mobile cards use <code>md:hidden</code>.</p>
+<p><strong>Responsive Layout Strategies:</strong></p>
+<ul>
+<li><strong>Flex Stacking:</strong> For grouped items or actions (like shift rows or export buttons), use <code>flex-col sm:flex-row</code> and <code>gap-2 sm:gap-4</code> to force vertical stacking on mobile while maintaining rows on desktop.</li>
+<li><strong>Text Overflow Control:</strong> Apply <code>min-w-0</code> to flex parents and <code>truncate</code> or <code>line-clamp-1</code> to text elements to prevent them from blowing out mobile layout widths. Use <code>whitespace-normal</code> explicitly if multiline is required (e.g., long tab names).</li>
+<li><strong>Component Density:</strong> Use responsive padding like <code>p-3 sm:p-5</code> or <code>p-4 sm:p-6</code> to keep cards and forms compact on small viewports. Reduce stat card icon sizes via <code>w-10 h-10 sm:w-12 sm:h-12</code>.</li>
+</ul>
 <hr>
 
 <section class="he-section" id="9-animations-transitions">
@@ -730,8 +772,11 @@ const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
 <li><strong>Sidebar is the only fixed element</strong> — header is sticky, content scrolls</li>
 <li><strong>Glassmorphism header</strong> — <code>bg-background/80 backdrop-blur-md</code></li>
 <li><strong>Subtle shadows</strong> — <code>shadow-sm</code> on cards, no heavy box-shadows</li>
-<li><strong>Overflow protection</strong> — <code>overflow-x-hidden</code> on main wrappers, <code>min-w-0</code> + <code>shrink-0</code> on flex items to prevent horizontal scroll</li>
+<li><strong>Overflow protection</strong> — <code>overflow-x-hidden</code> on main wrappers, <code>html</code>, and <code>body</code>, plus <code>min-w-0</code> and <code>shrink-0</code> on flex items to prevent horizontal scroll.</li>
 <li><strong>Footer is minimal</strong> — one line, tiny text, high tracking, low opacity</li>
+<li><strong>Mobile Navigation Tabs</strong> — Use <code>inline-flex flex-wrap items-center gap-1 rounded-[2rem] bg-muted/50 p-1 h-auto w-auto max-w-full</code> for wrapping pill containers. Triggers should be fully rounded pills <code>rounded-full px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-semibold</code>.</li>
+<li><strong>Mobile Viewport &amp; Safe Areas</strong> — Prevent unintended zoom via <code>maximumScale: 1, userScalable: false, viewportFit: &quot;cover&quot;</code> in <code>layout.tsx</code>. Use <code>env(safe-area-inset-top)</code> for fixed top bars (e.g., <code>TopNav</code>) to handle iPhone notches properly.</li>
+<li><strong>Image &amp; Logo Rendering</strong> — Avoid fixed <code>scale()</code> CSS transforms for sizing logos (e.g. ID Cards, Sign-in hero). Apply <code>width: 100%</code> on the image and control scale dynamically via wrapper container padding (e.g., <code>p-4</code> or <code>p-12</code>).</li>
 </ol>
 
 </main>
@@ -759,6 +804,7 @@ const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
     <li class="he-toc__l3"><a href="#4a-dashboard-page">4a. Dashboard Page</a></li>
     <li class="he-toc__l3"><a href="#4b-list-page">4b. List Page</a></li>
     <li class="he-toc__l3"><a href="#4c-detail-page">4c. Detail Page</a></li>
+    <li class="he-toc__l3"><a href="#4d-settings-page-tabbed-navigation">4d. Settings Page / Tabbed Navigation</a></li>
     <li class="he-toc__l2"><a href="#5-status-color-system">5. Status Color System</a></li>
     <li class="he-toc__l2"><a href="#6-typography-scale">6. Typography Scale</a></li>
     <li class="he-toc__l2"><a href="#7-spacing-conventions">7. Spacing Conventions</a></li>

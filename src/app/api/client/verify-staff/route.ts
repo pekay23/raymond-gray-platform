@@ -13,15 +13,20 @@ export async function POST(req: Request) {
   try {
     const { staffId } = await req.json();
 
-    if (!staffId) {
+    if (!staffId || typeof staffId !== "string") {
       return NextResponse.json({ error: "Staff ID is required" }, { status: 400 });
     }
 
-    // Lookup user in DB
-    const staff = await prisma.user.findUnique({
-      where: { id: staffId },
+    const code = staffId.trim();
+
+    // The verifiable "Staff ID" is the auto-generated displayId (e.g. RGUS-00001).
+    // We match on displayId first, falling back to the raw cuid so any QR codes
+    // already issued against the database id keep working.
+    const staff = await prisma.user.findFirst({
+      where: { OR: [{ displayId: code.toUpperCase() }, { id: code }] },
       select: {
         id: true,
+        displayId: true,
         name: true,
         role: true,
         status: true,
@@ -31,7 +36,8 @@ export async function POST(req: Request) {
       },
     });
 
-    if (!staff) {
+    // SUPER_ADMIN is invisible to the whole system — treat as not found.
+    if (!staff || staff.role === "SUPER_ADMIN") {
       return NextResponse.json({ error: "Staff not found" }, { status: 404 });
     }
 
@@ -39,7 +45,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Staff account is not active" }, { status: 403 });
     }
 
-    if (staff.role !== "TECHNICIAN" && staff.role !== "STAFF" && staff.role !== "ADMIN" && staff.role !== "SUPER_ADMIN") {
+    if (staff.role !== "TECHNICIAN" && staff.role !== "STAFF" && staff.role !== "ADMIN") {
       return NextResponse.json({ error: "User is not a valid staff member" }, { status: 403 });
     }
 
@@ -48,6 +54,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       verified: true,
       staff: {
+        staffId: staff.displayId || staff.id,
         name: staff.name,
         role: staff.role,
         department: staff.staffDepartment || "Operations",

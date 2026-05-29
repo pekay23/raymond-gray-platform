@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pagination Plan — heavy portal tables · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/system-overview.html">Architecture</a>
+    <a href="../guides/setup.html">Guides</a>
+    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
+    <a href="../plans/future-plans.html">Plans</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Plans</p>
+  <h1 class="he-title">Pagination Plan — heavy portal tables</h1>
+  <p class="he-deck"><em>Status: <strong>implemented (hybrid)</strong> 2026-05-28.</em>…</p>
+</header>
+
+<section class="he-section" id="outcome-hybrid">
+  <div class="he-section__num">01 · Outcome (hybrid)</div>
+  <h2 class="he-section__title">Outcome (hybrid)</h2><p>Server-side pagination/search was applied to the <strong>high-volume / unbounded</strong> tables; small bounded reference tables stay <strong>client-side</strong> (snappier, no page-change flicker).</p>
+<ul>
+<li><strong>Server-side:</strong> <code>users</code>, <code>inquiries</code> (unified ledger), <code>equipment</code>, plus <code>vehicle-bookings</code> and <code>discovery</code> which already were. Endpoints return <code>{ data, total, page, limit, ... }</code>; the shared <code>usePaginatedList</code> hook (<code>src/hooks/usePaginatedList.ts</code>) drives them (debounced search, <code>refetch()</code> after mutations, exposes response <code>meta</code> for KPI counts). List endpoints paginate <strong>only when <code>?page</code> is sent</strong> so other consumers (dropdowns, ID-card generator, company profile) keep getting the full array.</li>
+<li><strong>Client-side (intentional):</strong> <code>companies</code>, <code>inventory</code>, <code>updates</code> — bounded datasets where instant client filtering is the better UX.</li>
+<li>The <code>users</code> sort is server-side; the computed &quot;department&quot; column is approximated by <code>orderBy: [{ staffDepartment }, { specialty }]</code>.</li>
+</ul>
+<hr>
+<p><em>Original design below.</em></p>
+
+<section class="he-section" id="problem">
+  <div class="he-section__num">02 · Problem</div>
+  <h2 class="he-section__title">Problem</h2><p>Several admin list pages fetch <strong>all</strong> rows in one request and filter/sort/search <strong>in memory</strong> on the client. At small data volumes this is fine, but it means: a growing payload, a slow first paint, and render jank on low-end mobile devices (the Mobile Design System skill flags un-virtualized long lists). Affected pages:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Source</th>
+<th>Current loading</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>admin/users</code></td>
+<td><code>/api/admin/users</code></td>
+<td>all rows, client filter/sort</td>
+</tr>
+<tr>
+<td><code>admin/equipment</code></td>
+<td><code>/api/admin/equipment</code></td>
+<td>all rows, client filter</td>
+</tr>
+<tr>
+<td><code>admin/inquiries</code></td>
+<td><code>/api/admin/inquiries</code> (+vehicle)</td>
+<td>all rows, client filter</td>
+</tr>
+<tr>
+<td><code>admin/vehicle-bookings</code></td>
+<td><code>/api/vehicle-bookings</code></td>
+<td>all rows, client filter</td>
+</tr>
+<tr>
+<td><code>admin/companies</code></td>
+<td><code>/api/admin/companies</code></td>
+<td>all rows, client filter</td>
+</tr>
+<tr>
+<td><code>admin/inventory</code></td>
+<td><code>/api/admin/inventory</code></td>
+<td>all rows, client filter</td>
+</tr>
+<tr>
+<td><code>admin/updates</code></td>
+<td><code>/api/admin/updates</code></td>
+<td>all rows</td>
+</tr>
+<tr>
+<td><code>admin/discovery</code></td>
+<td><code>/api/admin/discovery</code></td>
+<td>all rows</td>
+</tr>
+</tbody></table>
+
+<section class="he-section" id="building-blocks-that-already-exist">
+  <div class="he-section__num">03 · Building blocks that already exist</div>
+  <h2 class="he-section__title">Building blocks that already exist</h2><ul>
+<li><code>getPaginationParams(req)</code> in <code>src/lib/api-helpers.ts</code> → <code>{ page, limit, skip }</code> (limit default 20, capped 100). <strong>Reads <code>?page=</code> / <code>?limit=</code> already.</strong></li>
+<li><code>apiSuccess(data)</code> envelope.</li>
+</ul>
+
+<section class="he-section" id="target-shape">
+  <div class="he-section__num">04 · Target shape</div>
+  <h2 class="he-section__title">Target shape</h2><p><strong>Server-side pagination + server-side search/filter</strong> (so page counts stay correct when filtering).</p>
+<ol>
+<li><p><strong>API routes</strong> — for each list route:</p>
+<ul>
+<li>Parse <code>getPaginationParams(req)</code> plus <code>q</code>, status/type filters from <code>searchParams</code>.</li>
+<li>Build the Prisma <code>where</code> from those filters (move the current client-side filter logic server-side).</li>
+<li>Run two queries in a transaction: <code>prisma.x.findMany({ where, orderBy, skip, take: limit })</code> and <code>prisma.x.count({ where })</code>.</li>
+<li>Return <code>{ data, total, page, limit }</code> (extend <code>apiSuccess</code> payload).</li>
+</ul>
+</li>
+<li><p><strong>Reusable client pieces</strong> (new):</p>
+<ul>
+<li><code>src/hooks/usePaginatedList.ts</code> — holds <code>page</code>, <code>limit</code>, <code>q</code>, <code>filters</code>; debounces <code>q</code>; syncs to the URL (<code>useSearchParams</code>/<code>router.replace</code>) so back-button + sharable links work; refetches on change.</li>
+<li><code>src/components/portal/Pagination.tsx</code> — compact controls: <code>‹ Prev  ·  Page X of N  ·  Next ›</code> (≥44px targets). Desktop may show numbered pages; <strong>mobile uses Prev/Next only</strong>.</li>
+</ul>
+</li>
+<li><p><strong>Mobile UX</strong> — for the <code>md:hidden</code> card lists, prefer a <strong>&quot;Load more&quot;</strong> button (or infinite scroll via <code>IntersectionObserver</code>) appending pages, which is friendlier than numbered pages on a phone. Desktop tables keep numbered pagination.</p>
+</li>
+<li><p><strong>Keep it consistent</strong> — the <code>hidden md:block</code> table and <code>md:hidden</code> cards both read from the same paged <code>data</code>; only the control style differs by breakpoint.</p>
+</li>
+</ol>
+
+<section class="he-section" id="phasing">
+  <div class="he-section__num">05 · Phasing</div>
+  <h2 class="he-section__title">Phasing</h2><ol>
+<li><strong>Phase 1 (highest volume):</strong> <code>users</code>, <code>equipment</code>, <code>inquiries</code>, <code>vehicle-bookings</code> — wire server pagination + search + the shared hook/component.</li>
+<li><strong>Phase 2:</strong> <code>companies</code>, <code>inventory</code>, <code>updates</code>, <code>discovery</code>.</li>
+<li><strong>Phase 3 (optional):</strong> virtualize very long desktop tables with <code>@tanstack/react-virtual</code> if any single page still renders 100+ rows.</li>
+</ol>
+
+<section class="he-section" id="acceptance">
+  <div class="he-section__num">06 · Acceptance</div>
+  <h2 class="he-section__title">Acceptance</h2><ul>
+<li>First request returns ≤ <code>limit</code> rows; payload size flat as data grows.</li>
+<li>Search/filter run server-side; total/page counts correct under filtering.</li>
+<li>URL reflects page/filter state; back-button works.</li>
+<li>Mobile card lists use Load-more; controls meet 44px touch targets.</li>
+<li><code>bunx tsc --noEmit</code> + <code>bun run build</code> green.</li>
+</ul>
+
+<section class="he-section" id="notes">
+  <div class="he-section__num">07 · Notes</div>
+  <h2 class="he-section__title">Notes</h2><ul>
+<li>RLS already scopes rows per role, so server pagination doesn&#39;t change the security model.</li>
+<li>Add DB indexes matching the new <code>orderBy</code>/<code>where</code> (e.g. status + createdAt) as routes are converted.</li>
+</ul>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#outcome-hybrid">Outcome (hybrid)</a></li>
+    <li class="he-toc__l2"><a href="#problem">Problem</a></li>
+    <li class="he-toc__l2"><a href="#building-blocks-that-already-exist">Building blocks that already exist</a></li>
+    <li class="he-toc__l2"><a href="#target-shape">Target shape</a></li>
+    <li class="he-toc__l2"><a href="#phasing">Phasing</a></li>
+    <li class="he-toc__l2"><a href="#acceptance">Acceptance</a></li>
+    <li class="he-toc__l2"><a href="#notes">Notes</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

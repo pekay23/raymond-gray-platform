@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { Mail, Shield } from "lucide-react";
 import { AvatarUpload } from "@/components/portal/AvatarUpload";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+
 import { PasskeySecurityCard } from "@/components/portal/PasskeySecurityCard";
 import { TotpSecurityCard } from "@/components/portal/TotpSecurityCard";
 

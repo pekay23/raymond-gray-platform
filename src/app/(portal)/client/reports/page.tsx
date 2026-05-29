@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { KpiCard } from "@/components/portal/KpiCard";
 import { SectionCard } from "@/components/portal/SectionCard";
+import { ClientAiInsights } from "@/components/client/ClientAiInsights";
 
 export default async function ClientReportsPage() {
   const session = await auth();
@@ -103,6 +104,9 @@ export default async function ClientReportsPage() {
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
       <PageHeader title="Service Reports" subtitle="Summary of completed work and service history." />
+
+      {/* AI estate insights (corporate clients only) */}
+      <ClientAiInsights />
 
       {/* Stats */}
       <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-4 no-scrollbar">

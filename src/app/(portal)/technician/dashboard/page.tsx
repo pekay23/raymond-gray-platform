@@ -1,10 +1,12 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { CheckCircle, Clock, Briefcase } from "lucide-react";
+import { CheckCircle, Clock, Briefcase, Calendar } from "lucide-react";
+import Link from "next/link";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { KpiCard } from "@/components/portal/KpiCard";
 import { SectionCard } from "@/components/portal/SectionCard";
 import { TechLocationShare } from "@/components/portal/TechLocationShare";
+import { CheckInControl } from "@/components/portal/CheckInControl";
 import { TechDashboardTabs, type DashboardJob } from "@/components/portal/TechDashboardTabs";
 import { redirect } from "next/navigation";
 
@@ -63,6 +65,11 @@ export default async function TechDashboard() {
       prisma.task.count({ where: { assigneeId: session.user.id, status: "COMPLETED" } }),
     ]);
 
+  // PM tasks assigned to me (PM.assignedTo stores the technician's display name)
+  const myPmCount = session.user.name
+    ? await prisma.preventiveMaintenance.count({ where: { assignedTo: session.user.name, status: { notIn: ["DONE", "CANCELLED"] } } })
+    : 0;
+
   const allAssignedJobs: DashboardJob[] = [
     ...assignedInquiries.map((i) => ({
       id: `SRV-${String(i.id).padStart(4, "0")}`,
@@ -107,6 +114,7 @@ export default async function TechDashboard() {
   return (
     <div className="space-y-6 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <PageHeader title="Dashboard" subtitle={`Welcome back, ${session.user.name}. Here are your current assignments.`}>
+        <CheckInControl />
         <TechLocationShare userId={session.user.id} name={session.user.name ?? "Technician"} />
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-bold text-muted-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
@@ -114,14 +122,17 @@ export default async function TechDashboard() {
         </span>
       </PageHeader>
 
-      <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 md:pb-0 md:grid md:grid-cols-3 no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
-        <div className="snap-center min-w-[280px] md:min-w-0 flex-1 shrink-0">
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 md:pb-0 md:grid md:grid-cols-4 no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
+        <div className="snap-center min-w-[260px] md:min-w-0 flex-1 shrink-0">
           <KpiCard label="In Progress" value={inProgressCount} icon={Briefcase} tone="accent" hint="Actively working on" />
         </div>
-        <div className="snap-center min-w-[280px] md:min-w-0 flex-1 shrink-0">
+        <div className="snap-center min-w-[260px] md:min-w-0 flex-1 shrink-0">
           <KpiCard label="Assigned" value={assignedCount} icon={Clock} tone="warning" hint="Waiting to start" />
         </div>
-        <div className="snap-center min-w-[280px] md:min-w-0 flex-1 shrink-0">
+        <Link href="/technician/pm" className="snap-center min-w-[260px] md:min-w-0 flex-1 shrink-0">
+          <KpiCard label="PM Tasks" value={myPmCount} icon={Calendar} tone="info" hint="Preventive maintenance" />
+        </Link>
+        <div className="snap-center min-w-[260px] md:min-w-0 flex-1 shrink-0">
           <KpiCard label="Completed" value={totalCompleted} icon={CheckCircle} tone="success" hint="Lifetime resolved" />
         </div>
       </div>

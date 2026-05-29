@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import { activeAIProvider } from "@/lib/ai";
+
+const AI_PROVIDER_LABELS: Record<string, string> = {
+  gemini: "Google Gemini",
+  openrouter: "OpenRouter",
+  openai: "OpenAI",
+};
 
 export async function GET() {
   const session = await auth();
@@ -33,7 +40,7 @@ export async function GET() {
       const sbLatencyMs = Date.now() - sbPingStart;
       supabaseStatus = sbRes.ok ? "Operational" : "Error";
       supabaseHost = `${sbLatencyMs}ms Edge`;
-    } catch (e) {
+    } catch {
       supabaseStatus = "Error";
       supabaseHost = "Timeout";
     }
@@ -59,6 +66,20 @@ export async function GET() {
     dbStatus = "Error";
   }
 
+  // AI provider check (resolves DB-managed config first, then env)
+  let aiStatus = "Not Configured";
+  let aiHost = "No provider";
+  try {
+    const active = await activeAIProvider();
+    if (active) {
+      aiStatus = "Operational";
+      aiHost = `${AI_PROVIDER_LABELS[active.provider] || active.provider} · ${active.model}`;
+    }
+  } catch {
+    aiStatus = "Error";
+    aiHost = "Lookup failed";
+  }
+
   const totalLatency = Date.now() - startTime;
   
   // Additional System Metrics
@@ -73,6 +94,7 @@ export async function GET() {
     service: { status: serviceStatus, host: serviceHost },
     engine: { status: "Production", host: engineVersion },
     supabase: { status: supabaseStatus, host: supabaseHost },
+    ai: { status: aiStatus, host: aiHost },
     cache: { status: cacheStatus, host: cacheHost },
     latency: { status: "Optimal", host: `${dbLatencyMs}ms DB / ${totalLatency}ms Edge` },
     memory: { status: "Optimal", host: `${memoryMB} MB Used` },

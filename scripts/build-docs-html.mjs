@@ -121,16 +121,15 @@ function extractToc(md) {
 }
 
 // ── Layout heuristic ─────────────────────────────────────────────────────
-function _detectLayout(slug, mdContent) {
-  const s = slug.toLowerCase()
-  const _c = mdContent.toLowerCase()
-  if (/incident|post-?mortem/.test(s)) return 'incident'
-  if (/-plan|implementation|refactor/.test(s)) return 'plan'
-  if (/audit|status|findings|review/.test(s)) return 'audit'
-  if (/setup|deployment|contributing|handover|transition|replication/.test(s)) return 'guide'
-  if (/system-overview|api|database|security|strategies|data-flow/.test(s)) return 'reference'
-  return 'concept'
-}
+// function _detectLayout(slug, mdContent) {
+//   const s = slug.toLowerCase()
+//   if (/incident|post-?mortem/.test(s)) return 'incident'
+//   if (/-plan|implementation|refactor/.test(s)) return 'plan'
+//   if (/audit|status|findings|review/.test(s)) return 'audit'
+//   if (/setup|deployment|contributing|handover|transition|replication/.test(s)) return 'guide'
+//   if (/system-overview|api|database|security|strategies|data-flow/.test(s)) return 'reference'
+//   return 'concept'
+// }
 
 // Convert "Week 11 — Engineering Status" or first H1 to title + eyebrow.
 // The deck is the first non-heading prose paragraph, rendered inline as MD

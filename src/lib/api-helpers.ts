@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import type { Role } from "@/lib/types";
 import { ROLE_LEVEL } from "@/lib/types";
+import { canAccess, type Capability } from "@/lib/staff-access";
 
 /** Standard success response */
 export function apiSuccess<T>(data: T, status = 200) {
@@ -47,6 +48,22 @@ export async function requireOneOfRoles(...roles: Role[]) {
     return { session };
   }
   return { error: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
+}
+
+/**
+ * Require an estate-ops capability. ADMIN/SUPER_ADMIN always pass; STAFF is
+ * gated by `staffDepartment` (see src/lib/staff-access.ts); CLIENT/TECHNICIAN
+ * are rejected. Use for estate-ops APIs shared between ADMIN and STAFF.
+ */
+export async function requireStaffCapability(capability: Capability) {
+  const session = await auth();
+  if (!session?.user) {
+    return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+  }
+  if (!canAccess(session.user.role, session.user.staffDepartment, capability)) {
+    return { error: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
+  }
+  return { session };
 }
 
 /** Require any authenticated session. Returns session or error response. */

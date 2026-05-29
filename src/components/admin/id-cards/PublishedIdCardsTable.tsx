@@ -21,7 +21,7 @@ import { Loader2, Eye, Edit2 } from "lucide-react";
 import { DigitalIdCard } from "@/generated/prisma/client";
 import { ThreeDCard } from "@/components/ui/3d-card";
 import { FlipCard } from "@/components/ui/flip-card";
-import { IdCardFront, type IdCardData } from "./IdCardFront";
+import { IdCardFront } from "./IdCardFront";
 import { IdCardBack } from "./IdCardBack";
 
 // Extended type to include the joined user data

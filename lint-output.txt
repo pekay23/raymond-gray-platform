@@ -1,0 +1,156 @@
+﻿
+C:\Projects\raymond-gray-platform\scripts\build-docs-html.mjs
+  124:10  warning  '_detectLayout' is defined but never used  @typescript-eslint/no-unused-vars
+  126:9   warning  '_c' is assigned a value but never used    @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\ai-report\page.tsx
+    4:10  warning  'format' is defined but never used                               @typescript-eslint/no-unused-vars
+    5:44  warning  'AlertTriangle' is defined but never used                        @typescript-eslint/no-unused-vars
+  199:73  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  207:69  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\complaints\page.tsx
+  16:3  warning  'DialogHeader' is defined but never used  @typescript-eslint/no-unused-vars
+  19:3  warning  'DialogFooter' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\entries\page.tsx
+  11:3  warning  'LayoutGrid' is defined but never used  @typescript-eslint/no-unused-vars
+  12:3  warning  'Users' is defined but never used       @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\estate-dashboard\page.tsx
+   10:8   warning  'Link' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+  229:33  error    Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\estate-dashboard\page.tsx:229:33
+  227 |                   </div>
+  228 |                   <div className="text-xs font-bold text-muted-foreground bg-muted/50 px-2 py-1 rounded-lg">
+> 229 |                     {Math.floor(Math.random() * 5)} tasks
+      |                                 ^^^^^^^^^^^^^ Cannot call impure function
+  230 |                   </div>
+  231 |                 </div>
+  232 |               ))}  react-hooks/purity
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\inquiries\page.tsx
+  5:59  warning  'Filter' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\invoices\[id]\page.tsx
+  5:19  warning  'FileText' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\log-complaint\page.tsx
+  12:29  warning  'AlertCircle' is defined but never used  @typescript-eslint/no-unused-vars
+  59:14  warning  'e' is defined but never used            @typescript-eslint/no-unused-vars
+  92:14  warning  'e' is defined but never used            @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\pm-schedule\page.tsx
+  45:5  error  Error: Cannot access variable before it is declared
+
+`fetchStats` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\pm-schedule\page.tsx:45:5
+  43 |
+  44 |   useEffect(() => {
+> 45 |     fetchStats();
+     |     ^^^^^^^^^^ `fetchStats` accessed before it is declared
+  46 |   }, []);
+  47 |
+  48 |   const fetchStats = () => {
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\admin\pm-schedule\page.tsx:48:3
+  46 |   }, []);
+  47 |
+> 48 |   const fetchStats = () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 49 |     fetch("/api/admin/pm-schedule/stats")
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 50 |       .then(r => r.json())
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |       .then(data => setStats(data))
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |       .catch(console.error);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 53 |   };
+     | ^^^^^ `fetchStats` is declared here
+  54 |
+  55 |   const { data: pmList, total, totalPages, loading: isLoading, refetch } = usePaginatedList<PmItem>(
+  56 |     "/api/admin/pm-schedule",  react-hooks/immutability
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\client\complaints\ComplaintListClient.tsx
+   6:33  warning  'DialogHeader' is defined but never used  @typescript-eslint/no-unused-vars
+  10:67  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  11:62  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\client\complaints\page.tsx
+   5:31  warning  'ArrowRight' is defined but never used          @typescript-eslint/no-unused-vars
+   6:10  warning  'format' is defined but never used              @typescript-eslint/no-unused-vars
+   7:10  warning  'Table' is defined but never used               @typescript-eslint/no-unused-vars
+   7:17  warning  'TableBody' is defined but never used           @typescript-eslint/no-unused-vars
+   7:28  warning  'TableCell' is defined but never used           @typescript-eslint/no-unused-vars
+   7:39  warning  'TableHead' is defined but never used           @typescript-eslint/no-unused-vars
+   7:50  warning  'TableHeader' is defined but never used         @typescript-eslint/no-unused-vars
+   7:63  warning  'TableRow' is defined but never used            @typescript-eslint/no-unused-vars
+  12:10  warning  'statusBadgeClasses' is defined but never used  @typescript-eslint/no-unused-vars
+  12:30  warning  'statusLabel' is defined but never used         @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\client\pm-schedule\page.tsx
+   3:8  warning  'Link' is defined but never used          @typescript-eslint/no-unused-vars
+  36:9  warning  'now' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\client\settings\page.tsx
+  7:10  warning  'Separator' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\portal\equipment\[id]\page.tsx
+  3:34  warning  'Calendar' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\portal\equipment\scan\page.tsx
+  46:22  warning  'err' is defined but never used           @typescript-eslint/no-unused-vars
+  51:12  warning  'errorMessage' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(portal)\technician\hse\page.tsx
+  4:10  warning  'HardHat' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\(public)\contact\page.tsx
+  40:20  warning  '_setHoneypot' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\api\admin\complaints\route.ts
+  2:10  warning  'randomBytes' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\api\admin\settings\finance\route.ts
+  5:27  warning  'request' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\app\api\admin\system\status\route.ts
+  36:14  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\components\admin\FiscalControls.tsx
+  59:14  warning  '_err' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\components\admin\id-cards\IdCardFront.tsx
+  201:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Projects\raymond-gray-platform\src\components\admin\id-cards\IdCardsManager.tsx
+  3:20  warning  'useEffect' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\components\admin\id-cards\PublishedIdCardsTable.tsx
+  24:28  warning  'IdCardData' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\components\portal\ChatInterface.tsx
+   4:35  warning  'Play' is defined but never used      @typescript-eslint/no-unused-vars
+  33:41  warning  'userName' is defined but never used  @typescript-eslint/no-unused-vars
+  33:51  warning  'userRole' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\components\portal\PortalShell.tsx
+  12:10  warning  'LogOut' is defined but never used  @typescript-eslint/no-unused-vars
+  12:18  warning  'User' is defined but never used    @typescript-eslint/no-unused-vars
+  13:10  warning  'Button' is defined but never used  @typescript-eslint/no-unused-vars
+  26:53  warning  'userId' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\components\verify\qr-scanner.tsx
+  7:10  warning  'Label' is defined but never used   @typescript-eslint/no-unused-vars
+  8:41  warning  'Camera' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Projects\raymond-gray-platform\src\lib\sla.ts
+  28:3  warning  'completedAt' is defined but never used  @typescript-eslint/no-unused-vars
+
+Γ£û 56 problems (6 errors, 50 warnings)
+
