@@ -8,12 +8,15 @@ type AuthenticatorTransport = 'ble' | 'cable' | 'hybrid' | 'internal' | 'nfc' | 
 
 const VALID_TRANSPORTS = new Set<string>(['ble', 'cable', 'hybrid', 'internal', 'nfc', 'smart-card', 'usb']);
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
     const session = await auth();
     if (!session?.user?.id) {
       return new NextResponse('Unauthorized', { status: 401 });
     }
+
+    const body = await request.json().catch(() => ({}));
+    const { attachment } = body;
 
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
@@ -47,10 +50,12 @@ export async function POST() {
       rpID: rpConfig.rpID,
       userName: user.email || user.id,
       userDisplayName: displayName,
+      timeout: 300000, // 5 minutes (gives plenty of time for iCloud Keychain or QR scanning)
       excludeCredentials,
       authenticatorSelection: {
         residentKey: 'preferred',
         userVerification: 'preferred',
+        ...(attachment ? { authenticatorAttachment: attachment } : {}),
       },
       attestationType: 'none',
     });

@@ -4,7 +4,13 @@ import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { KeyRound, ShieldCheck, Loader2, Trash2, Info } from "lucide-react";
+import { KeyRound, ShieldCheck, Loader2, Trash2, Info, ChevronDown, Smartphone } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface PasskeyCredential {
   id: string;
@@ -67,10 +73,14 @@ export function PasskeySecurityCard() {
     }
   };
 
-  const handleAddPasskey = async () => {
+  const handleAddPasskey = async (attachment?: 'platform' | 'cross-platform') => {
     setAdding(true);
     try {
-      const optionsRes = await fetch("/api/auth/passkey/register-options", { method: "POST" });
+      const optionsRes = await fetch("/api/auth/passkey/register-options", { 
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(attachment ? { attachment } : {}) 
+      });
       if (!optionsRes.ok) {
         const err = await optionsRes.json().catch(() => ({}));
         throw new Error(err.error || "Failed to get registration options");
@@ -192,15 +202,39 @@ export function PasskeySecurityCard() {
         )}
 
         {mounted && isSupported && (
-          <Button
-            variant="outline"
-            className="w-full gap-2"
-            onClick={handleAddPasskey}
-            disabled={adding}
-          >
-            <KeyRound className="w-4 h-4" />
-            {adding ? "Adding Passkey..." : "Add Passkey"}
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                className="w-full gap-2"
+                disabled={adding}
+              >
+                <KeyRound className="w-4 h-4" />
+                {adding ? "Adding Passkey..." : "Add Passkey"}
+                <ChevronDown className="w-4 h-4 ml-auto opacity-50" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-[320px]">
+              <DropdownMenuItem onClick={() => handleAddPasskey('platform')} className="cursor-pointer">
+                <div className="flex items-start gap-3 p-1">
+                  <KeyRound className="w-4 h-4 mt-0.5 text-muted-foreground" />
+                  <div className="flex flex-col gap-1">
+                    <span className="font-medium">This Device</span>
+                    <span className="text-xs text-muted-foreground leading-snug">Use Touch ID, Face ID, or Windows Hello on this device.</span>
+                  </div>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleAddPasskey('cross-platform')} className="cursor-pointer">
+                <div className="flex items-start gap-3 p-1">
+                  <Smartphone className="w-4 h-4 mt-0.5 text-muted-foreground" />
+                  <div className="flex flex-col gap-1">
+                    <span className="font-medium">Phone or Security Key</span>
+                    <span className="text-xs text-muted-foreground leading-snug">Bypass Mac prompts. Scan a QR code with your phone or insert a key.</span>
+                  </div>
+                </div>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
       </CardContent>
     </Card>
