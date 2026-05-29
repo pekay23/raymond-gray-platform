@@ -33,14 +33,14 @@ export async function POST(req: Request) {
     const signedChallenge = parsedClientData.challenge
 
     // Atomically consume the challenge to prevent replay race conditions
-    const storedChallenge = await prisma.$transaction(async (tx) => {
-      const challenge = await tx.passkeyChallenge.findFirst({
-        where: { challenge: signedChallenge, type: 'login' },
-      })
-      if (!challenge) return null
-      await tx.passkeyChallenge.delete({ where: { id: challenge.id } })
-      return challenge
+    const challenge = await prisma.passkeyChallenge.findFirst({
+      where: { challenge: signedChallenge, type: 'login' },
     })
+    
+    if (challenge) {
+      await prisma.passkeyChallenge.delete({ where: { id: challenge.id } })
+    }
+    const storedChallenge = challenge;
 
     if (
       !storedChallenge ||

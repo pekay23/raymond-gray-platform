@@ -19,19 +19,19 @@ export async function POST(req: Request) {
     }
 
     // Atomically consume the challenge to prevent replay race conditions
-    const storedChallenge = await prisma.$transaction(async (tx) => {
-      const challenge = await tx.passkeyChallenge.findFirst({
-        where: {
-          userId: session.user.id,
-          type: 'registration',
-          expiresAt: { gt: new Date() },
-        },
-        orderBy: { createdAt: 'desc' },
-      });
-      if (!challenge) return null;
-      await tx.passkeyChallenge.delete({ where: { id: challenge.id } });
-      return challenge;
+    const challenge = await prisma.passkeyChallenge.findFirst({
+      where: {
+        userId: session.user.id,
+        type: 'registration',
+        expiresAt: { gt: new Date() },
+      },
+      orderBy: { createdAt: 'desc' },
     });
+    
+    if (challenge) {
+      await prisma.passkeyChallenge.delete({ where: { id: challenge.id } });
+    }
+    const storedChallenge = challenge;
 
     if (!storedChallenge) {
       return new NextResponse('Challenge expired or not found. Please try again.', { status: 400 });
