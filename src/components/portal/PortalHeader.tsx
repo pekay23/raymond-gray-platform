@@ -230,18 +230,46 @@ export function PortalHeader({ config, isImpersonating, userName }: PortalHeader
   };
 
   /**
-   * Rewrite stale notification links that point to non-existent routes.
-   * Old SLA notifications stored `/portal/tasks/{id}` which doesn't exist.
-   * Map them to the correct route based on the user's current portal.
+   * Rewrite notification links that point to non-existent or cross-portal routes.
+   * Handles:
+   *  - Legacy `/portal/...` prefix (no such route group)
+   *  - Cross-portal links (e.g. technician getting an `/admin/...` link)
    */
   const resolveNotificationLink = (link: string): string => {
-    // Catch `/portal/tasks/...` — no such route exists
+    const portal = pathname.startsWith("/admin")
+      ? "admin"
+      : pathname.startsWith("/technician")
+        ? "technician"
+        : pathname.startsWith("/staff")
+          ? "staff"
+          : pathname.startsWith("/client")
+            ? "client"
+            : "admin";
+
+    // Legacy `/portal/tasks/{id}` — no such route exists
     if (link.startsWith("/portal/tasks")) {
-      if (pathname.startsWith("/admin")) return "/admin/tasks";
-      if (pathname.startsWith("/technician")) return "/technician/jobs";
-      if (pathname.startsWith("/staff")) return "/staff";
-      return "/admin/tasks"; // fallback
+      return portal === "technician" ? "/technician/jobs" : "/admin/tasks";
     }
+
+    // Generic `/portal/` prefix — strip and remap
+    if (link.startsWith("/portal/")) {
+      const sub = link.replace("/portal/", "");
+      return `/${portal}/${sub}`;
+    }
+
+    // Cross-portal guard: don't navigate a technician to /admin/* or vice-versa
+    if (portal === "technician" && link.startsWith("/admin/")) {
+      // Map common admin routes to technician equivalents
+      if (link.startsWith("/admin/tasks")) return "/technician/jobs";
+      if (link.startsWith("/admin/technician-monitor")) return "/technician/hse";
+      return "/technician/dashboard";
+    }
+
+    if (portal === "admin" && link.startsWith("/technician/")) {
+      // Admin can view everything — let through
+      return link;
+    }
+
     return link;
   };
 

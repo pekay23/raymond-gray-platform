@@ -15,18 +15,37 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid checklist data" }, { status: 400 });
   }
 
-  // Store as a notification record for admin visibility
+  // Confirmation notification for the technician
   await prisma.notification.create({
     data: {
       userId: session.user.id,
-      type: "SYSTEM",
+      type: "CONFIRMATION",
       title: "HSE Checklist Submitted",
-      message: `${session.user.name || "Technician"} completed HSE safety checklist. ${
-        notes ? `Notes: ${notes.slice(0, 200)}` : "No additional notes."
+      message: `Your safety checklist has been recorded.${
+        notes ? ` Notes: ${notes.slice(0, 200)}` : ""
       }`,
-      link: "/admin/technician-monitor",
+      link: "/technician/hse",
     },
   });
+
+  // Notify all admins for visibility
+  const admins = await prisma.user.findMany({
+    where: { role: "ADMIN" },
+    select: { id: true },
+  });
+  for (const admin of admins) {
+    await prisma.notification.create({
+      data: {
+        userId: admin.id,
+        type: "SYSTEM",
+        title: "HSE Checklist Submitted",
+        message: `${session.user.name || "Technician"} completed HSE safety checklist.${
+          notes ? ` Notes: ${notes.slice(0, 200)}` : ""
+        }`,
+        link: "/admin/technician-monitor",
+      },
+    });
+  }
 
   return NextResponse.json({ success: true });
 }
