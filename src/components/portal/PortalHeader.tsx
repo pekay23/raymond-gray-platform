@@ -229,6 +229,22 @@ export function PortalHeader({ config, isImpersonating, userName }: PortalHeader
     }
   };
 
+  /**
+   * Rewrite stale notification links that point to non-existent routes.
+   * Old SLA notifications stored `/portal/tasks/{id}` which doesn't exist.
+   * Map them to the correct route based on the user's current portal.
+   */
+  const resolveNotificationLink = (link: string): string => {
+    // Catch `/portal/tasks/...` — no such route exists
+    if (link.startsWith("/portal/tasks")) {
+      if (pathname.startsWith("/admin")) return "/admin/tasks";
+      if (pathname.startsWith("/technician")) return "/technician/jobs";
+      if (pathname.startsWith("/staff")) return "/staff";
+      return "/admin/tasks"; // fallback
+    }
+    return link;
+  };
+
   const navigateTo = (href: string) => {
     router.push(href);
     setShowCommand(false);
@@ -360,7 +376,7 @@ export function PortalHeader({ config, isImpersonating, userName }: PortalHeader
                         key={notification.id}
                         type="button"
                         onClick={() => {
-                          if (notification.link) navigateTo(notification.link);
+                          if (notification.link) navigateTo(resolveNotificationLink(notification.link));
                           markAsRead(notification.id);
                         }}
                         className={cn(

@@ -54,7 +54,7 @@ export async function GET(request: Request) {
         );
 
         if (notificationContent) {
-          // Send notification to the assignee
+          // Send notification to the assignee (technicians see work at /technician/jobs)
           if (task.assigneeId) {
             await prisma.notification.create({
               data: {
@@ -62,13 +62,13 @@ export async function GET(request: Request) {
                 type: "SYSTEM",
                 title: notificationContent.title,
                 message: notificationContent.message,
-                link: `/portal/tasks/${task.id}`,
+                link: `/technician/jobs`,
               },
             });
             notificationsCreated++;
           }
 
-          // Escalate to all ADMINs
+          // Escalate to all ADMINs (admins see work orders at /admin/tasks)
           for (const admin of admins) {
             if (admin.id === task.assigneeId) continue; // Don't notify the assignee twice
             await prisma.notification.create({
@@ -77,7 +77,7 @@ export async function GET(request: Request) {
                 type: "SYSTEM",
                 title: `[ESCALATION] ${notificationContent.title}`,
                 message: `Task ${task.ref} requires attention. ${notificationContent.message}`,
-                link: `/portal/tasks/${task.id}`,
+                link: `/admin/tasks`,
               },
             });
             notificationsCreated++;
