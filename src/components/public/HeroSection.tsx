@@ -79,8 +79,6 @@ export function HeroSection() {
                 <span className="text-rg-accent-light font-display text-[clamp(12px,2vw,20px)]">●</span>
                 <span className="font-display font-normal text-[clamp(18px,3vw,32px)] tracking-tight italic italic-font"><em>BUILD MY HOME FOR ME®</em></span>
                 <span className="text-rg-accent-light font-display text-[clamp(12px,2vw,20px)]">●</span>
-                <span className="font-display font-normal text-[clamp(18px,3vw,32px)] tracking-tight italic-font">EV &amp; Automotive</span>
-                <span className="text-rg-accent-light font-display text-[clamp(12px,2vw,20px)]">●</span>
               </div>
             ))}
           </div>

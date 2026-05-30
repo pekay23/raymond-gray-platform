@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -13,7 +13,7 @@ const faqData = [
   {
     category: "General",
     questions: [
-      ["What does Raymond Gray do?", "We deliver integrated facility management â€” technical services, workplace support, and hospitality & housekeeping â€” alongside EV & automotive services and specialist & bespoke work, including construction finishing, BUILD MY HOME FOR MEÂ®, and residential facility management."],
+      ["What does Raymond Gray do?", "We deliver integrated facility management — technical services, workplace support, and hospitality & housekeeping — alongside specialist & bespoke work, including construction finishing, BUILD MY HOME FOR ME®, and residential facility management."],
       ["Where do you operate?", "We operate in Ghana, bringing UK-standard discipline together with deep local expertise."],
       ["What makes Raymond Gray different?", "We operate your property as one integrated system â€” one partner, one contract, one SLA â€” applying the same UK-trained discipline across every service, and standing behind the work with a 60-day workmanship guarantee."],
     ],
@@ -32,13 +32,6 @@ const faqData = [
       ["Do you offer a workmanship guarantee?", "Yes. Every repair and maintenance job carries a 60-day workmanship guarantee â€” we stand behind the quality of our work."],
       ["How do you manage quality?", "Through a Quality Management System: quality objectives are reviewed across all service areas, and effectiveness is monitored through planned audits and management reviews."],
       ["How do you approach safety?", "Safety first â€” a zero-accident culture and compliance-led operations at every site, supported by risk assessments, staff training, and incident reporting."],
-    ],
-  },
-  {
-    category: "Fleet & EV",
-    questions: [
-      ["Can you manage a mixed ICE and EV fleet?", "Yes. One team manages your entire fleet regardless of fuel type â€” on the same engineering discipline and preventive-maintenance infrastructure that runs our clients' building systems."],
-      ["Do I have to buy a particular brand of EV?", "No. Our EV sales advice is independent â€” we're not tied to any manufacturer or dealer, so we recommend the right vehicle for your real usage and total cost of ownership."],
     ],
   },
   {

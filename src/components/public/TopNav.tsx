@@ -106,7 +106,9 @@ export const TopNav: React.FC = () => {
               <img 
                 src="/images/logos/Raymondgraylogo169WhiteNoBG.png" 
                 alt="Raymond Gray" 
-                className="object-contain transition-opacity duration-300 transform scale-[1.5] md:scale-[1.8]"
+                className={`object-contain transition-all duration-500 ease-out transform ${
+                  isScrolled ? "scale-[1.5] md:scale-[1.8]" : "scale-[1.8] md:scale-[2.2]"
+                }`}
                 style={{
                   height: '100%',
                   width: 'auto',
@@ -121,7 +123,9 @@ export const TopNav: React.FC = () => {
               <img 
                 src={isScrolled || isLegalPage ? "/images/logos/RaymondgraylogoNoBG.png" : "/images/logos/Raymondgraylogo169WhiteNoBG.png"}
                 alt="Raymond Gray" 
-                className="object-contain transition-opacity duration-300 transform scale-[1.5] md:scale-[1.8]"
+                className={`object-contain transition-all duration-500 ease-out transform ${
+                  isScrolled ? "scale-[1.5] md:scale-[1.8]" : "scale-[1.8] md:scale-[2.2]"
+                }`}
                 style={{
                   height: '100%',
                   width: 'auto',

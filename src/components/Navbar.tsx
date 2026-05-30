@@ -11,10 +11,9 @@ const navLinks = [
   { href: "/services/engineering", label: "Technical", index: "03" },
   { href: "/services/workplace", label: "Workplace", index: "04" },
   { href: "/services/hospitality", label: "Hospitality", index: "05" },
-  { href: "/services/vehicle-repairs", label: "EV & Auto", index: "06" },
-  { href: "/services/construction", label: "Specialist", index: "07" },
-  { href: "/about", label: "About", index: "08" },
-  { href: "/contact", label: "Contact", index: "09" },
+  { href: "/services/construction", label: "Specialist", index: "06" },
+  { href: "/about", label: "About", index: "07" },
+  { href: "/contact", label: "Contact", index: "08" },
 ];
 
 export function Navbar() {

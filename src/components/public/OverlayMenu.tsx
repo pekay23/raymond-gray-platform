@@ -23,7 +23,6 @@ const SERVICE_LINKS = [
   { href: "/services/engineering", label: "Technical Services" },
   { href: "/services/workplace", label: "Workplace Support" },
   { href: "/services/hospitality", label: "Hospitality & Housekeeping" },
-  { href: "/services/vehicle-repairs", label: "EV & Automotive" },
   { href: "/services/residential", label: "Residential Facility Management" },
   { href: "/services/specialist", label: "Specialist & Bespoke" },
 ];

@@ -15,7 +15,6 @@ const serviceEnquiries = [
   { label: "Engineering", email: "engineering@raymond-gray.org" },
   { label: "Workplace Support", email: "workplacesupport@raymond-gray.org" },
   { label: "Hospitality & Housekeeping", email: "hospitalityandhousekeeping@raymond-gray.org" },
-  { label: "EV & Automotive", email: "vehiclerepairs@raymond-gray.org" },
   { label: "Client Management", email: "clientmanager@raymond-gray.org" },
   { label: "Remote & Outsourcing", email: "remoteoutsourcing@raymond-gray.org" },
 ];

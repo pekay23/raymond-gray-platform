@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Us | Raymond Gray",
     description: "Get in touch with Raymond Gray for tailored facility management solutions, 24/7 technical support, and emergency repairs in Ghana.",
-    url: "https://raymond-gray.netlify.app/contact",
+    url: "https://www.raymond-gray.org/contact",
   }
 };
 

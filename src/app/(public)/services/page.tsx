@@ -8,7 +8,7 @@ import { FinalCtaSection } from "@/components/public/FinalCtaSection";
 export const metadata: Metadata = {
   title: "Services | Raymond Gray",
   description:
-    "Raymond Gray's full service catalogue — integrated facility management, technical services, workplace support, hospitality, EV & automotive, and specialist & bespoke work, under one disciplined operating model.",
+    "Raymond Gray's full service catalogue — integrated facility management, technical services, workplace support, hospitality, and specialist & bespoke work, under one disciplined operating model.",
 };
 
 const SERVICES: { num: string; title: string; desc: string; img: string; href: string }[] = [
@@ -16,9 +16,8 @@ const SERVICES: { num: string; title: string; desc: string; img: string; href: s
   { num: "02", title: "Technical Services", desc: "Engineering-led maintenance, compliance, asset health, and lifecycle planning.", img: "/images/services/card-technical.webp", href: "/services/engineering" },
   { num: "03", title: "Workplace Support", desc: "Experience, space planning, travel, front-of-house, moves, security, and operational flow.", img: "/images/services/workplace-1.webp", href: "/services/workplace" },
   { num: "04", title: "Hospitality & Housekeeping", desc: "Presentation, hygiene, catering, boardroom support, events, waste, and grounds.", img: "/images/new images/womandressingabed.webp", href: "/services/hospitality" },
-  { num: "05", title: "EV & Automotive", desc: "EV sales, mixed-fleet maintenance, charging infrastructure, and fleet management.", img: "/images/services/ev-portrait.webp", href: "/services/vehicle-repairs" },
-  { num: "06", title: "Residential Facility Management", desc: "Structured management for estates, apartments, company residences, and premium homes.", img: "/images/womancleaning.webp", href: "/services/residential" },
-  { num: "07", title: "Specialist & Bespoke", desc: "Construction finishing, BUILD MY HOME FOR ME®, and bespoke project management.", img: "/images/heros/hero-specialist.webp", href: "/services/specialist" },
+  { num: "05", title: "Residential Facility Management", desc: "Structured management for estates, apartments, company residences, and premium homes.", img: "/images/womancleaning.webp", href: "/services/residential" },
+  { num: "06", title: "Specialist & Bespoke", desc: "Construction finishing, BUILD MY HOME FOR ME®, and bespoke project management.", img: "/images/heros/hero-specialist.webp", href: "/services/specialist" },
 ];
 
 export default function ServicesPage() {
@@ -29,7 +28,7 @@ export default function ServicesPage() {
         image={{ src: "/images/heros/hero-services-index.webp", alt: "Raymond Gray service catalogue" }}
         eyebrow="The Service Catalogue"
         title={<>A service catalogue, <em>integrated</em>.</>}
-        lede="Building systems, workplace operations, hospitality, automotive, and bespoke residential work — brought under one disciplined operating model."
+        lede="Building systems, workplace operations, hospitality, and bespoke residential work — brought under one disciplined operating model."
         ctas={[
           { label: "Pre-Mobilisation Form", href: "/discovery", variant: "filled" },
           { label: "Schedule Assessment", href: "/contact", variant: "outline" },

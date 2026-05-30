@@ -18,7 +18,7 @@ interface FinalCtaProps {
 }
 
 export function FinalCtaSection({
-  title = <>Tell us about your <em>building</em>, project, or fleet.</>,
+  title = <>Tell us about your <em>building</em> or project.</>,
   label = "— Start with an Assessment",
   lede = (
     <>

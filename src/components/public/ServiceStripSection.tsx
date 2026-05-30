@@ -8,31 +8,31 @@ import { cn } from "@/lib/utils";
 
 const services = [
   { 
-    id: "ifm",
-    href: "/services/ifm", 
+    id: "technical",
+    href: "/services/engineering", 
+    num: "01 / 03", 
+    title: "Technical Services", 
+    text: "Engineering-led maintenance, compliance, asset health & lifecycle planning for critical environments.", 
+    cta: "Explore Technical",
+    bgImage: "/images/services/card-technical.webp"
+  },
+  { 
+    id: "workplace",
+    href: "/services/workplace", 
     num: "02 / 03", 
-    title: "Integrated Facility Management", 
-    text: "Three pillars under one SLA, one helpdesk, one report — for corporate & commercial clients.", 
-    cta: "Explore IFM",
-    bgImage: "/images/services/ifm-portrait.webp"
+    title: "Workplace Support", 
+    text: "Experience, space planning, front-of-house, moves, security & operational flow.", 
+    cta: "Explore Workplace",
+    bgImage: "/images/services/workplace-1.webp"
   },
   { 
-    id: "ev",
-    href: "/services/vehicle-repairs", 
-    num: "06 / 03", 
-    title: "EV Services", 
-    text: "Vehicle sales, fleet maintenance, battery diagnostics & charging infrastructure.", 
-    cta: "Explore EV",
-    bgImage: "/images/services/ev-portrait.webp"
-  },
-  { 
-    id: "specialist",
-    href: "/services/construction", 
-    num: "07 / 03", 
-    title: "Specialist & Bespoke", 
-    text: "Construction finishing, BUILD MY HOME FOR ME®, residential FM & estate management.", 
-    cta: "Explore Specialist",
-    bgImage: "/images/services/specialist-portrait.webp"
+    id: "hospitality",
+    href: "/services/hospitality", 
+    num: "03 / 03", 
+    title: "Hospitality & Housekeeping", 
+    text: "Presentation, hygiene, catering, boardroom support, events, waste & grounds.", 
+    cta: "Explore Hospitality",
+    bgImage: "/images/new images/womandressingabed.webp"
   },
 ];
 

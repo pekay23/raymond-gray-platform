@@ -8,8 +8,6 @@ const SERVICES_LIST = [
   { value: "technical", label: "Technical & Engineering", dynamicQuestion: "Are there critical environments (e.g., Data Centres, Labs)?" },
   { value: "workplace", label: "Workplace Support & Operations", dynamicQuestion: "Do you require front-of-house/reception services?" },
   { value: "hospitality", label: "Hospitality & Housekeeping", dynamicQuestion: "Estimated daily covers for catering?" },
-  { value: "ev", label: "EV charging infrastructure", dynamicQuestion: "Number of charge points required?" },
-  { value: "fleet", label: "Vehicle & fleet services", dynamicQuestion: "Approximate fleet size?" },
   { value: "bmhfm", label: "BUILD MY HOME FOR ME®", dynamicQuestion: "Do you already have architectural plans?" },
   { value: "bespoke", label: "Other bespoke / specialist", dynamicQuestion: "Please provide a short summary of the specialty." },
 ];

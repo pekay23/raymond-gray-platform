@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/services/vehicle-repairs/:path*',
+        destination: 'https://vehicleservices.raymond-gray.org/:path*',
+        permanent: true,
+      },
+      {
+        source: '/services/vehicle-repairs',
+        destination: 'https://vehicleservices.raymond-gray.org',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

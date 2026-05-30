@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -149,7 +149,6 @@ export default function TechnicianDiscoveryNewPage() {
                   <SelectItem value="Security">Security</SelectItem>
                   <SelectItem value="Energy">Energy & Power</SelectItem>
                   <SelectItem value="Fire">Fire & Safety</SelectItem>
-                  <SelectItem value="EV">EV & Fleet</SelectItem>
                   <SelectItem value="Construction">Construction Finishing</SelectItem>
                   <SelectItem value="Residential">Residential</SelectItem>
                   <SelectItem value="Specialist">Specialist</SelectItem>

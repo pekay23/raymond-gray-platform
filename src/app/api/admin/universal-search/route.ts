@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   }
 
   try {
-    const [inquiries, vehicles, users, companies, equipment, tasks] = await Promise.all([
+    const [inquiries, users, companies, equipment, tasks, vehicleBookings] = await Promise.all([
       prisma.inquiry.findMany({
         where: {
           OR: [
@@ -29,18 +29,6 @@ export async function GET(req: Request) {
         },
         take: 4,
         select: { id: true, name: true, status: true }
-      }),
-      prisma.vehicleBooking.findMany({
-        where: {
-          OR: [
-            { fullName: { contains: query, mode: 'insensitive' } },
-            { vehicleMake: { contains: query, mode: 'insensitive' } },
-            { vehicleModel: { contains: query, mode: 'insensitive' } },
-            { regNumber: { contains: query, mode: 'insensitive' } }
-          ]
-        },
-        take: 4,
-        select: { id: true, fullName: true, status: true, vehicleMake: true, vehicleModel: true }
       }),
       prisma.user.findMany({
         where: {
@@ -86,16 +74,30 @@ export async function GET(req: Request) {
         },
         take: 4,
         select: { id: true, ref: true, title: true, status: true, priority: true }
+      }),
+      prisma.vehicleBooking.findMany({
+        where: {
+          OR: [
+            { fullName: { contains: query, mode: 'insensitive' } },
+            { email: { contains: query, mode: 'insensitive' } },
+            { vehicleMake: { contains: query, mode: 'insensitive' } },
+            { vehicleModel: { contains: query, mode: 'insensitive' } },
+            { regNumber: { contains: query, mode: 'insensitive' } },
+            { jobId: { contains: query, mode: 'insensitive' } }
+          ]
+        },
+        take: 4,
+        select: { id: true, jobId: true, fullName: true, status: true, vehicleMake: true }
       })
     ]);
 
     const results = [
       ...inquiries.map(i => ({ id: i.id, type: 'INQUIRY', title: i.name, subtitle: `Facility Request (${i.status})`, url: `/admin/inquiries/${i.id}` })),
-      ...vehicles.map(v => ({ id: v.id, type: 'VEHICLE', title: v.fullName, subtitle: `${v.vehicleMake} ${v.vehicleModel} (${v.status})`, url: `/admin/vehicle-bookings/${v.id}` })),
       ...users.map(u => ({ id: u.id, type: 'USER', title: u.name || "Unknown", subtitle: `${u.role} Account`, url: `/admin/users` })),
       ...companies.map(c => ({ id: c.id, type: 'COMPANY', title: c.name, subtitle: `${c.industry || "Client"} (${c.status})`, url: `/admin/companies/${c.id}` })),
       ...equipment.map(e => ({ id: e.id, type: 'EQUIPMENT', title: e.name, subtitle: `${e.assetTag || "Asset"} (${e.status})`, url: `/admin/equipment` })),
-      ...tasks.map(t => ({ id: t.id, type: 'TASK', title: `${t.ref} - ${t.title}`, subtitle: `${t.priority} priority (${t.status})`, url: `/admin/tasks` }))
+      ...tasks.map(t => ({ id: t.id, type: 'TASK', title: `${t.ref} - ${t.title}`, subtitle: `${t.priority} priority (${t.status})`, url: `/admin/tasks` })),
+      ...vehicleBookings.map(v => ({ id: v.id, type: 'VEHICLE', title: v.fullName, subtitle: `Vehicle Job (${v.status})`, url: `/admin/vehicle-bookings/${v.id}` }))
     ];
 
     return NextResponse.json({ results });

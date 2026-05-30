@@ -12,7 +12,7 @@ const MIN_SUBMIT_TIME_MS = 3000;
 // Vehicle bookings are submitted cross-origin from the vehicles subdomain
 // (vehicles.raymond-gray.org is a separate app). Lock CORS to that origin.
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://vehicles.raymond-gray.org",
+  "Access-Control-Allow-Origin": "https://vehicleservices.raymond-gray.org",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
   "Access-Control-Max-Age": "86400",

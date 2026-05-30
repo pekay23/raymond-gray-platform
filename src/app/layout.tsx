@@ -49,7 +49,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://raymond-gray.netlify.app'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.raymond-gray.org'),
   title: {
     default: "Raymond Gray | Integrated Facilities Management Solutions in Ghana",
     template: "%s | Raymond Gray"
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_GH",
-    url: "https://raymond-gray.netlify.app",
+    url: "https://www.raymond-gray.org",
     title: "Raymond Gray | Integrated Facilities Management",
     description: "Seamless soft and hard facility services for corporate, residential, and institutional clients across Ghana.",
     siteName: "Raymond Gray",
@@ -136,7 +136,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "Raymond Gray",
-              url: "https://www.raymondgray.com",
+              url: "https://www.raymond-gray.org",
               description: "Integrated facilities management, engineering, and vehicle services across Africa.",
               address: {
                 "@type": "PostalAddress",

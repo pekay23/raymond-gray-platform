@@ -8,7 +8,6 @@ const footerLinks = [
       { href: "/services/engineering", label: "Technical Services" },
       { href: "/services/workplace", label: "Workplace Support" },
       { href: "/services/hospitality", label: "Hospitality & Housekeeping" },
-      { href: "/services/vehicle-repairs", label: "EV & Automotive" },
       { href: "/services/residential", label: "Residential Facility Management" },
       { href: "/services/specialist", label: "Specialist & Bespoke" },
     ],
@@ -57,7 +56,7 @@ export function Footer() {
           </div>
           <p className="rg-foot-big">The difference is in the <em>detail</em>.</p>
           <p className="rg-body">
-            Integrated facility management, technical engineering, hospitality, automotive, and bespoke estate support for Ghana and beyond.
+            Integrated facility management, technical engineering, hospitality, and bespoke estate support for Ghana and beyond.
           </p>
         </div>
 

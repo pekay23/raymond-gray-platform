@@ -272,8 +272,6 @@ export default function DiscoveryPage() {
                     { value: "technical", label: "Technical & Engineering services" },
                     { value: "workplace", label: "Workplace Support & Operations" },
                     { value: "hospitality", label: "Hospitality & Housekeeping" },
-                    { value: "ev", label: "EV charging infrastructure" },
-                    { value: "fleet", label: "Vehicle & fleet services" },
                     { value: "bmhfm", label: "BUILD MY HOME FOR ME® programme" },
                     { value: "bespoke", label: "Other bespoke / specialist commission" },
                   ].map((svc) => (
