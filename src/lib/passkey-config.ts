@@ -5,14 +5,13 @@
  * Changing the domain after passkeys are registered will invalidate them all.
  *
  * Set NEXT_PUBLIC_DOMAIN in your environment to match your deployment:
- *   - Vercel:     NEXT_PUBLIC_DOMAIN=raymond-gray-platform.vercel.app
- *   - Production: NEXT_PUBLIC_DOMAIN=raymond-gray.org
+ *   - Production: NEXT_PUBLIC_DOMAIN=www.raymond-gray.org
  *   - Dev:        defaults to localhost (no env var needed)
  */
 
 const isDev = process.env.NODE_ENV === 'development'
 
-const prodDomain = process.env.NEXT_PUBLIC_DOMAIN || 'raymond-gray-platform.vercel.app'
+const prodDomain = process.env.NEXT_PUBLIC_DOMAIN || 'www.raymond-gray.org'
 
 export const rpConfig = {
   rpName: 'Raymond Gray Platform',
