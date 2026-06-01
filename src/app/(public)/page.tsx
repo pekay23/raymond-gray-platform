@@ -7,6 +7,7 @@ import { CommitmentsSection } from "@/components/public/CommitmentsSection";
 import { MissionVisionSection } from "@/components/public/MissionVisionSection";
 import { UpdatesSection } from "@/components/public/UpdatesSection";
 import { FinalCtaSection } from "@/components/public/FinalCtaSection";
+import { WhatsAppCTA } from "@/components/public";
 
 export default function Home() {
   return (
@@ -20,6 +21,9 @@ export default function Home() {
       <MissionVisionSection />
       <UpdatesSection />
       <FinalCtaSection />
+
+      {/* Floating WhatsApp CTA — critical for Ghana/Africa market */}
+      <WhatsAppCTA />
     </main>
   );
 }

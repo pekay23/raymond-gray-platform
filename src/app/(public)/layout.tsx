@@ -1,4 +1,4 @@
-import { TopNav, Footer, WhatsAppCTA } from "@/components/public";
+import { TopNav, Footer } from "@/components/public";
 
 /** Revalidate all marketing pages every hour via ISR */
 export const revalidate = 3600;
@@ -9,9 +9,6 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <TopNav />
       {children}
       <Footer />
-
-      {/* Floating WhatsApp CTA — critical for Ghana/Africa market */}
-      <WhatsAppCTA />
     </div>
   );
 }

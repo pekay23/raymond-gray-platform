@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { OverlayMenu } from "./OverlayMenu";
 
+const SOLID_NAV_SCROLL_Y = 12;
+
 export const TopNav: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -15,7 +17,7 @@ export const TopNav: React.FC = () => {
 
   const handleScroll = useCallback(() => {
     const scrollY = window.scrollY;
-    setIsScrolled(scrollY > 50);
+    setIsScrolled(scrollY > SOLID_NAV_SCROLL_Y);
 
     // Hide when footer is in view
     const footer = document.querySelector(".rg-foot");
@@ -49,8 +51,19 @@ export const TopNav: React.FC = () => {
 
   return (
     <>
+      <div
+        aria-hidden="true"
+        className="rg-safe-fill md:hidden"
+        data-scrolled={isScrolled}
+        data-legal={isLegalPage}
+        data-menu-open={isMenuOpen}
+      />
+
       <header
-        className="rg-public"
+        className="rg-public rg-public-topnav"
+        data-scrolled={isScrolled}
+        data-menu-open={isMenuOpen}
+        data-legal={isLegalPage}
         style={{
           position: 'fixed',
           top: 0, left: 0, right: 0,
@@ -64,8 +77,6 @@ export const TopNav: React.FC = () => {
           paddingRight: 'var(--rg-pad-x)',
           marginTop: 0,
           transition: 'all 500ms cubic-bezier(0.16, 1, 0.3, 1)',
-          background: isMenuOpen ? 'transparent' : (isScrolled ? 'var(--rg-bg)' : (isLegalPage ? 'transparent' : 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 100%)')),
-          borderBottom: (isScrolled && !isMenuOpen) ? '1px solid var(--rg-line)' : 'none',
           backdropFilter: 'none',
           WebkitBackdropFilter: 'none',
           color: isMenuOpen ? '#ffffff' : ((isScrolled || isLegalPage) ? 'var(--rg-ink)' : '#ffffff'),
@@ -74,63 +85,41 @@ export const TopNav: React.FC = () => {
           opacity: isHidden ? 0 : 1,
         }}
       >
-        {/* iOS Safe Area Fill: With viewport-fit=cover, fixed top:0 is at the physical screen top.
-             This div fills the notch/safe-area gap between the physical screen top and the visible header content,
-             preventing page content from bleeding into the notch area. */}
-        <div 
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 'calc(env(safe-area-inset-top, 0px) + 4px)',
-            backgroundColor: isMenuOpen ? 'transparent' : (isScrolled ? 'var(--rg-bg)' : 'var(--rg-invert-bg)'),
-            pointerEvents: 'none',
-            zIndex: 2,
-          }}
-        />
-
         <Link
           href="/"
+          className={isScrolled ? "hidden md:flex" : "flex"}
           style={{
             pointerEvents: 'auto',
+            opacity: 1,
             transition: 'color 400ms',
-            display: 'flex',
             alignItems: 'center',
           }}
         >
           {isMenuOpen ? (
-            <div className="flex items-center" style={{ height: '32px', overflow: 'visible' }}>
+            <div className="flex items-center" style={{ height: isScrolled ? '38px' : '44px', overflow: 'visible' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
                 src="/images/logos/Raymondgraylogo169WhiteNoBG.png" 
                 alt="Raymond Gray" 
-                className={`object-contain transition-all duration-500 ease-out transform ${
-                  isScrolled ? "scale-[1.5] md:scale-[1.8]" : "scale-[1.8] md:scale-[2.2]"
-                }`}
+                className="object-contain transition-all duration-500 ease-out"
                 style={{
                   height: '100%',
                   width: 'auto',
                   transformOrigin: 'left center',
-                  padding: '4px 0',
                 }}
               />
             </div>
           ) : (
-            <div className="flex items-center" style={{ height: '32px', overflow: 'visible' }}>
+            <div className="flex items-center" style={{ height: isScrolled ? '38px' : '44px', overflow: 'visible' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
                 src={isScrolled || isLegalPage ? "/images/logos/RaymondgraylogoNoBG.png" : "/images/logos/Raymondgraylogo169WhiteNoBG.png"}
                 alt="Raymond Gray" 
-                className={`object-contain transition-all duration-500 ease-out transform ${
-                  isScrolled ? "scale-[1.5] md:scale-[1.8]" : "scale-[1.8] md:scale-[2.2]"
-                }`}
+                className="object-contain transition-all duration-500 ease-out"
                 style={{
                   height: '100%',
                   width: 'auto',
                   transformOrigin: 'left center',
-                  padding: '4px 0',
                 }}
               />
             </div>
@@ -157,11 +146,11 @@ export const TopNav: React.FC = () => {
           {currentSection}
         </div>
 
-        <div className="rg-nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '32px', pointerEvents: 'auto' }}>
+        <div className="rg-nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '32px', marginLeft: 'auto', pointerEvents: 'auto' }}>
           {/* Portal login link - visible on desktop, hidden on mobile (handled by Tailwind) */}
           <Link
             href="/signin"
-            className="rg-nav-login hidden md:inline-block"
+            className="rg-nav-login inline-block"
             style={{
               color: 'inherit',
               fontFamily: 'var(--rg-mono)',
@@ -193,7 +182,7 @@ export const TopNav: React.FC = () => {
             }}
             aria-label="Open Menu"
           >
-            <span className="hidden sm:inline">Menu</span>
+            <span className="hidden md:inline">Menu</span>
             <div className="relative w-7 h-3">
               <span className="absolute top-[2px] right-0 w-full h-px bg-current" />
               <span className="absolute bottom-[2px] right-0 w-3/4 h-px bg-current" />

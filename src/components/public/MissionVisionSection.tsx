@@ -4,7 +4,7 @@ import { SectionShell, DisplayHeading, Reveal } from "@/components/public";
 export function MissionVisionSection() {
   return (
     <SectionShell className="pt-0 pb-12!" data-screen-label="Mission & Vision">
-      <div className="aspect-21/7 relative overflow-hidden mb-20">
+      <div className="relative mb-20 aspect-[1672/941] overflow-hidden">
         <Image
           src="/images/sections/home/frontdeskwomansmiling.webp"
           alt="Front desk woman smiling"

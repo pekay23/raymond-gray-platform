@@ -2243,6 +2243,62 @@ input.bg-rg-bg-3:-webkit-autofill:active {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+/* Public mobile TopNav safe-area fill.
+   Keeps the iPhone notch/status-bar strip attached to the visible TopNav state. */
+:root {
+  --rg-safe-top: env(safe-area-inset-top, 0px);
+  --rg-safe-top: env(safe-area-max-inset-top, env(safe-area-inset-top, 0px));
+}
+
+.rg-safe-fill {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--rg-safe-top);
+  z-index: 101;
+  pointer-events: none;
+  background-color: transparent;
+  transition: background-color 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rg-safe-fill[data-scrolled="true"],
+.rg-safe-fill[data-legal="true"] {
+  background-color: var(--rg-bg);
+}
+
+.rg-safe-fill[data-menu-open="true"] {
+  background-color: var(--rg-invert-bg);
+}
+
+.rg-public-topnav {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  outline: 0;
+}
+
+.rg-public-topnav[data-legal="true"],
+.rg-public-topnav[data-scrolled="true"] {
+  background: var(--rg-bg);
+}
+
+.rg-public-topnav[data-menu-open="true"] {
+  background: transparent;
+}
+
+@media (max-width: 767px) {
+  .rg-public-topnav,
+  .rg-public-topnav[data-legal="true"],
+  .rg-public-topnav[data-scrolled="true"],
+  .rg-public-topnav[data-menu-open="true"] {
+    background: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+    outline: 0;
+  }
+}
+
 /* Mobile thumb-zone bottom nav — clears the home indicator. */
 .rg-bottom-nav {
   padding-bottom: env(safe-area-inset-bottom, 0px);
