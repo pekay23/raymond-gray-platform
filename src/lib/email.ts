@@ -217,3 +217,89 @@ export async function sendCustomerConfirmation(
     console.error("[Email] Failed to send customer confirmation:", error);
   }
 }
+
+export interface UniversalNotification {
+  ref: string;
+  sourceDomain: string;
+  formType: string;
+  customerName: string;
+  customerEmail?: string | null;
+  customerPhone?: string | null;
+  payload: any;
+}
+
+/**
+ * Send an email notification to the admin when a new Universal Request is created.
+ */
+export async function sendUniversalAdminNotification(
+  request: UniversalNotification
+): Promise<void> {
+  const resend = getResendClient();
+  if (!resend) {
+    console.warn("[Email] RESEND_API_KEY not configured, skipping universal notification.");
+    return;
+  }
+
+  try {
+    let payloadHtml = "";
+    if (request.payload && typeof request.payload === "object") {
+      for (const [key, value] of Object.entries(request.payload)) {
+        if (value) {
+          // simple formatting for the key (camelCase to Title Case)
+          const formattedKey = key.replace(/([A-Z])/g, " $1").replace(/^./, (str) => str.toUpperCase());
+          payloadHtml += `<tr><td style="padding: 6px 0; color: #64748b; width: 140px; vertical-align: top;">${escapeHtml(formattedKey)}</td><td style="padding: 6px 0; font-weight: 500;">${escapeHtml(String(value))}</td></tr>`;
+        }
+      }
+    }
+
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.raymond-gray.org";
+    const portalLink = `${appUrl}/admin/universal-requests?search=${request.ref}`;
+
+    await resend.emails.send({
+      from: FROM_EMAIL,
+      to: ADMIN_EMAIL,
+      subject: `New Request: ${escapeHtml(request.formType)} — ${escapeHtml(request.customerName)}`,
+      html: `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: #0f172a; color: white; padding: 24px; border-radius: 12px 12px 0 0;">
+            <h1 style="margin: 0; font-size: 20px;">New Universal Request</h1>
+            <p style="margin: 8px 0 0; opacity: 0.7; font-size: 14px;">Type: <strong>${escapeHtml(request.formType)}</strong></p>
+          </div>
+
+          <div style="background: white; padding: 24px; border: 1px solid #e2e8f0; border-top: none;">
+            <div style="background: #f0f9ff; border: 2px dashed #93c5fd; border-radius: 12px; padding: 20px; margin-bottom: 24px; text-align: center;">
+              <p style="margin: 0 0 4px; font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">Reference</p>
+              <p style="margin: 0; font-size: 24px; font-family: monospace; font-weight: 700; color: #1d4ed8;">${escapeHtml(request.ref)}</p>
+              <p style="margin: 8px 0 0; font-size: 12px; color: #64748b;">Source: ${escapeHtml(request.sourceDomain)}</p>
+            </div>
+
+            <h2 style="font-size: 16px; color: #1e293b; margin: 0 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Customer Details</h2>
+            <table style="width: 100%; font-size: 14px; border-collapse: collapse; margin-bottom: 24px;">
+              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(request.customerName)}</td></tr>
+              ${request.customerPhone ? `<tr><td style="padding: 6px 0; color: #64748b;">Phone</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(request.customerPhone)}</td></tr>` : ""}
+              ${request.customerEmail ? `<tr><td style="padding: 6px 0; color: #64748b;">Email</td><td style="padding: 6px 0;">${escapeHtml(request.customerEmail)}</td></tr>` : ""}
+            </table>
+
+            <h2 style="font-size: 16px; color: #1e293b; margin: 0 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Submission Payload</h2>
+            <table style="width: 100%; font-size: 14px; border-collapse: collapse; margin-bottom: 24px;">
+              ${payloadHtml || '<tr><td style="padding: 6px 0; color: #64748b;">No additional payload provided.</td></tr>'}
+            </table>
+
+            <div style="text-align: center; margin-top: 32px;">
+              <a href="${portalLink}" style="display: inline-block; background: #0f172a; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">View in Admin Portal &rarr;</a>
+            </div>
+          </div>
+          
+          <div style="background: #f8fafc; padding: 16px 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; text-align: center;">
+            <p style="margin: 0; font-size: 12px; color: #64748b;">Raymond Gray Platform</p>
+          </div>
+        </div>
+      `,
+    });
+
+    console.info(`[Email] Admin universal notification sent for ${request.ref}`);
+  } catch (error) {
+    console.error("[Email] Failed to send admin universal notification:", error);
+  }
+}
+

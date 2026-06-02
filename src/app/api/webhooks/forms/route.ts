@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { sendUniversalAdminNotification } from "@/lib/email";
 
 // Standard endpoint for ingesting any form from any subdomain
 export async function POST(req: NextRequest) {
@@ -38,6 +39,17 @@ export async function POST(req: NextRequest) {
         payload: payload || {},
         status: "NEW"
       }
+    });
+
+    // Asynchronously send the notification email
+    sendUniversalAdminNotification({
+      ref: request.ref,
+      sourceDomain: request.sourceDomain,
+      formType: request.formType,
+      customerName: request.customerName,
+      customerEmail: request.customerEmail,
+      customerPhone: request.customerPhone,
+      payload: request.payload
     });
 
     return NextResponse.json({ success: true, ref: request.ref });
