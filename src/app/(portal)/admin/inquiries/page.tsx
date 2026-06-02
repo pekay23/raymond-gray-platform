@@ -4,6 +4,7 @@ import { useState } from "react";
 import { format } from "date-fns";
 import { Search, Loader2, RefreshCcw, Eye, ClipboardList, Building, Car } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ interface LedgerItem {
 }
 
 export default function MasterLedgerPage() {
+  const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState<string>("ALL");
   const [page, setPage] = useState(1);
@@ -119,7 +121,7 @@ export default function MasterLedgerPage() {
                   </TableHeader>
               <TableBody>
                 {ledger.map((item) => (
-                  <TableRow key={item.id} className="group hover:bg-muted/30 transition-colors">
+                  <TableRow key={item.id} className="group hover:bg-muted/30 transition-colors cursor-pointer" onClick={() => router.push(item.link)}>
                     <TableCell className="p-5">
                       <div className="flex flex-col">
                         <span className="text-sm font-extrabold text-foreground tracking-tight">{item.id}</span>
@@ -162,7 +164,7 @@ export default function MasterLedgerPage() {
 
                     <TableCell className="p-5">
                       <div className="flex justify-end">
-                        <Button variant="ghost" size="icon" asChild className="rounded-xl hover:bg-primary/10 hover:text-primary transition-all group-hover:translate-x-[-4px]">
+                        <Button variant="ghost" size="icon" asChild className="rounded-xl hover:bg-primary/10 hover:text-primary transition-all group-hover:translate-x-[-4px]" onClick={(e) => e.stopPropagation()}>
                           <Link href={item.link} aria-label="View Record Details">
                             <Eye className="w-4 h-4" />
                           </Link>

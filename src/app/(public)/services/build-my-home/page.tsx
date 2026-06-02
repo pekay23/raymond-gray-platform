@@ -62,7 +62,7 @@ const TEAM: FeatureItem[] = [
 
 export default function BuildMyHomePage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Overview"
         image={{ src: "/images/sections/construction/bmhfm.webp", alt: "BUILD MY HOME FOR ME programme" }}

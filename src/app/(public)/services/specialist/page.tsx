@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function SpecialistPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Overview"
         image={{ src: "/images/heros/hero-specialist.webp", alt: "Raymond Gray specialist and bespoke services" }}

@@ -79,7 +79,7 @@ const DISCIPLINES: Pillar[] = [
 
 export default function EngineeringPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Overview"
         image={{ src: "/images/heros/hero-technical.webp", alt: "Raymond Gray technical services engineering" }}

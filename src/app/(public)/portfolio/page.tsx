@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { DisplayHeading, Reveal, SectionShell, FinalCtaSection } from "@/components/public";
@@ -9,7 +9,7 @@ export default function PortfolioPage() {
   const images = Array.from({ length: 38 }, (_, i) => `/images/gallery/i${i + 1}.webp`);
 
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       {/* Hero Section */}
       <section className="rg-page-hero min-h-[50svh]! lg:min-h-[60svh]! bg-rg-invert-bg text-white">
         <div className="rg-hero-media" aria-hidden="true">

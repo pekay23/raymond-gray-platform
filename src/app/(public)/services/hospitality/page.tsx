@@ -89,7 +89,7 @@ const DISCIPLINES: Pillar[] = [
 
 export default function HospitalityPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Overview"
         image={{ src: "/images/heros/hero-hospitality.webp", alt: "Raymond Gray hospitality and housekeeping services" }}

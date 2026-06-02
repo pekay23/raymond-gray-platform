@@ -11,7 +11,7 @@ const UPDATED = "23 May 2026";
 
 export default function PrivacyPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center opacity-[0.03]">
         <Image
           src="/images/logos/RaymondgraylogoBW.png"

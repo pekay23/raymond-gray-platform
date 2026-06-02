@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Building, Plus, Search, Loader2, Trash2, MapPin, HardDrive, ArrowRight, X } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/portal/PageHeader";
@@ -36,6 +37,7 @@ const STATUS_STYLES: Record<string, string> = {
 const EMPTY = { name: "", industry: "", status: "ACTIVE", email: "", phone: "", address: "" };
 
 export default function AdminCompaniesPage() {
+  const router = useRouter();
   const [companies, setCompanies] = useState<Company[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -168,7 +170,7 @@ export default function AdminCompaniesPage() {
               </TableHeader>
               <TableBody>
                 {paged.map((c) => (
-                  <TableRow key={c.id} className="group">
+                  <TableRow key={c.id} className="group hover:bg-muted/30 cursor-pointer transition-colors" onClick={() => router.push(`/admin/companies/${c.id}`)}>
                     <TableCell className="pl-5">
                       <Link href={`/admin/companies/${c.id}`} className="flex items-center gap-3">
                         <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-xs font-bold text-primary">
@@ -186,10 +188,10 @@ export default function AdminCompaniesPage() {
                     <TableCell className="text-center tabular-nums text-sm">{c._count.members}</TableCell>
                     <TableCell className="pr-5">
                       <div className="flex items-center justify-end gap-1">
-                        <Link href={`/admin/companies/${c.id}`} className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground" aria-label="Open company">
+                        <Link href={`/admin/companies/${c.id}`} onClick={(e) => e.stopPropagation()} className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground" aria-label="Open company">
                           <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
-                        <button onClick={() => setDeleteTarget(c.id)} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive" aria-label="Delete company">
+                        <button onClick={(e) => { e.stopPropagation(); setDeleteTarget(c.id); }} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive" aria-label="Delete company">
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -203,9 +205,9 @@ export default function AdminCompaniesPage() {
           {/* Mobile card list */}
           <div className="space-y-3 md:hidden">
             {paged.map((c) => (
-              <div key={c.id} className="rounded-2xl border border-border bg-card p-4">
+              <div key={c.id} className="rounded-2xl border border-border bg-card p-4 hover:bg-muted/30 transition-colors cursor-pointer" onClick={() => router.push(`/admin/companies/${c.id}`)}>
                 <div className="flex items-start justify-between gap-3">
-                  <Link href={`/admin/companies/${c.id}`} className="flex min-w-0 items-center gap-3">
+                  <Link href={`/admin/companies/${c.id}`} className="flex min-w-0 items-center gap-3" onClick={(e) => e.stopPropagation()}>
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-xs font-bold text-primary">
                       {c.name[0]?.toUpperCase()}
                     </div>
@@ -222,10 +224,10 @@ export default function AdminCompaniesPage() {
                   <div className="rounded-lg bg-muted/40 py-2"><p className="text-sm font-bold tabular-nums">{c._count.members}</p><p className="text-[10px] uppercase text-muted-foreground">People</p></div>
                 </div>
                 <div className="mt-3 flex items-center justify-end gap-2">
-                  <Button asChild variant="outline" size="sm" className="rounded-lg">
+                  <Button asChild variant="outline" size="sm" className="rounded-lg" onClick={(e) => e.stopPropagation()}>
                     <Link href={`/admin/companies/${c.id}`}>Open</Link>
                   </Button>
-                  <Button variant="ghost" size="sm" onClick={() => setDeleteTarget(c.id)} className="rounded-lg text-destructive hover:bg-destructive/10" aria-label="Delete company">
+                  <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); setDeleteTarget(c.id); }} className="rounded-lg text-destructive hover:bg-destructive/10" aria-label="Delete company">
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>

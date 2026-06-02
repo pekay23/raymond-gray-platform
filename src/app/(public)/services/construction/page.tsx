@@ -58,7 +58,7 @@ const STANDARD: FeatureItem[] = [
 
 export default function ConstructionPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Overview"
         image={{ src: "/images/heros/hero-construction.webp", alt: "Raymond Gray construction finishing and interiors" }}

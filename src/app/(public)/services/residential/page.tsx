@@ -177,7 +177,7 @@ const DIFFERENCE: FeatureItem[] = [
 
 export default function ResidentialPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Overview"
         image={{ src: "/images/heros/residential-hero.jpg", alt: "Premium residential estate" }}

@@ -22,6 +22,22 @@ const eslintConfig = defineConfig([
     // Generated service worker (Serwist/Workbox output) + local scratch/debug files
     "public/sw.js",
   ]),
+  {
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "lucide-react",
+              importNames: ["Scan", "QrCode", "Building2", "Banknote", "Pencil", "CloudOff", "RefreshCw", "WifiOff", "CalendarClock", "UserCheck"],
+              message: "This icon is known to break the build due to type resolution issues in lucide-react v1.14.0. Please use a working equivalent as described in AGENTS.md.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);
 
 export default eslintConfig;

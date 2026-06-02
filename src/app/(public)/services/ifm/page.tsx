@@ -86,7 +86,7 @@ const AUDIT_CHECKLIST = [
 
 export default function IFMPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Overview"
         image={{ src: "/images/heros/hero-ifm.webp", alt: "Integrated facility management at Raymond Gray" }}

@@ -39,7 +39,7 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="About"
         image={{ src: "/images/heros/hero-about.webp", alt: "About Raymond Gray" }}

@@ -122,6 +122,7 @@ model User {
   authoredReports DiscoveryReport[] @relation("ReportAuthor")
   clientReports   DiscoveryReport[] @relation("ReportClient")
   notifications   Notification[]
+  pushSubscriptions PushSubscription[]
 
   // Work orders + rota
   assignedTasks Task[] @relation("TaskAssignee")
@@ -190,6 +191,18 @@ model Notification {
   @@index([createdAt])
   // Serves the notification-center query (filter by userId, sort by createdAt desc).
   @@index([userId, createdAt])
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }
 
 model Account {
@@ -805,4 +818,33 @@ model PreventiveMaintenance {
   @@index([equipmentId])
   @@index([facilityId])
   @@index([companyId])
+}
+
+// ============================================================
+// Universal Forms Standard
+// ============================================================
+
+model UniversalRequest {
+  id             String   @id @default(cuid())
+  ref            String   @unique // e.g. "REQ-10023"
+  sourceDomain   String   // e.g. "vehicleservices.raymondgray.com"
+  formType       String   // e.g. "Callout_Booking"
+  
+  // Core Identifiable Data
+  customerName   String
+  customerEmail  String?
+  customerPhone  String?
+  
+  status         String   @default("NEW")
+  
+  // Dynamic Payload
+  payload        Json     
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([sourceDomain])
+  @@index([status])
+  @@index([customerEmail])
+  @@index([createdAt])
 }

@@ -89,7 +89,7 @@ const DISCIPLINES: Pillar[] = [
 
 export default function WorkplacePage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Overview"
         image={{ src: "/images/heros/hero-workplace.webp", alt: "Raymond Gray workplace support services" }}

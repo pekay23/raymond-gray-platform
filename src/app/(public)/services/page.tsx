@@ -22,7 +22,7 @@ const SERVICES: { num: string; title: string; desc: string; img: string; href: s
 
 export default function ServicesPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Services"
         image={{ src: "/images/heros/hero-services-index.webp", alt: "Raymond Gray service catalogue" }}

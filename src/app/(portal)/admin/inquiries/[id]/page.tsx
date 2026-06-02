@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { StatusToggle } from "@/components/admin/StatusToggle";
 import { AssignTech } from "@/components/admin/AssignTech";
 import { FiscalControls } from "@/components/admin/FiscalControls";
+import { MessageDisplay } from "@/components/admin/MessageDisplay";
 
 export default async function InquiryDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -86,8 +87,7 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
                    {format(new Date(inquiry.createdAt), "PPP p")}
                  </div>
                  <a 
-                   href={`mailto:${inquiry.email}?subject=Re: Your Enquiry - Raymond Gray&body=Hi ${inquiry.name},%0D%0A%0D%0AThank you for contacting Raymond Gray...`}
-
+                   href={`mailto:${inquiry.email}?subject=Re: Your Enquiry (Ref: ${inquiry.id}) - Raymond Gray&body=Hi ${inquiry.name},%0D%0A%0D%0AThank you for contacting Raymond Gray...`}
                    className="inline-flex items-center justify-center gap-3 bg-foreground text-background px-6 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest hover:opacity-90 transition-all shadow-xl shadow-foreground/10 active:scale-[0.98]"
                  >
                    <Reply className="w-4 h-4 fill-current" /> Send Reply
@@ -220,54 +220,4 @@ function DetailBox({ icon, label, value, href, isExternal }: { icon: React.React
   );
 }
 
-function MessageDisplay({ message }: { message: string }) {
-  const lines = message.split('\n').filter(line => line.trim().length > 0);
-  
-  // Detection for structured patterns
-  const isStructured = lines.some(line => line.includes(':'));
-  
-  if (!isStructured) {
-    return (
-      <p className="text-foreground/90 font-medium text-lg italic leading-relaxed whitespace-pre-wrap wrap-break-word relative z-10">
-        &quot;{message}&quot;
-      </p>
-    );
-  }
 
-  return (
-    <div className="relative z-10 space-y-6">
-      {lines.map((line, idx) => {
-        if (line.includes(':')) {
-          const [key, ...vals] = line.split(':');
-          const value = vals.join(':').trim();
-          
-          // Header detection (all caps or contains certain words)
-          if (line.toUpperCase() === line || line.startsWith('FROM')) {
-            return (
-              <div key={idx} className="pt-2 pb-2 border-b border-primary/10">
-                <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">{line}</p>
-              </div>
-            );
-          }
-
-          return (
-            <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 group/item">
-              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest opacity-60 group-hover/item:opacity-100 transition-opacity pt-1">
-                {key.trim()}
-              </span>
-              <span className="sm:col-span-2 text-sm font-bold text-foreground tracking-tight leading-snug">
-                {value || "-"}
-              </span>
-            </div>
-          );
-        }
-        
-        return (
-          <p key={idx} className="text-sm font-medium text-foreground/80 italic pl-4 border-l-2 border-primary/20">
-            {line}
-          </p>
-        );
-      })}
-    </div>
-  );
-}

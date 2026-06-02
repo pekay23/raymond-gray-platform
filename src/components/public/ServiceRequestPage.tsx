@@ -81,7 +81,7 @@ export function ServiceRequestPage({
   };
 
   return (
-    <main className="rg-public">
+    <main id="main-content" className="rg-public">
       <section className="rg-page-hero">
         <div className="rg-hero-media" aria-hidden="true">
           <Reveal variant="img" className="h-full w-full">

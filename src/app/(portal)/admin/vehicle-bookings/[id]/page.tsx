@@ -7,6 +7,8 @@ import { format } from "date-fns";
 import { VehicleStatusDropdown } from "@/components/admin/VehicleStatusDropdown";
 import { AssignTech } from "@/components/admin/AssignTech";
 import { FiscalControls } from "@/components/admin/FiscalControls";
+import { MessageDisplay } from "@/components/admin/MessageDisplay";
+import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export default async function VehicleBookingDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -65,22 +67,22 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
               {/* Data Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 p-6 rounded-2xl border border-border/50 bg-muted/20">
                 <InfoBox icon={<Mail />} label="Email Address" value={booking.email || "N/A"} href={booking.email ? `mailto:${booking.email}` : undefined} />
-                <InfoBox icon={<Phone />} label="WhatsApp" value={booking.whatsappNumber} href={`https://wa.me/${booking.whatsappNumber.replace(/[^0-9]/g, "")}`} isExternal />
+                <InfoBox icon={<Phone />} label="WhatsApp" value={booking.whatsappNumber} href={`https://wa.me/${booking.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(`Hello ${booking.fullName}, this is regarding your vehicle service booking (Ref: ${booking.jobId})...`)}`} isExternal />
                 <InfoBox icon={<MapPin />} label="Location" value={booking.location} />
                 <InfoBox icon={<Calendar />} label="Preferred Date" value={booking.preferredDate || "Anytime"} />
               </div>
 
 
               {/* Vehicle Context */}
-              <div className="bg-slate-900 text-slate-50 p-6 rounded-2xl flex justify-between items-center shadow-2xl relative overflow-hidden group">
+              <div className="bg-primary text-primary-foreground p-6 rounded-2xl flex justify-between items-center shadow-lg relative overflow-hidden group">
                  <div className="absolute right-0 top-0 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <Car className="w-40 h-40 -mr-10 -mt-10 rotate-12 text-white" />
+                    <Car className="w-40 h-40 -mr-10 -mt-10 rotate-12 text-current" />
                  </div>
                  <div className="relative z-10">
-                    <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2"><PenTool className="w-3.5 h-3.5" /> Vehicle Asset Data</h3>
+                    <h3 className="text-[10px] font-black text-primary-foreground/70 uppercase tracking-widest mb-2 flex items-center gap-2"><PenTool className="w-3.5 h-3.5" /> Vehicle Asset Data</h3>
                     <p className="font-black text-2xl tracking-tight">{booking.vehicleMake} {booking.vehicleModel}</p>
-                    <p className="text-sm font-bold text-slate-400 mt-1 flex items-center gap-3">
-                       <span className="bg-slate-800 px-2 py-0.5 rounded font-mono text-white">{booking.regNumber}</span>
+                    <p className="text-sm font-bold text-primary-foreground/80 mt-1 flex items-center gap-3">
+                       <span className="bg-background/20 px-2 py-0.5 rounded font-mono text-primary-foreground">{booking.regNumber}</span>
                        <span>&bull;</span>
                        <span>Odo: {booking.odometer || 'N/A'}</span>
                     </p>
@@ -106,14 +108,25 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
                   </h3>
                   <div className="flex flex-wrap gap-4">
                     {booking.photoUrls.map((url, idx) => (
-                      <div key={idx} className="relative w-32 h-32 rounded-xl overflow-hidden border border-border/50">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img 
-                          src={url} 
-                          alt={`Vehicle service photo ${idx + 1} for job ${booking.jobId}`} 
-                          className="object-cover w-full h-full hover:scale-105 transition-transform" 
-                        />
-                      </div>
+                      <Dialog key={idx}>
+                        <DialogTrigger asChild>
+                          <div className="relative w-32 h-32 rounded-xl overflow-hidden border border-border/50 cursor-pointer group">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img 
+                              src={url} 
+                              alt={`Vehicle service photo ${idx + 1} for job ${booking.jobId}`} 
+                              className="object-cover w-full h-full group-hover:scale-105 transition-transform" 
+                            />
+                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
+                          </div>
+                        </DialogTrigger>
+                        <DialogContent className="max-w-4xl p-1 bg-transparent border-none shadow-none">
+                          <DialogTitle className="sr-only">Vehicle Photo {idx + 1}</DialogTitle>
+                          <DialogDescription className="sr-only">Full resolution vehicle photo</DialogDescription>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={url} alt={`Vehicle service photo ${idx + 1}`} className="w-full h-auto rounded-lg object-contain max-h-[85vh] shadow-2xl" />
+                        </DialogContent>
+                      </Dialog>
                     ))}
                   </div>
                 </div>
@@ -197,52 +210,4 @@ function InfoBox({ icon, label, value, href, isExternal }: InfoBoxProps) {
   );
 }
 
-function MessageDisplay({ message }: { message: string }) {
-  const lines = message.split('\n').filter(line => line.trim().length > 0);
-  
-  const isStructured = lines.some(line => line.includes(':'));
-  
-  if (!isStructured) {
-    return (
-      <p className="text-foreground/90 text-lg font-medium italic leading-relaxed whitespace-pre-wrap wrap-break-word border-l-2 border-primary/30 pl-5 relative z-10">
-        &quot;{message}&quot;
-      </p>
-    );
-  }
 
-  return (
-    <div className="space-y-6 pt-2 relative z-10">
-      {lines.map((line, idx) => {
-        if (line.includes(':')) {
-          const [key, ...vals] = line.split(':');
-          const value = vals.join(':').trim();
-          
-          if (line.toUpperCase() === line || line.startsWith('FROM')) {
-            return (
-              <div key={idx} className="pb-2 border-b border-primary/10">
-                <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">{line}</p>
-              </div>
-            );
-          }
-
-          return (
-            <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-6 group/item border-l-2 border-transparent hover:border-primary/20 transition-all pl-4">
-              <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest pt-1 opacity-60 group-hover/item:opacity-100 transition-opacity">
-                {key.trim()}
-              </span>
-              <span className="sm:col-span-2 text-sm font-bold text-foreground tracking-tight leading-snug">
-                {value || "-"}
-              </span>
-            </div>
-          );
-        }
-        
-        return (
-          <p key={idx} className="text-sm font-medium text-foreground/80 italic pl-6 border-l-2 border-primary/10 opacity-80">
-            {line}
-          </p>
-        );
-      })}
-    </div>
-  );
-}

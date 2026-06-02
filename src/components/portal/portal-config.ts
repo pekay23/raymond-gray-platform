@@ -82,6 +82,7 @@ export const adminConfig: PortalConfig = {
       items: [
         { href: "/admin/messages", label: "Messages", icon: MessageSquare },
         { href: "/admin/entries", label: "Entries", icon: ClipboardList },
+        { href: "/admin/universal-requests", label: "Universal Requests", icon: FileText },
         { href: "/admin/users", label: "Users", icon: Users },
         { href: "/admin/reports", label: "Reports", icon: BarChart3 },
       ],

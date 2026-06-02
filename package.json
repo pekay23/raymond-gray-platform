@@ -4,13 +4,14 @@
   "private": true,
   "packageManager": "bun@1.3.14",
   "scripts": {
-    "dev": "cross-env NODE_OPTIONS='--max_old_space_size=3072' next dev --turbo --experimental-https",
+    "dev": "next dev --turbo",
     "build": "prisma generate && cross-env NODE_OPTIONS='--max_old_space_size=4096' next build --webpack",
     "postinstall": "prisma generate || true",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "docs:html": "bun scripts/build-docs-html.mjs"
+    "docs:html": "bun scripts/build-docs-html.mjs",
+    "check-rls": "bun scripts/check-rls.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
@@ -87,6 +88,7 @@
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.184.1",
+    "@types/web-push": "^3.6.4",
     "cross-env": "^10.1.0",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.2.6",

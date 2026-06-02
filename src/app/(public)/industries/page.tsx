@@ -161,7 +161,7 @@ const CAPABILITIES: Pillar[] = [
 
 export default function IndustriesPage() {
   return (
-    <main className="rg-public relative">
+    <main id="main-content" className="rg-public relative">
       <PageHero
         screenLabel="Overview"
         image={{ src: "/images/heros/industries-hero.jpg", alt: "Complex industrial and commercial operations" }}

@@ -114,7 +114,7 @@ export default function DiscoveryPage() {
   }
 
   return (
-    <main className="rg-public relative min-h-screen bg-rg-bg text-rg-ink">
+    <main id="main-content" className="rg-public relative min-h-screen bg-rg-bg text-rg-ink">
       {/* Hero Section */}
       <section className="rg-page-hero flex flex-col items-center justify-center text-center" data-screen-label="Pre-Mobilisation">
         <div className="rg-hero-media" aria-hidden="true">

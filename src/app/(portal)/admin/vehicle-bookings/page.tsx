@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { Card } from "@/components/ui/card";
@@ -48,6 +49,7 @@ interface PaginatedBookingsResponse {
 import { statusBadgeClasses, statusLabel } from "@/lib/status-colors";
 
 export default function VehicleBookingsPage() {
+  const router = useRouter();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -216,7 +218,7 @@ export default function VehicleBookingsPage() {
               </TableHeader>
               <TableBody>
                 {bookings.map((b) => (
-                  <TableRow key={b.id} className="group hover:bg-muted/30">
+                  <TableRow key={b.id} className="group hover:bg-muted/30 cursor-pointer transition-colors" onClick={() => router.push(`/admin/vehicle-bookings/${b.id}`)}>
                     <TableCell className="p-5">
                       <span className="font-mono font-black text-foreground text-xs tracking-tighter bg-muted/50 px-2 py-1 rounded-lg">
                         {b.jobId}
@@ -254,7 +256,7 @@ export default function VehicleBookingsPage() {
                     </TableCell>
                     <TableCell className="p-5">
                       <div className="flex justify-end gap-2">
-                        <Button variant="ghost" size="icon" asChild className="rounded-xl hover:text-primary hover:bg-primary/10">
+                        <Button variant="ghost" size="icon" asChild className="rounded-xl hover:text-primary hover:bg-primary/10" onClick={(e) => e.stopPropagation()}>
                           <Link href={`/admin/vehicle-bookings/${b.id}`} aria-label={`Inspect booking ${b.jobId}`}>
                             <Eye className="w-4 h-4" />
                           </Link>
@@ -262,7 +264,7 @@ export default function VehicleBookingsPage() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          onClick={() => setDeleteTarget(b.id)}
+                          onClick={(e) => { e.stopPropagation(); setDeleteTarget(b.id); }}
                           className="rounded-xl hover:text-destructive hover:bg-destructive/10"
                           aria-label={`Delete booking ${b.jobId}`}
                         >
@@ -279,7 +281,7 @@ export default function VehicleBookingsPage() {
           {/* Mobile Responsive Grid */}
           <div className="md:hidden p-4 space-y-4">
             {bookings.map((b) => (
-              <div key={b.id} className="block bg-muted/10 rounded-2xl p-5 border border-border/50 hover:border-primary/20 transition-colors relative overflow-hidden">
+              <div key={b.id} className="block bg-muted/10 rounded-2xl p-5 border border-border/50 hover:border-primary/20 hover:bg-muted/30 transition-colors relative overflow-hidden cursor-pointer" onClick={() => router.push(`/admin/vehicle-bookings/${b.id}`)}>
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <span className="font-mono font-black text-foreground/60 text-[10px] tracking-tighter bg-muted/50 px-2 py-1 rounded-md mb-1 inline-block">
@@ -310,14 +312,14 @@ export default function VehicleBookingsPage() {
                     {format(new Date(b.createdAt), "MMM d, yyyy")}
                   </span>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm" asChild className="h-8 px-3 rounded-lg text-xs font-bold">
+                    <Button variant="outline" size="sm" asChild className="h-8 px-3 rounded-lg text-xs font-bold" onClick={(e) => e.stopPropagation()}>
                       <Link href={`/admin/vehicle-bookings/${b.id}`}>Inspect</Link>
                     </Button>
                     <Button 
                       variant="ghost" 
                       size="icon" 
                       className="w-8 h-8 rounded-lg text-destructive hover:bg-destructive/10"
-                      onClick={() => setDeleteTarget(b.id)}
+                      onClick={(e) => { e.stopPropagation(); setDeleteTarget(b.id); }}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </Button>

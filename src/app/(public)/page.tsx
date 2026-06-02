@@ -11,7 +11,7 @@ import { WhatsAppCTA } from "@/components/public";
 
 export default function Home() {
   return (
-    <main className="relative">
+    <main id="main-content" className="relative">
       <HeroSection />
       <ServiceStripSection />
       <FoundationsSection />

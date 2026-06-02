@@ -69,7 +69,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="bg-rg-bg relative">
+    <main id="main-content" className="bg-rg-bg relative">
       {/* Hero Section */}
       <section className="rg-page-hero flex flex-col items-center justify-center text-center" data-screen-label="Contact">
         <div className="rg-hero-media" aria-hidden="true">
