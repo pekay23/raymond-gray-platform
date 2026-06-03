@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { notifyUser, notifyUsers } from "@/lib/notify";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
@@ -16,16 +17,14 @@ export async function POST(req: NextRequest) {
   }
 
   // Confirmation notification for the technician
-  await prisma.notification.create({
-    data: {
-      userId: session.user.id,
-      type: "CONFIRMATION",
-      title: "HSE Checklist Submitted",
-      message: `Your safety checklist has been recorded.${
-        notes ? ` Notes: ${notes.slice(0, 200)}` : ""
-      }`,
-      link: "/technician/hse",
-    },
+  await notifyUser({
+    userId: session.user.id,
+    type: "CONFIRMATION",
+    title: "HSE Checklist Submitted",
+    message: `Your safety checklist has been recorded.${
+      notes ? ` Notes: ${notes.slice(0, 200)}` : ""
+    }`,
+    link: "/technician/hse",
   });
 
   // Notify all admins for visibility
@@ -33,19 +32,17 @@ export async function POST(req: NextRequest) {
     where: { role: "ADMIN" },
     select: { id: true },
   });
-  for (const admin of admins) {
-    await prisma.notification.create({
-      data: {
-        userId: admin.id,
-        type: "SYSTEM",
-        title: "HSE Checklist Submitted",
-        message: `${session.user.name || "Technician"} completed HSE safety checklist.${
-          notes ? ` Notes: ${notes.slice(0, 200)}` : ""
-        }`,
-        link: "/admin/technician-monitor",
-      },
-    });
-  }
+  await notifyUsers(
+    admins.map((admin) => admin.id),
+    {
+      type: "SYSTEM",
+      title: "HSE Checklist Submitted",
+      message: `${session.user.name || "Technician"} completed HSE safety checklist.${
+        notes ? ` Notes: ${notes.slice(0, 200)}` : ""
+      }`,
+      link: "/admin/technician-monitor",
+    }
+  );
 
   return NextResponse.json({ success: true });
 }

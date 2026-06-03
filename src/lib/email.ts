@@ -303,3 +303,83 @@ export async function sendUniversalAdminNotification(
   }
 }
 
+export interface SupportNotification {
+  ref: string;
+  sourceDomain: string;
+  fullName: string;
+  email?: string | null;
+  phone?: string | null;
+  company?: string | null;
+  serviceType?: string | null;
+  message: string;
+}
+
+/**
+ * Send an email notification to the admin when a new Support Service Request
+ * is created. Non-blocking: logs errors but doesn't throw.
+ */
+export async function sendSupportServiceNotification(
+  request: SupportNotification
+): Promise<void> {
+  const resend = getResendClient();
+  if (!resend) {
+    console.warn("[Email] RESEND_API_KEY not configured, skipping support notification.");
+    return;
+  }
+
+  try {
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.raymond-gray.org";
+    const portalLink = `${appUrl}/admin/support-requests?search=${request.ref}`;
+
+    const detailRow = (label: string, value?: string | null) =>
+      value
+        ? `<tr><td style="padding: 6px 0; color: #64748b; width: 140px;">${escapeHtml(label)}</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(value)}</td></tr>`
+        : "";
+
+    await resend.emails.send({
+      from: FROM_EMAIL,
+      to: ADMIN_EMAIL,
+      subject: `New Support Request: ${escapeHtml(request.fullName)} (${escapeHtml(request.ref)})`,
+      html: `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: #0f172a; color: white; padding: 24px; border-radius: 12px 12px 0 0;">
+            <h1 style="margin: 0; font-size: 20px;">New Support Request</h1>
+            <p style="margin: 8px 0 0; opacity: 0.7; font-size: 14px;">${escapeHtml(request.serviceType || "Support Inquiry")}</p>
+          </div>
+
+          <div style="background: white; padding: 24px; border: 1px solid #e2e8f0; border-top: none;">
+            <div style="background: #f0f9ff; border: 2px dashed #93c5fd; border-radius: 12px; padding: 20px; margin-bottom: 24px; text-align: center;">
+              <p style="margin: 0 0 4px; font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">Reference</p>
+              <p style="margin: 0; font-size: 24px; font-family: monospace; font-weight: 700; color: #1d4ed8;">${escapeHtml(request.ref)}</p>
+              <p style="margin: 8px 0 0; font-size: 12px; color: #64748b;">Source: ${escapeHtml(request.sourceDomain)}</p>
+            </div>
+
+            <h2 style="font-size: 16px; color: #1e293b; margin: 0 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Customer Details</h2>
+            <table style="width: 100%; font-size: 14px; border-collapse: collapse; margin-bottom: 24px;">
+              <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(request.fullName)}</td></tr>
+              ${detailRow("Email", request.email)}
+              ${detailRow("Phone", request.phone)}
+              ${detailRow("Company", request.company)}
+            </table>
+
+            <h2 style="font-size: 16px; color: #1e293b; margin: 0 0 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Message</h2>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; font-size: 14px; color: #334155; white-space: pre-wrap;">${escapeHtml(request.message)}</div>
+
+            <div style="text-align: center; margin-top: 32px;">
+              <a href="${portalLink}" style="display: inline-block; background: #0f172a; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">View in Admin Portal &rarr;</a>
+            </div>
+          </div>
+
+          <div style="background: #f8fafc; padding: 16px 24px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 12px 12px; text-align: center;">
+            <p style="margin: 0; font-size: 12px; color: #64748b;">Raymond Gray Platform</p>
+          </div>
+        </div>
+      `,
+    });
+
+    console.info(`[Email] Admin support notification sent for ${request.ref}`);
+  } catch (error) {
+    console.error("[Email] Failed to send admin support notification:", error);
+  }
+}
+

@@ -848,3 +848,46 @@ model UniversalRequest {
   @@index([customerEmail])
   @@index([createdAt])
 }
+
+// ============================================================
+// Subdomain Intake — Support Services
+// Source: remotesupport.raymond-gray.org
+// Follows the dedicated-table intake standard (one table + one
+// /api/<resource> endpoint + one /admin/<resource> section per
+// subdomain). See docs/SUBDOMAIN_INTAKE_STANDARD.md.
+// ============================================================
+
+enum SupportRequestStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model SupportServiceRequest {
+  id           String   @id @default(cuid())
+  ref          String   @unique // Auto-generated: "RGS-00001"
+  sourceDomain String   // e.g. "remotesupport.raymond-gray.org"
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Customer
+  fullName     String
+  email        String?
+  phone        String?
+  company      String?
+
+  // Request
+  serviceType  String?  // e.g. "Contact Inquiry"
+  message      String
+
+  // Workflow
+  status       SupportRequestStatus @default(NEW)
+  notes        String?
+
+  @@index([status])
+  @@index([email])
+  @@index([sourceDomain])
+  @@index([createdAt])
+  @@index([ref])
+}

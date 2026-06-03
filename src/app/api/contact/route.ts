@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { contactSchema } from '@/lib/validations/inquiries';
 import { rateLimit } from '@/lib/rate-limit';
-import { sendAdminInquiryNotification } from '@/lib/email';
+import { sendUniversalAdminNotification } from '@/lib/email';
 
 const MIN_SUBMIT_TIME_MS = 3000;
 
@@ -83,31 +83,41 @@ export async function POST(request: Request) {
     // Execute automatic agent identification recommendation vector
     const autoTechId = await findAutoSuggestedTechnician(serviceType);
 
-    const newInquiry = await prisma.inquiry.create({
+    const count = await prisma.universalRequest.count();
+    const ref = `REQ-${(count + 10000).toString()}`;
+
+    const newRequest = await prisma.universalRequest.create({
       data: {
-        name,
-        email,
-        phone: phone || '',
-        address: address || '',
-        latitude: latitude || null,
-        longitude: longitude || null,
-        message: `[Service: ${serviceType || 'General'}] ${message}`,
-        technicianId: autoTechId,
-        autoSuggested: !!autoTechId,
+        ref,
+        sourceDomain: "raymond-gray.org",
+        formType: "General Inquiry",
+        customerName: name,
+        customerEmail: email || null,
+        customerPhone: phone || null,
+        status: "NEW",
+        payload: {
+          address: address || "",
+          latitude: latitude || null,
+          longitude: longitude || null,
+          serviceType: serviceType || "General",
+          message,
+          autoSuggestedTechId: autoTechId,
+        },
       },
     });
 
     // Send admin notification (non-blocking)
-    sendAdminInquiryNotification({
-      name,
-      email,
-      phone: phone || '',
-      address: address || '',
-      serviceType: serviceType || 'General Inquiry',
-      message,
+    sendUniversalAdminNotification({
+      ref: newRequest.ref,
+      sourceDomain: newRequest.sourceDomain,
+      formType: newRequest.formType,
+      customerName: newRequest.customerName,
+      customerEmail: newRequest.customerEmail,
+      customerPhone: newRequest.customerPhone,
+      payload: newRequest.payload,
     }).catch(err => console.error("[Contact] Email notification failed:", err));
 
-    return NextResponse.json({ success: true, data: newInquiry }, { status: 200 });
+    return NextResponse.json({ success: true, data: { id: newRequest.ref } }, { status: 200 });
   } catch (error) {
     console.error("[Contact]", error);
     return NextResponse.json(

@@ -32,6 +32,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { usePushNotifications } from "@/hooks/usePushNotifications";
+import { toast } from "sonner";
 import type { NavItem, PortalConfig } from "./portal-config";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -118,6 +120,14 @@ export function PortalHeader({ config, isImpersonating, userName }: PortalHeader
   const router = useRouter();
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
+
+  const push = usePushNotifications();
+  const showPushPrompt =
+    push.ready &&
+    push.isSupported &&
+    push.isConfigured &&
+    !push.isSubscribed &&
+    push.permission !== "denied";
 
   // Root (top-level nav) destinations don't get a back button; every other
   // sub-page (new/[id]/detail) does. Keeps "back" available on all portal
@@ -385,6 +395,53 @@ export function PortalHeader({ config, isImpersonating, userName }: PortalHeader
                   </Button>
                 )}
               </div>
+
+              {showPushPrompt && (
+                <div className="flex items-start gap-3 border-b border-border bg-primary/5 px-4 py-3">
+                  <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                    <Bell className="size-4" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-foreground">Enable push notifications</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      Get alerts on this device even when the portal is closed.
+                    </p>
+                    <div className="mt-2 flex items-center gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        className="h-7 gap-1.5 text-xs"
+                        disabled={push.loading}
+                        onClick={async () => {
+                          const ok = await push.subscribe();
+                          if (ok) toast.success("Subscribed to push notifications.");
+                          else if (Notification.permission === "denied")
+                            toast.error("Notifications are blocked in your browser settings.");
+                        }}
+                      >
+                        {push.loading ? (
+                          <Loader2 className="size-3.5 animate-spin" />
+                        ) : (
+                          <Bell className="size-3.5" />
+                        )}
+                        Turn on
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="h-7 text-xs text-muted-foreground"
+                        onClick={() => {
+                          setShowNotifications(false);
+                          navigateTo(config.settingsPath);
+                        }}
+                      >
+                        Settings
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div className="max-h-[28rem] overflow-y-auto">
                 {notifications.length === 0 ? (

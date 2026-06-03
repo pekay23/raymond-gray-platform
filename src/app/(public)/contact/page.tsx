@@ -42,7 +42,21 @@ export default function ContactPage() {
 
   useEffect(() => {
     formLoadedAt.current = Date.now();
+    try {
+      const saved = sessionStorage.getItem("rg_contact_form");
+      if (saved) {
+        // One-time restore on mount; merge over defaults to tolerate schema drift.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setFormData((prev) => ({ ...prev, ...JSON.parse(saved) }));
+      }
+    } catch (e) {
+      console.error("Failed to load saved form data", e);
+    }
   }, []);
+
+  useEffect(() => {
+    sessionStorage.setItem("rg_contact_form", JSON.stringify(formData));
+  }, [formData]);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -59,6 +73,7 @@ export default function ContactPage() {
 
       setStatus("success");
       setFormData({ name: "", email: "", phone: "", address: "", serviceType: "General Inquiry", message: "" });
+      sessionStorage.removeItem("rg_contact_form");
     } catch {
       setStatus("error");
     }

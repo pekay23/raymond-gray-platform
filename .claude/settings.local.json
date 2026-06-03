@@ -19,11 +19,16 @@
       "Bash(cat \"/d/Projects/raymond-gray-platform/src/app/\\(portal\\)/admin/layout.tsx\")",
       "Bash(grep -r \"csrf\\\\|CSRF\\\\|token\" /d/Projects/raymond-gray-platform/src/lib --include=*.ts)",
       "Bash(cat \"/d/Projects/raymond-gray-platform/src/app/\\(portal\\)/admin/inquiries/page.tsx\")",
-      "Bash(head -60 /d/Projects/raymond-gray-platform/src/app/\\\\\\(portal\\\\\\)/admin/settings/page.tsx)"
+      "Bash(head -60 /d/Projects/raymond-gray-platform/src/app/\\\\\\(portal\\\\\\)/admin/settings/page.tsx)",
+      "Bash(ls \"C:\\\\Users\\\\Pekay\\\\.gemini\\\\antigravity\\\\conversations\" 2>&1)",
+      "Read(//c/Users/Pekay/.gemini/antigravity/conversations/**)",
+      "PowerShell(python c:\\\\tmp\\\\read_convos.py)",
+      "Skill(update-config)",
+      "Skill(update-config:*)"
     ]
   },
+  "enableAllProjectMcpServers": true,
   "enabledMcpjsonServers": [
     "supabase"
-  ],
-  "enableAllProjectMcpServers": true
+  ]
 }

@@ -3,6 +3,7 @@
 import { HardHat, Info } from "lucide-react";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { SectionCard } from "@/components/portal/SectionCard";
+import { PushNotificationCard } from "@/components/portal/PushNotificationCard";
 
 export default function StaffSettingsPage() {
   return (
@@ -32,6 +33,8 @@ export default function StaffSettingsPage() {
           Profile management for staff will be enabled in a future update.
         </div>
       </SectionCard>
+
+      <PushNotificationCard />
 
       <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.3em] opacity-50 pt-8">
         Raymond Gray Platform — Staff Settings

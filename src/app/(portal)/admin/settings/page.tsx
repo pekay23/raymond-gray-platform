@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/portal/PageHeader";
 import { SectionCard } from "@/components/portal/SectionCard";
 import { PasskeySecurityCard } from "@/components/portal/PasskeySecurityCard";
 import { TotpSecurityCard } from "@/components/portal/TotpSecurityCard";
+import { PushNotificationCard } from "@/components/portal/PushNotificationCard";
 
 interface SystemStatus {
   database: { status: string; host: string };
@@ -243,6 +244,8 @@ export default function SettingsPage() {
               </Button>
             </form>
           </SectionCard>
+
+          <PushNotificationCard />
         </TabsContent>
 
         <TabsContent value="security" className="space-y-6 animate-in fade-in-50 duration-500 max-w-5xl">

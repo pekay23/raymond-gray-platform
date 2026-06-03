@@ -13,6 +13,9 @@ const recommendedEnvVars = [
   "EMAIL_FROM",
   "NEXT_PUBLIC_SUPABASE_URL",
   "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+  // Web Push (VAPID). Push notifications no-op gracefully without these.
+  "NEXT_PUBLIC_VAPID_PUBLIC_KEY",
+  "VAPID_PRIVATE_KEY",
 ] as const;
 
 export function validateEnv() {

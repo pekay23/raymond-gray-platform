@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { notifyUser } from "@/lib/notify";
 import { getSLAStatus, generateSLANotificationContent } from "@/lib/sla";
 
 export async function GET(request: Request) {
@@ -55,14 +56,12 @@ export async function GET(request: Request) {
         if (notificationContent) {
           // Send notification to the assignee (technicians see work at /technician/jobs)
           if (task.assigneeId) {
-            await prisma.notification.create({
-              data: {
-                userId: task.assigneeId,
-                type: "SYSTEM",
-                title: notificationContent.title,
-                message: notificationContent.message,
-                link: `/technician/jobs`,
-              },
+            await notifyUser({
+              userId: task.assigneeId,
+              type: "SYSTEM",
+              title: notificationContent.title,
+              message: notificationContent.message,
+              link: `/technician/jobs`,
             });
             notificationsCreated++;
           }
@@ -70,14 +69,12 @@ export async function GET(request: Request) {
           // Escalate to all ADMINs (admins see work orders at /admin/tasks)
           for (const admin of admins) {
             if (admin.id === task.assigneeId) continue; // Don't notify the assignee twice
-            await prisma.notification.create({
-              data: {
-                userId: admin.id,
-                type: "SYSTEM",
-                title: `[ESCALATION] ${notificationContent.title}`,
-                message: `Task ${task.ref} requires attention. ${notificationContent.message}`,
-                link: `/admin/tasks`,
-              },
+            await notifyUser({
+              userId: admin.id,
+              type: "SYSTEM",
+              title: `[ESCALATION] ${notificationContent.title}`,
+              message: `Task ${task.ref} requires attention. ${notificationContent.message}`,
+              link: `/admin/tasks`,
             });
             notificationsCreated++;
           }

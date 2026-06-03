@@ -6,6 +6,7 @@ import { AvatarUpload } from "@/components/portal/AvatarUpload";
 import { Badge } from "@/components/ui/badge";
 import { PasskeySecurityCard } from "@/components/portal/PasskeySecurityCard";
 import { TotpSecurityCard } from "@/components/portal/TotpSecurityCard";
+import { PushNotificationCard } from "@/components/portal/PushNotificationCard";
 
 function PasskeySection() {
   return <PasskeySecurityCard />;
@@ -94,6 +95,7 @@ export default async function TechnicianSettingsPage() {
         <TabsContent value="security" className="space-y-6 animate-in fade-in-50 duration-500">
           <PasskeySection />
           <TotpSection />
+          <PushNotificationCard />
         </TabsContent>
       </Tabs>
     </div>

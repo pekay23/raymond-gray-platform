@@ -15,13 +15,13 @@ import {
   HardHat,
   Car,
   Building,
-  ClipboardList,
   Calendar,
   Tag,
   FileImage,
   Users,
   User,
   MessageSquare,
+  MessageCircle,
   Compass as CompassIcon,
 } from "lucide-react";
 import { staffCapabilities, type Capability } from "@/lib/staff-access";
@@ -81,10 +81,19 @@ export const adminConfig: PortalConfig = {
       label: "Operations",
       items: [
         { href: "/admin/messages", label: "Messages", icon: MessageSquare },
-        { href: "/admin/entries", label: "Entries", icon: ClipboardList },
-        { href: "/admin/universal-requests", label: "Universal Requests", icon: FileText },
         { href: "/admin/users", label: "Users", icon: Users },
         { href: "/admin/reports", label: "Reports", icon: BarChart3 },
+      ],
+    },
+    {
+      // Each subdomain sends its submissions to a dedicated table + endpoint
+      // and surfaces here as its own isolated section.
+      // See docs/SUBDOMAIN_INTAKE_STANDARD.md.
+      label: "Subdomain Intake",
+      items: [
+        { href: "/admin/vehicle-bookings", label: "Vehicle Bookings", icon: Car },
+        { href: "/admin/support-requests", label: "Support Requests", icon: MessageCircle },
+        { href: "/admin/universal-requests", label: "Universal Requests", icon: FileText },
       ],
     },
     {
