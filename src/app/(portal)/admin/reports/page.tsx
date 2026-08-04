@@ -171,7 +171,7 @@ export default function ReportsPage() {
         </CardHeader>
         <CardContent className="p-4 sm:p-6">
           <div className="h-[250px] sm:h-[300px] w-full">
-            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+            <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
               <AreaChart data={data.timeline} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorFac" x1="0" y1="0" x2="0" y2="1">
@@ -213,7 +213,7 @@ export default function ReportsPage() {
              </div>
           </CardHeader>
           <CardContent className="p-4 sm:p-6 h-[220px] sm:h-[260px]">
-            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+            <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
               <BarChart data={data.breakdowns.facilities} layout="vertical" margin={{ left: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} opacity={0.3} />
                 <XAxis type="number" hide />
@@ -239,7 +239,7 @@ export default function ReportsPage() {
           </CardHeader>
           <CardContent className="p-4 h-[220px] sm:h-[260px] flex items-center justify-center">
             {data.breakdowns.vehicles.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+              <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
                 <RePie>
                   <Pie
                     data={data.breakdowns.vehicles}

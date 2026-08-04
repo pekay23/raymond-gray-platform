@@ -138,7 +138,7 @@ export default async function VehicleBookingDetailPage({ params }: { params: Pro
         {/* RIGHT COLUMN: Operations & Finance */}
         <div className="lg:col-span-1 space-y-8">
           {/* Section 1: Assignment */}
-          <div className="bg-card p-8 rounded-2xl shadow-sm border border-border/50 sticky top-8">
+          <div className="bg-card p-8 rounded-2xl shadow-sm border border-border/50">
             <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-6 opacity-70">
               Logistics Command
             </h3>

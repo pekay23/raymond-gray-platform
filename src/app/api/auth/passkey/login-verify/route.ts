@@ -2,9 +2,7 @@ import { NextResponse } from 'next/server'
 import { verifyAuthenticationResponse } from '@simplewebauthn/server'
 import { prisma } from '@/lib/prisma'
 import { rpConfig } from '@/lib/passkey-config'
-import { createClient } from '@/utils/supabase/server'
-import { supabaseAdmin } from '@/lib/supabase/admin'
-import { cookies } from 'next/headers'
+import crypto from 'crypto'
 
 export async function POST(req: Request) {
   try {
@@ -85,36 +83,16 @@ export async function POST(req: Request) {
       },
     })
 
-    if (!passkey.user.email) {
-      return new NextResponse('Passkey user has no email', { status: 400 })
-    }
-
-    // Generate a magic link to bypass password auth
-    const { data: linkData, error: linkError } = await supabaseAdmin.auth.admin.generateLink({
-      type: 'magiclink',
-      email: passkey.user.email
-    })
-
-    if (linkError || !linkData.properties) {
-      console.error('[PASSKEY_LOGIN] Supabase generateLink error', linkError)
-      return new NextResponse('Internal Auth Error', { status: 500 })
-    }
-
-    // Initialize Supabase client to set cookies
-    const cookieStore = await cookies()
-    const supabase = createClient(cookieStore)
-
-    // Verify the OTP directly to establish the session
-    const { error: verifyError } = await supabase.auth.verifyOtp({
-      email: passkey.user.email,
-      token: linkData.properties.hashed_token,
-      type: linkData.properties.verification_type as import("@supabase/supabase-js").EmailOtpType
-    })
-
-    if (verifyError) {
-      console.error('[PASSKEY_LOGIN] Supabase verifyOtp error', verifyError)
-      return new NextResponse('Internal Auth Verification Error', { status: 500 })
-    }
+    // Create a one-time token for NextAuth
+    const token = crypto.randomBytes(32).toString('hex');
+    await prisma.passkeyChallenge.create({
+      data: {
+        challenge: token,
+        type: 'login_token',
+        expiresAt: new Date(Date.now() + 1000 * 60 * 5),
+        userId: passkey.user.id
+      }
+    });
 
     const role = passkey.user.role
     let rolePath = '/client'
@@ -122,7 +100,7 @@ export async function POST(req: Request) {
     else if (role === 'STAFF') rolePath = '/staff'
     else if (role === 'TECHNICIAN') rolePath = '/technician'
 
-    return NextResponse.json({ success: true, redirectTo: `${rolePath}/dashboard` })
+    return NextResponse.json({ success: true, passkeyToken: token, redirectTo: `${rolePath}/dashboard` })
   } catch (error) {
     console.error('[PASSKEY_LOGIN_VERIFY]', error)
     return new NextResponse('Internal Error', { status: 500 })

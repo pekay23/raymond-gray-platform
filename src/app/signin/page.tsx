@@ -1,6 +1,6 @@
 "use client";
 
-import { authenticate, completeTwoFactorLogin } from "./actions";
+import { authenticate, completeTwoFactorLogin, authenticatePasskey } from "./actions";
 import { useState, Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -81,7 +81,12 @@ function SignInForm() {
       });
 
       if (!verRes.ok) throw new Error("Passkey verification failed");
-      const data = await verRes.json().catch(() => ({} as { redirectTo?: string }));
+      const data = await verRes.json().catch(() => ({} as { redirectTo?: string, passkeyToken?: string }));
+
+      if (data.passkeyToken) {
+        const result = await authenticatePasskey(data.passkeyToken, callbackUrl);
+        if (result?.error) throw new Error(result.error);
+      }
 
       toast.success("Successfully logged in with Passkey");
       window.location.href = data.redirectTo || callbackUrl || "/client/dashboard";

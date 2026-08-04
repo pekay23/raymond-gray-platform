@@ -103,7 +103,7 @@ export default async function SupportRequestDetailPage({
 
         {/* RIGHT: Controls */}
         <div className="lg:col-span-1 space-y-8">
-          <div className="bg-card p-8 rounded-2xl shadow-sm border border-border/50 sticky top-8">
+          <div className="bg-card p-8 rounded-2xl shadow-sm border border-border/50">
             <SupportRequestControls
               id={supportRequest.id}
               initialStatus={supportRequest.status}

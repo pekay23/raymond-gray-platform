@@ -9,15 +9,8 @@ import { generateUserDisplayId } from "@/lib/user-id";
 import { HIDDEN_ROLES, ROLE_LEVEL } from "@/lib/types";
 
 async function syncAuthClaims(authId: string | null | undefined, role: string, status: string) {
-  if (!authId) return;
-
-  const { error } = await supabaseAdmin.auth.admin.updateUserById(authId, {
-    app_metadata: { role, status },
-  });
-
-  if (error) {
-    throw new Error(error.message);
-  }
+  // No longer using Supabase, so claims are just read directly from the DB via NextAuth.
+  return;
 }
 
 /** Fields that should be cleared when a user's role changes */
@@ -356,12 +349,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: "Cannot delete users with a higher role level than your own" }, { status: 403 });
     }
 
-    if (user.authId) {
-      const { error } = await supabaseAdmin.auth.admin.deleteUser(user.authId);
-      if (error) {
-        return NextResponse.json({ error: "Failed to revoke auth account" }, { status: 502 });
-      }
-    }
+    // Supabase auth deletion removed
 
     await prisma.user.delete({ where: { id } });
 

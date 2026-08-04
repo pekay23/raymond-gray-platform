@@ -1,16 +1,13 @@
-import { cache } from "react";
-import { cookies } from "next/headers";
-import { createClient } from "@/utils/supabase/server";
-import { supabaseAdmin } from "@/lib/supabase/admin";
+import NextAuth from "next-auth";
+import Credentials from "next-auth/providers/credentials";
 import { prisma } from "@/lib/prisma";
 import type { Role } from "@/lib/types";
-import type { User as SupabaseUser } from "@supabase/supabase-js";
 
 export interface AppSession {
   user: {
     id: string; // app User.id (cuid)
-    displayId: string | null; // e.g. RGUS-00001
-    authId: string; // Supabase auth.users.id
+    displayId: string | null;
+    authId: string; 
     email: string | null;
     name: string | null;
     image: string | null;
@@ -23,143 +20,109 @@ export interface AppSession {
   };
 }
 
-const PROFILE_SELECT = {
-  id: true,
-  displayId: true,
-  authId: true,
-  email: true,
-  name: true,
-  image: true,
-  role: true,
-  status: true,
-  emailVerified: true,
-  isSystemAccount: true,
-  staffDepartment: true,
-} as const;
-
-type Profile = {
-  id: string;
-  displayId: string | null;
-  authId: string | null;
-  email: string | null;
-  name: string | null;
-  image: string | null;
-  role: Role;
-  status: string;
-  emailVerified: Date | null;
-  isSystemAccount: boolean;
-  staffDepartment: string | null;
-};
-
-/** Mirror the profile's role/status into the auth user's app_metadata (read by the edge middleware). Best-effort. */
-async function mirrorClaims(authId: string, role: Role, status: string) {
-  try {
-    await supabaseAdmin.auth.admin.updateUserById(authId, { app_metadata: { role, status } });
-  } catch {
-    // non-fatal — sign-in still works; claims refresh on next provisioning
-  }
-}
-
-/**
- * Find the app profile for a Supabase auth user, provisioning/linking as needed:
- * - existing & linked → return it
- * - existing by email but unlinked (migrated user, or signing in via a new
- *   provider like Google) → set authId and mirror claims
- * - brand-new identity (first Google/OAuth sign-in) → create a CLIENT profile
- */
-async function resolveProfile(user: SupabaseUser): Promise<Profile | null> {
-  const existing = await prisma.user.findFirst({
-    where: { OR: [{ authId: user.id }, { email: user.email ?? "__no_email__" }] },
-    select: PROFILE_SELECT,
-  });
-
-  if (existing?.authId) return existing;
-
-  if (existing && !existing.authId) {
-    const linked = await prisma.user.update({
-      where: { id: existing.id },
-      data: { authId: user.id },
-      select: PROFILE_SELECT,
-    });
-    await mirrorClaims(user.id, linked.role, linked.status);
-    return linked;
-  }
-
-  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
-  try {
-    const created = await prisma.user.create({
-      data: {
-        authId: user.id,
-        email: user.email ?? null,
-        name: (meta.full_name as string) ?? (meta.name as string) ?? null,
-        image: (meta.avatar_url as string) ?? (meta.picture as string) ?? null,
-        role: "CLIENT",
-        status: "APPROVED",
-        emailVerified: user.email_confirmed_at ? new Date(user.email_confirmed_at) : null,
+export const { handlers, auth: nextAuthAuth, signIn, signOut } = NextAuth({
+  providers: [
+    Credentials({
+      credentials: {
+        loginToken: { label: "Login Token", type: "text" },
       },
-      select: PROFILE_SELECT,
-    });
-    await mirrorClaims(user.id, created.role, created.status);
-    return created;
-  } catch {
-    // Likely a race (parallel first requests) — re-read the now-existing row.
-    return prisma.user.findFirst({ where: { authId: user.id }, select: PROFILE_SELECT });
-  }
-}
+      async authorize(credentials) {
+        if (!credentials?.loginToken) return null;
+        
+        const pt = await prisma.passkeyChallenge.findFirst({
+          where: { challenge: credentials.loginToken as string, type: "login_token" },
+        });
+        if (!pt || pt.expiresAt < new Date()) return null;
+        
+        await prisma.passkeyChallenge.delete({ where: { id: pt.id } });
+        
+        const user = await prisma.user.findUnique({
+          where: { id: pt.userId! },
+        });
+        
+        if (user && user.status === "APPROVED") {
+          return {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            image: user.image,
+            role: user.role,
+            status: user.status,
+            displayId: user.displayId,
+            authId: user.authId ?? user.id,
+            isSystemAccount: user.isSystemAccount,
+            staffDepartment: user.staffDepartment,
+            emailVerified: user.emailVerified,
+          } as unknown as import("next-auth").User;
+        }
+        return null;
+      },
+    }),
+  ],
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        const u = user as unknown as AppSession["user"];
+        token.role = u.role;
+        token.status = u.status;
+        token.id = u.id;
+        token.displayId = u.displayId;
+        token.authId = u.authId;
+        token.isSystemAccount = u.isSystemAccount;
+        token.staffDepartment = u.staffDepartment;
+        token.emailVerified = u.emailVerified;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      if (token && session.user) {
+        const u = session.user as unknown as AppSession["user"];
+        u.id = token.id as string;
+        u.role = token.role as Role;
+        u.status = token.status as string;
+        u.displayId = token.displayId as string | null;
+        u.authId = token.authId as string;
+        u.isSystemAccount = token.isSystemAccount as boolean;
+        u.staffDepartment = token.staffDepartment as string | null;
+        u.emailVerified = token.emailVerified as Date | null;
+      }
+      return session;
+    },
+  },
+  pages: {
+    signIn: "/signin",
+  },
+  session: { strategy: "jwt" },
+});
+
+import { cache } from "react";
+import { cookies } from "next/headers";
 
 /**
- * Server-side session, backed by Supabase Auth. Returns a NextAuth-shaped
- * session (`{ user: { id, role, ... } }`) so existing consumers keep working.
- * Wrapped in React `cache()` to dedupe within one request.
+ * Wrapper around NextAuth auth() to support impersonation and return the AppSession shape.
  */
 export const auth = cache(async (): Promise<AppSession | null> => {
-  const supabase = createClient(await cookies());
-  
-  let user = null;
-  try {
-    const { data } = await supabase.auth.getUser();
-    user = data.user;
-  } catch {
-    // Gracefully handle "refresh_token_not_found" or other auth errors by treating as unauthenticated
-    return null;
-  }
+  const session = await nextAuthAuth();
+  if (!session || !session.user) return null;
 
-  if (!user) return null;
-
-  const profile = await resolveProfile(user).catch(() => null);
-  if (!profile) return null;
-
-  let finalProfile = profile;
+  let finalProfile = session.user as unknown as AppSession["user"];
 
   // Impersonation logic for SUPER_ADMIN
-  if (profile.role === "SUPER_ADMIN") {
+  if (finalProfile.role === "SUPER_ADMIN") {
     const impersonateId = (await cookies()).get("impersonate_id")?.value;
     if (impersonateId) {
       const targetProfile = await prisma.user.findUnique({
         where: { id: impersonateId },
-        select: PROFILE_SELECT,
       });
       if (targetProfile) {
-        finalProfile = targetProfile;
+        finalProfile = {
+          ...targetProfile,
+          authId: targetProfile.authId ?? targetProfile.id,
+          originalAdminId: session.user.id,
+        };
       }
     }
   }
 
-  return {
-    user: {
-      id: finalProfile.id,
-      displayId: finalProfile.displayId,
-      authId: finalProfile.authId ?? user.id,
-      email: finalProfile.email,
-      name: finalProfile.name,
-      image: finalProfile.image,
-      role: finalProfile.role,
-      status: finalProfile.status,
-      emailVerified: finalProfile.emailVerified,
-      isSystemAccount: finalProfile.isSystemAccount,
-      staffDepartment: finalProfile.staffDepartment,
-      // Pass along the original admin's ID if impersonating
-      ...(finalProfile.id !== profile.id ? { originalAdminId: profile.id } : {}),
-    },
-  };
+  return { user: finalProfile } as AppSession;
 });

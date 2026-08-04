@@ -291,8 +291,8 @@ export default function AdminUsersPage() {
       )}
 
       {/* USERS TABLE */}
-      <div className="space-y-4">
-        <div className="flex gap-2 overflow-x-auto md:flex-wrap md:overflow-visible pb-2 -mb-2 md:pb-0 md:mb-0 no-scrollbar">
+      <div className="space-y-6">
+        <div className="flex gap-2 overflow-x-auto md:flex-wrap md:overflow-visible pb-4 border-b border-border/50 no-scrollbar">
           {[
             { value: "ALL", label: "All Users" },
             { value: "ADMIN", label: "Admins" },

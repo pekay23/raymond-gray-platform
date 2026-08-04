@@ -71,3 +71,6 @@ This document serves as the master checklist and roadmap for upcoming features, 
 ### Financial Automation (Quotes to Invoices)
 - [ ] **Digital Quotes**: Generate dynamic links for clients to digitally accept quotes for `inquiries`.
 - [ ] **Flexible Invoicing**: Once a `task` is marked complete, automatically generate an invoice that displays our preferred, configurable manual payment methods (e.g., bank transfer details, check instructions) rather than integrating a third-party processor like Stripe.
+
+### Database Architecture
+- [ ] **Dual-Writes / Sync**: Implement a logical replication or application-level dual-write architecture to sync the primary Neon database with the secondary Supabase fallback database.

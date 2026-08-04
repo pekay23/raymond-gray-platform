@@ -93,7 +93,7 @@ export function ServiceDashboard({
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    const delay = setTimeout(() => setIsMounted(true), 0);
+    const delay = setTimeout(() => setIsMounted(true), 100);
     return () => clearTimeout(delay);
   }, []);
 
@@ -148,7 +148,7 @@ export function ServiceDashboard({
           </div>
           <div className="h-[280px] w-full min-w-0">
             {isMounted ? (
-              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+              <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1}>
                 <BarChart data={timelineData}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" opacity={0.3} />
                   <XAxis dataKey="date" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
