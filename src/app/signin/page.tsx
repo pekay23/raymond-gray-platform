@@ -84,7 +84,7 @@ function SignInForm() {
       const data = await verRes.json().catch(() => ({} as { redirectTo?: string, passkeyToken?: string }));
 
       if (data.passkeyToken) {
-        const result = await authenticatePasskey(data.passkeyToken, callbackUrl);
+        const result = await authenticatePasskey(data.passkeyToken);
         if (result?.error) throw new Error(result.error);
       }
 
