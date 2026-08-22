@@ -69,12 +69,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-import withSerwistInit from "@serwist/next";
-
-const withSerwist = withSerwistInit({
-  swSrc: "src/app/sw.ts",
-  swDest: "public/sw.js",
-  disable: process.env.NODE_ENV === "development",
-});
-
-export default withSerwist(nextConfig);
+// Serwist runs as a separate `serwist build` step (see serwist.config.js) instead of
+// wrapping this config. The old `withSerwistInit` wrapper injected a webpack config,
+// which forced `next build --webpack` and blocked Turbopack.
+export default nextConfig;
