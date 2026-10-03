@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,18 +27,14 @@
   <h1 class="he-title">Infrastructure &amp; Deployment</h1>
   <p class="he-deck">Key files: - <code>prisma/schema.prisma</code>: application schema.</p>
 </header>
-
-<section class="he-section" id="runtime-package-manager">
-  <div class="he-section__num">01 · Runtime &amp; Package Manager</div>
-  <h2 class="he-section__title">Runtime &amp; Package Manager</h2><ul>
+<section class="he-section" id="runtime-amp-package-manager"><div class="he-section__num">01 · Runtime &amp;amp; Package Manager</div><h2 class="he-section__title">Runtime &amp; Package Manager</h2></section>
+<ul>
 <li><strong>Bun</strong> is the standard package manager and runtime command wrapper.</li>
 <li>Use <code>bun install</code>, <code>bun run dev</code>, <code>bun run test</code>, <code>bun run lint</code>, and <code>bun run build</code>.</li>
 <li>Do not reintroduce <code>package-lock.json</code>; dependency state is managed by <code>bun.lock</code>.</li>
 </ul>
-
-<section class="he-section" id="database-prisma">
-  <div class="he-section__num">02 · Database &amp; Prisma</div>
-  <h2 class="he-section__title">Database &amp; Prisma</h2><ul>
+<section class="he-section" id="database-amp-prisma"><div class="he-section__num">02 · Database &amp;amp; Prisma</div><h2 class="he-section__title">Database &amp; Prisma</h2></section>
+<ul>
 <li><strong>Database</strong>: Supabase Postgres.</li>
 <li><strong>Backup connection</strong>: Neon is retained only in <code>NEON_DATABASE_URL</code>.</li>
 <li><strong>ORM</strong>: Prisma 7.</li>
@@ -58,10 +54,8 @@
 <pre><code class="language-bash">bunx prisma generate
 bunx prisma db push
 </code></pre>
-
-<section class="he-section" id="authentication">
-  <div class="he-section__num">03 · Authentication</div>
-  <h2 class="he-section__title">Authentication</h2><ul>
+<section class="he-section" id="authentication"><div class="he-section__num">03 · Authentication</div><h2 class="he-section__title">Authentication</h2></section>
+<ul>
 <li>Supabase Auth is the source of truth for sessions.</li>
 <li><code>src/lib/auth.ts</code> returns a NextAuth-shaped session for existing app code.</li>
 <li><code>User.authId</code> links application users to <code>auth.users.id</code>.</li>
@@ -69,20 +63,16 @@ bunx prisma db push
 <li><code>src/lib/supabase/admin.ts</code> creates the server-only service-role client.</li>
 </ul>
 <p>Never expose <code>SUPABASE_SERVICE_ROLE_KEY</code> in client code or a <code>NEXT_PUBLIC_</code> environment variable.</p>
-
-<section class="he-section" id="realtime-storage">
-  <div class="he-section__num">04 · Realtime &amp; Storage</div>
-  <h2 class="he-section__title">Realtime &amp; Storage</h2><ul>
+<section class="he-section" id="realtime-amp-storage"><div class="he-section__num">04 · Realtime &amp;amp; Storage</div><h2 class="he-section__title">Realtime &amp; Storage</h2></section>
+<ul>
 <li>Realtime broadcast helpers live in <code>src/lib/realtime/events.ts</code>.</li>
 <li>Browser hooks live in <code>src/hooks/useRealtimeChannel.ts</code> and <code>src/hooks/usePresence.ts</code>.</li>
 <li>Storage uploads use <code>src/lib/supabase/storage.ts</code>.</li>
 <li>Required buckets: <code>avatars</code>, <code>company-logos</code>, <code>equipment-docs</code>, and <code>job-photos</code>.</li>
 </ul>
 <p>Storage replacement/upsert policies need <code>INSERT</code>, <code>SELECT</code>, and <code>UPDATE</code>.</p>
-
-<section class="he-section" id="row-level-security">
-  <div class="he-section__num">05 · Row Level Security</div>
-  <h2 class="he-section__title">Row Level Security</h2><p>RLS is enabled as a baseline, but granular role/company/assignment policies are Phase 6 work. Prisma server-side access currently masks missing browser-table policies because it connects with a database role that bypasses RLS.</p>
+<section class="he-section" id="row-level-security"><div class="he-section__num">05 · Row Level Security</div><h2 class="he-section__title">Row Level Security</h2></section>
+<p>RLS is enabled as a baseline, but granular role/company/assignment policies are Phase 6 work. Prisma server-side access currently masks missing browser-table policies because it connects with a database role that bypasses RLS.</p>
 <p>Before adding client-direct <code>supabase.from(...)</code> reads:</p>
 <ul>
 <li>Add policies with <code>TO authenticated</code> and ownership predicates.</li>
@@ -90,10 +80,8 @@ bunx prisma db push
 <li>Do not authorize from user-editable metadata.</li>
 <li>Confirm whether the table is exposed to Supabase Data/GraphQL APIs and whether grants are needed.</li>
 </ul>
-
-<section class="he-section" id="deployment-strategy">
-  <div class="he-section__num">06 · Deployment Strategy</div>
-  <h2 class="he-section__title">Deployment Strategy</h2><ul>
+<section class="he-section" id="deployment-strategy"><div class="he-section__num">06 · Deployment Strategy</div><h2 class="he-section__title">Deployment Strategy</h2></section>
+<ul>
 <li><strong>Platform</strong>: Vercel.</li>
 <li><strong>Build</strong>: <code>bun run build</code>.</li>
 <li><strong>Start</strong>: <code>bun start</code>.</li>
@@ -132,7 +120,7 @@ bunx prisma db push
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

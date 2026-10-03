@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Known Issues &amp; Workarounds · Raymond Gray Platform</title>
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="./index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="./index.html">Index</a>
+    <a href="./architecture/index.html">Architecture</a>
+    <a href="./guides/index.html">Guides</a>
+    <a href="./plans/index.html">Plans</a>
+    <a href="./audits/index.html">Audits</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Docs</p>
+  <h1 class="he-title">Known Issues &amp; Workarounds</h1>
+  <p class="he-deck">This document tracks active issues, resolved workarounds, and patterns to avoid.</p>
+</header>
+<section class="he-section" id="topnav-inline-styles"><div class="he-section__num">01 · TopNav Inline Styles</div><h2 class="he-section__title">TopNav Inline Styles</h2></section>
+<p><strong>Problem</strong>: Public CSS custom properties are scoped to <code>.rg-public</code>, while <code>TopNav</code> renders above <code>&lt;main className=&quot;rg-public&quot;&gt;</code>.</p>
+<p><strong>Resolution</strong>: TopNav uses inline styles for layout-critical values.</p>
+<p><strong>Rule</strong>: Do not refactor TopNav to rely on <code>.rg-public</code> scoped variables unless the scope model changes.</p>
+<section class="he-section" id="sectionshell-must-pass-html-attributes"><div class="he-section__num">02 · SectionShell Must Pass HTML Attributes</div><h2 class="he-section__title">SectionShell Must Pass HTML Attributes</h2></section>
+<p><strong>Problem</strong>: <code>data-screen-label</code> drives TopNav section tracking.</p>
+<p><strong>Resolution</strong>: <code>SectionShell</code> extends <code>React.HTMLAttributes&lt;HTMLElement&gt;</code> and spreads <code>{...rest}</code>.</p>
+<p><strong>Rule</strong>: New wrapper components should preserve <code>data-*</code> attributes.</p>
+<section class="he-section" id="button-text-visibility-on-hero-sections"><div class="he-section__num">03 · Button Text Visibility on Hero Sections</div><h2 class="he-section__title">Button Text Visibility on Hero Sections</h2></section>
+<p><strong>Problem</strong>: Filled button text can become invisible on dark hero overlays when color is inherited incorrectly.</p>
+<p><strong>Resolution</strong>: <code>.rg-btn-filled</code> includes explicit color safeguards in <code>globals.css</code>.</p>
+<p><strong>Rule</strong>: Use <code>.rg-btn rg-btn-filled</code> instead of custom text color overrides.</p>
+<section class="he-section" id="tailwind-4-theme-scoping"><div class="he-section__num">04 · Tailwind 4 Theme Scoping</div><h2 class="he-section__title">Tailwind 4 Theme Scoping</h2></section>
+<p><strong>Problem</strong>: Tailwind 4 <code>@theme</code> and CSS variable utilities can behave differently depending on whether a component is inside <code>.rg-public</code> or <code>.rg-portal</code>.</p>
+<p><strong>Rule</strong>: Test variable-backed utilities in the component scope where they render.</p>
+<section class="he-section" id="resolved-ios-viewport-scaling-amp-safe-area"><div class="he-section__num">05 · Resolved: iOS Viewport Scaling &amp;amp; Safe Area</div><h2 class="he-section__title">Resolved: iOS Viewport Scaling &amp; Safe Area</h2></section>
+<p><strong>Problem</strong>: On iOS Safari, input focus caused the browser to auto-zoom, and fixed elements overlapped the hardware notch on modern iPhones. Horizontal overflow occasionally caused page jitter.</p>
+<p><strong>Resolution</strong>: Enforced <code>maximumScale: 1</code> and <code>viewportFit: &quot;cover&quot;</code> in <code>layout.tsx</code>, and used <code>env(safe-area-inset-top)</code> in fixed headers. Applied <code>overflow-x-hidden</code> globally to <code>html</code> and <code>body</code> tags.</p>
+<p><strong>Rule</strong>: Do not remove <code>maximumScale: 1</code> from the root viewport configuration. Any new fixed top headers must account for <code>env(safe-area-inset-top)</code>.</p>
+<section class="he-section" id="resolved-section-eyebrow-labels"><div class="he-section__num">06 · Resolved: Section Eyebrow Labels</div><h2 class="he-section__title">Resolved: Section Eyebrow Labels</h2></section>
+<p>Visible numbered section labels were removed from marketing pages. <code>data-screen-label</code> now drives the TopNav label by itself.</p>
+<p><strong>Rule</strong>: Do not re-add visible numbered section labels to marketing pages.</p>
+<section class="he-section" id="resolved-marketing-sidebar-removal"><div class="he-section__num">07 · Resolved: Marketing Sidebar Removal</div><h2 class="he-section__title">Resolved: Marketing Sidebar Removal</h2></section>
+<p>The public marketing layout no longer has a sidebar. It uses a full-width editorial layout.</p>
+<p><strong>Rule</strong>: Do not add a sidebar to <code>app/(marketing)/layout.tsx</code>.</p>
+<section class="he-section" id="backlog-topnav-backdrop-performance"><div class="he-section__num">08 · Backlog: TopNav Backdrop Performance</div><h2 class="he-section__title">Backlog: TopNav Backdrop Performance</h2></section>
+<p><code>backdrop-filter: blur()</code> on TopNav may cause jank on lower-end mobile devices.</p>
+<p><strong>Recommendation</strong>: If jank is reported, add <code>will-change: transform</code> to the TopNav header or remove backdrop blur on mobile.</p>
+<section class="he-section" id="backlog-phase-6-supabase-rls-hardening"><div class="he-section__num">09 · Backlog: Phase 6 Supabase RLS Hardening</div><h2 class="he-section__title">Backlog: Phase 6 Supabase RLS Hardening</h2></section>
+<p>RLS is enabled, but granular policies are still pending. Server-side Prisma access currently masks this because app table reads do not yet happen directly from browser Supabase clients.</p>
+<p><strong>Rule</strong>: Do not add client-direct <code>supabase.from(...)</code> reads for app tables until role/company/assignment policies are in place.</p>
+<section class="he-section" id="backlog-portal-polish"><div class="he-section__num">10 · Backlog: Portal Polish</div><h2 class="he-section__title">Backlog: Portal Polish</h2></section>
+<p>Portal IA and shell chrome are implemented, but several polish flows remain: company/facility/equipment edit UI, task checklists/comments, dispatch filters, distance-to-site/ETA, and storage uploads.</p>
+<p><strong>Status</strong>: Track these as Phase 3/4 polish and Phase 6 hardening work, not as missing portal foundation.</p>
+<section class="he-section" id="resolved-nextauth-v5-session-retrieval"><div class="he-section__num">11 · Resolved: NextAuth v5 Session Retrieval</div><h2 class="he-section__title">Resolved: NextAuth v5 Session Retrieval</h2></section>
+<p><strong>Problem</strong>: Using <code>getSession()</code> from <code>next-auth/react</code> or deprecated <code>@/lib/auth</code> exports inside Next.js App Router Server Components or API routes leads to errors or missing session data under NextAuth v5.</p>
+<p><strong>Resolution</strong>: Always use the <code>auth()</code> function exported from <code>@/lib/auth</code> for server-side session retrieval.</p>
+<p><strong>Rule</strong>: Do not use <code>getSession()</code> on the server.</p>
+<section class="he-section" id="resolved-rigid-role-matching"><div class="he-section__num">12 · Resolved: Rigid Role Matching</div><h2 class="he-section__title">Resolved: Rigid Role Matching</h2></section>
+<p><strong>Problem</strong>: Checking for strict string equality (<code>role === &quot;ADMIN&quot;</code>) incorrectly locks out higher-tier users like <code>SUPER_ADMIN</code>.</p>
+<p><strong>Resolution</strong>: A <code>ROLE_LEVEL</code> mapping was introduced in <code>src/lib/api-helpers.ts</code>. Helpers <code>requireRole(minRole)</code> and <code>requireOneOfRoles(...roles)</code> evaluate access based on minimum privilege levels, universally permitting <code>SUPER_ADMIN</code>.</p>
+<p><strong>Rule</strong>: Always use <code>requireRole</code> or <code>requireOneOfRoles</code> for server-side role validation. Never write <code>session.user.role === &quot;X&quot;</code>.</p>
+<section class="he-section" id="resolved-superadmin-impersonation"><div class="he-section__num">13 · Resolved: SUPER_ADMIN Impersonation</div><h2 class="he-section__title">Resolved: SUPER_ADMIN Impersonation</h2></section>
+<p><strong>Problem</strong>: It was difficult to debug user-specific issues without requesting passwords or hardcoding backdoors.</p>
+<p><strong>Resolution</strong>: <code>SUPER_ADMIN</code> can set an <code>impersonate_id</code> cookie, which <code>auth.ts</code> intercepts to transparently replace the session payload with the target user's profile.</p>
+<p><strong>Rule</strong>: Do not build custom debug overrides; rely on the built-in impersonation system.</p>
+<section class="he-section" id="resolved-api-privilege-escalation-protection"><div class="he-section__num">14 · Resolved: API Privilege Escalation Protection</div><h2 class="he-section__title">Resolved: API Privilege Escalation Protection</h2></section>
+<p><strong>Problem</strong>: API routes updating users could be exploited to assign roles higher than the caller's role, or to delete users with equal/higher roles.</p>
+<p><strong>Resolution</strong>: <code>PATCH</code> and <code>DELETE</code> in <code>src/app/api/admin/users/route.ts</code> now enforce strict boundaries, preventing modification of accounts with <code>targetLevel &gt; requesterLevel</code>. The system completely rejects granting <code>SUPER_ADMIN</code> via API.</p>
+<p><strong>Rule</strong>: Any new role or user management endpoint must compare <code>ROLE_LEVEL</code> mappings before mutation.</p>
+<section class="he-section" id="resolved-undefined-data-crashes-array-mapping"><div class="he-section__num">15 · Resolved: Undefined Data Crashes (Array Mapping)</div><h2 class="he-section__title">Resolved: Undefined Data Crashes (Array Mapping)</h2></section>
+<p><strong>Problem</strong>: UI components (like <code>IdCardGenerator</code>) crashed with <code>users.map is not a function</code> when rendering before asynchronous data resolved.</p>
+<p><strong>Resolution</strong>: Added conditional checks or default fallbacks (<code>users || []</code>) before iterating arrays.</p>
+<p><strong>Rule</strong>: Always safeguard <code>.map()</code> calls on asynchronous data arrays.</p>
+<section class="he-section" id="resolved-invalid-lucide-react-icons"><div class="he-section__num">16 · Resolved: Invalid Lucide React Icons</div><h2 class="he-section__title">Resolved: Invalid Lucide React Icons</h2></section>
+<p><strong>Problem</strong>: The build failed because <code>tsc</code> rejected several lucide-react icons (<code>Scan</code>, <code>QrCode</code>, <code>Building2</code>, <code>Banknote</code>, <code>Pencil</code>, <code>CloudOff</code>, <code>RefreshCw</code>) regardless of what the <code>.d.ts</code> file appeared to export.</p>
+<p><strong>Resolution</strong>: Replaced them with valid, supported icons (<code>Grid</code>, <code>Building</code>, <code>Save</code>, <code>Edit2</code>, <code>AlertCircle</code>, <code>RefreshCcw</code>).</p>
+<p><strong>Rule</strong>: Always use <code>bunx tsc --noEmit</code> as the oracle for valid imports; do not trust VS Code intellisense if it contradicts the TypeScript compiler output.</p>
+<section class="he-section" id="resolved-vitest-server-only-conflict"><div class="he-section__num">17 · Resolved: Vitest server-only Conflict</div><h2 class="he-section__title">Resolved: Vitest server-only Conflict</h2></section>
+<p><strong>Problem</strong>: Using <code>import &quot;server-only&quot;</code> (e.g., in <code>src/lib/rate-limit.ts</code>) broke the entire vitest test suite.</p>
+<p><strong>Resolution</strong>: Installed <code>server-only</code> and aliased it to <code>tests/stubs/server-only.ts</code> inside <code>vitest.config.ts</code>.</p>
+<p><strong>Rule</strong>: Be mindful of <code>server-only</code> imports during test execution and ensure proper aliasing in the test configuration.</p>
+<section class="he-section" id="resolved-2fa-bypass-vulnerability"><div class="he-section__num">18 · Resolved: 2FA Bypass Vulnerability</div><h2 class="he-section__title">Resolved: 2FA Bypass Vulnerability</h2></section>
+<p><strong>Problem</strong>: <code>authenticate()</code> was running <code>signInWithPassword</code> (which sets the live session) and then returning <code>requiresTwoFactor</code> WITHOUT signing out. The TOTP prompt was cosmetic, as anyone with the password was already authenticated.</p>
+<p><strong>Resolution</strong>: <code>authenticate()</code> now calls <code>signOut()</code> when 2FA is required. The session is only re-established by <code>completeTwoFactorLogin</code> after the code is verified.</p>
+<p><strong>Rule</strong>: Always ensure temporary/partial authentication flows do not leave an active session cookie on the client.</p>
+<section class="he-section" id="resolved-publicly-exposed-portal-routes"><div class="he-section__num">19 · Resolved: Publicly Exposed Portal Routes</div><h2 class="he-section__title">Resolved: Publicly Exposed Portal Routes</h2></section>
+<p><strong>Problem</strong>: Certain server pages under <code>/portal</code> (like <code>/portal/equipment/[id]</code>) were querying data with no auth, as <code>/portal</code> was missing from the middleware matcher.</p>
+<p><strong>Resolution</strong>: Added <code>/portal</code> to <code>ROUTE_ROLES</code> and the middleware matcher/safePrefixes.</p>
+<p><strong>Rule</strong>: Explicitly declare all authenticated route namespaces in the middleware matcher.</p>
+<section class="he-section" id="resolved-passkey-login-404"><div class="he-section__num">20 · Resolved: Passkey Login 404</div><h2 class="he-section__title">Resolved: Passkey Login 404</h2></section>
+<p><strong>Problem</strong>: Passkey login redirected to a nonexistent <code>/portal/dashboard</code> route.</p>
+<p><strong>Resolution</strong>: <code>passkey/login-verify</code> was updated to return a role-based <code>redirectTo</code> property which the sign-in page consumes.</p>
+<p><strong>Rule</strong>: Always utilize centralized role-based routing helpers for redirects post-login.</p>
+<section class="he-section" id="known-issue-linting-broken-environmental"><div class="he-section__num">21 · Known Issue: Linting Broken (Environmental)</div><h2 class="he-section__title">Known Issue: Linting Broken (Environmental)</h2></section>
+<p><strong>Problem</strong>: <code>bun run lint</code> is currently broken due to a transitive <code>minimatch</code>/<code>brace-expansion</code> conflict (<code>expand is not a function</code>), independent of the ESLint version.</p>
+<p><strong>Workaround</strong>: Not a build gate. Will require a dependency override or clean reinstall in the future.</p>
+<section class="he-section" id="rule-live-api-keys"><div class="he-section__num">22 · Rule: Live API Keys</div><h2 class="he-section__title">Rule: Live API Keys</h2></section>
+<p><strong>Problem</strong>: Throwaway scripts (like <code>gemma_api.py</code>) contained live Google API keys.</p>
+<p><strong>Rule</strong>: Never commit live API keys or credentials. Use <code>.env</code> variables and verify <code>.gitignore</code> covers all secret files.</p>
+<section class="he-section" id="resolved-vercel-deployments-failing-on-push"><div class="he-section__num">23 · Resolved: Vercel Deployments Failing on Push</div><h2 class="he-section__title">Resolved: Vercel Deployments Failing on Push</h2></section>
+<p><strong>Problem</strong>: Commits were pushed to GitHub but were being completely rejected by Vercel before the build started, with the error <code>Hobby accounts are limited to daily cron jobs.</code>.</p>
+<p><strong>Resolution</strong>: The cron job schedule in <code>vercel.json</code> was updated from <code>*/15 * * * *</code> to <code>0 0 * * *</code> (once a day) to comply with Vercel's Hobby plan restrictions.</p>
+<p><strong>Rule</strong>: Do not schedule <code>vercel.json</code> crons to run more frequently than once a day on the Hobby tier. If higher frequency is required, trigger the API endpoint via external services (like GitHub Actions, cron-job.org) or upgrade to Vercel Pro.</p>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#topnav-inline-styles">TopNav Inline Styles</a></li>
+    <li class="he-toc__l2"><a href="#sectionshell-must-pass-html-attributes">SectionShell Must Pass HTML Attributes</a></li>
+    <li class="he-toc__l2"><a href="#button-text-visibility-on-hero-sections">Button Text Visibility on Hero Sections</a></li>
+    <li class="he-toc__l2"><a href="#tailwind-4-theme-scoping">Tailwind 4 Theme Scoping</a></li>
+    <li class="he-toc__l2"><a href="#resolved-ios-viewport-scaling-safe-area">Resolved: iOS Viewport Scaling &amp; Safe Area</a></li>
+    <li class="he-toc__l2"><a href="#resolved-section-eyebrow-labels">Resolved: Section Eyebrow Labels</a></li>
+    <li class="he-toc__l2"><a href="#resolved-marketing-sidebar-removal">Resolved: Marketing Sidebar Removal</a></li>
+    <li class="he-toc__l2"><a href="#backlog-topnav-backdrop-performance">Backlog: TopNav Backdrop Performance</a></li>
+    <li class="he-toc__l2"><a href="#backlog-phase-6-supabase-rls-hardening">Backlog: Phase 6 Supabase RLS Hardening</a></li>
+    <li class="he-toc__l2"><a href="#backlog-portal-polish">Backlog: Portal Polish</a></li>
+    <li class="he-toc__l2"><a href="#resolved-nextauth-v5-session-retrieval">Resolved: NextAuth v5 Session Retrieval</a></li>
+    <li class="he-toc__l2"><a href="#resolved-rigid-role-matching">Resolved: Rigid Role Matching</a></li>
+    <li class="he-toc__l2"><a href="#resolved-superadmin-impersonation">Resolved: SUPER_ADMIN Impersonation</a></li>
+    <li class="he-toc__l2"><a href="#resolved-api-privilege-escalation-protection">Resolved: API Privilege Escalation Protection</a></li>
+    <li class="he-toc__l2"><a href="#resolved-undefined-data-crashes-array-mapping">Resolved: Undefined Data Crashes (Array Mapping)</a></li>
+    <li class="he-toc__l2"><a href="#resolved-invalid-lucide-react-icons">Resolved: Invalid Lucide React Icons</a></li>
+    <li class="he-toc__l2"><a href="#resolved-vitest-server-only-conflict">Resolved: Vitest server-only Conflict</a></li>
+    <li class="he-toc__l2"><a href="#resolved-2fa-bypass-vulnerability">Resolved: 2FA Bypass Vulnerability</a></li>
+    <li class="he-toc__l2"><a href="#resolved-publicly-exposed-portal-routes">Resolved: Publicly Exposed Portal Routes</a></li>
+    <li class="he-toc__l2"><a href="#resolved-passkey-login-404">Resolved: Passkey Login 404</a></li>
+    <li class="he-toc__l2"><a href="#known-issue-linting-broken-environmental">Known Issue: Linting Broken (Environmental)</a></li>
+    <li class="he-toc__l2"><a href="#rule-live-api-keys">Rule: Live API Keys</a></li>
+    <li class="he-toc__l2"><a href="#resolved-vercel-deployments-failing-on-push">Resolved: Vercel Deployments Failing on Push</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

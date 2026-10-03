@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,992 +27,576 @@
   <h1 class="he-title">Image Generation Prompt Specification</h1>
   <p class="he-deck">---…</p>
 </header>
-<blockquote class="he-pull"><p><strong>Purpose</strong>: Canonical prompt reference for generating every image on the Raymond Gray marketing platform.
+<blockquote class="he-pull">
+<p><strong>Purpose</strong>: Canonical prompt reference for generating every image on the Raymond Gray marketing platform.
 <strong>Brand</strong>: Raymond Gray — UK-standard facilities management, engineering &amp; hospitality in Ghana.
 <strong>Visual identity</strong>: Relats.com editorial style — cinematic, warm, premium, never stock-photo. Shallow depth-of-field, intentional negative space, no text burned into images.
 <strong>Last updated</strong>: 2026-05-07</p>
-</blockquote><hr>
-
-<section class="he-section" id="global-style-rules">
-  <div class="he-section__num">01 · Global Style Rules</div>
-  <h2 class="he-section__title">Global Style Rules</h2><p>All images must adhere to these rules without exception:</p>
+</blockquote>
+<hr />
+<section class="he-section" id="global-style-rules"><div class="he-section__num">01 · Global Style Rules</div><h2 class="he-section__title">Global Style Rules</h2></section>
+<p>All images must adhere to these rules without exception:</p>
 <table>
 <thead>
-<tr>
-<th>Rule</th>
-<th>Detail</th>
-</tr>
+<tr><th>Rule</th><th>Detail</th></tr>
 </thead>
-<tbody><tr>
-<td><strong>No text in images</strong></td>
-<td>All visible text comes from the HTML page markup. Never burn text, logos, or watermarks into any generated image.</td>
-</tr>
-<tr>
-<td><strong>Color palette</strong></td>
-<td>Warm neutrals (stone, sand, warm grey). Touches of emerald green (<code>oklch(0.72 0.18 156)</code> — the brand accent). Deep charcoal (<code>oklch(0.15 0.015 256)</code>) for shadows. Avoid cold blues, saturated reds, or neon.</td>
-</tr>
-<tr>
-<td><strong>Lighting</strong></td>
-<td>Golden hour or soft overcast. Warm tone. Directional light preferred. Avoid flat, shadowless studio lighting.</td>
-</tr>
-<tr>
-<td><strong>Composition</strong></td>
-<td>Leave generous negative space on the left side and bottom edge for text overlays. Subject should occupy 40–60% of the frame.</td>
-</tr>
-<tr>
-<td><strong>Depth of field</strong></td>
-<td>Shallow to medium — f/2.0 to f/4.0 equivalent. Foreground detail sharp, background softly blurred. Creates cinematic separation.</td>
-</tr>
-<tr>
-<td><strong>People</strong></td>
-<td>When present, show Black African professionals in their working environment. Never posed. Candid, focused, competent. Wearing clean, professional attire (not hi-vis unless the context demands it).</td>
-</tr>
-<tr>
-<td><strong>Setting</strong></td>
-<td>West African context where visible (tropical vegetation, warm light, Accra-style commercial architecture). International-standard interiors (marble, polished concrete, glass, brass).</td>
-</tr>
-<tr>
-<td><strong>Format</strong></td>
-<td>Generate at specified resolution. Convert to <code>.webp</code> for production via <code>convertImages.js</code>.</td>
-</tr>
-<tr>
-<td><strong>Photography style</strong></td>
-<td>Editorial — as if shot for Monocle, Wallpaper*, or Kinfolk magazine. Corporate stock. HDR. Not overly saturated.</td>
-</tr>
-<tr>
-<td><strong>Mood</strong></td>
-<td>Quiet competence. Understated premium quality. The feeling of a building that is meticulously maintained.</td>
-</tr>
-</tbody></table>
-<hr>
-
-<section class="he-section" id="part-a-hero-backgrounds">
-  <div class="he-section__num">02 · ━━━ PART A: HERO BACKGROUNDS ━━━</div>
-  <h2 class="he-section__title">━━━ PART A: HERO BACKGROUNDS ━━━</h2><p>Hero images are full-bleed backgrounds covering the entire viewport. Text is overlaid with a CSS gradient (<code>rgba(0,0,0,0.4)</code> → <code>rgba(0,0,0,0.6)</code>). The image must work behind white text.</p>
-<h3 id="resolution-2560-1440px-169">Resolution: 2560 × 1440px (16:9)</h3><h3 id="overlay-css-dark-gradient-applied-in-code-image-itself-should-be-naturally-exposed-not-pre-darkened">Overlay: CSS dark gradient applied in code — image itself should be naturally exposed (not pre-darkened)</h3><hr>
-<h3 id="h-01-homepage-hero-done">H-01 · Homepage Hero ✅ DONE</h3><p><strong>File</strong>: <code>public/images/heros/hero-home.webp</code>
+<tbody>
+<tr><td><strong>No text in images</strong></td><td>All visible text comes from the HTML page markup. Never burn text, logos, or watermarks into any generated image.</td></tr>
+<tr><td><strong>Color palette</strong></td><td>Warm neutrals (stone, sand, warm grey). Touches of emerald green (<code>oklch(0.72 0.18 156)</code> — the brand accent). Deep charcoal (<code>oklch(0.15 0.015 256)</code>) for shadows. Avoid cold blues, saturated reds, or neon.</td></tr>
+<tr><td><strong>Lighting</strong></td><td>Golden hour or soft overcast. Warm tone. Directional light preferred. Avoid flat, shadowless studio lighting.</td></tr>
+<tr><td><strong>Composition</strong></td><td>Leave generous negative space on the left side and bottom edge for text overlays. Subject should occupy 40–60% of the frame.</td></tr>
+<tr><td><strong>Depth of field</strong></td><td>Shallow to medium — f/2.0 to f/4.0 equivalent. Foreground detail sharp, background softly blurred. Creates cinematic separation.</td></tr>
+<tr><td><strong>People</strong></td><td>When present, show Black African professionals in their working environment. Never posed. Candid, focused, competent. Wearing clean, professional attire (not hi-vis unless the context demands it).</td></tr>
+<tr><td><strong>Setting</strong></td><td>West African context where visible (tropical vegetation, warm light, Accra-style commercial architecture). International-standard interiors (marble, polished concrete, glass, brass).</td></tr>
+<tr><td><strong>Format</strong></td><td>Generate at specified resolution. Convert to <code>.webp</code> for production via <code>convertImages.js</code>.</td></tr>
+<tr><td><strong>Photography style</strong></td><td>Editorial — as if shot for Monocle, Wallpaper*, or Kinfolk magazine. Corporate stock. HDR. Not overly saturated.</td></tr>
+<tr><td><strong>Mood</strong></td><td>Quiet competence. Understated premium quality. The feeling of a building that is meticulously maintained.</td></tr>
+</tbody>
+</table>
+<hr />
+<section class="he-section" id="part-a-hero-backgrounds"><div class="he-section__num">02 · ━━━ PART A: HERO BACKGROUNDS ━━━</div><h2 class="he-section__title">━━━ PART A: HERO BACKGROUNDS ━━━</h2></section>
+<p>Hero images are full-bleed backgrounds covering the entire viewport. Text is overlaid with a CSS gradient (<code>rgba(0,0,0,0.4)</code> → <code>rgba(0,0,0,0.6)</code>). The image must work behind white text.</p>
+<h3 id="resolution-2560-1440px-169">Resolution: 2560 × 1440px (16:9)</h3>
+<h3 id="overlay-css-dark-gradient-applied-in-code-image-itself-should-be-naturally-exposed-not-pre-darkened">Overlay: CSS dark gradient applied in code — image itself should be naturally exposed (not pre-darkened)</h3>
+<hr />
+<h3 id="h-01-homepage-hero-done">H-01 · Homepage Hero ✅ DONE</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-home.webp</code>
 <strong>Status</strong>: Generated and in production.</p>
 <p><strong>Prompt used</strong> (reference for consistency):</p>
-<blockquote><p>Cinematic wide-angle photograph of a modern commercial building in Accra, Ghana at golden hour. The building features clean lines, glass curtain wall, and warm stone cladding. Mature tropical landscaping in the foreground — frangipani, palms. A maintenance technician in a clean navy polo walks purposefully along an exterior walkway. Warm amber light from the setting sun catches the glass façade. Shallow depth of field on the building with soft bokeh in the foreground foliage. Editorial photography style, Hasselblad medium format look. No text, no logos, no people facing camera.</p>
-</blockquote><hr>
-<h3 id="h-02-ifm-page-hero">H-02 · IFM Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-ifm.webp</code>
+<blockquote>
+<p>Cinematic wide-angle photograph of a modern commercial building in Accra, Ghana at golden hour. The building features clean lines, glass curtain wall, and warm stone cladding. Mature tropical landscaping in the foreground — frangipani, palms. A maintenance technician in a clean navy polo walks purposefully along an exterior walkway. Warm amber light from the setting sun catches the glass façade. Shallow depth of field on the building with soft bokeh in the foreground foliage. Editorial photography style, Hasselblad medium format look. No text, no logos, no people facing camera.</p>
+</blockquote>
+<hr />
+<h3 id="h-02-ifm-page-hero">H-02 · IFM Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-ifm.webp</code>
 <strong>Page</strong>: <code>/services/ifm</code>
 <strong>Headline over image</strong>: &quot;One partner for your entire facility.&quot;
 <strong>Tagline</strong>: &quot;One Point of Contact. One Standard. One Invoice.&quot;</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic overhead three-quarter angle photograph of a modern commercial building atrium in Accra, Ghana. Multi-storey lobby with polished travertine floors reflecting warm ambient light. Glass balustrades on upper levels. A single facilities manager in a fitted navy blazer walks across the lobby floor holding a tablet, reviewing building systems. Lush indoor tropical planting — a mature fiddle-leaf fig in a concrete planter — softly out of focus in the left foreground. Warm directional light streams through floor-to-ceiling glazing. Clean, quiet, no clutter — a building that is obviously well-managed. Editorial photography, medium format film grain, f/2.8 depth of field. No text, no logos. Composition leaves negative space on the lower-left third for text overlay.</p>
-</blockquote><hr>
-<h3 id="h-03-technical-engineering-page-hero">H-03 · Technical / Engineering Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-engineering.webp</code> ✅ EXISTS (review quality)
+<blockquote>
+<p>Cinematic overhead three-quarter angle photograph of a modern commercial building atrium in Accra, Ghana. Multi-storey lobby with polished travertine floors reflecting warm ambient light. Glass balustrades on upper levels. A single facilities manager in a fitted navy blazer walks across the lobby floor holding a tablet, reviewing building systems. Lush indoor tropical planting — a mature fiddle-leaf fig in a concrete planter — softly out of focus in the left foreground. Warm directional light streams through floor-to-ceiling glazing. Clean, quiet, no clutter — a building that is obviously well-managed. Editorial photography, medium format film grain, f/2.8 depth of field. No text, no logos. Composition leaves negative space on the lower-left third for text overlay.</p>
+</blockquote>
+<hr />
+<h3 id="h-03-technical-engineering-page-hero">H-03 · Technical / Engineering Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-engineering.webp</code> ✅ EXISTS (review quality)
 <strong>Page</strong>: <code>/services/engineering</code>
 <strong>Headline over image</strong>: &quot;The silent, reliable heartbeat of your property.&quot;
 <strong>Tagline</strong>: &quot;Engineering &amp; Systems Reliability&quot;</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic photograph of a building engineering plant room — clean, well-lit, and immaculately maintained. Stainless steel pipes, emerald-green painted pump housings, and copper fittings gleaming under warm overhead task lighting. A senior technician&#39;s gloved hands adjusting a valve on a chiller manifold — hands only, no face — with a focus on the precision and care of the action. Shallow depth of field (f/2.0). Background shows orderly rows of labelled pipe runs disappearing into soft bokeh. Floor is spotless grey epoxy. The environment communicates UK-standard engineering discipline — no mess, no improvisation, every element labelled and maintained. Warm neutral tones with touches of emerald green on equipment. Shot with a 50mm lens at eye level. No text, no logos. Negative space on the left side for text overlay.</p>
-</blockquote><hr>
-<h3 id="h-04-workplace-support-page-hero">H-04 · Workplace Support Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-workplace.webp</code>
+<blockquote>
+<p>Cinematic photograph of a building engineering plant room — clean, well-lit, and immaculately maintained. Stainless steel pipes, emerald-green painted pump housings, and copper fittings gleaming under warm overhead task lighting. A senior technician's gloved hands adjusting a valve on a chiller manifold — hands only, no face — with a focus on the precision and care of the action. Shallow depth of field (f/2.0). Background shows orderly rows of labelled pipe runs disappearing into soft bokeh. Floor is spotless grey epoxy. The environment communicates UK-standard engineering discipline — no mess, no improvisation, every element labelled and maintained. Warm neutral tones with touches of emerald green on equipment. Shot with a 50mm lens at eye level. No text, no logos. Negative space on the left side for text overlay.</p>
+</blockquote>
+<hr />
+<h3 id="h-04-workplace-support-page-hero">H-04 · Workplace Support Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-workplace.webp</code>
 <strong>Page</strong>: <code>/services/workplace</code>
 <strong>Headline over image</strong>: &quot;The unseen logistics of a productive day.&quot;
 <strong>Tagline</strong>: &quot;Operations &amp; Productivity&quot;</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic photograph of a premium corporate reception area in a modern Accra office building. Polished concrete desk with a brass Raymond Gray-style nameplate detail (no readable text). A concierge professional — a young Black woman in a tailored charcoal blazer and white blouse — stands behind the desk, smiling naturally at an arriving visitor (seen from behind, out of focus). Behind her, a living green wall of tropical ferns and moss. Warm brass pendant lights cast pools of amber. Floor is honed limestone. A fresh arrangement of tropical flowers — birds of paradise — sits in a brass vase on the desk. The space feels international-grade but unmistakably West African in its warmth. Soft, directional afternoon light through tall windows on the right. f/2.8 depth of field, 35mm lens. No text, no logos. Generous negative space on the lower-left.</p>
-</blockquote><hr>
-<h3 id="h-05-hospitality-housekeeping-page-hero">H-05 · Hospitality &amp; Housekeeping Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-hospitality.webp</code>
+<blockquote>
+<p>Cinematic photograph of a premium corporate reception area in a modern Accra office building. Polished concrete desk with a brass Raymond Gray-style nameplate detail (no readable text). A concierge professional — a young Black woman in a tailored charcoal blazer and white blouse — stands behind the desk, smiling naturally at an arriving visitor (seen from behind, out of focus). Behind her, a living green wall of tropical ferns and moss. Warm brass pendant lights cast pools of amber. Floor is honed limestone. A fresh arrangement of tropical flowers — birds of paradise — sits in a brass vase on the desk. The space feels international-grade but unmistakably West African in its warmth. Soft, directional afternoon light through tall windows on the right. f/2.8 depth of field, 35mm lens. No text, no logos. Generous negative space on the lower-left.</p>
+</blockquote>
+<hr />
+<h3 id="h-05-hospitality-amp-housekeeping-page-hero">H-05 · Hospitality &amp; Housekeeping Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-hospitality.webp</code>
 <strong>Page</strong>: <code>/services/hospitality</code>
 <strong>Headline over image</strong>: &quot;The first thing your guests feel. The reason they return.&quot;
 <strong>Tagline</strong>: &quot;Environment &amp; Wellbeing&quot;</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic photograph of a luxury hotel corridor in Ghana — long, perfectly maintained hallway with warm oak panelling on the lower walls and soft cream plaster above. Recessed brass sconce lighting casts warm pools of light at regular intervals down the corridor. The floor is dark polished stone with a subtle grey runner. At the far end, soft golden light glows from an open doorway. In the mid-ground, a housekeeper in a crisp white uniform pushes a brass-accented service trolley — seen from behind at a distance, creating a sense of quiet purpose. Every surface is immaculate. Fresh white orchids in a wall niche. The atmosphere is hushed, orderly, five-star. Shallow depth of field with the corridor vanishing into soft focus. Warm tones — amber, cream, dark walnut. f/2.8, 35mm lens. No text, no logos. Negative space on the left side.</p>
-</blockquote><hr>
-<h3 id="h-06-ev-automotive-page-hero">H-06 · EV &amp; Automotive Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-ev.webp</code>
+<blockquote>
+<p>Cinematic photograph of a luxury hotel corridor in Ghana — long, perfectly maintained hallway with warm oak panelling on the lower walls and soft cream plaster above. Recessed brass sconce lighting casts warm pools of light at regular intervals down the corridor. The floor is dark polished stone with a subtle grey runner. At the far end, soft golden light glows from an open doorway. In the mid-ground, a housekeeper in a crisp white uniform pushes a brass-accented service trolley — seen from behind at a distance, creating a sense of quiet purpose. Every surface is immaculate. Fresh white orchids in a wall niche. The atmosphere is hushed, orderly, five-star. Shallow depth of field with the corridor vanishing into soft focus. Warm tones — amber, cream, dark walnut. f/2.8, 35mm lens. No text, no logos. Negative space on the left side.</p>
+</blockquote>
+<hr />
+<h3 id="h-06-ev-amp-automotive-page-hero">H-06 · EV &amp; Automotive Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-ev.webp</code>
 <strong>Page</strong>: <code>/services/vehicle-repairs</code>
 <strong>Headline over image</strong>: &quot;Mobility, engineered for the next decade.&quot;
 <strong>Tagline</strong>: &quot;Mobility &amp; Fleet Reliability&quot;</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic photograph of a modern EV charging depot at dusk in a West African urban setting. Three sleek white electric SUVs parked in marked bays, cables connected to brushed-steel charging pillars with small green LED indicator lights glowing. The depot is clean concrete with painted lane markings. Background shows the silhouette of a modern commercial building against a deep orange-to-indigo sunset sky with tropical palm trees. A single technician in a navy polo and cargo trousers walks between the bays, checking a tablet. Warm tungsten overhead bay lighting contrasts with the cool dusk sky. Reflections on the wet concrete floor from a recent rain. The scene communicates the transition — modern infrastructure meeting emerging African markets. f/4.0, 24mm wide lens. No text, no logos. Negative space on the lower third.</p>
-</blockquote><hr>
-<h3 id="h-07-specialist-bespoke-page-hero">H-07 · Specialist &amp; Bespoke Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-specialist.webp</code>
+<blockquote>
+<p>Cinematic photograph of a modern EV charging depot at dusk in a West African urban setting. Three sleek white electric SUVs parked in marked bays, cables connected to brushed-steel charging pillars with small green LED indicator lights glowing. The depot is clean concrete with painted lane markings. Background shows the silhouette of a modern commercial building against a deep orange-to-indigo sunset sky with tropical palm trees. A single technician in a navy polo and cargo trousers walks between the bays, checking a tablet. Warm tungsten overhead bay lighting contrasts with the cool dusk sky. Reflections on the wet concrete floor from a recent rain. The scene communicates the transition — modern infrastructure meeting emerging African markets. f/4.0, 24mm wide lens. No text, no logos. Negative space on the lower third.</p>
+</blockquote>
+<hr />
+<h3 id="h-07-specialist-amp-bespoke-page-hero">H-07 · Specialist &amp; Bespoke Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-specialist.webp</code>
 <strong>Page</strong>: <code>/services/construction</code>
-<strong>Headline over image</strong>: &quot;For the briefs that don&#39;t fit a category.&quot;
+<strong>Headline over image</strong>: &quot;For the briefs that don't fit a category.&quot;
 <strong>Tagline</strong>: &quot;By Invitation, By Design&quot;</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic photograph of the entrance to a private luxury residence in Ghana — a contemporary West African villa with clean rendered walls, dark timber accents, and a pivoting oversize front door slightly ajar. A brass house number is just visible but not readable. Mature bougainvillea in deep magenta cascades over a perimeter wall. The driveway is honed natural stone. Through the open door, a glimpse of a double-height interior with a statement pendant light. Evening light — the sky is deep blue with the last amber glow on the horizon, and warm interior light spills out through the doorway. A single pair of architectural drawing tubes lean against the wall beside the door, suggesting an active project. The scene communicates exclusivity, taste, and a private commission in progress. f/2.8, 50mm lens. No text, no logos. Negative space on the left third.</p>
-</blockquote><hr>
-<h3 id="h-08-about-page-hero">H-08 · About Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-about.webp</code>
+<blockquote>
+<p>Cinematic photograph of the entrance to a private luxury residence in Ghana — a contemporary West African villa with clean rendered walls, dark timber accents, and a pivoting oversize front door slightly ajar. A brass house number is just visible but not readable. Mature bougainvillea in deep magenta cascades over a perimeter wall. The driveway is honed natural stone. Through the open door, a glimpse of a double-height interior with a statement pendant light. Evening light — the sky is deep blue with the last amber glow on the horizon, and warm interior light spills out through the doorway. A single pair of architectural drawing tubes lean against the wall beside the door, suggesting an active project. The scene communicates exclusivity, taste, and a private commission in progress. f/2.8, 50mm lens. No text, no logos. Negative space on the left third.</p>
+</blockquote>
+<hr />
+<h3 id="h-08-about-page-hero">H-08 · About Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-about.webp</code>
 <strong>Page</strong>: <code>/about</code>
 <strong>Headline over image</strong>: &quot;British engineering. African ambition. Built carefully.&quot;
 <strong>Tagline</strong>: &quot;UK · Ghana&quot;</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic photograph of the Raymond Gray team — five to seven professionals standing in a loose, natural group outside a modern commercial building in Accra. Mixed group of Black African men and women in smart-casual business attire: blazers, polo shirts, pressed trousers. The managing director stands slightly forward, arms crossed, with a calm, confident expression. Behind them, a glass-fronted building with the warm afternoon sun reflecting off the façade. Tropical landscaping — a row of royal palms — frames the scene on the right. The composition is relaxed and editorial, not a posed corporate lineup. Everyone is looking roughly toward camera but naturally, as if caught mid-conversation. Warm golden hour light creates long shadows and rim-lights the group. The feeling is &quot;a small, serious team that builds things properly.&quot; f/4.0, 35mm lens. No text, no logos. Negative space on the left and bottom.</p>
-</blockquote><hr>
-<h3 id="h-09-services-index-page-hero">H-09 · Services Index Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-services.webp</code>
+<blockquote>
+<p>Cinematic photograph of the Raymond Gray team — five to seven professionals standing in a loose, natural group outside a modern commercial building in Accra. Mixed group of Black African men and women in smart-casual business attire: blazers, polo shirts, pressed trousers. The managing director stands slightly forward, arms crossed, with a calm, confident expression. Behind them, a glass-fronted building with the warm afternoon sun reflecting off the façade. Tropical landscaping — a row of royal palms — frames the scene on the right. The composition is relaxed and editorial, not a posed corporate lineup. Everyone is looking roughly toward camera but naturally, as if caught mid-conversation. Warm golden hour light creates long shadows and rim-lights the group. The feeling is &quot;a small, serious team that builds things properly.&quot; f/4.0, 35mm lens. No text, no logos. Negative space on the left and bottom.</p>
+</blockquote>
+<hr />
+<h3 id="h-09-services-index-page-hero">H-09 · Services Index Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-services.webp</code>
 <strong>Page</strong>: <code>/services</code>
 <strong>Status</strong>: Uses <code>hero-services.webp</code> — exists but may need replacement.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic wide establishing shot of a modern commercial campus in Accra, Ghana at mid-morning. Two connected buildings — one glass curtain-wall office tower, one lower-rise facility with concrete brise-soleil and landscaped terraces. A maintenance team of three walks along a covered walkway between buildings, carrying toolboxes. Perfectly maintained tropical grounds — manicured lawns, mature shade trees, and a stone-edged water feature. The sky is bright but not harsh, with large white cumulus clouds. The image communicates &quot;a portfolio of properties under one management standard.&quot; f/5.6, 24mm wide-angle. No text, no logos. Negative space across the bottom half.</p>
-</blockquote><hr>
-<h3 id="h-10-contact-page-hero">H-10 · Contact Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-contact.webp</code>
+<blockquote>
+<p>Cinematic wide establishing shot of a modern commercial campus in Accra, Ghana at mid-morning. Two connected buildings — one glass curtain-wall office tower, one lower-rise facility with concrete brise-soleil and landscaped terraces. A maintenance team of three walks along a covered walkway between buildings, carrying toolboxes. Perfectly maintained tropical grounds — manicured lawns, mature shade trees, and a stone-edged water feature. The sky is bright but not harsh, with large white cumulus clouds. The image communicates &quot;a portfolio of properties under one management standard.&quot; f/5.6, 24mm wide-angle. No text, no logos. Negative space across the bottom half.</p>
+</blockquote>
+<hr />
+<h3 id="h-10-contact-page-hero">H-10 · Contact Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-contact.webp</code>
 <strong>Page</strong>: <code>/contact</code></p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic close-up photograph of a professional&#39;s hands at a polished walnut desk. The hands are placing a business card precisely on the desk surface — the card is face-down or blank (no readable text). A brass desk lamp with a warm bulb glows in the soft background bokeh. A leather-bound notebook and a high-end pen sit beside the card. The desk surface shows subtle grain. The background is softly blurred, showing the edge of a floor-to-ceiling window with warm light. The mood is quiet, considered — the moment before a professional conversation begins. f/1.8, 85mm portrait lens. No text, no logos. Warm amber tones. Generous negative space on the left.</p>
-</blockquote><hr>
-<h3 id="h-11-faqs-page-hero">H-11 · FAQs Page Hero</h3><p><strong>File</strong>: <code>public/images/heros/hero-faqs.webp</code>
+<blockquote>
+<p>Cinematic close-up photograph of a professional's hands at a polished walnut desk. The hands are placing a business card precisely on the desk surface — the card is face-down or blank (no readable text). A brass desk lamp with a warm bulb glows in the soft background bokeh. A leather-bound notebook and a high-end pen sit beside the card. The desk surface shows subtle grain. The background is softly blurred, showing the edge of a floor-to-ceiling window with warm light. The mood is quiet, considered — the moment before a professional conversation begins. f/1.8, 85mm portrait lens. No text, no logos. Warm amber tones. Generous negative space on the left.</p>
+</blockquote>
+<hr />
+<h3 id="h-11-faqs-page-hero">H-11 · FAQs Page Hero</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-faqs.webp</code>
 <strong>Page</strong>: <code>/faqs</code></p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic photograph of an open blueprint or technical document on a drafting table, shot from above at a slight angle. The document is partially visible — showing clean line drawings of building systems (HVAC ductwork, electrical layouts). A brass compass and an architect&#39;s scale rule sit on the document. Beside it, a ceramic mug of coffee emits gentle steam. Warm morning light falls diagonally across the table from a window on the right. The background is a softly blurred engineering office — monitors, shelving with binders. The scene communicates &quot;questions answered with expertise and precision.&quot; f/2.8, 50mm lens. No text, no logos. Negative space on the left third. Warm tones — stone, cream, brass, charcoal.</p>
-</blockquote><hr>
-
-<section class="he-section" id="part-b-homepage-section-images">
-  <div class="he-section__num">03 · ━━━ PART B: HOMEPAGE SECTION IMAGES ━━━</div>
-  <h2 class="he-section__title">━━━ PART B: HOMEPAGE SECTION IMAGES ━━━</h2><h3 id="resolution-1920-1440px-43-aspect-ratio">Resolution: 1920 × 1440px (4:3 aspect ratio)</h3><h3 id="usage-three-pillars-section-pillar-cards">Usage: Three Pillars section — pillar cards</h3><hr>
-<h3 id="s-01-pillar-1-technical-services-done">S-01 · Pillar 1 — Technical Services ✅ DONE</h3><p><strong>File</strong>: <code>public/images/heros/hero-engineering.webp</code>
+<blockquote>
+<p>Cinematic photograph of an open blueprint or technical document on a drafting table, shot from above at a slight angle. The document is partially visible — showing clean line drawings of building systems (HVAC ductwork, electrical layouts). A brass compass and an architect's scale rule sit on the document. Beside it, a ceramic mug of coffee emits gentle steam. Warm morning light falls diagonally across the table from a window on the right. The background is a softly blurred engineering office — monitors, shelving with binders. The scene communicates &quot;questions answered with expertise and precision.&quot; f/2.8, 50mm lens. No text, no logos. Negative space on the left third. Warm tones — stone, cream, brass, charcoal.</p>
+</blockquote>
+<hr />
+<section class="he-section" id="part-b-homepage-section-images"><div class="he-section__num">03 · ━━━ PART B: HOMEPAGE SECTION IMAGES ━━━</div><h2 class="he-section__title">━━━ PART B: HOMEPAGE SECTION IMAGES ━━━</h2></section>
+<h3 id="resolution-1920-1440px-43-aspect-ratio">Resolution: 1920 × 1440px (4:3 aspect ratio)</h3>
+<h3 id="usage-three-pillars-section-pillar-cards">Usage: Three Pillars section — pillar cards</h3>
+<hr />
+<h3 id="s-01-pillar-1-technical-services-done">S-01 · Pillar 1 — Technical Services ✅ DONE</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-engineering.webp</code>
 <strong>Section</strong>: Homepage → Three Pillars → Card 1
 <strong>Status</strong>: Generated and in production.</p>
-<hr>
-<h3 id="s-02-pillar-2-workplace-support-done">S-02 · Pillar 2 — Workplace Support ✅ DONE</h3><p><strong>File</strong>: <code>public/images/services/helpdesk.webp</code>
+<hr />
+<h3 id="s-02-pillar-2-workplace-support-done">S-02 · Pillar 2 — Workplace Support ✅ DONE</h3>
+<p><strong>File</strong>: <code>public/images/services/helpdesk.webp</code>
 <strong>Section</strong>: Homepage → Three Pillars → Card 2
 <strong>Status</strong>: Generated and in production.</p>
-<hr>
-<h3 id="s-03-pillar-3-hospitality-housekeeping-done">S-03 · Pillar 3 — Hospitality &amp; Housekeeping ✅ DONE</h3><p><strong>File</strong>: <code>public/images/services/canteen.webp</code>
+<hr />
+<h3 id="s-03-pillar-3-hospitality-amp-housekeeping-done">S-03 · Pillar 3 — Hospitality &amp; Housekeeping ✅ DONE</h3>
+<p><strong>File</strong>: <code>public/images/services/canteen.webp</code>
 <strong>Section</strong>: Homepage → Three Pillars → Card 3
 <strong>Status</strong>: Generated and in production.</p>
-<hr>
-
-<section class="he-section" id="part-c-service-page-section-images">
-  <div class="he-section__num">04 · ━━━ PART C: SERVICE PAGE SECTION IMAGES ━━━</div>
-  <h2 class="he-section__title">━━━ PART C: SERVICE PAGE SECTION IMAGES ━━━</h2><h3 id="resolution-1920-1080px-169-aspect-ratio">Resolution: 1920 × 1080px (16:9 aspect ratio)</h3><h3 id="usage-inline-editorial-images-within-disciplineservice-blocks">Usage: Inline editorial images within discipline/service blocks</h3><h3 id="overlay-none-these-sit-alongside-text-not-behind-it">Overlay: None — these sit alongside text, not behind it</h3><hr>
-<h3 id="c-01-technical-hvac-mechanical-discipline">C-01 · Technical — HVAC &amp; Mechanical Discipline</h3><p><strong>File</strong>: <code>public/images/services/chiller-plant.webp</code>
+<hr />
+<section class="he-section" id="part-c-service-page-section-images"><div class="he-section__num">04 · ━━━ PART C: SERVICE PAGE SECTION IMAGES ━━━</div><h2 class="he-section__title">━━━ PART C: SERVICE PAGE SECTION IMAGES ━━━</h2></section>
+<h3 id="resolution-1920-1080px-169-aspect-ratio">Resolution: 1920 × 1080px (16:9 aspect ratio)</h3>
+<h3 id="usage-inline-editorial-images-within-disciplineservice-blocks">Usage: Inline editorial images within discipline/service blocks</h3>
+<h3 id="overlay-none-these-sit-alongside-text-not-behind-it">Overlay: None — these sit alongside text, not behind it</h3>
+<hr />
+<h3 id="c-01-technical-hvac-amp-mechanical-discipline">C-01 · Technical — HVAC &amp; Mechanical Discipline</h3>
+<p><strong>File</strong>: <code>public/images/services/chiller-plant.webp</code>
 <strong>Page</strong>: <code>/services/engineering</code> → Discipline 01 (HVAC &amp; Mechanical)
 <strong>Handoff tag</strong>: <code>chiller plant · technician hand</code></p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Close-up editorial photograph of a technician&#39;s hands working on an industrial chiller plant. The technician wears clean navy nitrile gloves and is adjusting a brass pressure gauge on a manifold of emerald-green painted refrigerant lines. Copper pipes glint with condensation droplets in the warm overhead task light. The background shows stainless-steel pump housings and neatly routed insulated pipe runs in soft bokeh. A small digital multimeter sits on a bracket nearby. The equipment is immaculately maintained — labelled, clean, no corrosion. The focus is tight on the hands and the gauge, communicating precision and expertise. f/2.0, 85mm macro lens. Warm tones with emerald green and copper metallic accents. No text, no logos. 16:9 landscape orientation.</p>
-</blockquote><hr>
-<h3 id="c-02-technical-building-automation-controls-discipline">C-02 · Technical — Building Automation &amp; Controls Discipline</h3><p><strong>File</strong>: <code>public/images/services/bms-dashboard.webp</code>
+<blockquote>
+<p>Close-up editorial photograph of a technician's hands working on an industrial chiller plant. The technician wears clean navy nitrile gloves and is adjusting a brass pressure gauge on a manifold of emerald-green painted refrigerant lines. Copper pipes glint with condensation droplets in the warm overhead task light. The background shows stainless-steel pump housings and neatly routed insulated pipe runs in soft bokeh. A small digital multimeter sits on a bracket nearby. The equipment is immaculately maintained — labelled, clean, no corrosion. The focus is tight on the hands and the gauge, communicating precision and expertise. f/2.0, 85mm macro lens. Warm tones with emerald green and copper metallic accents. No text, no logos. 16:9 landscape orientation.</p>
+</blockquote>
+<hr />
+<h3 id="c-02-technical-building-automation-amp-controls-discipline">C-02 · Technical — Building Automation &amp; Controls Discipline</h3>
+<p><strong>File</strong>: <code>public/images/services/bms-dashboard.webp</code>
 <strong>Page</strong>: <code>/services/engineering</code> → Discipline 04 (Building Automation &amp; Controls)
 <strong>Handoff tag</strong>: <code>BMS dashboard · screens</code></p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial photograph of a Building Management System (BMS) control room. Two large curved monitors display a building schematic dashboard — floor plans with colour-coded HVAC zones, temperature readings, and energy consumption graphs (UI elements should be abstract and non-readable). The desk is clean, with a wireless keyboard and a single notepad with a pen. A BMS engineer — a Black man in his thirties wearing a fitted navy polo and wireless earpiece — sits at the station, one hand on the mouse, studying the screens with focused attention. Behind him, a glass wall reveals a corridor with polished concrete floors. Soft overhead lighting and the cool glow of the monitors create cinematic contrast. The scene communicates digital intelligence and real-time building oversight. f/2.8, 35mm lens. Cool blue monitor light contrasted with warm ambient. No readable text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="c-03-workplace-workplace-experience-service">C-03 · Workplace — Workplace Experience Service</h3><p><strong>File</strong>: <code>public/images/services/breakout-area.webp</code>
+<blockquote>
+<p>Editorial photograph of a Building Management System (BMS) control room. Two large curved monitors display a building schematic dashboard — floor plans with colour-coded HVAC zones, temperature readings, and energy consumption graphs (UI elements should be abstract and non-readable). The desk is clean, with a wireless keyboard and a single notepad with a pen. A BMS engineer — a Black man in his thirties wearing a fitted navy polo and wireless earpiece — sits at the station, one hand on the mouse, studying the screens with focused attention. Behind him, a glass wall reveals a corridor with polished concrete floors. Soft overhead lighting and the cool glow of the monitors create cinematic contrast. The scene communicates digital intelligence and real-time building oversight. f/2.8, 35mm lens. Cool blue monitor light contrasted with warm ambient. No readable text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="c-03-workplace-workplace-experience-service">C-03 · Workplace — Workplace Experience Service</h3>
+<p><strong>File</strong>: <code>public/images/services/breakout-area.webp</code>
 <strong>Page</strong>: <code>/services/workplace</code> → Service 04 (Workplace Experience)
 <strong>Handoff tag</strong>: <code>plants · breakout · daylight</code></p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial photograph of a bright, modern office breakout area in a premium Accra workplace. A long timber-topped communal table with brass hairpin legs sits in the centre. Lush indoor plants — monstera, pothos trailing from a high shelf, a tall kentia palm — frame the space. Large floor-to-ceiling windows flood the area with soft, diffused natural daylight. Two professionals — a man and a woman in smart business casual — sit at one end of the table, laptops open, sharing a quiet conversation over coffee. A small indoor herb garden sits on the windowsill. The floor is light polished concrete. The design is Scandinavian-clean but with tropical warmth — natural materials, plants, air. The atmosphere is calm, productive, and human. f/2.8, 28mm lens. Warm daylight tones — green, timber, white, brass. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="c-04-hospitality-cleaning-housekeeping-programme">C-04 · Hospitality — Cleaning &amp; Housekeeping Programme</h3><p><strong>File</strong>: <code>public/images/services/housekeeper-linen.webp</code>
+<blockquote>
+<p>Editorial photograph of a bright, modern office breakout area in a premium Accra workplace. A long timber-topped communal table with brass hairpin legs sits in the centre. Lush indoor plants — monstera, pothos trailing from a high shelf, a tall kentia palm — frame the space. Large floor-to-ceiling windows flood the area with soft, diffused natural daylight. Two professionals — a man and a woman in smart business casual — sit at one end of the table, laptops open, sharing a quiet conversation over coffee. A small indoor herb garden sits on the windowsill. The floor is light polished concrete. The design is Scandinavian-clean but with tropical warmth — natural materials, plants, air. The atmosphere is calm, productive, and human. f/2.8, 28mm lens. Warm daylight tones — green, timber, white, brass. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="c-04-hospitality-cleaning-amp-housekeeping-programme">C-04 · Hospitality — Cleaning &amp; Housekeeping Programme</h3>
+<p><strong>File</strong>: <code>public/images/services/housekeeper-linen.webp</code>
 <strong>Page</strong>: <code>/services/hospitality</code> → Programme 01 (Cleaning &amp; Housekeeping)
 <strong>Handoff tag</strong>: <code>housekeeper · folded linen</code></p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Intimate editorial close-up of a housekeeper&#39;s hands placing a perfectly folded stack of crisp white linen on a hotel bed. The linen is impeccably pressed with precise hospital corners. The housekeeper wears a clean white uniform with a subtle embroidered collar detail. The bed is a king-size with a tailored charcoal grey throw folded at the foot. Behind, a bedside table holds a brass reading lamp with a warm bulb and a small fresh flower arrangement — a single white rose in a glass vase. Soft, warm afternoon light enters from a window on the left, creating gentle shadows across the linen folds. The scene communicates luxury-grade housekeeping — quiet precision, attention to detail. f/2.0, 50mm lens. Tones: white, cream, charcoal, warm brass. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="c-05-hospitality-hospitality-operations-programme">C-05 · Hospitality — Hospitality Operations Programme</h3><p><strong>File</strong>: <code>public/images/services/turndown-service.webp</code>
+<blockquote>
+<p>Intimate editorial close-up of a housekeeper's hands placing a perfectly folded stack of crisp white linen on a hotel bed. The linen is impeccably pressed with precise hospital corners. The housekeeper wears a clean white uniform with a subtle embroidered collar detail. The bed is a king-size with a tailored charcoal grey throw folded at the foot. Behind, a bedside table holds a brass reading lamp with a warm bulb and a small fresh flower arrangement — a single white rose in a glass vase. Soft, warm afternoon light enters from a window on the left, creating gentle shadows across the linen folds. The scene communicates luxury-grade housekeeping — quiet precision, attention to detail. f/2.0, 50mm lens. Tones: white, cream, charcoal, warm brass. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="c-05-hospitality-hospitality-operations-programme">C-05 · Hospitality — Hospitality Operations Programme</h3>
+<p><strong>File</strong>: <code>public/images/services/turndown-service.webp</code>
 <strong>Page</strong>: <code>/services/hospitality</code> → Programme 04 (Hospitality Operations)
 <strong>Handoff tag</strong>: <code>turn-down service · brass key</code></p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial still-life photograph of a luxury hotel turn-down service detail. A polished brass room key with a leather fob rests on a marble bedside table beside a small crystal glass of water and a hand-written note card (face down, no readable text). Behind, the corner of a freshly turned-down bed is visible — white sheets folded back at a precise 45-degree angle over a dark charcoal duvet. A brass bedside lamp casts a warm cone of light. On the pillow, a small artisan chocolate in gold foil. The composition is tight — a 16:9 crop focused on the key, the glass, and the turned-down bed edge. Every element communicates considered, luxury-grade hospitality. f/1.8, 85mm lens. Warm amber and brass tones against white and charcoal. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="c-06-ev-charging-infrastructure-pillar">C-06 · EV — Charging Infrastructure Pillar</h3><p><strong>File</strong>: <code>public/images/services/ev-charging-bay.webp</code>
+<blockquote>
+<p>Editorial still-life photograph of a luxury hotel turn-down service detail. A polished brass room key with a leather fob rests on a marble bedside table beside a small crystal glass of water and a hand-written note card (face down, no readable text). Behind, the corner of a freshly turned-down bed is visible — white sheets folded back at a precise 45-degree angle over a dark charcoal duvet. A brass bedside lamp casts a warm cone of light. On the pillow, a small artisan chocolate in gold foil. The composition is tight — a 16:9 crop focused on the key, the glass, and the turned-down bed edge. Every element communicates considered, luxury-grade hospitality. f/1.8, 85mm lens. Warm amber and brass tones against white and charcoal. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="c-06-ev-charging-infrastructure-pillar">C-06 · EV — Charging Infrastructure Pillar</h3>
+<p><strong>File</strong>: <code>public/images/services/ev-charging-bay.webp</code>
 <strong>Page</strong>: <code>/services/vehicle-repairs</code> → Pillar 01 (EV Charging Infrastructure)
 <strong>Handoff tag</strong>: <code>charging bay · cable detail</code></p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial close-up photograph of an EV charging cable being connected to a white electric vehicle. A technician&#39;s hand in a clean navy glove plugs the Type 2 connector into the car&#39;s charge port — the connection point glows with a small green LED ring indicating charging has begun. The cable is a heavy-gauge coiled cable running back to a brushed-steel charging pillar with a minimal digital display (abstract, not readable). The ground is clean grey concrete with painted bay markings. In the background, two more charging pillars stand in a covered depot, softly out of focus. Early morning light — cool and clean — enters from the open side of the depot. A subtle emerald green accent stripe runs along the base of the charging pillar. The scene communicates modern infrastructure, clean energy, and professional installation. f/2.8, 50mm lens. Cool morning light with warm accents from LEDs. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-
-<section class="he-section" id="part-d-supplementary-page-images">
-  <div class="he-section__num">05 · ━━━ PART D: SUPPLEMENTARY PAGE IMAGES ━━━</div>
-  <h2 class="he-section__title">━━━ PART D: SUPPLEMENTARY PAGE IMAGES ━━━</h2><p>These images are used on pages that don&#39;t have handoff designs but would benefit from dedicated hero imagery.</p>
-<hr>
-<h3 id="d-01-discovery-pre-mobilisation-page">D-01 · Discovery / Pre-Mobilisation Page</h3><p><strong>File</strong>: <code>public/images/heros/hero-discovery.webp</code>
+<blockquote>
+<p>Editorial close-up photograph of an EV charging cable being connected to a white electric vehicle. A technician's hand in a clean navy glove plugs the Type 2 connector into the car's charge port — the connection point glows with a small green LED ring indicating charging has begun. The cable is a heavy-gauge coiled cable running back to a brushed-steel charging pillar with a minimal digital display (abstract, not readable). The ground is clean grey concrete with painted bay markings. In the background, two more charging pillars stand in a covered depot, softly out of focus. Early morning light — cool and clean — enters from the open side of the depot. A subtle emerald green accent stripe runs along the base of the charging pillar. The scene communicates modern infrastructure, clean energy, and professional installation. f/2.8, 50mm lens. Cool morning light with warm accents from LEDs. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<section class="he-section" id="part-d-supplementary-page-images"><div class="he-section__num">05 · ━━━ PART D: SUPPLEMENTARY PAGE IMAGES ━━━</div><h2 class="he-section__title">━━━ PART D: SUPPLEMENTARY PAGE IMAGES ━━━</h2></section>
+<p>These images are used on pages that don't have handoff designs but would benefit from dedicated hero imagery.</p>
+<hr />
+<h3 id="d-01-discovery-pre-mobilisation-page">D-01 · Discovery / Pre-Mobilisation Page</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-discovery.webp</code>
 <strong>Page</strong>: <code>/discovery</code>
 <strong>Resolution</strong>: 2560 × 1440px</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic photograph of a site assessment in progress at a commercial property in Accra. A senior engineer — a Black man in his forties wearing a fitted navy polo and pressed khakis — stands in a plant room, holding a clipboard with an assessment checklist (not readable), looking up at an array of pipe runs and control panels. His posture communicates careful evaluation — studying, not hurrying. A digital laser measurer sits in his chest pocket. The plant room is well-maintained but shows a few areas of wear — paint starting to chip on an older pump housing, a slightly dusty filter cover — suggesting this is a real assessment, not a staged photo. Warm overhead task lighting. The mood is professional, thorough, honest. f/2.8, 35mm lens. No text, no logos. Negative space on the lower-left.</p>
-</blockquote><hr>
-<h3 id="d-02-sign-in-page">D-02 · Sign In Page</h3><p><strong>File</strong>: <code>public/images/heros/hero-signin.webp</code>
+<blockquote>
+<p>Cinematic photograph of a site assessment in progress at a commercial property in Accra. A senior engineer — a Black man in his forties wearing a fitted navy polo and pressed khakis — stands in a plant room, holding a clipboard with an assessment checklist (not readable), looking up at an array of pipe runs and control panels. His posture communicates careful evaluation — studying, not hurrying. A digital laser measurer sits in his chest pocket. The plant room is well-maintained but shows a few areas of wear — paint starting to chip on an older pump housing, a slightly dusty filter cover — suggesting this is a real assessment, not a staged photo. Warm overhead task lighting. The mood is professional, thorough, honest. f/2.8, 35mm lens. No text, no logos. Negative space on the lower-left.</p>
+</blockquote>
+<hr />
+<h3 id="d-02-sign-in-page">D-02 · Sign In Page</h3>
+<p><strong>File</strong>: <code>public/images/heros/hero-signin.webp</code>
 <strong>Page</strong>: <code>/signin</code>
 <strong>Resolution</strong>: 2560 × 1440px</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic abstract photograph of a modern building façade at night, shot from below looking upward. Glass curtain wall reflecting city lights in abstract patterns of warm amber, cool blue-white, and deep indigo. Clean geometric grid of the curtain wall framework creates a pattern of illuminated and dark rectangles. One floor — mid-frame — shows a softly lit office interior through the glass, suggesting activity. The rest of the building fades into darkness. The sky above is dark charcoal with no stars. The mood is secure, professional, after-hours — a building that is always monitored. f/4.0, 24mm wide-angle looking up. Cool and warm tones contrasting. No text, no logos. Negative space in the upper half.</p>
-</blockquote><hr>
-
-<section class="he-section" id="part-e-existing-images-quality-review">
-  <div class="he-section__num">06 · ━━━ PART E: EXISTING IMAGES — QUALITY REVIEW ━━━</div>
-  <h2 class="he-section__title">━━━ PART E: EXISTING IMAGES — QUALITY REVIEW ━━━</h2><p>These images already exist in production. Review for quality and consistency with the above style guide.</p>
+<blockquote>
+<p>Cinematic abstract photograph of a modern building façade at night, shot from below looking upward. Glass curtain wall reflecting city lights in abstract patterns of warm amber, cool blue-white, and deep indigo. Clean geometric grid of the curtain wall framework creates a pattern of illuminated and dark rectangles. One floor — mid-frame — shows a softly lit office interior through the glass, suggesting activity. The rest of the building fades into darkness. The sky above is dark charcoal with no stars. The mood is secure, professional, after-hours — a building that is always monitored. f/4.0, 24mm wide-angle looking up. Cool and warm tones contrasting. No text, no logos. Negative space in the upper half.</p>
+</blockquote>
+<hr />
+<section class="he-section" id="part-e-existing-images-quality-review"><div class="he-section__num">06 · ━━━ PART E: EXISTING IMAGES — QUALITY REVIEW ━━━</div><h2 class="he-section__title">━━━ PART E: EXISTING IMAGES — QUALITY REVIEW ━━━</h2></section>
+<p>These images already exist in production. Review for quality and consistency with the above style guide.</p>
 <table>
 <thead>
-<tr>
-<th>File</th>
-<th>Current Size</th>
-<th>Quality Notes</th>
-</tr>
+<tr><th>File</th><th>Current Size</th><th>Quality Notes</th></tr>
 </thead>
-<tbody><tr>
-<td><code>heros/hero-home.webp</code></td>
-<td>111 KB</td>
-<td>✅ Good — matches style guide</td>
-</tr>
-<tr>
-<td><code>heros/hero-engineering.webp</code></td>
-<td>93 KB</td>
-<td>🟡 Review — may be too small/compressed. Re-generate if soft.</td>
-</tr>
-<tr>
-<td><code>heros/hero-building.webp</code></td>
-<td>89 KB</td>
-<td>❓ Unclear usage — verify if still referenced.</td>
-</tr>
-<tr>
-<td><code>heros/hero-homepage.webp</code></td>
-<td>82 KB</td>
-<td>❓ Duplicate of hero-home? May be orphaned.</td>
-</tr>
-<tr>
-<td><code>services/helpdesk.webp</code></td>
-<td>147 KB</td>
-<td>✅ Good</td>
-</tr>
-<tr>
-<td><code>services/canteen.webp</code></td>
-<td>86 KB</td>
-<td>✅ Good</td>
-</tr>
-</tbody></table>
-<hr>
-
-<section class="he-section" id="part-f-file-naming-convention">
-  <div class="he-section__num">07 · ━━━ PART F: FILE NAMING CONVENTION ━━━</div>
-  <h2 class="he-section__title">━━━ PART F: FILE NAMING CONVENTION ━━━</h2><table>
+<tbody>
+<tr><td><code>heros/hero-home.webp</code></td><td>111 KB</td><td>✅ Good — matches style guide</td></tr>
+<tr><td><code>heros/hero-engineering.webp</code></td><td>93 KB</td><td>🟡 Review — may be too small/compressed. Re-generate if soft.</td></tr>
+<tr><td><code>heros/hero-building.webp</code></td><td>89 KB</td><td>❓ Unclear usage — verify if still referenced.</td></tr>
+<tr><td><code>heros/hero-homepage.webp</code></td><td>82 KB</td><td>❓ Duplicate of hero-home? May be orphaned.</td></tr>
+<tr><td><code>services/helpdesk.webp</code></td><td>147 KB</td><td>✅ Good</td></tr>
+<tr><td><code>services/canteen.webp</code></td><td>86 KB</td><td>✅ Good</td></tr>
+</tbody>
+</table>
+<hr />
+<section class="he-section" id="part-f-file-naming-convention"><div class="he-section__num">07 · ━━━ PART F: FILE NAMING CONVENTION ━━━</div><h2 class="he-section__title">━━━ PART F: FILE NAMING CONVENTION ━━━</h2></section>
+<table>
 <thead>
-<tr>
-<th>Category</th>
-<th>Directory</th>
-<th>Naming Pattern</th>
-<th>Example</th>
-</tr>
+<tr><th>Category</th><th>Directory</th><th>Naming Pattern</th><th>Example</th></tr>
 </thead>
-<tbody><tr>
-<td>Hero backgrounds</td>
-<td><code>public/images/heros/</code></td>
-<td><code>hero-{page-slug}.webp</code></td>
-<td><code>hero-ifm.webp</code></td>
-</tr>
-<tr>
-<td>Service section images</td>
-<td><code>public/images/services/</code></td>
-<td><code>{descriptive-slug}.webp</code></td>
-<td><code>chiller-plant.webp</code></td>
-</tr>
-<tr>
-<td>Pillar card images</td>
-<td><code>public/images/services/</code></td>
-<td><code>{descriptive-slug}.webp</code></td>
-<td><code>helpdesk.webp</code></td>
-</tr>
-</tbody></table>
-<hr>
-
-<section class="he-section" id="part-g-generation-workflow">
-  <div class="he-section__num">08 · ━━━ PART G: GENERATION WORKFLOW ━━━</div>
-  <h2 class="he-section__title">━━━ PART G: GENERATION WORKFLOW ━━━</h2><ol>
+<tbody>
+<tr><td>Hero backgrounds</td><td><code>public/images/heros/</code></td><td><code>hero-{page-slug}.webp</code></td><td><code>hero-ifm.webp</code></td></tr>
+<tr><td>Service section images</td><td><code>public/images/services/</code></td><td><code>{descriptive-slug}.webp</code></td><td><code>chiller-plant.webp</code></td></tr>
+<tr><td>Pillar card images</td><td><code>public/images/services/</code></td><td><code>{descriptive-slug}.webp</code></td><td><code>helpdesk.webp</code></td></tr>
+</tbody>
+</table>
+<hr />
+<section class="he-section" id="part-g-generation-workflow"><div class="he-section__num">08 · ━━━ PART G: GENERATION WORKFLOW ━━━</div><h2 class="he-section__title">━━━ PART G: GENERATION WORKFLOW ━━━</h2></section>
+<ol>
 <li><strong>Generate</strong> the image using the prompt above at the specified resolution.</li>
 <li><strong>Save</strong> the raw image (PNG or JPG) to the correct <code>public/images/</code> subdirectory.</li>
 <li><strong>Run</strong> <code>node convertImages.js</code> to convert all new images to <code>.webp</code> and update codebase references.</li>
 <li><strong>Verify</strong> the image renders correctly in the browser at <code>localhost:3000</code>.</li>
 <li><strong>Delete</strong> the original non-webp file after conversion is confirmed.</li>
 </ol>
-<hr>
-
-<section class="he-section" id="part-h-text-only-sections-accent-images">
-  <div class="he-section__num">09 · ━━━ PART H: TEXT-ONLY SECTIONS — ACCENT IMAGES ━━━</div>
-  <h2 class="he-section__title">━━━ PART H: TEXT-ONLY SECTIONS — ACCENT IMAGES ━━━</h2><p>These sections currently render as text on a plain white or light background with <strong>no imagery at all</strong>. Adding a single editorial accent image to each will eliminate the &quot;blank white space&quot; feel and make the site feel premium throughout.</p>
-<h3 id="resolution-1920-1080px-169-unless-noted">Resolution: 1920 × 1080px (16:9) unless noted</h3><h3 id="usage-inline-accent-placed-adjacent-to-text-in-a-grid-or-as-a-visual-break">Usage: Inline accent — placed adjacent to text in a grid or as a visual break</h3><h3 id="overlay-none">Overlay: None</h3><blockquote class="he-pull"><p><strong>Implementation note</strong>: These images will require minor layout changes to add an <code>&lt;Image&gt;</code> element into the existing section markup. Each prompt below includes a suggested placement.</p>
-</blockquote><hr>
-<h4 id="homepage">─── HOMEPAGE (<code>/</code>) ───</h4><hr>
-<h3 id="h-s01-homepage-foundations-section">H-S01 · Homepage — Foundations Section</h3><p><strong>File</strong>: <code>public/images/sections/foundations.webp</code>
-<strong>Section</strong>: &quot;Foundations&quot; — large italic text block about the company&#39;s founding principle
+<hr />
+<section class="he-section" id="part-h-text-only-sections-accent-images"><div class="he-section__num">09 · ━━━ PART H: TEXT-ONLY SECTIONS — ACCENT IMAGES ━━━</div><h2 class="he-section__title">━━━ PART H: TEXT-ONLY SECTIONS — ACCENT IMAGES ━━━</h2></section>
+<p>These sections currently render as text on a plain white or light background with <strong>no imagery at all</strong>. Adding a single editorial accent image to each will eliminate the &quot;blank white space&quot; feel and make the site feel premium throughout.</p>
+<h3 id="resolution-1920-1080px-169-unless-noted">Resolution: 1920 × 1080px (16:9) unless noted</h3>
+<h3 id="usage-inline-accent-placed-adjacent-to-text-in-a-grid-or-as-a-visual-break">Usage: Inline accent — placed adjacent to text in a grid or as a visual break</h3>
+<h3 id="overlay-none">Overlay: None</h3>
+<blockquote class="he-pull">
+<p><strong>Implementation note</strong>: These images will require minor layout changes to add an <code>&lt;Image&gt;</code> element into the existing section markup. Each prompt below includes a suggested placement.</p>
+</blockquote>
+<hr />
+<h4 id="homepage">─── HOMEPAGE (<code>/</code>) ───</h4>
+<hr />
+<h3 id="h-s01-homepage-foundations-section">H-S01 · Homepage — Foundations Section</h3>
+<p><strong>File</strong>: <code>public/images/sections/foundations.webp</code>
+<strong>Section</strong>: &quot;Foundations&quot; — large italic text block about the company's founding principle
 <strong>Current state</strong>: Text-only on white. Large blank area.
 <strong>Placement</strong>: Full-width 16:9 image below the text block, or split into a 2-column layout with image on the right.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial photograph of a senior engineer conducting a building inspection in Ghana. A Black man in his fifties wearing a fitted navy polo and pressed khaki trousers stands on a rooftop, surveying a commercial skyline in Accra at golden hour. He holds a leather-bound inspection folio loosely at his side. His posture is calm and authoritative — a professional who has seen hundreds of buildings. Behind him, the city extends to the horizon with a mix of modern glass towers and low-rise commercial buildings. Warm golden light rims his profile. A light breeze moves the collar of his polo. The mood is &quot;UK-trained discipline applied to every site in Ghana.&quot; f/2.8, 50mm lens. Warm golden hour tones. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="h-s02-homepage-service-strip">H-S02 · Homepage — Service Strip</h3><p><strong>File</strong>: N/A — <strong>Intentionally text-only by design</strong>
+<blockquote>
+<p>Editorial photograph of a senior engineer conducting a building inspection in Ghana. A Black man in his fifties wearing a fitted navy polo and pressed khaki trousers stands on a rooftop, surveying a commercial skyline in Accra at golden hour. He holds a leather-bound inspection folio loosely at his side. His posture is calm and authoritative — a professional who has seen hundreds of buildings. Behind him, the city extends to the horizon with a mix of modern glass towers and low-rise commercial buildings. Warm golden light rims his profile. A light breeze moves the collar of his polo. The mood is &quot;UK-trained discipline applied to every site in Ghana.&quot; f/2.8, 50mm lens. Warm golden hour tones. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="h-s02-homepage-service-strip">H-S02 · Homepage — Service Strip</h3>
+<p><strong>File</strong>: N/A — <strong>Intentionally text-only by design</strong>
 <strong>Section</strong>: &quot;Pillars&quot; — three-column text navigation strip
 <strong>Current state</strong>: Text-only with hover states. This is correct per handoff — no image needed.</p>
-<hr>
-<h3 id="h-s03-homepage-quote-slab-the-difference">H-S03 · Homepage — Quote Slab (&quot;The Difference&quot;)</h3><p><strong>File</strong>: N/A — <strong>Intentionally text-only by design</strong>
+<hr />
+<h3 id="h-s03-homepage-quote-slab-quotthe-differencequot">H-S03 · Homepage — Quote Slab (&quot;The Difference&quot;)</h3>
+<p><strong>File</strong>: N/A — <strong>Intentionally text-only by design</strong>
 <strong>Section</strong>: Dark blockquote slab — &quot;UK-standard discipline in Ghana.&quot;
 <strong>Current state</strong>: White text on dark background. This is correct per handoff — the dark slab is the visual element itself.</p>
-<hr>
-<h3 id="h-s04-homepage-four-commitments">H-S04 · Homepage — Four Commitments</h3><p><strong>File</strong>: <code>public/images/sections/commitments.webp</code>
+<hr />
+<h3 id="h-s04-homepage-four-commitments">H-S04 · Homepage — Four Commitments</h3>
+<p><strong>File</strong>: <code>public/images/sections/commitments.webp</code>
 <strong>Section</strong>: &quot;Commitments&quot; — four numbered cards with roman numeral glyphs
 <strong>Current state</strong>: Text cards on white. No imagery anywhere in the grid.
 <strong>Placement</strong>: A narrow accent image strip above the grid or a background texture/pattern.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Minimal editorial photograph of architectural detail — a close-up of a building corner where polished concrete meets brass cladding at a precise 90-degree angle. The joint is flawless, communicating craftsmanship and attention to detail. Warm afternoon light rakes across the textured concrete surface, revealing fine aggregate. The brass strip has a soft patina — aged but maintained. Shallow depth of field blurs the background into abstract warm tones. The image is about precision, standards, and care — a visual metaphor for &quot;commitments.&quot; f/2.0, 85mm macro. Warm stone and brass tones. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="h-s05-homepage-mission-vision">H-S05 · Homepage — Mission &amp; Vision</h3><p><strong>File</strong>: <code>public/images/sections/mission-vision.webp</code>
+<blockquote>
+<p>Minimal editorial photograph of architectural detail — a close-up of a building corner where polished concrete meets brass cladding at a precise 90-degree angle. The joint is flawless, communicating craftsmanship and attention to detail. Warm afternoon light rakes across the textured concrete surface, revealing fine aggregate. The brass strip has a soft patina — aged but maintained. Shallow depth of field blurs the background into abstract warm tones. The image is about precision, standards, and care — a visual metaphor for &quot;commitments.&quot; f/2.0, 85mm macro. Warm stone and brass tones. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="h-s05-homepage-mission-amp-vision">H-S05 · Homepage — Mission &amp; Vision</h3>
+<p><strong>File</strong>: <code>public/images/sections/mission-vision.webp</code>
 <strong>Section</strong>: &quot;Mission &amp; Vision&quot; — two-column layout with heading/text left and values list right
 <strong>Current state</strong>: Text-only on white. Large section with no visual anchor.
 <strong>Placement</strong>: A horizontal image between the heading and the two-column content, or as a background accent behind the values column.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Aerial editorial photograph of a modern commercial campus in Accra, Ghana, shot from a drone at approximately 45 degrees. The campus shows two buildings connected by a landscaped courtyard with mature tropical trees, geometric pathways, and a circular water feature. The grounds are immaculately maintained — mown lawns with precise edges, pruned hedges, clean stone paths. A few small figures walk between buildings, creating scale. The scene communicates &quot;facility management done properly across an entire estate.&quot; Soft morning light with long shadows. Warm green, stone, and terracotta tones. f/5.6, 24mm equivalent drone lens. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="h-s06-homepage-updates-activity-ticker">H-S06 · Homepage — Updates / Activity Ticker</h3><p><strong>File</strong>: N/A — <strong>Intentionally text-only by design</strong>
+<blockquote>
+<p>Aerial editorial photograph of a modern commercial campus in Accra, Ghana, shot from a drone at approximately 45 degrees. The campus shows two buildings connected by a landscaped courtyard with mature tropical trees, geometric pathways, and a circular water feature. The grounds are immaculately maintained — mown lawns with precise edges, pruned hedges, clean stone paths. A few small figures walk between buildings, creating scale. The scene communicates &quot;facility management done properly across an entire estate.&quot; Soft morning light with long shadows. Warm green, stone, and terracotta tones. f/5.6, 24mm equivalent drone lens. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="h-s06-homepage-updates-activity-ticker">H-S06 · Homepage — Updates / Activity Ticker</h3>
+<p><strong>File</strong>: N/A — <strong>Intentionally text-only by design</strong>
 <strong>Section</strong>: &quot;Updates&quot; — list of recent activity rows with dates and titles
 <strong>Current state</strong>: Text rows on white. This is correct — designed to look like a CMS-driven data feed. Adding imagery would break the &quot;live from our portal&quot; aesthetic.</p>
-<hr>
-<h3 id="h-s07-homepage-cta-band-connect">H-S07 · Homepage — CTA Band (&quot;Connect&quot;)</h3><p><strong>File</strong>: <code>public/images/sections/cta-building.webp</code>
+<hr />
+<h3 id="h-s07-homepage-cta-band-quotconnectquot">H-S07 · Homepage — CTA Band (&quot;Connect&quot;)</h3>
+<p><strong>File</strong>: <code>public/images/sections/cta-building.webp</code>
 <strong>Section</strong>: &quot;Connect&quot; — final call-to-action section with <code>bg-rg-bg-2</code>
 <strong>Current state</strong>: Text and buttons on light grey. Large blank area above and below heading.
 <strong>Placement</strong>: Subtle background image with a CSS overlay, or a flanking image.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Soft, abstract editorial photograph of a modern building entrance canopy at dusk. Clean concrete columns frame a glass revolving door with warm amber interior light spilling outward. The floor is polished stone reflecting the warm glow. The image is slightly out of focus — intentionally dreamy and atmospheric, not sharp — to serve as a background texture behind CTA text. Very shallow depth of field, almost impressionistic. Warm amber and cool twilight blue tones. f/1.4, 50mm lens. No text, no logos, no people. 16:9 landscape.</p>
-</blockquote><hr>
-<h4 id="ifm-page-servicesifm">─── IFM PAGE (<code>/services/ifm</code>) ───</h4><hr>
-<h3 id="h-s08-ifm-advantage-grid">H-S08 · IFM — Advantage Grid</h3><p><strong>File</strong>: <code>public/images/sections/ifm-advantage.webp</code>
+<blockquote>
+<p>Soft, abstract editorial photograph of a modern building entrance canopy at dusk. Clean concrete columns frame a glass revolving door with warm amber interior light spilling outward. The floor is polished stone reflecting the warm glow. The image is slightly out of focus — intentionally dreamy and atmospheric, not sharp — to serve as a background texture behind CTA text. Very shallow depth of field, almost impressionistic. Warm amber and cool twilight blue tones. f/1.4, 50mm lens. No text, no logos, no people. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h4 id="ifm-page-servicesifm">─── IFM PAGE (<code>/services/ifm</code>) ───</h4>
+<hr />
+<h3 id="h-s08-ifm-advantage-grid">H-S08 · IFM — Advantage Grid</h3>
+<p><strong>File</strong>: <code>public/images/sections/ifm-advantage.webp</code>
 <strong>Section</strong>: &quot;IFM Advantage&quot; — four numbered advantage cards
 <strong>Current state</strong>: Text cards on white, no imagery.
 <strong>Placement</strong>: Full-width accent image above or below the grid.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial wide photograph of a commercial building helpdesk operations centre. An open-plan control room with two operators seated at desks with dual monitors showing ticketing dashboards (abstract, non-readable). Headsets on. One operator — a Black woman in a navy polo — is speaking on her headset while typing. The room is clean, modern — glass partitions, whiteboard with a building floorplan pinned to it. Warm overhead lighting. The mood is &quot;one helpdesk, one point of contact.&quot; f/2.8, 35mm lens. Warm ambient tones. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="h-s09-ifm-three-pillars">H-S09 · IFM — Three Pillars</h3><p><strong>File</strong>: <code>public/images/sections/ifm-pillars.webp</code>
+<blockquote>
+<p>Editorial wide photograph of a commercial building helpdesk operations centre. An open-plan control room with two operators seated at desks with dual monitors showing ticketing dashboards (abstract, non-readable). Headsets on. One operator — a Black woman in a navy polo — is speaking on her headset while typing. The room is clean, modern — glass partitions, whiteboard with a building floorplan pinned to it. Warm overhead lighting. The mood is &quot;one helpdesk, one point of contact.&quot; f/2.8, 35mm lens. Warm ambient tones. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="h-s09-ifm-three-pillars">H-S09 · IFM — Three Pillars</h3>
+<p><strong>File</strong>: <code>public/images/sections/ifm-pillars.webp</code>
 <strong>Section</strong>: &quot;Three Pillars&quot; — three pillar blocks listing scope items
 <strong>Current state</strong>: Text-only scope lists. No visual break.
 <strong>Placement</strong>: A single accent image between the section heading and the pillar blocks.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial photograph of three neatly arranged hardback binders on a polished walnut conference table, shot from slightly above. Each binder has a different coloured spine — emerald green, charcoal, and warm stone — representing the three service pillars. A brass pen rests diagonally across the nearest binder. In the background, a glass of water and the edge of a conference room window are softly out of focus. The composition is minimal and considered — the binders represent structure, governance, and organisation. f/2.8, 50mm lens. Warm tones — walnut, brass, emerald, charcoal. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h4 id="technical-engineering-page-servicesengineering">─── TECHNICAL / ENGINEERING PAGE (<code>/services/engineering</code>) ───</h4><hr>
-<h3 id="h-s10-technical-approach-section">H-S10 · Technical — Approach Section</h3><p><strong>File</strong>: <code>public/images/sections/tech-approach.webp</code>
+<blockquote>
+<p>Editorial photograph of three neatly arranged hardback binders on a polished walnut conference table, shot from slightly above. Each binder has a different coloured spine — emerald green, charcoal, and warm stone — representing the three service pillars. A brass pen rests diagonally across the nearest binder. In the background, a glass of water and the edge of a conference room window are softly out of focus. The composition is minimal and considered — the binders represent structure, governance, and organisation. f/2.8, 50mm lens. Warm tones — walnut, brass, emerald, charcoal. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h4 id="technical-engineering-page-servicesengineering">─── TECHNICAL / ENGINEERING PAGE (<code>/services/engineering</code>) ───</h4>
+<hr />
+<h3 id="h-s10-technical-approach-section">H-S10 · Technical — Approach Section</h3>
+<p><strong>File</strong>: <code>public/images/sections/tech-approach.webp</code>
 <strong>Section</strong>: &quot;Disciplines&quot; — four &quot;from → to&quot; transformation statements
 <strong>Current state</strong>: Text-only transformation arrows. No visual element.
 <strong>Placement</strong>: Accent image beside or above the transformation grid.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial photograph of an engineer&#39;s workbench showing a transition from old to new. On the left, a weathered mechanical pressure gauge with a brass bezel and analogue needle. On the right, a modern digital sensor with a small LED screen showing an abstract readout. Between them, a technician&#39;s hand reaches toward the digital sensor, symbolising the transition from reactive to predictive maintenance. The bench surface is clean grey steel. Warm task lighting from above. f/2.0, 85mm lens. Warm metallic tones — brass, steel, copper. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="h-s11-technical-capital-projects">H-S11 · Technical — Capital Projects</h3><p><strong>File</strong>: <code>public/images/sections/capital-projects.webp</code>
+<blockquote>
+<p>Editorial photograph of an engineer's workbench showing a transition from old to new. On the left, a weathered mechanical pressure gauge with a brass bezel and analogue needle. On the right, a modern digital sensor with a small LED screen showing an abstract readout. Between them, a technician's hand reaches toward the digital sensor, symbolising the transition from reactive to predictive maintenance. The bench surface is clean grey steel. Warm task lighting from above. f/2.0, 85mm lens. Warm metallic tones — brass, steel, copper. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="h-s11-technical-capital-projects">H-S11 · Technical — Capital Projects</h3>
+<p><strong>File</strong>: <code>public/images/sections/capital-projects.webp</code>
 <strong>Section</strong>: &quot;Capital Projects&quot; — five numbered delivery steps
 <strong>Current state</strong>: Text-only numbered list.
 <strong>Placement</strong>: Accent image above the numbered list.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial photograph of an architectural scale model of a commercial building on a clean white desk, photographed from a three-quarter angle. The model is made of white card and clear acrylic, showing floor levels and MEP service routes in thin coloured threads (green, copper, blue). An architect&#39;s hand with a brass compass points to a detail on the model. Warm directional desk lamp light creates dramatic shadows. Blueprint paper is visible underneath the model. f/2.8, 50mm lens. White, brass, warm light. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h4 id="workplace-page-servicesworkplace">─── WORKPLACE PAGE (<code>/services/workplace</code>) ───</h4><hr>
-<h3 id="h-s12-workplace-experience-section">H-S12 · Workplace — Experience Section</h3><p><strong>File</strong>: <code>public/images/sections/workplace-experience.webp</code>
+<blockquote>
+<p>Editorial photograph of an architectural scale model of a commercial building on a clean white desk, photographed from a three-quarter angle. The model is made of white card and clear acrylic, showing floor levels and MEP service routes in thin coloured threads (green, copper, blue). An architect's hand with a brass compass points to a detail on the model. Warm directional desk lamp light creates dramatic shadows. Blueprint paper is visible underneath the model. f/2.8, 50mm lens. White, brass, warm light. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h4 id="workplace-page-servicesworkplace">─── WORKPLACE PAGE (<code>/services/workplace</code>) ───</h4>
+<hr />
+<h3 id="h-s12-workplace-experience-section">H-S12 · Workplace — Experience Section</h3>
+<p><strong>File</strong>: <code>public/images/sections/workplace-experience.webp</code>
 <strong>Section</strong>: &quot;Experience&quot; — dark slab about why workplace support matters
 <strong>Current state</strong>: Text on dark background with stat metrics, no imagery.
 <strong>Placement</strong>: Already a dark slab — consider a subtle background texture image.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Abstract, atmospheric photograph of a modern office corridor at night with motion blur. A lone figure walks through a long, glass-walled corridor — rendered as a ghostly blur from a long exposure. Fixed elements are sharp: brass handrails, polished stone floor, recessed ceiling lights creating warm pools. The motion blur communicates &quot;the unseen flow of a productive workplace.&quot; Very cinematic, moody. f/8.0, 35mm lens, 1-second exposure. Warm amber and cool blue tones. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h4 id="hospitality-page-serviceshospitality">─── HOSPITALITY PAGE (<code>/services/hospitality</code>) ───</h4><hr>
-<h3 id="h-s13-hospitality-sectors-section">H-S13 · Hospitality — Sectors Section</h3><p><strong>File</strong>: <code>public/images/sections/hospitality-sectors.webp</code>
+<blockquote>
+<p>Abstract, atmospheric photograph of a modern office corridor at night with motion blur. A lone figure walks through a long, glass-walled corridor — rendered as a ghostly blur from a long exposure. Fixed elements are sharp: brass handrails, polished stone floor, recessed ceiling lights creating warm pools. The motion blur communicates &quot;the unseen flow of a productive workplace.&quot; Very cinematic, moody. f/8.0, 35mm lens, 1-second exposure. Warm amber and cool blue tones. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h4 id="hospitality-page-serviceshospitality">─── HOSPITALITY PAGE (<code>/services/hospitality</code>) ───</h4>
+<hr />
+<h3 id="h-s13-hospitality-sectors-section">H-S13 · Hospitality — Sectors Section</h3>
+<p><strong>File</strong>: <code>public/images/sections/hospitality-sectors.webp</code>
 <strong>Section</strong>: &quot;Sectors&quot; — six numbered sector types (corporate, hotels, hospitals, etc.)
 <strong>Current state</strong>: Text-only numbered list.
 <strong>Placement</strong>: Accent image above the sector list.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial aerial photograph of a luxury hotel swimming pool in Ghana, shot from directly above. The pool is a clean rectangle of turquoise water with a single swimmer doing a lap, creating a trailing wake pattern. Surrounding the pool: white sun loungers with charcoal cushions arranged in precise rows, a bar area with a brass railing, and lush tropical landscaping — palms, frangipani, bougainvillea. The ground surface is cream natural stone. Everything is immaculate and orderly. The composition communicates &quot;hospitality at scale, from corporate floors to five-star suites.&quot; f/5.6, 24mm drone lens. Turquoise, cream, green, warm stone. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h4 id="specialist-bespoke-page-servicesconstruction">─── SPECIALIST &amp; BESPOKE PAGE (<code>/services/construction</code>) ───</h4><hr>
-<h3 id="h-s14-specialist-build-my-home-section">H-S14 · Specialist — Build My Home Section</h3><p><strong>File</strong>: <code>public/images/sections/bmhfm.webp</code>
+<blockquote>
+<p>Editorial aerial photograph of a luxury hotel swimming pool in Ghana, shot from directly above. The pool is a clean rectangle of turquoise water with a single swimmer doing a lap, creating a trailing wake pattern. Surrounding the pool: white sun loungers with charcoal cushions arranged in precise rows, a bar area with a brass railing, and lush tropical landscaping — palms, frangipani, bougainvillea. The ground surface is cream natural stone. Everything is immaculate and orderly. The composition communicates &quot;hospitality at scale, from corporate floors to five-star suites.&quot; f/5.6, 24mm drone lens. Turquoise, cream, green, warm stone. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h4 id="specialist-amp-bespoke-page-servicesconstruction">─── SPECIALIST &amp; BESPOKE PAGE (<code>/services/construction</code>) ───</h4>
+<hr />
+<h3 id="h-s14-specialist-build-my-home-section">H-S14 · Specialist — Build My Home Section</h3>
+<p><strong>File</strong>: <code>public/images/sections/bmhfm.webp</code>
 <strong>Section</strong>: &quot;Build My Home&quot; — dark section with Cormorant Garamond typography
 <strong>Current state</strong>: Text on dark background, no imagery.
 <strong>Placement</strong>: A subtle background image or accent image within the grid.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Cinematic dusk photograph of a contemporary luxury villa under construction in Ghana — nearly complete. The structure has clean rendered walls, dark timber window frames, and a flat roof with concealed drainage. Through one large window opening (no glass yet), warm construction lighting glows from inside, illuminating exposed ceiling timbers. A few finishing materials are neatly stacked beside the entrance — wrapped marble slabs, boxed brass fixtures. The garden is rough-graded but a landscape architect&#39;s stake-and-string layout is visible, hinting at what&#39;s to come. The sky is deep indigo with an amber horizon line. The mood is &quot;a home being born — carefully, by invitation.&quot; f/2.8, 35mm lens. Warm construction light against cool dusk sky. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="h-s15-specialist-bespoke-engagements">H-S15 · Specialist — Bespoke Engagements</h3><p><strong>File</strong>: <code>public/images/sections/bespoke.webp</code>
+<blockquote>
+<p>Cinematic dusk photograph of a contemporary luxury villa under construction in Ghana — nearly complete. The structure has clean rendered walls, dark timber window frames, and a flat roof with concealed drainage. Through one large window opening (no glass yet), warm construction lighting glows from inside, illuminating exposed ceiling timbers. A few finishing materials are neatly stacked beside the entrance — wrapped marble slabs, boxed brass fixtures. The garden is rough-graded but a landscape architect's stake-and-string layout is visible, hinting at what's to come. The sky is deep indigo with an amber horizon line. The mood is &quot;a home being born — carefully, by invitation.&quot; f/2.8, 35mm lens. Warm construction light against cool dusk sky. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="h-s15-specialist-bespoke-engagements">H-S15 · Specialist — Bespoke Engagements</h3>
+<p><strong>File</strong>: <code>public/images/sections/bespoke.webp</code>
 <strong>Section</strong>: &quot;Bespoke Engagements&quot; — three engagement type blocks
 <strong>Current state</strong>: Text-only discipline blocks.
 <strong>Placement</strong>: Single accent image above the engagement blocks.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial photograph of the interior of a heritage diplomatic residence — a restored colonial-era room with high ceilings, original timber shutters, and freshly plastered walls painted in warm off-white. A crystal chandelier hangs from a restored ceiling medallion. The polished dark timber floor reflects the chandelier light. In one corner, a conservator&#39;s toolkit sits neatly on a drop cloth — soft brushes, small jars of pigment, a magnifying glass — suggesting careful restoration in progress. The room is empty of furniture, emphasising the architecture. Warm afternoon light streams through the shuttered windows in dramatic parallel bars. f/2.8, 24mm lens. Warm cream, timber, and amber tones. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h4 id="about-page-about">─── ABOUT PAGE (<code>/about</code>) ───</h4><hr>
-<h3 id="h-s16-about-origins">H-S16 · About — Origins</h3><p><strong>File</strong>: <code>public/images/sections/about-origins.webp</code>
+<blockquote>
+<p>Editorial photograph of the interior of a heritage diplomatic residence — a restored colonial-era room with high ceilings, original timber shutters, and freshly plastered walls painted in warm off-white. A crystal chandelier hangs from a restored ceiling medallion. The polished dark timber floor reflects the chandelier light. In one corner, a conservator's toolkit sits neatly on a drop cloth — soft brushes, small jars of pigment, a magnifying glass — suggesting careful restoration in progress. The room is empty of furniture, emphasising the architecture. Warm afternoon light streams through the shuttered windows in dramatic parallel bars. f/2.8, 24mm lens. Warm cream, timber, and amber tones. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h4 id="about-page-about">─── ABOUT PAGE (<code>/about</code>) ───</h4>
+<hr />
+<h3 id="h-s16-about-origins">H-S16 · About — Origins</h3>
+<p><strong>File</strong>: <code>public/images/sections/about-origins.webp</code>
 <strong>Section</strong>: &quot;Origins&quot; — two paragraphs about UK/Ghana dual identity
 <strong>Current state</strong>: Text-only on white.
 <strong>Placement</strong>: Accent image between heading and text, or beside text in a split layout.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial split-composition photograph — a diptych in one frame. Left half: a detail of a British engineering standard plaque on a piece of industrial equipment — brass, embossed, slightly worn. Right half: the hand of a Ghanaian technician in clean workwear adjusting the same type of equipment, but new and freshly installed. The two halves are separated by a thin brass-coloured line. The image communicates &quot;two cultures, one standard&quot; without any text. f/2.8, 50mm lens. Warm brass and industrial tones. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-<h3 id="h-s17-about-how-we-engage">H-S17 · About — How We Engage</h3><p><strong>File</strong>: <code>public/images/sections/about-engage.webp</code>
+<blockquote>
+<p>Editorial split-composition photograph — a diptych in one frame. Left half: a detail of a British engineering standard plaque on a piece of industrial equipment — brass, embossed, slightly worn. Right half: the hand of a Ghanaian technician in clean workwear adjusting the same type of equipment, but new and freshly installed. The two halves are separated by a thin brass-coloured line. The image communicates &quot;two cultures, one standard&quot; without any text. f/2.8, 50mm lens. Warm brass and industrial tones. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<h3 id="h-s17-about-how-we-engage">H-S17 · About — How We Engage</h3>
+<p><strong>File</strong>: <code>public/images/sections/about-engage.webp</code>
 <strong>Section</strong>: &quot;How We Engage&quot; — five numbered engagement steps
 <strong>Current state</strong>: Text-only numbered list.
 <strong>Placement</strong>: Accent image above the numbered list.</p>
 <p><strong>Prompt</strong>:</p>
-<blockquote><p>Editorial photograph of a professional handshake between two people at a property entrance. A senior Black man in a fitted blazer shakes hands with a client (seen from behind). They stand at the entrance of a modern commercial building — glass doors, polished stone threshold, a brass building number plate on the wall. The handshake is firm and professional, caught naturally, not staged. Warm afternoon light falls on the scene. The building interior is visible through the glass, showing a clean, well-maintained lobby. f/2.8, 50mm lens. Warm professional tones. No text, no logos. 16:9 landscape.</p>
-</blockquote><hr>
-
-<section class="he-section" id="part-h-summary-white-space-audit">
-  <div class="he-section__num">10 · ━━━ PART H SUMMARY: WHITE-SPACE AUDIT ━━━</div>
-  <h2 class="he-section__title">━━━ PART H SUMMARY: WHITE-SPACE AUDIT ━━━</h2><h3 id="complete-section-by-section-status-across-all-pages">Complete section-by-section status across all pages:</h3><table>
+<blockquote>
+<p>Editorial photograph of a professional handshake between two people at a property entrance. A senior Black man in a fitted blazer shakes hands with a client (seen from behind). They stand at the entrance of a modern commercial building — glass doors, polished stone threshold, a brass building number plate on the wall. The handshake is firm and professional, caught naturally, not staged. Warm afternoon light falls on the scene. The building interior is visible through the glass, showing a clean, well-maintained lobby. f/2.8, 50mm lens. Warm professional tones. No text, no logos. 16:9 landscape.</p>
+</blockquote>
+<hr />
+<section class="he-section" id="part-h-summary-white-space-audit"><div class="he-section__num">10 · ━━━ PART H SUMMARY: WHITE-SPACE AUDIT ━━━</div><h2 class="he-section__title">━━━ PART H SUMMARY: WHITE-SPACE AUDIT ━━━</h2></section>
+<h3 id="complete-section-by-section-status-across-all-pages">Complete section-by-section status across all pages:</h3>
+<table>
 <thead>
-<tr>
-<th>Page</th>
-<th>Section</th>
-<th>Current Status</th>
-<th>Image Needed?</th>
-<th>Image ID</th>
-</tr>
+<tr><th>Page</th><th>Section</th><th>Current Status</th><th>Image Needed?</th><th>Image ID</th></tr>
 </thead>
-<tbody><tr>
-<td><strong>Homepage</strong></td>
-<td>Overview (Hero)</td>
-<td>✅ Has image</td>
-<td>No</td>
-<td>H-01</td>
-</tr>
-<tr>
-<td></td>
-<td>Pillars (Service Strip)</td>
-<td>Text-only</td>
-<td>No — by design</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Foundations</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S01</td>
-</tr>
-<tr>
-<td></td>
-<td>Approach (Three Pillars)</td>
-<td>✅ Has images</td>
-<td>No</td>
-<td>S-01/02/03</td>
-</tr>
-<tr>
-<td></td>
-<td>The Difference (Quote)</td>
-<td>Dark slab</td>
-<td>No — by design</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Commitments</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S04</td>
-</tr>
-<tr>
-<td></td>
-<td>Mission &amp; Vision</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S05</td>
-</tr>
-<tr>
-<td></td>
-<td>Updates</td>
-<td>Text rows</td>
-<td>No — by design</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Connect (CTA)</td>
-<td>⬜ Light grey</td>
-<td><strong>Optional</strong></td>
-<td>H-S07</td>
-</tr>
-<tr>
-<td><strong>IFM</strong></td>
-<td>Hero</td>
-<td>✅ Has image</td>
-<td>No</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>IFM Advantage</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S08</td>
-</tr>
-<tr>
-<td></td>
-<td>Three Pillars</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S09</td>
-</tr>
-<tr>
-<td></td>
-<td>Engagement</td>
-<td>Dark slab</td>
-<td>No — by design</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Assessment</td>
-<td>Dark slab</td>
-<td>No — by design</td>
-<td>—</td>
-</tr>
-<tr>
-<td><strong>Technical</strong></td>
-<td>Hero</td>
-<td>✅ Has image</td>
-<td>No</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Disciplines (Approach)</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S10</td>
-</tr>
-<tr>
-<td></td>
-<td>Core Disciplines</td>
-<td>✅ Has images</td>
-<td>Needs 2 more</td>
-<td>C-01, C-02</td>
-</tr>
-<tr>
-<td></td>
-<td>Resilience (Asset Intel)</td>
-<td>Dark slab</td>
-<td>No — by design</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Capital Projects</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S11</td>
-</tr>
-<tr>
-<td></td>
-<td>Compliance (Delivery)</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td>No — short CTA</td>
-<td>—</td>
-</tr>
-<tr>
-<td><strong>Workplace</strong></td>
-<td>Hero</td>
-<td>✅ Has image</td>
-<td>No</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Disciplines</td>
-<td>✅ Has image</td>
-<td>Needs 1 more</td>
-<td>C-03</td>
-</tr>
-<tr>
-<td></td>
-<td>Experience (Why It Matters)</td>
-<td>Dark slab</td>
-<td><strong>Optional</strong></td>
-<td>H-S12</td>
-</tr>
-<tr>
-<td></td>
-<td>Programmes</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td>No — short CTA</td>
-<td>—</td>
-</tr>
-<tr>
-<td><strong>Hospitality</strong></td>
-<td>Hero</td>
-<td>✅ Has image</td>
-<td>No</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Programmes</td>
-<td>✅ Has images</td>
-<td>Needs 2 more</td>
-<td>C-04, C-05</td>
-</tr>
-<tr>
-<td></td>
-<td>The RG Standard</td>
-<td>Dark slab</td>
-<td>No — by design</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Sectors</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S13</td>
-</tr>
-<tr>
-<td><strong>EV</strong></td>
-<td>Hero</td>
-<td>✅ Has image</td>
-<td>No</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Capability</td>
-<td>✅ Has image</td>
-<td>Needs 1 more</td>
-<td>C-06</td>
-</tr>
-<tr>
-<td></td>
-<td>The Transition</td>
-<td>Dark slab</td>
-<td>No — by design</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Strategic Note</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td>No — short CTA</td>
-<td>—</td>
-</tr>
-<tr>
-<td><strong>Specialist</strong></td>
-<td>Hero</td>
-<td>✅ Has image</td>
-<td>No</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Build My Home</td>
-<td>Dark section</td>
-<td><strong>Optional</strong></td>
-<td>H-S14</td>
-</tr>
-<tr>
-<td></td>
-<td>Bespoke Engagements</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S15</td>
-</tr>
-<tr>
-<td></td>
-<td>By Conversation</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td>No — short CTA</td>
-<td>—</td>
-</tr>
-<tr>
-<td><strong>About</strong></td>
-<td>Hero</td>
-<td>✅ Has image</td>
-<td>No</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>Origins</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S16</td>
-</tr>
-<tr>
-<td></td>
-<td>Principles</td>
-<td>Dark slab</td>
-<td>No — by design</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td>How We Engage</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td><strong>Yes</strong></td>
-<td>H-S17</td>
-</tr>
-<tr>
-<td></td>
-<td>Contact</td>
-<td>⬜ <strong>BLANK</strong></td>
-<td>No — has address info</td>
-<td>—</td>
-</tr>
-</tbody></table>
-<hr>
-
-<section class="he-section" id="generation-priority">
-  <div class="he-section__num">11 · ━━━ GENERATION PRIORITY ━━━</div>
-  <h2 class="he-section__title">━━━ GENERATION PRIORITY ━━━</h2><h3 id="priority-1-service-images-all-done">Priority 1 — Service images ✅ ALL DONE</h3><table>
+<tbody>
+<tr><td><strong>Homepage</strong></td><td>Overview (Hero)</td><td>✅ Has image</td><td>No</td><td>H-01</td></tr>
+<tr><td></td><td>Pillars (Service Strip)</td><td>Text-only</td><td>No — by design</td><td>—</td></tr>
+<tr><td></td><td>Foundations</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S01</td></tr>
+<tr><td></td><td>Approach (Three Pillars)</td><td>✅ Has images</td><td>No</td><td>S-01/02/03</td></tr>
+<tr><td></td><td>The Difference (Quote)</td><td>Dark slab</td><td>No — by design</td><td>—</td></tr>
+<tr><td></td><td>Commitments</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S04</td></tr>
+<tr><td></td><td>Mission &amp; Vision</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S05</td></tr>
+<tr><td></td><td>Updates</td><td>Text rows</td><td>No — by design</td><td>—</td></tr>
+<tr><td></td><td>Connect (CTA)</td><td>⬜ Light grey</td><td><strong>Optional</strong></td><td>H-S07</td></tr>
+<tr><td><strong>IFM</strong></td><td>Hero</td><td>✅ Has image</td><td>No</td><td>—</td></tr>
+<tr><td></td><td>IFM Advantage</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S08</td></tr>
+<tr><td></td><td>Three Pillars</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S09</td></tr>
+<tr><td></td><td>Engagement</td><td>Dark slab</td><td>No — by design</td><td>—</td></tr>
+<tr><td></td><td>Assessment</td><td>Dark slab</td><td>No — by design</td><td>—</td></tr>
+<tr><td><strong>Technical</strong></td><td>Hero</td><td>✅ Has image</td><td>No</td><td>—</td></tr>
+<tr><td></td><td>Disciplines (Approach)</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S10</td></tr>
+<tr><td></td><td>Core Disciplines</td><td>✅ Has images</td><td>Needs 2 more</td><td>C-01, C-02</td></tr>
+<tr><td></td><td>Resilience (Asset Intel)</td><td>Dark slab</td><td>No — by design</td><td>—</td></tr>
+<tr><td></td><td>Capital Projects</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S11</td></tr>
+<tr><td></td><td>Compliance (Delivery)</td><td>⬜ <strong>BLANK</strong></td><td>No — short CTA</td><td>—</td></tr>
+<tr><td><strong>Workplace</strong></td><td>Hero</td><td>✅ Has image</td><td>No</td><td>—</td></tr>
+<tr><td></td><td>Disciplines</td><td>✅ Has image</td><td>Needs 1 more</td><td>C-03</td></tr>
+<tr><td></td><td>Experience (Why It Matters)</td><td>Dark slab</td><td><strong>Optional</strong></td><td>H-S12</td></tr>
+<tr><td></td><td>Programmes</td><td>⬜ <strong>BLANK</strong></td><td>No — short CTA</td><td>—</td></tr>
+<tr><td><strong>Hospitality</strong></td><td>Hero</td><td>✅ Has image</td><td>No</td><td>—</td></tr>
+<tr><td></td><td>Programmes</td><td>✅ Has images</td><td>Needs 2 more</td><td>C-04, C-05</td></tr>
+<tr><td></td><td>The RG Standard</td><td>Dark slab</td><td>No — by design</td><td>—</td></tr>
+<tr><td></td><td>Sectors</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S13</td></tr>
+<tr><td><strong>EV</strong></td><td>Hero</td><td>✅ Has image</td><td>No</td><td>—</td></tr>
+<tr><td></td><td>Capability</td><td>✅ Has image</td><td>Needs 1 more</td><td>C-06</td></tr>
+<tr><td></td><td>The Transition</td><td>Dark slab</td><td>No — by design</td><td>—</td></tr>
+<tr><td></td><td>Strategic Note</td><td>⬜ <strong>BLANK</strong></td><td>No — short CTA</td><td>—</td></tr>
+<tr><td><strong>Specialist</strong></td><td>Hero</td><td>✅ Has image</td><td>No</td><td>—</td></tr>
+<tr><td></td><td>Build My Home</td><td>Dark section</td><td><strong>Optional</strong></td><td>H-S14</td></tr>
+<tr><td></td><td>Bespoke Engagements</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S15</td></tr>
+<tr><td></td><td>By Conversation</td><td>⬜ <strong>BLANK</strong></td><td>No — short CTA</td><td>—</td></tr>
+<tr><td><strong>About</strong></td><td>Hero</td><td>✅ Has image</td><td>No</td><td>—</td></tr>
+<tr><td></td><td>Origins</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S16</td></tr>
+<tr><td></td><td>Principles</td><td>Dark slab</td><td>No — by design</td><td>—</td></tr>
+<tr><td></td><td>How We Engage</td><td>⬜ <strong>BLANK</strong></td><td><strong>Yes</strong></td><td>H-S17</td></tr>
+<tr><td></td><td>Contact</td><td>⬜ <strong>BLANK</strong></td><td>No — has address info</td><td>—</td></tr>
+</tbody>
+</table>
+<hr />
+<section class="he-section" id="generation-priority"><div class="he-section__num">11 · ━━━ GENERATION PRIORITY ━━━</div><h2 class="he-section__title">━━━ GENERATION PRIORITY ━━━</h2></section>
+<h3 id="priority-1-service-images-all-done">Priority 1 — Service images ✅ ALL DONE</h3>
+<table>
 <thead>
-<tr>
-<th>#</th>
-<th>Image ID</th>
-<th>File</th>
-<th>Page</th>
-<th>Status</th>
-</tr>
+<tr><th>#</th><th>Image ID</th><th>File</th><th>Page</th><th>Status</th></tr>
 </thead>
-<tbody><tr>
-<td>1</td>
-<td>C-01</td>
-<td><code>chiller-plant.webp</code></td>
-<td>Technical — Discipline 01</td>
-<td>✅ Generated &amp; refreshed</td>
-</tr>
-<tr>
-<td>2</td>
-<td>C-02</td>
-<td><code>bms-dashboard.webp</code></td>
-<td>Technical — Discipline 04</td>
-<td>✅ Generated &amp; refreshed</td>
-</tr>
-<tr>
-<td>3</td>
-<td>C-03</td>
-<td><code>breakout-area.webp</code></td>
-<td>Workplace — Service 04</td>
-<td>✅ Generated &amp; refreshed</td>
-</tr>
-<tr>
-<td>4</td>
-<td>C-04</td>
-<td><code>housekeeper-linen.webp</code></td>
-<td>Hospitality — Programme 01</td>
-<td>✅ Generated &amp; refreshed</td>
-</tr>
-<tr>
-<td>5</td>
-<td>C-05</td>
-<td><code>turndown-service.webp</code></td>
-<td>Hospitality — Programme 04</td>
-<td>✅ Generated &amp; refreshed</td>
-</tr>
-<tr>
-<td>6</td>
-<td>C-06</td>
-<td><code>ev-charging-bay.webp</code></td>
-<td>EV — Pillar 01</td>
-<td>✅ Generated &amp; refreshed</td>
-</tr>
-</tbody></table>
-<h3 id="priority-2-hero-backgrounds-all-done">Priority 2 — Hero backgrounds ✅ ALL DONE</h3><table>
+<tbody>
+<tr><td>1</td><td>C-01</td><td><code>chiller-plant.webp</code></td><td>Technical — Discipline 01</td><td>✅ Generated &amp; refreshed</td></tr>
+<tr><td>2</td><td>C-02</td><td><code>bms-dashboard.webp</code></td><td>Technical — Discipline 04</td><td>✅ Generated &amp; refreshed</td></tr>
+<tr><td>3</td><td>C-03</td><td><code>breakout-area.webp</code></td><td>Workplace — Service 04</td><td>✅ Generated &amp; refreshed</td></tr>
+<tr><td>4</td><td>C-04</td><td><code>housekeeper-linen.webp</code></td><td>Hospitality — Programme 01</td><td>✅ Generated &amp; refreshed</td></tr>
+<tr><td>5</td><td>C-05</td><td><code>turndown-service.webp</code></td><td>Hospitality — Programme 04</td><td>✅ Generated &amp; refreshed</td></tr>
+<tr><td>6</td><td>C-06</td><td><code>ev-charging-bay.webp</code></td><td>EV — Pillar 01</td><td>✅ Generated &amp; refreshed</td></tr>
+</tbody>
+</table>
+<h3 id="priority-2-hero-backgrounds-all-done">Priority 2 — Hero backgrounds ✅ ALL DONE</h3>
+<table>
 <thead>
-<tr>
-<th>#</th>
-<th>Image ID</th>
-<th>File</th>
-<th>Page</th>
-<th>Status</th>
-</tr>
+<tr><th>#</th><th>Image ID</th><th>File</th><th>Page</th><th>Status</th></tr>
 </thead>
-<tbody><tr>
-<td>7</td>
-<td>H-02</td>
-<td><code>hero-ifm.webp</code></td>
-<td>IFM</td>
-<td>✅ Exists (136 KB)</td>
-</tr>
-<tr>
-<td>8</td>
-<td>H-04</td>
-<td><code>hero-workplace.webp</code></td>
-<td>Workplace</td>
-<td>✅ Exists (87 KB)</td>
-</tr>
-<tr>
-<td>9</td>
-<td>H-05</td>
-<td><code>hero-hospitality.webp</code></td>
-<td>Hospitality</td>
-<td>✅ Regenerated (75 KB)</td>
-</tr>
-<tr>
-<td>10</td>
-<td>H-06</td>
-<td><code>hero-ev.webp</code></td>
-<td>EV &amp; Automotive</td>
-<td>✅ Exists (151 KB)</td>
-</tr>
-<tr>
-<td>11</td>
-<td>H-07</td>
-<td><code>hero-specialist.webp</code></td>
-<td>Specialist &amp; Bespoke</td>
-<td>✅ Exists (128 KB)</td>
-</tr>
-<tr>
-<td>12</td>
-<td>H-08</td>
-<td><code>hero-about.webp</code></td>
-<td>About</td>
-<td>✅ Exists (165 KB)</td>
-</tr>
-</tbody></table>
-<h3 id="priority-3-supplementary-heroes-all-done">Priority 3 — Supplementary heroes ✅ ALL DONE</h3><table>
+<tbody>
+<tr><td>7</td><td>H-02</td><td><code>hero-ifm.webp</code></td><td>IFM</td><td>✅ Exists (136 KB)</td></tr>
+<tr><td>8</td><td>H-04</td><td><code>hero-workplace.webp</code></td><td>Workplace</td><td>✅ Exists (87 KB)</td></tr>
+<tr><td>9</td><td>H-05</td><td><code>hero-hospitality.webp</code></td><td>Hospitality</td><td>✅ Regenerated (75 KB)</td></tr>
+<tr><td>10</td><td>H-06</td><td><code>hero-ev.webp</code></td><td>EV &amp; Automotive</td><td>✅ Exists (151 KB)</td></tr>
+<tr><td>11</td><td>H-07</td><td><code>hero-specialist.webp</code></td><td>Specialist &amp; Bespoke</td><td>✅ Exists (128 KB)</td></tr>
+<tr><td>12</td><td>H-08</td><td><code>hero-about.webp</code></td><td>About</td><td>✅ Exists (165 KB)</td></tr>
+</tbody>
+</table>
+<h3 id="priority-3-supplementary-heroes-all-done">Priority 3 — Supplementary heroes ✅ ALL DONE</h3>
+<table>
 <thead>
-<tr>
-<th>#</th>
-<th>Image ID</th>
-<th>File</th>
-<th>Page</th>
-<th>Status</th>
-</tr>
+<tr><th>#</th><th>Image ID</th><th>File</th><th>Page</th><th>Status</th></tr>
 </thead>
-<tbody><tr>
-<td>13</td>
-<td>H-09</td>
-<td><code>hero-services.webp</code></td>
-<td>Services Index</td>
-<td>✅ Exists (169 KB)</td>
-</tr>
-<tr>
-<td>14</td>
-<td>H-10</td>
-<td><code>hero-contact.webp</code></td>
-<td>Contact</td>
-<td>✅ Regenerated (49 KB)</td>
-</tr>
-<tr>
-<td>15</td>
-<td>H-11</td>
-<td><code>hero-faqs.webp</code></td>
-<td>FAQs</td>
-<td>✅ Exists (95 KB)</td>
-</tr>
-<tr>
-<td>16</td>
-<td>D-01</td>
-<td><code>hero-discovery.webp</code></td>
-<td>Discovery</td>
-<td>✅ Exists (165 KB)</td>
-</tr>
-<tr>
-<td>17</td>
-<td>D-02</td>
-<td><code>hero-signin.webp</code></td>
-<td>Sign In</td>
-<td>✅ Exists (104 KB)</td>
-</tr>
-</tbody></table>
-<h3 id="priority-4-section-accent-images-all-done">Priority 4 — Section accent images ✅ ALL DONE</h3><table>
+<tbody>
+<tr><td>13</td><td>H-09</td><td><code>hero-services.webp</code></td><td>Services Index</td><td>✅ Exists (169 KB)</td></tr>
+<tr><td>14</td><td>H-10</td><td><code>hero-contact.webp</code></td><td>Contact</td><td>✅ Regenerated (49 KB)</td></tr>
+<tr><td>15</td><td>H-11</td><td><code>hero-faqs.webp</code></td><td>FAQs</td><td>✅ Exists (95 KB)</td></tr>
+<tr><td>16</td><td>D-01</td><td><code>hero-discovery.webp</code></td><td>Discovery</td><td>✅ Exists (165 KB)</td></tr>
+<tr><td>17</td><td>D-02</td><td><code>hero-signin.webp</code></td><td>Sign In</td><td>✅ Exists (104 KB)</td></tr>
+</tbody>
+</table>
+<h3 id="priority-4-section-accent-images-all-done">Priority 4 — Section accent images ✅ ALL DONE</h3>
+<table>
 <thead>
-<tr>
-<th>#</th>
-<th>Image ID</th>
-<th>File</th>
-<th>Section</th>
-<th>Status</th>
-</tr>
+<tr><th>#</th><th>Image ID</th><th>File</th><th>Section</th><th>Status</th></tr>
 </thead>
-<tbody><tr>
-<td>18</td>
-<td>H-S01</td>
-<td><code>sections/foundations.webp</code></td>
-<td>Homepage — Foundations</td>
-<td>✅ Exists (99 KB)</td>
-</tr>
-<tr>
-<td>19</td>
-<td>H-S04</td>
-<td><code>sections/commitments.webp</code></td>
-<td>Homepage — Commitments</td>
-<td>✅ Exists (180 KB)</td>
-</tr>
-<tr>
-<td>20</td>
-<td>H-S05</td>
-<td><code>sections/mission-vision.webp</code></td>
-<td>Homepage — Mission &amp; Vision</td>
-<td>✅ Exists (224 KB)</td>
-</tr>
-<tr>
-<td>21</td>
-<td>H-S07</td>
-<td><code>sections/cta-building.webp</code></td>
-<td>Homepage — CTA Band</td>
-<td>✅ Regenerated (109 KB)</td>
-</tr>
-<tr>
-<td>22</td>
-<td>H-S08</td>
-<td><code>sections/ifm-advantage.webp</code></td>
-<td>IFM — Advantage Grid</td>
-<td>✅ Exists (110 KB)</td>
-</tr>
-<tr>
-<td>23</td>
-<td>H-S09</td>
-<td><code>sections/ifm-pillars.webp</code></td>
-<td>IFM — Three Pillars</td>
-<td>✅ Exists (69 KB)</td>
-</tr>
-<tr>
-<td>24</td>
-<td>H-S10</td>
-<td><code>sections/tech-approach.webp</code></td>
-<td>Technical — Approach</td>
-<td>✅ Exists (102 KB)</td>
-</tr>
-<tr>
-<td>25</td>
-<td>H-S11</td>
-<td><code>sections/capital-projects.webp</code></td>
-<td>Technical — Capital Projects</td>
-<td>✅ Exists (96 KB)</td>
-</tr>
-<tr>
-<td>26</td>
-<td>H-S12</td>
-<td><code>sections/workplace-experience.webp</code></td>
-<td>Workplace — Experience</td>
-<td>✅ Regenerated (81 KB)</td>
-</tr>
-<tr>
-<td>27</td>
-<td>H-S13</td>
-<td><code>sections/hospitality-sectors.webp</code></td>
-<td>Hospitality — Sectors</td>
-<td>✅ Exists (228 KB)</td>
-</tr>
-<tr>
-<td>28</td>
-<td>H-S14</td>
-<td><code>sections/bmhfm.webp</code></td>
-<td>Specialist — Build My Home</td>
-<td>✅ Regenerated (98 KB)</td>
-</tr>
-<tr>
-<td>29</td>
-<td>H-S15</td>
-<td><code>sections/bespoke.webp</code></td>
-<td>Specialist — Bespoke Engagements</td>
-<td>✅ Exists (104 KB)</td>
-</tr>
-<tr>
-<td>30</td>
-<td>H-S16</td>
-<td><code>sections/about-origins.webp</code></td>
-<td>About — Origins</td>
-<td>✅ Exists (131 KB)</td>
-</tr>
-<tr>
-<td>31</td>
-<td>H-S17</td>
-<td><code>sections/about-engage.webp</code></td>
-<td>About — How We Engage</td>
-<td>✅ Regenerated (108 KB)</td>
-</tr>
-</tbody></table>
-<hr>
-<blockquote class="he-pull"><p><strong>Total images</strong>: 31 — <strong>ALL COMPLETE</strong> ✅
+<tbody>
+<tr><td>18</td><td>H-S01</td><td><code>sections/foundations.webp</code></td><td>Homepage — Foundations</td><td>✅ Exists (99 KB)</td></tr>
+<tr><td>19</td><td>H-S04</td><td><code>sections/commitments.webp</code></td><td>Homepage — Commitments</td><td>✅ Exists (180 KB)</td></tr>
+<tr><td>20</td><td>H-S05</td><td><code>sections/mission-vision.webp</code></td><td>Homepage — Mission &amp; Vision</td><td>✅ Exists (224 KB)</td></tr>
+<tr><td>21</td><td>H-S07</td><td><code>sections/cta-building.webp</code></td><td>Homepage — CTA Band</td><td>✅ Regenerated (109 KB)</td></tr>
+<tr><td>22</td><td>H-S08</td><td><code>sections/ifm-advantage.webp</code></td><td>IFM — Advantage Grid</td><td>✅ Exists (110 KB)</td></tr>
+<tr><td>23</td><td>H-S09</td><td><code>sections/ifm-pillars.webp</code></td><td>IFM — Three Pillars</td><td>✅ Exists (69 KB)</td></tr>
+<tr><td>24</td><td>H-S10</td><td><code>sections/tech-approach.webp</code></td><td>Technical — Approach</td><td>✅ Exists (102 KB)</td></tr>
+<tr><td>25</td><td>H-S11</td><td><code>sections/capital-projects.webp</code></td><td>Technical — Capital Projects</td><td>✅ Exists (96 KB)</td></tr>
+<tr><td>26</td><td>H-S12</td><td><code>sections/workplace-experience.webp</code></td><td>Workplace — Experience</td><td>✅ Regenerated (81 KB)</td></tr>
+<tr><td>27</td><td>H-S13</td><td><code>sections/hospitality-sectors.webp</code></td><td>Hospitality — Sectors</td><td>✅ Exists (228 KB)</td></tr>
+<tr><td>28</td><td>H-S14</td><td><code>sections/bmhfm.webp</code></td><td>Specialist — Build My Home</td><td>✅ Regenerated (98 KB)</td></tr>
+<tr><td>29</td><td>H-S15</td><td><code>sections/bespoke.webp</code></td><td>Specialist — Bespoke Engagements</td><td>✅ Exists (104 KB)</td></tr>
+<tr><td>30</td><td>H-S16</td><td><code>sections/about-origins.webp</code></td><td>About — Origins</td><td>✅ Exists (131 KB)</td></tr>
+<tr><td>31</td><td>H-S17</td><td><code>sections/about-engage.webp</code></td><td>About — How We Engage</td><td>✅ Regenerated (108 KB)</td></tr>
+</tbody>
+</table>
+<hr />
+<blockquote class="he-pull">
+<p><strong>Total images</strong>: 31 — <strong>ALL COMPLETE</strong> ✅
 13 images regenerated at higher quality on 2026-05-08. All images exist on disk, are referenced in code, and have been converted to <code>.webp</code> via the pipeline.</p>
 </blockquote>
+
 </main>
 
 <aside class="he-toc" aria-label="On this page">
@@ -1087,7 +671,7 @@
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

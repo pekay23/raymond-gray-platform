@@ -4,20 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Documentation · Raymond Gray Platform</title>
-<link rel="stylesheet" href="./design-tokens.css">
-<link rel="stylesheet" href="./docs.css">
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="docs.css">
 </head>
 <body>
-<div class="he-shell ">
+<div class="he-shell">
 
 <nav class="he-nav">
   <a class="he-nav__brand" href="./index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="./index.html">Index</a>
-    <a href="./architecture/system-overview.html">Architecture</a>
-    <a href="./guides/setup.html">Guides</a>
-    <a href="./audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="./plans/future-plans.html">Plans</a>
+    <a href="./architecture/index.html">Architecture</a>
+    <a href="./guides/index.html">Guides</a>
+    <a href="./plans/index.html">Plans</a>
+    <a href="./audits/index.html">Audits</a>
   </div>
 </nav>
 
@@ -25,273 +25,144 @@
 <header>
   <p class="he-eyebrow">Raymond Gray Platform · docs</p>
   <h1 class="he-title">Documentation</h1>
-  <p class="he-deck">All project documentation, organised by purpose. Markdown sources live in <code>docs/architecture</code>, <code>docs/guides</code>, <code>docs/audits</code>, and <code>docs/plans</code>.</p>
+  
 </header>
 
-<div class="he-kpis">
-  <div class="he-kpi"><div class="he-kpi__value">28</div><div class="he-kpi__label">Generated pages</div></div>
-  <div class="he-kpi"><div class="he-kpi__value">4</div><div class="he-kpi__label">Sections</div></div>
-  <div class="he-kpi"><div class="he-kpi__value">0</div><div class="he-kpi__label">Standalone reports</div></div>
-</div>
+<p class="he-index-summary">35 documents in 5 sections.</p>
+
+<section class="he-index-section" id="top-level">
+  <h2 class="he-index-section__title">Top-level</h2>
+  <ul class="he-linklist">
+<li class="he-linklist__row">
+      <a class="he-linklist__link" href="./CHANGELOG.html">Changelog</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./HANDOFF.html">Raymond Gray Portal — Implementation Status &amp; Handoff</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./KNOWN_ISSUES.html">Known Issues &amp; Workarounds</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./LLM_COUNCIL_FRAMEWORK.html">The LLM Council Framework</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./PORTFOLIO_SUMMARY.html">Raymond Gray Platform — Portfolio Summary</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./README.html">Raymond Gray Platform Documentation</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./SUBDOMAIN_INTAKE_STANDARD.html">Subdomain Intake Standard</a>
+    </li>
+  </ul>
+</section>
 
 <section class="he-index-section" id="architecture">
-  <div class="he-index-section__head">
-    <h2>Architecture</h2>
-    <p class="he-index-section__blurb">System reference — API, database, security.</p>
-  </div>
-  <div class="he-grid">
-    <a class="he-card" href="./architecture/ARCHITECTURE.html">
-      <div class="he-card__eyebrow">Architecture</div>
-      <h3>System Architecture</h3>
-      <p>Neon remains only as a backup/archive connection through `NEON_DATABASE_URL`.</p>
-      <div class="he-card__meta">
-        <span>docs/architecture/ARCHITECTURE.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./architecture/INFRASTRUCTURE.html">
-      <div class="he-card__eyebrow">Architecture</div>
-      <h3>Infrastructure &amp; Deployment</h3>
-      <p>Key files: - `prisma/schema.prisma`: application schema.</p>
-      <div class="he-card__meta">
-        <span>docs/architecture/INFRASTRUCTURE.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./architecture/PORTAL-ARCHITECTURE-STRATEGIES.html">
-      <div class="he-card__eyebrow">Architecture</div>
-      <h3>Portal Architecture Strategies</h3>
-      <p>This document bridges the high-fidelity UI system defined in `PORTAL-UI-SYSTEM.md` with the technical architecture strategies optimized for performance, scalability, and maintainab</p>
-      <div class="he-card__meta">
-        <span>docs/architecture/PORTAL-ARCHITECTURE-STRATEGIES.md</span>
-      </div>
-    </a>
-  </div>
+  <h2 class="he-index-section__title"><a href="./architecture/index.html">Architecture</a> <span class="he-linklist__meta">3</span></h2>
+  <ul class="he-linklist">
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./architecture/ARCHITECTURE.html">System Architecture</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./architecture/INFRASTRUCTURE.html">Infrastructure &amp; Deployment</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./architecture/PORTAL-ARCHITECTURE-STRATEGIES.html">Portal Architecture Strategies</a>
+    </li>
+  </ul>
 </section>
 
 <section class="he-index-section" id="guides">
-  <div class="he-index-section__head">
-    <h2>Guides</h2>
-    <p class="he-index-section__blurb">Operational how-tos — setup, deployment, handover.</p>
-  </div>
-  <div class="he-grid">
-    <a class="he-card" href="./guides/ANTIGRAVITY-TROUBLESHOOTING.html">
-      <div class="he-card__eyebrow">Guides</div>
-      <h3>Antigravity Chat Recovery &amp; Troubleshooting</h3>
-      <p>Guide for diagnosing and resolving missing chat sessions in the Antigravity AI coding assistant (VS Code extension).</p>
-      <div class="he-card__meta">
-        <span>docs/guides/ANTIGRAVITY-TROUBLESHOOTING.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./guides/CONTRIBUTING.html">
-      <div class="he-card__eyebrow">Guides</div>
-      <h3>Contributing to Raymond Gray Platform</h3>
-      <p></p>
-      <div class="he-card__meta">
-        <span>docs/guides/CONTRIBUTING.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./guides/DESIGN-TOKENS.html">
-      <div class="he-card__eyebrow">Guides</div>
-      <h3>Design Tokens: Raymond Gray Platform</h3>
-      <p>`src/app/globals.css` is the live source of truth for product and marketing tokens.…</p>
-      <div class="he-card__meta">
-        <span>docs/guides/DESIGN-TOKENS.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./guides/DESIGN_SYSTEM.html">
-      <div class="he-card__eyebrow">Guides</div>
-      <h3>Design System</h3>
-      <p>This document defines the live visual rules for Raymond Gray marketing and portal surfaces.</p>
-      <div class="he-card__meta">
-        <span>docs/guides/DESIGN_SYSTEM.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./guides/DEVELOPMENT-GUIDELINES.html">
-      <div class="he-card__eyebrow">Guides</div>
-      <h3>Development Guidelines</h3>
-      <p>This document outlines the rules for maintaining and expanding the Raymond Gray Platform.</p>
-      <div class="he-card__meta">
-        <span>docs/guides/DEVELOPMENT-GUIDELINES.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./guides/IMAGE-PROMPTS.html">
-      <div class="he-card__eyebrow">Guides</div>
-      <h3>Image Generation Prompt Specification</h3>
-      <p>---…</p>
-      <div class="he-card__meta">
-        <span>docs/guides/IMAGE-PROMPTS.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./guides/MOTION-AND-ELEVATION.html">
-      <div class="he-card__eyebrow">Guides</div>
-      <h3>Motion &amp; Elevation Standards</h3>
-      <p>This document defines the implementation patterns for interactive motion and visual elevation (shadows) across the Raymond Gray Platform, drawing from established best practices in</p>
-      <div class="he-card__meta">
-        <span>docs/guides/MOTION-AND-ELEVATION.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./guides/PORTAL-UI-SYSTEM.html">
-      <div class="he-card__eyebrow">Guides</div>
-      <h3>Portal UI/UX Design System — AI Agent Prompt</h3>
-      <p>---…</p>
-      <div class="he-card__meta">
-        <span>docs/guides/PORTAL-UI-SYSTEM.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./guides/SETUP.html">
-      <div class="he-card__eyebrow">Guides</div>
-      <h3>Setup Guide</h3>
-      <p>This project is standardized on Bun.</p>
-      <div class="he-card__meta">
-        <span>docs/guides/SETUP.md</span>
-      </div>
-    </a>
-  </div>
-</section>
-
-<section class="he-index-section" id="audits">
-  <div class="he-index-section__head">
-    <h2>Audits</h2>
-    <p class="he-index-section__blurb">Historical audit reports, newest first.</p>
-  </div>
-  <div class="he-grid">
-    <a class="he-card" href="./audits/CODE-QUALITY-STANDARDS.html">
-      <div class="he-card__eyebrow">Audits</div>
-      <h3>Code Quality Standards</h3>
-      <p>This document defines the quality bars for all code contributions to the Raymond Gray Platform.</p>
-      <div class="he-card__meta">
-        <span>docs/audits/CODE-QUALITY-STANDARDS.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./audits/FINDINGS.html">
-      <div class="he-card__eyebrow">Audits</div>
-      <h3>Findings: Raymond Gray Platform Remodel</h3>
-      <p></p>
-      <div class="he-card__meta">
-        <span>docs/audits/FINDINGS.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./audits/POST_OPTIMIZATION_TASKS.html">
-      <div class="he-card__eyebrow">Audits</div>
-      <h3>Post-Optimization Tasks</h3>
-      <p>This document tracks UI and performance refinements that were deferred during the initial high-fidelity image integration sprint.</p>
-      <div class="he-card__meta">
-        <span>docs/audits/POST_OPTIMIZATION_TASKS.md</span>
-      </div>
-    </a>
-  </div>
+  <h2 class="he-index-section__title"><a href="./guides/index.html">Guides</a> <span class="he-linklist__meta">9</span></h2>
+  <ul class="he-linklist">
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./guides/ANTIGRAVITY-TROUBLESHOOTING.html">Antigravity Chat Recovery &amp; Troubleshooting</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./guides/CONTRIBUTING.html">Contributing to Raymond Gray Platform</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./guides/DESIGN-TOKENS.html">Design Tokens: Raymond Gray Platform</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./guides/DESIGN_SYSTEM.html">Design System</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./guides/DEVELOPMENT-GUIDELINES.html">Development Guidelines</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./guides/IMAGE-PROMPTS.html">Image Generation Prompt Specification</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./guides/MOTION-AND-ELEVATION.html">Motion &amp; Elevation Standards</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./guides/PORTAL-UI-SYSTEM.html">Portal UI/UX Design System — AI Agent Prompt</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./guides/SETUP.html">Setup Guide</a>
+    </li>
+  </ul>
 </section>
 
 <section class="he-index-section" id="plans">
-  <div class="he-index-section__head">
-    <h2>Plans</h2>
-    <p class="he-index-section__blurb">RFCs and implementation roadmaps.</p>
-  </div>
-  <div class="he-grid">
-    <a class="he-card" href="./plans/CONSTRUCTION_PAGE_GOLD_STANDARD.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Construction &amp; Specialist Services: The Gold Standard</h3>
-      <p>This document defines the reference state for the **Construction &amp; Specialist** service page (`/services/construction`).</p>
-      <div class="he-card__meta">
-        <span>docs/plans/CONSTRUCTION_PAGE_GOLD_STANDARD.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/EV_AUTOMOTIVE_PAGE_GOLD_STANDARD.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>EV &amp; Automotive Services: The Gold Standard</h3>
-      <p>This document defines the reference state for the **EV &amp; Automotive** service page (`/services/vehicle-repairs`).</p>
-      <div class="he-card__meta">
-        <span>docs/plans/EV_AUTOMOTIVE_PAGE_GOLD_STANDARD.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/FUTURE_PLANS.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Future Plans</h3>
-      <p>Style guide: editorial photography, warm professional light, realistic West African context where useful, no text burned into images, and enough negative space for page composition</p>
-      <div class="he-card__meta">
-        <span>docs/plans/FUTURE_PLANS.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/HOME_PAGE_GOLD_STANDARD.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Homepage: The Gold Standard</h3>
-      <p>This document defines the technical and visual &quot;Gold Standard&quot; for the Raymond Gray marketing platform's homepage.</p>
-      <div class="he-card__meta">
-        <span>docs/plans/HOME_PAGE_GOLD_STANDARD.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/HOSPITALITY_HOUSEKEEPING_GOLD_STANDARD.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Hospitality &amp; Housekeeping Gold Standard — Raymond Gray Marketing Platform</h3>
-      <p>This document defines the &quot;Gold Standard&quot; for Hospitality &amp; Housekeeping landing pages, finalized during the full service-pillar expansion.</p>
-      <div class="he-card__meta">
-        <span>docs/plans/HOSPITALITY_HOUSEKEEPING_GOLD_STANDARD.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/IFM_PAGE_GOLD_STANDARD.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>IFM Page Gold Standard — Raymond Gray Marketing Platform</h3>
-      <p>This document defines the technical and visual &quot;Gold Standard&quot; for service-level landing pages on the Raymond Gray platform, established during the finalization of the Integrated F</p>
-      <div class="he-card__meta">
-        <span>docs/plans/IFM_PAGE_GOLD_STANDARD.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/IMPLEMENTATION_PLAN.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Implementation Plan — Handoff → Production Parity</h3>
-      <p>---…</p>
-      <div class="he-card__meta">
-        <span>docs/plans/IMPLEMENTATION_PLAN.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/PAGINATION_PLAN.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Pagination Plan — heavy portal tables</h3>
-      <p>_Status: **implemented (hybrid)** 2026-05-28._…</p>
-      <div class="he-card__meta">
-        <span>docs/plans/PAGINATION_PLAN.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/REMODEL-TRACKER.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Remodel Tracker: Raymond Gray Platform</h3>
-      <p></p>
-      <div class="he-card__meta">
-        <span>docs/plans/REMODEL-TRACKER.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/SERVICES_PAGE_GOLD_STANDARD.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Services Index: The Gold Standard</h3>
-      <p>This document defines the reference state for the Services marketing page (`/services`).</p>
-      <div class="he-card__meta">
-        <span>docs/plans/SERVICES_PAGE_GOLD_STANDARD.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/SMART_ESTATE_PORTAL_PLAN.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Smart Estate — Portal Build Plan (from demo → production)</h3>
-      <p>**Source demo:** `rg-smart-estate-demo-fixed.html` (browser-only MVP for *Heritage 100*, Accra).</p>
-      <div class="he-card__meta">
-        <span>docs/plans/SMART_ESTATE_PORTAL_PLAN.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/STORAGE_SETUP.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Supabase Storage — bucket + RLS setup</h3>
-      <p>The app uploads via `uploadToBucket()` (`src/lib/supabase/storage.ts`) using the **browser** Supabase client, so the signed-in user's RLS policies apply.</p>
-      <div class="he-card__meta">
-        <span>docs/plans/STORAGE_SETUP.md</span>
-      </div>
-    </a>
-    <a class="he-card" href="./plans/WORKPLACE_SUPPORT_GOLD_STANDARD.html">
-      <div class="he-card__eyebrow">Plans</div>
-      <h3>Workplace Support Gold Standard — Raymond Gray Marketing Platform</h3>
-      <p>This document defines the &quot;Gold Standard&quot; for Workplace Support landing pages, established during the full content restructure and visual elevation of the Workplace service page.</p>
-      <div class="he-card__meta">
-        <span>docs/plans/WORKPLACE_SUPPORT_GOLD_STANDARD.md</span>
-      </div>
-    </a>
-  </div>
+  <h2 class="he-index-section__title"><a href="./plans/index.html">Plans</a> <span class="he-linklist__meta">13</span></h2>
+  <ul class="he-linklist">
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/CONSTRUCTION_PAGE_GOLD_STANDARD.html">Construction &amp; Specialist Services: The Gold Standard</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/EV_AUTOMOTIVE_PAGE_GOLD_STANDARD.html">EV &amp; Automotive Services: The Gold Standard</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/FUTURE_PLANS.html">Future Plans</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/HOME_PAGE_GOLD_STANDARD.html">Homepage: The Gold Standard</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/HOSPITALITY_HOUSEKEEPING_GOLD_STANDARD.html">Hospitality &amp; Housekeeping Gold Standard — Raymond Gray Marketing Platform</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/IFM_PAGE_GOLD_STANDARD.html">IFM Page Gold Standard — Raymond Gray Marketing Platform</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/IMPLEMENTATION_PLAN.html">Implementation Plan — Handoff → Production Parity</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/PAGINATION_PLAN.html">Pagination Plan — heavy portal tables</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/REMODEL-TRACKER.html">Remodel Tracker: Raymond Gray Platform</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/SERVICES_PAGE_GOLD_STANDARD.html">Services Index: The Gold Standard</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/SMART_ESTATE_PORTAL_PLAN.html">Smart Estate — Portal Build Plan (from demo → production)</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/STORAGE_SETUP.html">Supabase Storage — bucket + RLS setup</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./plans/WORKPLACE_SUPPORT_GOLD_STANDARD.html">Workplace Support Gold Standard — Raymond Gray Marketing Platform</a>
+    </li>
+  </ul>
+</section>
+
+<section class="he-index-section" id="audits">
+  <h2 class="he-index-section__title"><a href="./audits/index.html">Audits</a> <span class="he-linklist__meta">3</span></h2>
+  <ul class="he-linklist">
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./audits/CODE-QUALITY-STANDARDS.html">Code Quality Standards</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./audits/FINDINGS.html">Findings: Raymond Gray Platform Remodel</a>
+    </li>
+    <li class="he-linklist__row">
+      <a class="he-linklist__link" href="./audits/POST_OPTIMIZATION_TASKS.html">Post-Optimization Tasks</a>
+    </li>
+  </ul>
 </section>
 
 
@@ -299,7 +170,7 @@
 
 
 <footer class="he-foot">
-  Source · <a href="./../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

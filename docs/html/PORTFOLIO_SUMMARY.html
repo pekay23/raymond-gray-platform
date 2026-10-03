@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raymond Gray Platform — Portfolio Summary · Raymond Gray Platform</title>
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="./index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="./index.html">Index</a>
+    <a href="./architecture/index.html">Architecture</a>
+    <a href="./guides/index.html">Guides</a>
+    <a href="./plans/index.html">Plans</a>
+    <a href="./audits/index.html">Audits</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Docs</p>
+  <h1 class="he-title">Raymond Gray Platform — Portfolio Summary</h1>
+  <p class="he-deck">Drop-in copy for your portfolio site.</p>
+</header>
+<hr />
+<section class="he-section" id="short-pitch-23-sentences-hero-card"><div class="he-section__num">01 · Short pitch (2–3 sentences, hero card)</div><h2 class="he-section__title">Short pitch (2–3 sentences, hero card)</h2></section>
+<p>Raymond Gray Platform is a full-stack Integrated Facilities &amp; Engineering Management (IFM) system I designed and built end-to-end: a multi-portal Next.js application that runs a real FM company's entire operational backbone — from live technician dispatch and geofenced on-site check-in, through AI-classified complaints and preventive maintenance scheduling, to digital ID verification, client billing, and estate-wide intelligence reporting. It replaces a sprawl of spreadsheets, email chains, and disconnected tools with one role-aware system used daily by admins, field technicians, corporate clients, and back-office staff across multiple properties in Ghana.</p>
+<hr />
+<section class="he-section" id="long-description-case-study-body-250-words"><div class="he-section__num">02 · Long description (case study body, ~250 words)</div><h2 class="he-section__title">Long description (case study body, ~250 words)</h2></section>
+<p><strong>Raymond Gray needed one platform to run the full FM lifecycle</strong> across multiple client sites in Ghana. Previously, job dispatching happened over phone and WhatsApp, client complaints were logged informally, preventive maintenance was tracked in spreadsheets, technician whereabouts were unknown until they called in, and billing was reconciled by hand. Nothing integrated with anything else, and the operations team had no real-time picture of what was happening on any property.</p>
+<p>I built the <strong>Raymond Gray Platform</strong> as a single Next.js 16 (App Router) + React 19 + TypeScript application on top of PostgreSQL (Supabase primary, Neon backup) with Prisma 7. The system has <strong>five role-specific portals</strong> plus a public marketing surface: admins get a full operations console with live technician tracking, a work-orders board, AI reporting, and company/user management; staff access department-scoped estate-ops tools (complaints, dispatch, PM, assets, finance, HR, directory) controlled by a capability map; technicians get a mobile-optimised job tracker with geofenced check-in, HSE forms, discovery reports, and a digital ID; clients see their properties' complaint status, PM schedules, asset register, real-time service tracking, and staff verification by RGUS-ID; and a SUPER_ADMIN role with full impersonation is invisible to all other users.</p>
+<p>The non-obvious work is in the <strong>system-wide intelligence and access model</strong>: a provider-agnostic AI layer (Gemini → OpenRouter → OpenAI, DB-managed, encrypted) drives complaint classification at intake, proactive estate-dashboard alerts, and monthly AI narrative reports with rule-based fallbacks; a <strong>geofenced presence system</strong> validates technician check-ins server-side against <code>Facility</code> lat/long coordinates; a <strong>department-scoped capability map</strong> controls what each staff member sees without duplicating pages; a <strong>multi-property selector</strong> aggregates or scopes every estate-ops view by property; and a <strong>SUPER_ADMIN invisibility guarantee</strong> scrubs the highest-privilege user from every list, count, directory, and dispatch picker visible to non-super roles.</p>
+<p><strong>Outcome:</strong> Raymond Gray runs live FM operations on the platform across multiple client sites — complaints are triaged and raised as work orders in one flow, field technicians check in with GPS verification, clients verify staff by scanning a digital ID, and management reads AI-generated estate intelligence reports without opening a spreadsheet.</p>
+<hr />
+<section class="he-section" id="bulleted-feature-list-for-the-project-page-sidebar-tags"><div class="he-section__num">03 · Bulleted feature list (for the project page sidebar / tags)</div><h2 class="he-section__title">Bulleted feature list (for the project page sidebar / tags)</h2></section>
+<ul>
+<li>5 user portals + 1 public marketing site in one Next.js monorepo</li>
+<li>Role-based access control: SUPER_ADMIN (invisible) / ADMIN / STAFF (department-scoped) / TECHNICIAN / CLIENT</li>
+<li>AI complaint classification at intake: type, priority, AI score, recommended action, SLA</li>
+<li>AI-powered estate dashboard with proactive critical/trend/PM-overdue alert layer</li>
+<li>Monthly AI intelligence report (narrative exec summary, complaint-by-category charts, KPI snapshot, recommendations)</li>
+<li>Provider-agnostic AI layer: Gemini → OpenRouter → OpenAI, DB-managed, encrypted keys, model switch — always falls back to rule-based</li>
+<li>Geofenced on-site check-in: browser geolocation validated server-side against Facility lat/long radius; manual override for poor-GPS sites</li>
+<li>Live technician location sharing via Supabase Realtime presence</li>
+<li>Dedicated work-orders board: KPI row + filterable table across all Tasks and complaint-raised WOs</li>
+<li>Complaint → AI triage → raise Work Order → assign technician as one continuous flow</li>
+<li>Preventive maintenance scheduling with cascading property/asset selectors and technician assignment</li>
+<li>Asset register with condition health signals and &quot;needs attention&quot; worklist for PM creation</li>
+<li>Staff directory with on-site presence status and active task count</li>
+<li>Staff ID verification: clients scan or enter RGUS-xxxxx displayId to confirm a technician on site</li>
+<li>Department-scoped STAFF access: Finance / HR / Procurement / Operations / Phone Ops drive nav and API guards from a central capability map</li>
+<li>Multi-property selector: per-property or &quot;All properties&quot; aggregate across all estate-ops views (cookie-persisted)</li>
+<li>Digital ID card generation and QR verification</li>
+<li>Vehicle booking management with technician assignment</li>
+<li>Discovery reports, HSE safety forms, and before/after photo evidence (Supabase Storage)</li>
+<li>Client billing with MoMo/bank pay instructions, invoice management</li>
+<li>In-app messaging + push notifications (Web Push / VAPID, Supabase Realtime)</li>
+<li>TOTP 2FA (HOTP via node:crypto + otplib, secret AES-256-GCM encrypted at rest) and WebAuthn passkey login</li>
+<li>SUPER_ADMIN impersonation with full invisibility guarantee (excluded from all lists, pickers, directories, and counts)</li>
+<li>Command palette (Ctrl/Cmd+K), PWA (Serwist service worker), edge-swipe back navigation</li>
+<li>Rate limiting (Upstash Redis), Vercel Analytics + Speed Insights</li>
+<li>Full responsive design: desktop sidebar + mobile bottom nav, 44px touch targets, safe-area insets</li>
+<li>Table + mobile-card pattern on every list page; server-paginated heavy lists with debounced query + loading bar</li>
+<li>Marketing site with reusable data-driven section kit and self-hosted Gotham fonts</li>
+<li>Vitest unit tests, ESLint flat config, TypeScript strict — all gates green</li>
+</ul>
+<hr />
+<section class="he-section" id="tech-stack-one-liner-tag-chips"><div class="he-section__num">04 · Tech stack (one-liner + tag chips)</div><h2 class="he-section__title">Tech stack (one-liner + tag chips)</h2></section>
+<p><strong>Next.js 16 (App Router) · React 19 · TypeScript · PostgreSQL (Supabase primary + Neon backup) · Prisma 7 · Supabase Auth · @prisma/adapter-pg · Tailwind CSS 4 · shadcn/ui · Radix · Framer Motion · Recharts · Leaflet / React Leaflet · react-hook-form + Zod · Resend · Web Push / VAPID · Serwist (PWA) · SimpleWebAuthn (Passkeys) · otplib (TOTP) · html5-qrcode · jsPDF · html-to-image · Upstash Redis · Vercel · Bun · Vitest</strong></p>
+<hr />
+<section class="he-section" id="the-answered-template"><div class="he-section__num">05 · The answered template</div><h2 class="he-section__title">The answered template</h2></section>
+<blockquote class="he-pull">
+<p><strong>PROJECT:</strong> Raymond Gray Integrated Facilities &amp; Engineering Management Platform
+<strong>INDUSTRY:</strong> Facilities Management / PropTech / Field Operations (Ghana)
+<strong>WHAT IT DOES:</strong> A multi-portal FM operations platform that runs the entire IFM lifecycle — complaint intake with AI triage, work-order dispatch, geofenced technician check-in, preventive maintenance scheduling, asset management, client billing, staff verification by digital ID, and AI-generated estate intelligence reports — across multiple properties.
+<strong>THE PROBLEM:</strong> Raymond Gray's operations were managed through phone calls, WhatsApp, and disconnected spreadsheets. Dispatching was manual and visibility into technician whereabouts was zero until they called in. Client complaints had no structured intake or tracking. Preventive maintenance was a calendar reminder, not a system. Billing was reconciled by hand. There was no way to show clients a live picture of their property's service status, verify which technicians were actually on site, or generate management reports without building them from scratch each month.
+<strong>WHAT YOU BUILT:</strong> A single Next.js 16 + React 19 + TypeScript application on Supabase/PostgreSQL + Prisma with 5 role-specific portals (Admin, Staff, Technician, Client, Super Admin) plus a public marketing site. Core systems: an AI complaint classification engine (Gemini → OpenRouter → OpenAI, DB-managed, encrypted, rule-based fallback), a complaint→triage→work-order→assign flow, a geofenced check-in system (server-side Haversine vs. Facility coordinates), a live technician presence layer (Supabase Realtime), a dedicated work-orders board (KPI row + filterable table), a preventive maintenance scheduler with cascading selectors, an asset register with condition health signals, a department-scoped STAFF capability map (Finance/HR/Operations/etc.), a multi-property selector cookie, digital ID card generation with QR verification (RGUS-xxxxx displayId), TOTP 2FA + WebAuthn passkey auth, in-app messaging + Web Push notifications, client billing with MoMo instructions, and a monthly AI intelligence report. UX built on Tailwind 4 + shadcn/ui + Radix with a self-hosted Gotham design system, mobile bottom nav, safe-area insets, and server-paginated list pages.
+<strong>THE RESULT:</strong> Raymond Gray runs live FM operations on the platform: field technicians check in with GPS verification, clients verify staff by scanning a digital ID card, complaints are classified by AI and converted to work orders in one flow, and management reads AI-generated estate intelligence reports instead of building spreadsheets. The platform now serves multiple client properties across Ghana.
+<strong>PERMISSION:</strong> It's mine — I designed and built it as a freelance/contract project for Raymond Gray. The codebase, design system, and documentation are mine; the brand, client data, and operational content belong to the client. For portfolio use, <strong>anonymize</strong> the live URLs and any client/staff PII, and <strong>do not</strong> show admin dashboards containing real operational data, client details, or staff records.
+<strong>LINKS:</strong></p>
+<ul>
+<li><strong>Live (public surface only):</strong> <em>[add the marketing site URL — keep admin/staff/client portals off the public portfolio]</em></li>
+<li><strong>GitHub:</strong> <code>https://github.com/pekay23/raymond-gray-platform</code> <em>(consider a public sanitized mirror or a private repo with a screenshot tour)</em></li>
+<li><strong>Screenshots / case study:</strong> <em>[link to a Notion / Framer / read.cv case study with the visuals you control]</em></li>
+<li><strong>Docs (proof of depth):</strong> <code>docs/html/index.html</code> — architecture, security, plans, handoff notes</li>
+</ul>
+</blockquote>
+<hr />
+<section class="he-section" id="variants-you-can-swap-in"><div class="he-section__num">06 · Variants you can swap in</div><h2 class="he-section__title">Variants you can swap in</h2></section>
+<h3 id="1-line-tagline">1-line tagline</h3>
+<blockquote>
+<p>A multi-portal FM operations platform — 5 portals, AI complaint triage, geofenced check-in, and live estate intelligence — built end-to-end for a facilities management company in Ghana.</p>
+</blockquote>
+<h3 id="2-line-tagline-for-cards">2-line tagline (for cards)</h3>
+<blockquote>
+<p>Next.js 16 multi-portal platform for an Integrated Facilities Management company. Replaces spreadsheets + WhatsApp + disconnected tools with one role-aware system covering complaint AI triage, technician dispatch, geofenced check-in, preventive maintenance, digital ID verification, and AI estate reporting.</p>
+</blockquote>
+<h3 id="twitter-x-280">Twitter / X (≤280)</h3>
+<blockquote>
+<p>Built Raymond Gray Platform: a multi-portal Next.js IFM system for a facilities company in Ghana — AI complaint triage, geofenced tech check-in, live dispatch, PM scheduling, digital ID verification, and monthly AI estate reports. 5 portals, 1 codebase.</p>
+</blockquote>
+<h3 id="linkedin-post-opener">LinkedIn post opener</h3>
+<blockquote>
+<p>Most &quot;field service&quot; apps are job-list CRUDs. Raymond Gray Platform is the operational backbone of a real FM company: 5 portals, an AI complaint→triage→work-order flow, server-side geofenced check-in, a department-scoped capability map for staff access, SUPER_ADMIN impersonation that's invisible to every other role, and a Gemini→OpenRouter→OpenAI intelligence layer with rule-based fallback. Built solo on Next.js 16 + Supabase + Prisma 7. 🏗️</p>
+</blockquote>
+<hr />
+<section class="he-section" id="portfolio-page-section-order-suggestion"><div class="he-section__num">07 · Portfolio-page section order suggestion</div><h2 class="he-section__title">Portfolio-page section order suggestion</h2></section>
+<ol>
+<li><strong>Hero</strong> — short pitch + 1 screenshot of the admin estate dashboard or technician check-in</li>
+<li><strong>The problem</strong> — 3 bullets on the operational chaos (WhatsApp dispatch, spreadsheet PM, no on-site visibility)</li>
+<li><strong>What I built</strong> — portal grid (Admin / Staff / Technician / Client) with one screenshot each</li>
+<li><strong>The hard parts</strong> — 3 deep-dive cards: geofenced check-in + presence · AI complaint→work-order flow · department-scoped STAFF capability map</li>
+<li><strong>Result</strong> — live operations stat, property count, any client quote</li>
+<li><strong>Stack</strong> — tag chips</li>
+<li><strong>Links</strong> — case study, GitHub, live (public marketing only)</li>
+</ol>
+<hr />
+<section class="he-section" id="things-to-add-once-you-have-them"><div class="he-section__num">08 · Things to add once you have them</div><h2 class="he-section__title">Things to add once you have them</h2></section>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled>A client testimonial quote (even one line, attributed by role — &quot;Operations Manager&quot; is fine)</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled>A live URL for the public marketing site (NOT the admin/staff/client portals)</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled>A sanitized screenshot tour — estate dashboard AI layer, complaint triage flow, technician check-in, client staff verification, digital ID card</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled>A short Loom walkthrough of the complaint → AI classify → raise Work Order → assign technician flow (it's the most visually interesting feature)</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled>Property count and technician headcount once you can share (even as &quot;5+ client sites, 20+ field technicians&quot;)</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled>A &quot;lessons learned&quot; line for the bottom of the case study (e.g. &quot;Why I migrated from NextAuth to Supabase Auth mid-build, and what I'd do differently with the @prisma/adapter-pg vs. the Neon adapter&quot;)</li>
+</ul>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#short-pitch-23-sentences-hero-card">Short pitch (2–3 sentences, hero card)</a></li>
+    <li class="he-toc__l2"><a href="#long-description-case-study-body-250-words">Long description (case study body, ~250 words)</a></li>
+    <li class="he-toc__l2"><a href="#bulleted-feature-list-for-the-project-page-sidebar-tags">Bulleted feature list (for the project page sidebar / tags)</a></li>
+    <li class="he-toc__l2"><a href="#tech-stack-one-liner-tag-chips">Tech stack (one-liner + tag chips)</a></li>
+    <li class="he-toc__l2"><a href="#the-answered-template">The answered template</a></li>
+    <li class="he-toc__l2"><a href="#variants-you-can-swap-in">Variants you can swap in</a></li>
+    <li class="he-toc__l3"><a href="#1-line-tagline">1-line tagline</a></li>
+    <li class="he-toc__l3"><a href="#2-line-tagline-for-cards">2-line tagline (for cards)</a></li>
+    <li class="he-toc__l3"><a href="#twitter-x-280">Twitter / X (≤280)</a></li>
+    <li class="he-toc__l3"><a href="#linkedin-post-opener">LinkedIn post opener</a></li>
+    <li class="he-toc__l2"><a href="#portfolio-page-section-order-suggestion">Portfolio-page section order suggestion</a></li>
+    <li class="he-toc__l2"><a href="#things-to-add-once-you-have-them">Things to add once you have them</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

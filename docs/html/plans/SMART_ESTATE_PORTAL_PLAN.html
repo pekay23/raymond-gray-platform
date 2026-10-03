@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,61 +27,27 @@
   <h1 class="he-title">Smart Estate — Portal Build Plan (from demo → production)</h1>
   <p class="he-deck"><strong>Source demo:</strong> <code>rg-smart-estate-demo-fixed.html</code> (browser-only MVP for <em>Heritage 100</em>, Accra).</p>
 </header>
-<blockquote><p>Status legend: ✅ exists &amp; adequate · 🟡 exists but thin/mock · 🔨 create new · 🔁 update with more content.</p>
-</blockquote><hr>
-
-<section class="he-section" id="1-what-the-demo-actually-demonstrates">
-  <div class="he-section__num">01 · 1. What the demo actually demonstrates</div>
-  <h2 class="he-section__title">1. What the demo actually demonstrates</h2><p>The demo is a <strong>single-property estate-management console</strong> (one supervisor view, &quot;S. Mensah · Heritage 100&quot;). Its pages and the data behind them:</p>
+<blockquote>
+<p>Status legend: ✅ exists &amp; adequate · 🟡 exists but thin/mock · 🔨 create new · 🔁 update with more content.</p>
+</blockquote>
+<hr />
+<section class="he-section" id="1-what-the-demo-actually-demonstrates"><div class="he-section__num">01 · 1. What the demo actually demonstrates</div><h2 class="he-section__title">1. What the demo actually demonstrates</h2></section>
+<p>The demo is a <strong>single-property estate-management console</strong> (one supervisor view, &quot;S. Mensah · Heritage 100&quot;). Its pages and the data behind them:</p>
 <table>
 <thead>
-<tr>
-<th>Demo page</th>
-<th>Purpose</th>
-<th>Data shown</th>
-</tr>
+<tr><th>Demo page</th><th>Purpose</th><th>Data shown</th></tr>
 </thead>
-<tbody><tr>
-<td><strong>Dashboard</strong></td>
-<td>Estate at-a-glance</td>
-<td>KPI cards (Open Complaints, Work Orders, PM Due, Completion %), <strong>AI Intelligence Layer</strong> (critical/trend/PM-overdue alerts), Recent Complaints, Staff On Site, PM snapshot</td>
-</tr>
-<tr>
-<td><strong>Complaints Register</strong></td>
-<td>AI-classified complaint list</td>
-<td>ID, complaint, location, type, <strong>priority</strong>, <strong>AI score bar</strong>, status; Log + Export</td>
-</tr>
-<tr>
-<td><strong>Work Orders</strong></td>
-<td>Maintenance/repair tasks</td>
-<td>KPIs (Critical/In-Progress/Open/Completed), table (WO#, title, asset, assignee, due, priority, status)</td>
-</tr>
-<tr>
-<td><strong>PM Schedule</strong></td>
-<td>Planned servicing</td>
-<td>ID, asset, type, due, assignee, status (Overdue/Due Soon/Scheduled/Done)</td>
-</tr>
-<tr>
-<td><strong>Asset Register</strong></td>
-<td>Managed assets</td>
-<td>Asset ID, name, type, location, <strong>condition</strong>, last PM</td>
-</tr>
-<tr>
-<td><strong>Staff &amp; Roles</strong></td>
-<td>On-site personnel</td>
-<td>Cards: name, role, <strong>on-site/off-site</strong>, active task count</td>
-</tr>
-<tr>
-<td><strong>AI Report</strong></td>
-<td>Monthly estate intelligence</td>
-<td>AI exec summary, complaints-by-category bars, KPI snapshot, AI recommendations timeline</td>
-</tr>
-<tr>
-<td><strong>Log Complaint</strong></td>
-<td>Intake + AI classify</td>
-<td>Reporter, location, description, photo → AI classify (type/priority/score/dept/SLA/action) → <strong>Confirm &amp; Raise WO</strong></td>
-</tr>
-</tbody></table>
+<tbody>
+<tr><td><strong>Dashboard</strong></td><td>Estate at-a-glance</td><td>KPI cards (Open Complaints, Work Orders, PM Due, Completion %), <strong>AI Intelligence Layer</strong> (critical/trend/PM-overdue alerts), Recent Complaints, Staff On Site, PM snapshot</td></tr>
+<tr><td><strong>Complaints Register</strong></td><td>AI-classified complaint list</td><td>ID, complaint, location, type, <strong>priority</strong>, <strong>AI score bar</strong>, status; Log + Export</td></tr>
+<tr><td><strong>Work Orders</strong></td><td>Maintenance/repair tasks</td><td>KPIs (Critical/In-Progress/Open/Completed), table (WO#, title, asset, assignee, due, priority, status)</td></tr>
+<tr><td><strong>PM Schedule</strong></td><td>Planned servicing</td><td>ID, asset, type, due, assignee, status (Overdue/Due Soon/Scheduled/Done)</td></tr>
+<tr><td><strong>Asset Register</strong></td><td>Managed assets</td><td>Asset ID, name, type, location, <strong>condition</strong>, last PM</td></tr>
+<tr><td><strong>Staff &amp; Roles</strong></td><td>On-site personnel</td><td>Cards: name, role, <strong>on-site/off-site</strong>, active task count</td></tr>
+<tr><td><strong>AI Report</strong></td><td>Monthly estate intelligence</td><td>AI exec summary, complaints-by-category bars, KPI snapshot, AI recommendations timeline</td></tr>
+<tr><td><strong>Log Complaint</strong></td><td>Intake + AI classify</td><td>Reporter, location, description, photo → AI classify (type/priority/score/dept/SLA/action) → <strong>Confirm &amp; Raise WO</strong></td></tr>
+</tbody>
+</table>
 <p><strong>Signature ideas worth preserving:</strong></p>
 <ul>
 <li><strong>AI everywhere</strong> — classification at intake, proactive dashboard alerts, monthly narrative report. (Now backed by the real provider layer in <code>src/lib/ai.ts</code>.)</li>
@@ -91,102 +57,66 @@
 <li><strong>On-site presence</strong> for staff/technicians.</li>
 <li><strong>Estate / property</strong> as the organising unit (maps to our <code>Facility</code> under a <code>Company</code>).</li>
 </ul>
-<hr>
-
-<section class="he-section" id="2-current-platform-mapping-already-built">
-  <div class="he-section__num">02 · 2. Current platform mapping (already built)</div>
-  <h2 class="he-section__title">2. Current platform mapping (already built)</h2><p>The platform is <strong>well past the demo</strong> in breadth. Relevant models already exist:
+<hr />
+<section class="he-section" id="2-current-platform-mapping-already-built"><div class="he-section__num">02 · 2. Current platform mapping (already built)</div><h2 class="he-section__title">2. Current platform mapping (already built)</h2></section>
+<p>The platform is <strong>well past the demo</strong> in breadth. Relevant models already exist:
 <code>Company, Facility, Equipment, Task, Complaint, PreventiveMaintenance, Skill, Shift, VehicleBooking, Inquiry, DiscoveryReport, Invoice, Message, Notification, InventoryItem, DigitalIdCard, SystemSettings</code>.</p>
 <p>Demo concept → platform reality:</p>
 <table>
 <thead>
-<tr>
-<th>Demo</th>
-<th>Platform today</th>
-<th>State</th>
-</tr>
+<tr><th>Demo</th><th>Platform today</th><th>State</th></tr>
 </thead>
-<tbody><tr>
-<td>Estate Dashboard</td>
-<td><code>admin/estate-dashboard</code> + <code>/api/admin/estate-dashboard</code></td>
-<td>🟡 verify it&#39;s real data + has the AI alert layer</td>
-</tr>
-<tr>
-<td>Complaints Register</td>
-<td><code>admin/complaints</code> (+ <code>[id]</code>, <code>stats</code>, <code>raise-wo</code>)</td>
-<td>✅ real, paginated, raise-WO exists</td>
-</tr>
-<tr>
-<td>Work Orders</td>
-<td><code>Task</code> model + <code>technician/jobs</code> + <code>admin/tasks</code></td>
-<td>🟡 admin Work Order board needs the demo&#39;s KPI+table polish</td>
-</tr>
-<tr>
-<td>PM Schedule</td>
-<td><code>admin/pm-schedule</code>, <code>client/pm-schedule</code> (+ stats)</td>
-<td>✅ just upgraded (cascading selectors, technician dropdown)</td>
-</tr>
-<tr>
-<td>Asset Register</td>
-<td><code>admin/equipment</code> (+ <code>companies/[id]</code>)</td>
-<td>✅ real; condition/last-PM fields exist on <code>Equipment</code></td>
-</tr>
-<tr>
-<td>Staff &amp; Roles</td>
-<td><code>admin/users</code>, <code>staff/directory</code>, <code>staff/hr/users</code></td>
-<td>🟡 no <strong>on-site presence</strong> / per-person task load</td>
-</tr>
-<tr>
-<td>AI Report</td>
-<td><code>admin/ai-report</code> + <code>/api/admin/ai/report</code></td>
-<td>✅ just rebuilt on real data + real AI</td>
-</tr>
-<tr>
-<td>Log Complaint</td>
-<td><code>client/log-complaint</code>, <code>admin/log-complaint</code>, <code>/api/admin/ai/classify</code></td>
-<td>✅ real AI classify</td>
-</tr>
-<tr>
-<td>AI provider mgmt</td>
-<td><code>Settings → Infrastructure</code> + <code>/api/admin/settings/ai</code></td>
-<td>✅ just built (DB-managed, encrypted, model switch)</td>
-</tr>
-</tbody></table>
+<tbody>
+<tr><td>Estate Dashboard</td><td><code>admin/estate-dashboard</code> + <code>/api/admin/estate-dashboard</code></td><td>🟡 verify it's real data + has the AI alert layer</td></tr>
+<tr><td>Complaints Register</td><td><code>admin/complaints</code> (+ <code>[id]</code>, <code>stats</code>, <code>raise-wo</code>)</td><td>✅ real, paginated, raise-WO exists</td></tr>
+<tr><td>Work Orders</td><td><code>Task</code> model + <code>technician/jobs</code> + <code>admin/tasks</code></td><td>🟡 admin Work Order board needs the demo's KPI+table polish</td></tr>
+<tr><td>PM Schedule</td><td><code>admin/pm-schedule</code>, <code>client/pm-schedule</code> (+ stats)</td><td>✅ just upgraded (cascading selectors, technician dropdown)</td></tr>
+<tr><td>Asset Register</td><td><code>admin/equipment</code> (+ <code>companies/[id]</code>)</td><td>✅ real; condition/last-PM fields exist on <code>Equipment</code></td></tr>
+<tr><td>Staff &amp; Roles</td><td><code>admin/users</code>, <code>staff/directory</code>, <code>staff/hr/users</code></td><td>🟡 no <strong>on-site presence</strong> / per-person task load</td></tr>
+<tr><td>AI Report</td><td><code>admin/ai-report</code> + <code>/api/admin/ai/report</code></td><td>✅ just rebuilt on real data + real AI</td></tr>
+<tr><td>Log Complaint</td><td><code>client/log-complaint</code>, <code>admin/log-complaint</code>, <code>/api/admin/ai/classify</code></td><td>✅ real AI classify</td></tr>
+<tr><td>AI provider mgmt</td><td><code>Settings → Infrastructure</code> + <code>/api/admin/settings/ai</code></td><td>✅ just built (DB-managed, encrypted, model switch)</td></tr>
+</tbody>
+</table>
 <p><strong>Conclusion:</strong> This is mostly a <strong>consolidation + enrichment</strong> effort, not a greenfield build. The biggest <em>new</em> concepts are <strong>presence/on-site status</strong>, a <strong>unified Work Order board for admins</strong>, and <strong>role-appropriate surfacing</strong> of the estate data clients/technicians should see.</p>
-<hr>
-
-<section class="he-section" id="3-gap-analysis-whats-missing-or-thin">
-  <div class="he-section__num">03 · 3. Gap analysis (what's missing or thin)</div>
-  <h2 class="he-section__title">3. Gap analysis (what&#39;s missing or thin)</h2><h3 id="a-estate-operations-cohesion">A. Estate operations cohesion</h3><ul>
+<hr />
+<section class="he-section" id="3-gap-analysis-whats-missing-or-thin"><div class="he-section__num">03 · 3. Gap analysis (what's missing or thin)</div><h2 class="he-section__title">3. Gap analysis (what's missing or thin)</h2></section>
+<h3 id="a-estate-operations-cohesion">A. Estate operations cohesion</h3>
+<ul>
 <li>The estate features (estate-dashboard, complaints, pm-schedule, ai-report) live in their own nav group but the <strong>dashboard AI alert layer</strong> from the demo (critical/trend/overdue insights) should be confirmed/added on <code>estate-dashboard</code>.</li>
-<li><strong>Admin Work Order board</strong> matching the demo (KPI row + filterable table spanning <code>Task</code> + complaint-raised WOs) — <code>admin/tasks</code> exists; confirm it has the demo&#39;s clarity.</li>
+<li><strong>Admin Work Order board</strong> matching the demo (KPI row + filterable table spanning <code>Task</code> + complaint-raised WOs) — <code>admin/tasks</code> exists; confirm it has the demo's clarity.</li>
 <li><strong>Asset condition health</strong> view (group equipment by condition; surface &quot;Poor/overdue PM&quot; as a worklist that feeds PM creation).</li>
 </ul>
-<h3 id="b-presence-on-site-new">B. Presence / on-site (new)</h3><ul>
+<h3 id="b-presence-on-site-new">B. Presence / on-site (new)</h3>
+<ul>
 <li>No &quot;On Site / Off Site&quot; or <strong>active task count</strong> per technician/staff. The demo leans on this for dispatch confidence. Supabase Realtime presence is scaffolded (<code>usePresence</code>) — wire it.</li>
 </ul>
-<h3 id="c-client-facing-estate-visibility">C. Client-facing estate visibility</h3><ul>
-<li>Client has <code>complaints</code>, <code>pm-schedule</code>, <code>facilities</code>, <code>requests</code>, <code>reports</code>, <code>billing</code>. Verify each shows <strong>real, company-scoped</strong> data (RLS + query scoping), not placeholders. The client&#39;s mental model from the demo: &quot;what&#39;s happening at <em>my</em> property&quot; — complaints status, upcoming PM, asset health, who&#39;s on site, verify staff by ID.</li>
+<h3 id="c-client-facing-estate-visibility">C. Client-facing estate visibility</h3>
+<ul>
+<li>Client has <code>complaints</code>, <code>pm-schedule</code>, <code>facilities</code>, <code>requests</code>, <code>reports</code>, <code>billing</code>. Verify each shows <strong>real, company-scoped</strong> data (RLS + query scoping), not placeholders. The client's mental model from the demo: &quot;what's happening at <em>my</em> property&quot; — complaints status, upcoming PM, asset health, who's on site, verify staff by ID.</li>
 </ul>
-<h3 id="d-technician-field-experience">D. Technician field experience</h3><ul>
-<li><code>technician/jobs</code> (Work Orders), <code>vehicle-jobs</code>, <code>hse</code>, <code>discovery</code> exist. Gaps vs. an ideal field app: <strong>today&#39;s assignments with priority/SLA</strong>, <strong>accept/start/complete with photo evidence + notes</strong>, <strong>PM tasks assigned to me</strong>, and <strong>my on-site check-in</strong> (presence).</li>
+<h3 id="d-technician-field-experience">D. Technician field experience</h3>
+<ul>
+<li><code>technician/jobs</code> (Work Orders), <code>vehicle-jobs</code>, <code>hse</code>, <code>discovery</code> exist. Gaps vs. an ideal field app: <strong>today's assignments with priority/SLA</strong>, <strong>accept/start/complete with photo evidence + notes</strong>, <strong>PM tasks assigned to me</strong>, and <strong>my on-site check-in</strong> (presence).</li>
 </ul>
-<h3 id="e-staffadmin-back-office">E. Staff/admin back-office</h3><ul>
+<h3 id="e-staffadmin-back-office">E. Staff/admin back-office</h3>
+<ul>
 <li>Staff portal is thin (dashboard, messages, directory, id-card). Staff in an FM company do <strong>complaint triage, dispatch, PM planning, asset register upkeep, reporting</strong>. Decide which estate-ops pages STAFF should access (currently mostly ADMIN-gated).</li>
 </ul>
-<h3 id="f-super-admin-invisible">F. Super admin (invisible)</h3><ul>
+<h3 id="f-super-admin-invisible">F. Super admin (invisible)</h3>
+<ul>
 <li>Requirement: <strong>invisible to the whole system, full control</strong>. Partially handled (impersonation backdoor; <code>HIDDEN_ROLES</code>; verify-staff now excludes SUPER_ADMIN). Needs a <strong>consistent audit</strong>: every list, directory, dispatch picker, presence view, and verification must exclude SUPER_ADMIN, while SUPER_ADMIN retains read/write everywhere.</li>
 </ul>
-<h3 id="g-ghana-fm-domain-specifics">G. Ghana / FM domain specifics</h3><ul>
-<li>Currency <strong>GHS</strong>, MoMo payment instructions (already in Finance settings), local SLAs, generator/water-pump/lift-heavy asset mix, rainy-season risk framing (the demo&#39;s AI copy reflects this — keep it).</li>
+<h3 id="g-ghana-fm-domain-specifics">G. Ghana / FM domain specifics</h3>
+<ul>
+<li>Currency <strong>GHS</strong>, MoMo payment instructions (already in Finance settings), local SLAs, generator/water-pump/lift-heavy asset mix, rainy-season risk framing (the demo's AI copy reflects this — keep it).</li>
 </ul>
-<hr>
-
-<section class="he-section" id="4-per-role-ideal-portal">
-  <div class="he-section__num">04 · 4. Per-role &quot;ideal portal&quot;</div>
-  <h2 class="he-section__title">4. Per-role &quot;ideal portal&quot;</h2><h3 id="client-estate-owner-facilities-manager-at-the-client-org">CLIENT (estate owner / facilities manager at the client org)</h3><p>&quot;What&#39;s happening at my property, and is it being handled?&quot;</p>
+<hr />
+<section class="he-section" id="4-per-role-quotideal-portalquot"><div class="he-section__num">04 · 4. Per-role &amp;quot;ideal portal&amp;quot;</div><h2 class="he-section__title">4. Per-role &quot;ideal portal&quot;</h2></section>
+<h3 id="client-estate-owner-facilities-manager-at-the-client-org">CLIENT (estate owner / facilities manager at the client org)</h3>
+<p>&quot;What's happening at my property, and is it being handled?&quot;</p>
 <ol>
-<li><strong>Dashboard</strong> 🔁 — KPIs (open complaints, upcoming PM, assets needing attention), recent activity, who&#39;s on site now, quick &quot;Log Complaint&quot;.</li>
+<li><strong>Dashboard</strong> 🔁 — KPIs (open complaints, upcoming PM, assets needing attention), recent activity, who's on site now, quick &quot;Log Complaint&quot;.</li>
 <li><strong>Complaints</strong> ✅ — log + track status/priority/AI action; see resolution.</li>
 <li><strong>PM Schedule</strong> ✅ — upcoming/מcompleted servicing for their facilities.</li>
 <li><strong>Facilities &amp; Assets</strong> 🔁 — real <code>Facility</code>/<code>Equipment</code> with condition + last PM (replace any inquiry-string placeholder).</li>
@@ -195,16 +125,18 @@
 <li><strong>Billing</strong> 🟡 — invoices + MoMo/bank pay instructions.</li>
 <li><strong>Messages</strong> ✅.</li>
 </ol>
-<h3 id="technician-field">TECHNICIAN (field)</h3><p>&quot;What do I do today, and how do I evidence it?&quot;</p>
+<h3 id="technician-field">TECHNICIAN (field)</h3>
+<p>&quot;What do I do today, and how do I evidence it?&quot;</p>
 <ol>
-<li><strong>Dashboard</strong> 🔁 — today&#39;s jobs by priority/SLA, PM tasks assigned to me, on-site check-in.</li>
+<li><strong>Dashboard</strong> 🔁 — today's jobs by priority/SLA, PM tasks assigned to me, on-site check-in.</li>
 <li><strong>Work Orders</strong> ✅ — accept → start → complete; checklist; <strong>before/after photos</strong> (Supabase storage); notes.</li>
 <li><strong>PM Tasks (mine)</strong> 🔨 — PM filtered to assignee = me (the demo assigns PM to technicians).</li>
 <li><strong>Vehicle Jobs</strong> ✅ · <strong>HSE/Safety form</strong> ✅ · <strong>Discovery</strong> ✅.</li>
 <li><strong>Digital ID</strong> ✅ — present for client verification.</li>
 <li><strong>Presence</strong> 🔨 — on-site toggle / auto-presence.</li>
 </ol>
-<h3 id="staff-back-office-supervisors">STAFF (back office / supervisors)</h3><p>&quot;I triage, dispatch, plan, and report.&quot;</p>
+<h3 id="staff-back-office-supervisors">STAFF (back office / supervisors)</h3>
+<p>&quot;I triage, dispatch, plan, and report.&quot;</p>
 <ol>
 <li><strong>Dashboard</strong> 🔁 — estate ops snapshot for their department.</li>
 <li><strong>Complaint triage</strong> 🔁 — review AI classification, adjust, <strong>raise Work Order</strong>, assign technician.</li>
@@ -214,133 +146,55 @@
 <li><strong>Directory</strong> ✅ · <strong>Messages</strong> ✅ · <strong>Digital ID</strong> ✅.
 <strong>Access is department-scoped</strong> (decision #1): e.g. Finance staff → billing/finance only; Maintenance/Operations staff → complaints, work orders, PM, dispatch, assets. Driven by a department→allowed-sections map.</li>
 </ol>
-<h3 id="admin-estateoperations-management">ADMIN (estate/operations management)</h3><p>Everything STAFF has <strong>plus</strong> Companies, Users, AI Report, Settings (incl. AI providers), ID generator, Shifts, Skills, Reports, Broadcasts, Site Audits, technician-monitor.</p>
-<h3 id="superadmin-invisible">SUPER_ADMIN (invisible)</h3><ul>
+<h3 id="admin-estateoperations-management">ADMIN (estate/operations management)</h3>
+<p>Everything STAFF has <strong>plus</strong> Companies, Users, AI Report, Settings (incl. AI providers), ID generator, Shifts, Skills, Reports, Broadcasts, Site Audits, technician-monitor.</p>
+<h3 id="superadmin-invisible">SUPER_ADMIN (invisible)</h3>
+<ul>
 <li>Full access via ADMIN surfaces + impersonation.</li>
 <li><strong>Invisible everywhere:</strong> excluded from users lists (for non-super viewers), staff directory, dispatch pickers, presence, verify-staff (done), reports/counts, ID generator target list. Audit checklist in §6.G.</li>
 </ul>
-<hr>
-
-<section class="he-section" id="5-pages-to-create">
-  <div class="he-section__num">05 · 5. Pages to CREATE</div>
-  <h2 class="he-section__title">5. Pages to CREATE</h2><table>
+<hr />
+<section class="he-section" id="5-pages-to-create"><div class="he-section__num">05 · 5. Pages to CREATE</div><h2 class="he-section__title">5. Pages to CREATE</h2></section>
+<table>
 <thead>
-<tr>
-<th>#</th>
-<th>Page / API</th>
-<th>Role</th>
-<th>Content</th>
-</tr>
+<tr><th>#</th><th>Page / API</th><th>Role</th><th>Content</th></tr>
 </thead>
-<tbody><tr>
-<td>C1</td>
-<td><code>client/verify-staff</code> (page)</td>
-<td>CLIENT</td>
-<td>Wrap existing <code>QrScanner</code>; scan/enter <strong>RGUS-xxxxx</strong>, show verified name + Staff ID + role/position. (API already fixed.)</td>
-</tr>
-<tr>
-<td>C2</td>
-<td><code>technician/pm</code> + scope <code>/api/admin/pm-schedule?assignedTo=me</code></td>
-<td>TECH</td>
-<td>PM tasks assigned to the signed-in technician; mark done with note.</td>
-</tr>
-<tr>
-<td>C3</td>
-<td><code>staff/dispatch</code> + <code>/api/staff/dispatch</code></td>
-<td>STAFF/ADMIN</td>
-<td>Technicians filtered by <strong>skill, shift/availability, presence, proximity</strong>; assign to a Work Order/complaint. Department-gated.</td>
-</tr>
-<tr>
-<td>C4</td>
-<td><strong><code>admin/work-orders</code></strong> (dedicated — decision #2)</td>
-<td>STAFF/ADMIN</td>
-<td>Demo-style WO board: KPI row + filterable table (WO#, title, asset, assignee, due, priority, status).</td>
-</tr>
-<tr>
-<td>C5</td>
-<td><strong>Check-in + geofence</strong> presence (decision #4)</td>
-<td>TECH/STAFF</td>
-<td>&quot;Check in&quot; button validates geolocation vs <code>Facility</code> lat/long radius → On-Site; check-in/out record; show On-Site/Off-Site + task count on directory/dispatch/dashboard.</td>
-</tr>
-<tr>
-<td>C6</td>
-<td><code>client/assets</code> (or merge into <code>client/facilities</code>)</td>
-<td>CLIENT</td>
-<td>Company-scoped asset register with condition + last PM.</td>
-</tr>
-<tr>
-<td>C7</td>
-<td><strong><code>client/reports</code> AI variant</strong> + <code>/api/client/report</code> (decision #3)</td>
-<td>CLIENT</td>
-<td>Client-specific AI report scoped to their facilities; lighter resident framing; rule-based fallback.</td>
-</tr>
-<tr>
-<td>C8</td>
-<td><strong>Property selector</strong> component + <code>propertyId</code> scoping (decision #5)</td>
-<td>ADMIN/STAFF</td>
-<td>Per-property or &quot;All properties&quot; aggregate across all estate-ops dashboards/lists.</td>
-</tr>
-</tbody></table>
-<blockquote><p>Keep each new list page on the <strong>table + mobile-card</strong> pattern and the <strong>server-pagination hook</strong> already standardised.</p>
+<tbody>
+<tr><td>C1</td><td><code>client/verify-staff</code> (page)</td><td>CLIENT</td><td>Wrap existing <code>QrScanner</code>; scan/enter <strong>RGUS-xxxxx</strong>, show verified name + Staff ID + role/position. (API already fixed.)</td></tr>
+<tr><td>C2</td><td><code>technician/pm</code> + scope <code>/api/admin/pm-schedule?assignedTo=me</code></td><td>TECH</td><td>PM tasks assigned to the signed-in technician; mark done with note.</td></tr>
+<tr><td>C3</td><td><code>staff/dispatch</code> + <code>/api/staff/dispatch</code></td><td>STAFF/ADMIN</td><td>Technicians filtered by <strong>skill, shift/availability, presence, proximity</strong>; assign to a Work Order/complaint. Department-gated.</td></tr>
+<tr><td>C4</td><td><strong><code>admin/work-orders</code></strong> (dedicated — decision #2)</td><td>STAFF/ADMIN</td><td>Demo-style WO board: KPI row + filterable table (WO#, title, asset, assignee, due, priority, status).</td></tr>
+<tr><td>C5</td><td><strong>Check-in + geofence</strong> presence (decision #4)</td><td>TECH/STAFF</td><td>&quot;Check in&quot; button validates geolocation vs <code>Facility</code> lat/long radius → On-Site; check-in/out record; show On-Site/Off-Site + task count on directory/dispatch/dashboard.</td></tr>
+<tr><td>C6</td><td><code>client/assets</code> (or merge into <code>client/facilities</code>)</td><td>CLIENT</td><td>Company-scoped asset register with condition + last PM.</td></tr>
+<tr><td>C7</td><td><strong><code>client/reports</code> AI variant</strong> + <code>/api/client/report</code> (decision #3)</td><td>CLIENT</td><td>Client-specific AI report scoped to their facilities; lighter resident framing; rule-based fallback.</td></tr>
+<tr><td>C8</td><td><strong>Property selector</strong> component + <code>propertyId</code> scoping (decision #5)</td><td>ADMIN/STAFF</td><td>Per-property or &quot;All properties&quot; aggregate across all estate-ops dashboards/lists.</td></tr>
+</tbody>
+</table>
+<blockquote>
+<p>Keep each new list page on the <strong>table + mobile-card</strong> pattern and the <strong>server-pagination hook</strong> already standardised.</p>
 </blockquote>
-<section class="he-section" id="6-pages-to-update-more-content-real-data">
-  <div class="he-section__num">06 · 6. Pages to UPDATE (more content / real data)</div>
-  <h2 class="he-section__title">6. Pages to UPDATE (more content / real data)</h2><table>
+<section class="he-section" id="6-pages-to-update-more-content-real-data"><div class="he-section__num">06 · 6. Pages to UPDATE (more content / real data)</div><h2 class="he-section__title">6. Pages to UPDATE (more content / real data)</h2></section>
+<table>
 <thead>
-<tr>
-<th>#</th>
-<th>Page</th>
-<th>Change</th>
-</tr>
+<tr><th>#</th><th>Page</th><th>Change</th></tr>
 </thead>
-<tbody><tr>
-<td>U1</td>
-<td><code>admin/estate-dashboard</code></td>
-<td>Ensure <strong>AI Intelligence Layer</strong> (critical alert, trend alert, PM-overdue) is present and data-driven; KPI parity with demo.</td>
-</tr>
-<tr>
-<td>U2</td>
-<td><code>client/dashboard</code></td>
-<td>Real company-scoped KPIs + &quot;who&#39;s on site&quot; + recent complaint activity + quick log.</td>
-</tr>
-<tr>
-<td>U3</td>
-<td><code>technician/dashboard</code></td>
-<td>Today&#39;s jobs by priority/SLA, <strong>my PM tasks</strong>, on-site check-in, completion stats.</td>
-</tr>
-<tr>
-<td>U4</td>
-<td><code>client/facilities</code></td>
-<td>Replace any inquiry-derived placeholder with real <code>Facility</code>/<code>Equipment</code> + condition/last-PM.</td>
-</tr>
-<tr>
-<td>U5</td>
-<td><code>staff/directory</code> &amp; <code>admin/users</code></td>
-<td>Add <strong>on-site presence</strong> + active task count; confirm SUPER_ADMIN hidden.</td>
-</tr>
-<tr>
-<td>U6</td>
-<td><code>admin/complaints</code> detail</td>
-<td>Confirm AI action, raise-WO, assign technician, photo evidence, supervisor notes all wired.</td>
-</tr>
-<tr>
-<td>U7</td>
-<td><code>client/reports</code></td>
-<td>Implement as the <strong>dedicated client AI report</strong> (C7), scoped to the client&#39;s facilities — not the admin report.</td>
-</tr>
-<tr>
-<td>U8</td>
-<td><code>admin/equipment</code></td>
-<td>&quot;Needs attention&quot; view: condition = Poor or PM overdue → one-click create PM.</td>
-</tr>
-</tbody></table>
-<h3 id="g-superadmin-invisibility-audit-cross-cutting">G. SUPER_ADMIN invisibility audit (cross-cutting)</h3><p>Check/scrub every place that lists or counts users/staff:
+<tbody>
+<tr><td>U1</td><td><code>admin/estate-dashboard</code></td><td>Ensure <strong>AI Intelligence Layer</strong> (critical alert, trend alert, PM-overdue) is present and data-driven; KPI parity with demo.</td></tr>
+<tr><td>U2</td><td><code>client/dashboard</code></td><td>Real company-scoped KPIs + &quot;who's on site&quot; + recent complaint activity + quick log.</td></tr>
+<tr><td>U3</td><td><code>technician/dashboard</code></td><td>Today's jobs by priority/SLA, <strong>my PM tasks</strong>, on-site check-in, completion stats.</td></tr>
+<tr><td>U4</td><td><code>client/facilities</code></td><td>Replace any inquiry-derived placeholder with real <code>Facility</code>/<code>Equipment</code> + condition/last-PM.</td></tr>
+<tr><td>U5</td><td><code>staff/directory</code> &amp; <code>admin/users</code></td><td>Add <strong>on-site presence</strong> + active task count; confirm SUPER_ADMIN hidden.</td></tr>
+<tr><td>U6</td><td><code>admin/complaints</code> detail</td><td>Confirm AI action, raise-WO, assign technician, photo evidence, supervisor notes all wired.</td></tr>
+<tr><td>U7</td><td><code>client/reports</code></td><td>Implement as the <strong>dedicated client AI report</strong> (C7), scoped to the client's facilities — not the admin report.</td></tr>
+<tr><td>U8</td><td><code>admin/equipment</code></td><td>&quot;Needs attention&quot; view: condition = Poor or PM overdue → one-click create PM.</td></tr>
+</tbody>
+</table>
+<h3 id="g-superadmin-invisibility-audit-cross-cutting">G. SUPER_ADMIN invisibility audit (cross-cutting)</h3>
+<p>Check/scrub every place that lists or counts users/staff:
 <code>admin/users</code> (✅ HIDDEN_ROLES), <code>staff/directory</code>, dispatch picker (C3), presence (C5), <code>verify-staff</code> (✅ done), ID generator user list, AI report department/staff aggregations, any &quot;staff on site&quot; widget. Rule: <strong>non-super viewers never see SUPER_ADMIN; SUPER_ADMIN sees all.</strong></p>
-<hr>
-
-<section class="he-section" id="7-cross-cutting-matters">
-  <div class="he-section__num">07 · 7. Cross-cutting matters</div>
-  <h2 class="he-section__title">7. Cross-cutting matters</h2><ol>
+<hr />
+<section class="he-section" id="7-cross-cutting-matters"><div class="he-section__num">07 · 7. Cross-cutting matters</div><h2 class="he-section__title">7. Cross-cutting matters</h2></section>
+<ol>
 <li><strong>AI</strong> — provider layer done (Gemini→OpenRouter→OpenAI, DB-managed, encrypted, model switch). Next: reuse it for (a) dashboard proactive alerts, (b) client-scoped reports. Always keep the rule-based fallback.</li>
 <li><strong>Realtime</strong> — <code>useRealtimeChannel</code>/<code>usePresence</code> exist; wire presence + live complaint/WO updates (the demo implies live ops).</li>
 <li><strong>Storage</strong> — before/after photos on Work Orders &amp; complaints via the existing buckets (<code>job-photos</code>, etc.).</li>
@@ -349,11 +203,9 @@
 <li><strong>Ghana/FM specifics</strong> — GHS currency, MoMo (done in Finance), lift/generator/pump/water/CCTV asset taxonomy, rainy-season risk framing in AI prompts.</li>
 <li><strong>IDs</strong> — <code>displayId</code> (RGUS-xxxxx) is the human/verifiable identifier; never surface the cuid (verify-staff fixed; audit other surfaces).</li>
 </ol>
-<hr>
-
-<section class="he-section" id="8-phased-execution">
-  <div class="he-section__num">08 · 8. Phased execution</div>
-  <h2 class="he-section__title">8. Phased execution</h2><ul>
+<hr />
+<section class="he-section" id="8-phased-execution"><div class="he-section__num">08 · 8. Phased execution</div><h2 class="he-section__title">8. Phased execution</h2></section>
+<ul>
 <li><strong>Phase A — Estate ops parity + multi-property (admin/staff):</strong> C8 property selector · U1 estate-dashboard AI layer · C4 dedicated Work Order board · U6 complaint→WO→assign · U8 equipment &quot;needs attention&quot; · department-access map (decision #1). <em>Exit:</em> any single property — or all — can be run end-to-end from admin/staff with department-appropriate access.</li>
 <li><strong>Phase B — Field &amp; client loop:</strong> U3 technician dashboard + C2 my-PM + photo evidence · C1 client verify-staff · U2/U4 client dashboard + real facilities/assets. <em>Exit:</em> technician executes, client sees + verifies.</li>
 <li><strong>Phase C — Dispatch &amp; presence:</strong> C5 check-in + geofence presence · C3 dispatch board · U5 directory presence. <em>Exit:</em> assign the right tech by skill/availability/presence, with verified on-site check-in.</li>
@@ -361,18 +213,17 @@
 <li><strong>Phase E — Hardening:</strong> §6.G SUPER_ADMIN invisibility audit · RLS policies for new paths · department-access enforcement in API guards · both-theme/4-breakpoint QA · gates green.</li>
 </ul>
 <p>Each phase ends with <code>bunx tsc --noEmit</code> · <code>bun run lint</code> · <code>bun run test</code> · <code>bun run build</code> green.</p>
-<hr>
-
-<section class="he-section" id="9-decisions-answered">
-  <div class="he-section__num">09 · 9. Decisions — ANSWERED</div>
-  <h2 class="he-section__title">9. Decisions — ANSWERED</h2><ol>
-<li><strong>STAFF scope → department-scoped &quot;all&quot;.</strong> STAFF can access the full estate-ops toolset <strong>filtered by their department</strong> (<code>User.staffDepartment</code>). A Finance staffer sees finance/billing, not dispatch or PM planning; a Maintenance/Operations staffer sees complaints, work orders, PM, dispatch, assets. Implement a <strong>department → allowed-sections map</strong> (extend <code>getPortalConfig</code>&#39;s staff branch in <code>portal-config.ts</code>) and enforce it both in nav and in route/API guards. Default (no/unknown department) = operations toolset minus admin-only settings.</li>
+<hr />
+<section class="he-section" id="9-decisions-answered"><div class="he-section__num">09 · 9. Decisions — ANSWERED</div><h2 class="he-section__title">9. Decisions — ANSWERED</h2></section>
+<ol>
+<li><strong>STAFF scope → department-scoped &quot;all&quot;.</strong> STAFF can access the full estate-ops toolset <strong>filtered by their department</strong> (<code>User.staffDepartment</code>). A Finance staffer sees finance/billing, not dispatch or PM planning; a Maintenance/Operations staffer sees complaints, work orders, PM, dispatch, assets. Implement a <strong>department → allowed-sections map</strong> (extend <code>getPortalConfig</code>'s staff branch in <code>portal-config.ts</code>) and enforce it both in nav and in route/API guards. Default (no/unknown department) = operations toolset minus admin-only settings.</li>
 <li><strong>Work Orders → dedicated page.</strong> Build a new <strong><code>admin/work-orders</code></strong> (also exposed to eligible STAFF) as the demo-style board (KPI row + filterable table over <code>Task</code> + complaint-raised WOs). Leave <code>admin/tasks</code> as-is or redirect it.</li>
-<li><strong>Client reports → client-specific.</strong> Build a <strong>dedicated client report</strong> (its own endpoint/variant), not the admin AI report. Scope strictly to the client&#39;s company/facilities; lighter, resident-friendly framing; reuse the <code>src/lib/ai.ts</code> layer + rule-based fallback.</li>
+<li><strong>Client reports → client-specific.</strong> Build a <strong>dedicated client report</strong> (its own endpoint/variant), not the admin AI report. Scope strictly to the client's company/facilities; lighter, resident-friendly framing; reuse the <code>src/lib/ai.ts</code> layer + rule-based fallback.</li>
 <li><strong>Presence → on-site check-in + geofence.</strong> Technician taps <strong>Check in</strong> on arrival; the browser geolocation is validated against the <code>Facility</code> lat/long (within a radius) before presence flips to <strong>On-Site</strong>. Store a check-in/out record; show On-Site/Off-Site + last check-in on directory/dispatch/dashboards. Manual override for poor-GPS sites.</li>
 <li><strong>Multi-property → yes.</strong> Production is multi-company/multi-facility (schema already supports it). Admin/STAFF dashboards get a <strong>property selector</strong> with an <strong>&quot;All properties&quot;</strong> aggregate view; KPIs, complaints, WOs, PM, presence all filter by the selected property (or aggregate). Persist the last selection per user.</li>
 </ol>
-<h3 id="implementation-notes-from-the-answers">Implementation notes from the answers</h3><ul>
+<h3 id="implementation-notes-from-the-answers">Implementation notes from the answers</h3>
+<ul>
 <li><strong>Department access map</strong> (#1) — central constant + guard helper; every estate-ops page/API checks it. Keep SUPER_ADMIN bypass.</li>
 <li><strong>Geofencing</strong> (#4) — needs <code>Facility.latitude/longitude</code> populated; add a <code>CheckIn</code>/presence record (or reuse <code>Shift</code>/a new <code>Attendance</code> model). Validate radius server-side; never trust client-reported &quot;on site&quot;.</li>
 <li><strong>Property selector</strong> (#5) — a shared client component + a <code>propertyId</code> query/cookie that every estate-ops query honours; &quot;all&quot; = no filter (scoped to companies the user manages).</li>
@@ -410,7 +261,7 @@
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plans · Raymond Gray Platform</title>
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<div class="he-shell">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="../index.html">Index</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
+  </div>
+</nav>
+
+<main>
+<header>
+  <p class="he-eyebrow">Docs</p>
+  <h1 class="he-title">Plans</h1>
+  
+</header>
+
+<nav class="he-bc" aria-label="Breadcrumb">
+  <a class="he-bc__item" href="../index.html">Docs</a><span class="he-bc__sep">/</span><span class="he-bc__item">Plans</span>
+</nav>
+
+<div class="he-folder-controls">
+  <label for="sort-select">Sort</label>
+  <select id="sort-select" onchange="sortDocs(this.value)" class="he-sort-select">
+    <option value="newest">Newest first</option>
+    <option value="oldest">Oldest first</option>
+    <option value="az">A → Z</option>
+    <option value="za">Z → A</option>
+  </select>
+</div>
+<ul class="he-linklist" id="docs-list">
+    
+    <li class="he-linklist__row" data-date="2026-05-29" data-title="Smart Estate — Portal Build Plan (from demo → production)">
+      <a class="he-linklist__link" href="SMART_ESTATE_PORTAL_PLAN.html">Smart Estate — Portal Build Plan (from demo → production)</a>
+      <span class="he-linklist__meta">2026-05-29</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-28" data-title="Pagination Plan — heavy portal tables">
+      <a class="he-linklist__link" href="PAGINATION_PLAN.html">Pagination Plan — heavy portal tables</a>
+      <span class="he-linklist__meta">2026-05-28</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-28" data-title="Supabase Storage — bucket + RLS setup">
+      <a class="he-linklist__link" href="STORAGE_SETUP.html">Supabase Storage — bucket + RLS setup</a>
+      <span class="he-linklist__meta">2026-05-28</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-27" data-title="Future Plans">
+      <a class="he-linklist__link" href="FUTURE_PLANS.html">Future Plans</a>
+      <span class="he-linklist__meta">2026-05-27</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-24" data-title="Implementation Plan — Handoff → Production Parity">
+      <a class="he-linklist__link" href="IMPLEMENTATION_PLAN.html">Implementation Plan — Handoff → Production Parity</a>
+      <span class="he-linklist__meta">2026-05-24</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-24" data-title="Remodel Tracker: Raymond Gray Platform">
+      <a class="he-linklist__link" href="REMODEL-TRACKER.html">Remodel Tracker: Raymond Gray Platform</a>
+      <span class="he-linklist__meta">2026-05-24</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-18" data-title="Construction &amp; Specialist Services: The Gold Standard">
+      <a class="he-linklist__link" href="CONSTRUCTION_PAGE_GOLD_STANDARD.html">Construction &amp; Specialist Services: The Gold Standard</a>
+      <span class="he-linklist__meta">2026-05-18</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-18" data-title="EV &amp; Automotive Services: The Gold Standard">
+      <a class="he-linklist__link" href="EV_AUTOMOTIVE_PAGE_GOLD_STANDARD.html">EV &amp; Automotive Services: The Gold Standard</a>
+      <span class="he-linklist__meta">2026-05-18</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-18" data-title="Homepage: The Gold Standard">
+      <a class="he-linklist__link" href="HOME_PAGE_GOLD_STANDARD.html">Homepage: The Gold Standard</a>
+      <span class="he-linklist__meta">2026-05-18</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-18" data-title="Hospitality &amp; Housekeeping Gold Standard — Raymond Gray Marketing Platform">
+      <a class="he-linklist__link" href="HOSPITALITY_HOUSEKEEPING_GOLD_STANDARD.html">Hospitality &amp; Housekeeping Gold Standard — Raymond Gray Marketing Platform</a>
+      <span class="he-linklist__meta">2026-05-18</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-18" data-title="IFM Page Gold Standard — Raymond Gray Marketing Platform">
+      <a class="he-linklist__link" href="IFM_PAGE_GOLD_STANDARD.html">IFM Page Gold Standard — Raymond Gray Marketing Platform</a>
+      <span class="he-linklist__meta">2026-05-18</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-18" data-title="Services Index: The Gold Standard">
+      <a class="he-linklist__link" href="SERVICES_PAGE_GOLD_STANDARD.html">Services Index: The Gold Standard</a>
+      <span class="he-linklist__meta">2026-05-18</span>
+    </li>
+    <li class="he-linklist__row" data-date="2026-05-18" data-title="Workplace Support Gold Standard — Raymond Gray Marketing Platform">
+      <a class="he-linklist__link" href="WORKPLACE_SUPPORT_GOLD_STANDARD.html">Workplace Support Gold Standard — Raymond Gray Marketing Platform</a>
+      <span class="he-linklist__meta">2026-05-18</span>
+    </li>
+  </ul>
+<script>
+function sortDocs(criteria) {
+  const list = document.getElementById('docs-list');
+  if (!list) return;
+  const rows = Array.from(list.children);
+  rows.sort((a, b) => {
+    const aDate = a.dataset.date || '';
+    const bDate = b.dataset.date || '';
+    const aTitle = a.dataset.title || '';
+    const bTitle = b.dataset.title || '';
+    switch (criteria) {
+      case 'newest': return bDate.localeCompare(aDate) || aTitle.localeCompare(bTitle);
+      case 'oldest': return aDate.localeCompare(bDate) || aTitle.localeCompare(bTitle);
+      case 'az': return aTitle.localeCompare(bTitle);
+      case 'za': return bTitle.localeCompare(aTitle);
+      default: return 0;
+    }
+  });
+  rows.forEach(row => list.appendChild(row));
+}
+</script>
+
+</main>
+
+
+<footer class="he-foot">
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

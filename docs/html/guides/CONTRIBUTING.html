@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,19 +27,15 @@
   <h1 class="he-title">Contributing to Raymond Gray Platform</h1>
   
 </header>
-
-<section class="he-section" id="branch-strategy">
-  <div class="he-section__num">01 · Branch Strategy</div>
-  <h2 class="he-section__title">Branch Strategy</h2><ul>
+<section class="he-section" id="branch-strategy"><div class="he-section__num">01 · Branch Strategy</div><h2 class="he-section__title">Branch Strategy</h2></section>
+<ul>
 <li><code>main</code> — Production-ready code.</li>
 <li><code>staging</code> — Pre-production validation.</li>
 <li><code>develop</code> — Integration branch for features.</li>
 <li><code>feature/*</code> — Individual feature development.</li>
 </ul>
-
-<section class="he-section" id="commit-messages">
-  <div class="he-section__num">02 · Commit Messages</div>
-  <h2 class="he-section__title">Commit Messages</h2><p>We use <strong>Conventional Commits</strong> for clarity and potential automation:</p>
+<section class="he-section" id="commit-messages"><div class="he-section__num">02 · Commit Messages</div><h2 class="he-section__title">Commit Messages</h2></section>
+<p>We use <strong>Conventional Commits</strong> for clarity and potential automation:</p>
 <ul>
 <li><strong>feat</strong>: A new feature.</li>
 <li><strong>fix</strong>: A bug fix.</li>
@@ -48,56 +44,53 @@
 <li><strong>style</strong>: Formatting, missing semi colons, etc. (no code change).</li>
 <li><strong>chore</strong>: Build process, dependency updates, etc.</li>
 </ul>
-
-<section class="he-section" id="development-workflow">
-  <div class="he-section__num">03 · Development Workflow</div>
-  <h2 class="he-section__title">Development Workflow</h2><ol>
+<section class="he-section" id="development-workflow"><div class="he-section__num">03 · Development Workflow</div><h2 class="he-section__title">Development Workflow</h2></section>
+<ol>
 <li>Branch from <code>develop</code>.</li>
 <li>Install dependencies: <code>bun install</code>.</li>
 <li>Sync database: <code>bun x prisma db push</code>.</li>
 <li>Make changes and verify with <code>bun run build</code>.</li>
 <li>Submit a PR to <code>develop</code>.</li>
 </ol>
-
-<section class="he-section" id="database-migrations">
-  <div class="he-section__num">04 · Database Migrations</div>
-  <h2 class="he-section__title">Database Migrations</h2><ul>
+<section class="he-section" id="database-migrations"><div class="he-section__num">04 · Database Migrations</div><h2 class="he-section__title">Database Migrations</h2></section>
+<ul>
 <li>Always use <code>bun x prisma migrate dev --name &lt;description&gt;</code> to generate migration files.</li>
 <li>Never modify the database schema directly — always go through Prisma.</li>
 <li>Run <code>bun x prisma generate</code> after any schema change.</li>
 </ul>
-
-<section class="he-section" id="coding-standards">
-  <div class="he-section__num">05 · Coding Standards</div>
-  <h2 class="he-section__title">Coding Standards</h2><h3 id="typescript">TypeScript</h3><ul>
+<section class="he-section" id="coding-standards"><div class="he-section__num">05 · Coding Standards</div><h2 class="he-section__title">Coding Standards</h2></section>
+<h3 id="typescript">TypeScript</h3>
+<ul>
 <li><strong>Strict mode</strong> is enabled — no <code>any</code> types without justification.</li>
 <li>All component props must be typed via interfaces.</li>
 <li>Prefer <code>const</code> over <code>let</code>; never use <code>var</code>.</li>
 </ul>
-<h3 id="components">Components</h3><ul>
+<h3 id="components">Components</h3>
+<ul>
 <li>All public-facing (marketing) components live in <code>src/components/public/</code>.</li>
 <li>Export all public components through the barrel file <code>src/components/public/index.ts</code>.</li>
 <li>Import from <code>@/components/public</code> — never import individual component files.</li>
 </ul>
-<h3 id="css-styling">CSS &amp; Styling</h3><ul>
+<h3 id="css-amp-styling">CSS &amp; Styling</h3>
+<ul>
 <li>Marketing pages use the custom CSS design system defined in <code>globals.css</code>.</li>
-<li>Use CSS classes from the design system (e.g., <code>rg-btn</code>, <code>rg-display-lg</code>) — don&#39;t inline equivalent styles.</li>
+<li>Use CSS classes from the design system (e.g., <code>rg-btn</code>, <code>rg-display-lg</code>) — don't inline equivalent styles.</li>
 <li>See <a href="./DESIGN_SYSTEM.html">DESIGN_SYSTEM.md</a> for the full token reference.</li>
 </ul>
-<h3 id="images">Images</h3><ul>
+<h3 id="images">Images</h3>
+<ul>
 <li>All marketing images must be <code>.webp</code> format in <code>/public/images/</code>.</li>
 <li>Always use <code>next/image</code> with <code>fill</code> prop and explicit <code>sizes</code> attribute.</li>
 <li>Never use <code>&lt;img&gt;</code> tags directly.</li>
 </ul>
-<h3 id="accessibility">Accessibility</h3><ul>
+<h3 id="accessibility">Accessibility</h3>
+<ul>
 <li>All interactive elements must have unique, descriptive IDs.</li>
 <li>All images must have meaningful <code>alt</code> text.</li>
 <li>Use semantic HTML (<code>section</code>, <code>article</code>, <code>nav</code>, <code>aside</code>) appropriately.</li>
 </ul>
-
-<section class="he-section" id="what-not-to-do">
-  <div class="he-section__num">06 · What NOT to Do</div>
-  <h2 class="he-section__title">What NOT to Do</h2><ul>
+<section class="he-section" id="what-not-to-do"><div class="he-section__num">06 · What NOT to Do</div><h2 class="he-section__title">What NOT to Do</h2></section>
+<ul>
 <li>❌ Do not add section eyebrow labels (numbered prefixes like A, B, 01, 02) to page content.</li>
 <li>❌ Do not move TopNav styles from inline to CSS classes (scoping issue — see KNOWN_ISSUES.md).</li>
 <li>❌ Do not import components from individual files — always use the barrel export.</li>
@@ -125,7 +118,7 @@
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

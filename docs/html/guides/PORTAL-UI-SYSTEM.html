@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,12 +27,12 @@
   <h1 class="he-title">Portal UI/UX Design System — AI Agent Prompt</h1>
   <p class="he-deck">---…</p>
 </header>
-<blockquote class="he-pull"><p><strong>Purpose:</strong> Drop this file into any Next.js + Tailwind CSS + shadcn/ui project and instruct your AI agent to follow it. It will replicate the exact portal shell, layout patterns, component conventions, and responsive behaviors described below. Theme colors are intentionally omitted — define your own palette and the system adapts.</p>
-</blockquote><hr>
-
-<section class="he-section" id="tech-stack-requirements">
-  <div class="he-section__num">01 · Tech Stack Requirements</div>
-  <h2 class="he-section__title">Tech Stack Requirements</h2><ul>
+<blockquote class="he-pull">
+<p><strong>Purpose:</strong> Drop this file into any Next.js + Tailwind CSS + shadcn/ui project and instruct your AI agent to follow it. It will replicate the exact portal shell, layout patterns, component conventions, and responsive behaviors described below. Theme colors are intentionally omitted — define your own palette and the system adapts.</p>
+</blockquote>
+<hr />
+<section class="he-section" id="tech-stack-requirements"><div class="he-section__num">01 · Tech Stack Requirements</div><h2 class="he-section__title">Tech Stack Requirements</h2></section>
+<ul>
 <li><strong>Framework:</strong> Next.js (App Router, server components by default, <code>&quot;use client&quot;</code> where needed)</li>
 <li><strong>Styling:</strong> Tailwind CSS v4 with CSS custom properties for theming</li>
 <li><strong>Components:</strong> shadcn/ui (Card, Table, Button, Badge, Popover, Sheet, Skeleton, Avatar, DropdownMenu, Tooltip, Input, Dialog)</li>
@@ -41,11 +41,9 @@
 <li><strong>State:</strong> React useState + localStorage for sidebar collapse persistence</li>
 <li><strong>Auth:</strong> Supabase Auth through the project <code>auth()</code> helper, which returns the local NextAuth-shaped session used by portal code</li>
 </ul>
-<hr>
-
-<section class="he-section" id="1-portal-shell-architecture">
-  <div class="he-section__num">02 · 1. Portal Shell Architecture</div>
-  <h2 class="he-section__title">1. Portal Shell Architecture</h2><p>The portal is a full-viewport flex layout with three zones: <strong>fixed sidebar</strong>, <strong>sticky header</strong>, and <strong>scrollable main content</strong>.</p>
+<hr />
+<section class="he-section" id="1-portal-shell-architecture"><div class="he-section__num">02 · 1. Portal Shell Architecture</div><h2 class="he-section__title">1. Portal Shell Architecture</h2></section>
+<p>The portal is a full-viewport flex layout with three zones: <strong>fixed sidebar</strong>, <strong>sticky header</strong>, and <strong>scrollable main content</strong>.</p>
 <pre><code>┌──────────┬──────────────────────────────────┐
 │          │  HEADER (sticky, glassmorphism)   │
 │ SIDEBAR  ├──────────────────────────────────┤
@@ -56,25 +54,27 @@
 │          │  FOOTER (subtle)                 │
 └──────────┴──────────────────────────────────┘
 </code></pre>
-<h3 id="outer-container">Outer Container</h3><pre><code>min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary
+<h3 id="outer-container">Outer Container</h3>
+<pre><code>min-h-screen flex overflow-x-hidden bg-background text-foreground selection:bg-primary/20 selection:text-primary
 </code></pre>
-<h3 id="main-content-wrapper">Main Content Wrapper</h3><pre><code>flex-1 flex flex-col min-h-screen overflow-x-hidden transition-all duration-300 ease-in-out
+<h3 id="main-content-wrapper">Main Content Wrapper</h3>
+<pre><code>flex-1 flex flex-col min-h-screen overflow-x-hidden transition-all duration-300 ease-in-out
 </code></pre>
 <ul>
 <li>Margin adjusts based on sidebar: <code>lg:ml-20</code> (collapsed) or <code>lg:ml-64</code> (expanded)</li>
 <li>Main element: <code>flex-1 p-4 lg:px-6 lg:py-8 w-full</code></li>
 <li><strong>No max-width constraint</strong> — content fills available width</li>
 </ul>
-<h3 id="footer">Footer</h3><pre><code>p-6 border-t border-border/50 text-center
+<h3 id="footer">Footer</h3>
+<pre><code>p-6 border-t border-border/50 text-center
 </code></pre>
 <ul>
 <li>Text: <code>text-[11px] font-medium text-muted-foreground uppercase tracking-widest opacity-50</code></li>
 </ul>
-<hr>
-
-<section class="he-section" id="2-sidebar">
-  <div class="he-section__num">03 · 2. Sidebar</div>
-  <h2 class="he-section__title">2. Sidebar</h2><h3 id="dimensions-behavior">Dimensions &amp; Behavior</h3><ul>
+<hr />
+<section class="he-section" id="2-sidebar"><div class="he-section__num">03 · 2. Sidebar</div><h2 class="he-section__title">2. Sidebar</h2></section>
+<h3 id="dimensions-amp-behavior">Dimensions &amp; Behavior</h3>
+<ul>
 <li><strong>Expanded width:</strong> <code>w-64</code> (256px)</li>
 <li><strong>Collapsed width:</strong> <code>w-20</code> (80px)</li>
 <li><strong>Position:</strong> <code>fixed top-0 left-0 bottom-0 z-40</code></li>
@@ -83,7 +83,8 @@
 <li><strong>Transition:</strong> <code>transition-all duration-300 ease-in-out</code></li>
 <li><strong>Collapse state:</strong> Persisted to <code>localStorage</code> with key <code>portal-collapsed-{portalSlug}</code></li>
 </ul>
-<h3 id="structure">Structure</h3><pre><code>┌─────────────────────┐
+<h3 id="structure">Structure</h3>
+<pre><code>┌─────────────────────┐
 │  Logo + Collapse Btn │  h-16
 ├─────────────────────┤
 │  Navigation Sections │  flex-1, overflow-y-auto no-scrollbar
@@ -95,7 +96,8 @@
 │  User Menu           │  mt-auto, border-t border-border
 └─────────────────────┘
 </code></pre>
-<h3 id="navigation-items">Navigation Items</h3><p><strong>Expanded:</strong></p>
+<h3 id="navigation-items">Navigation Items</h3>
+<p><strong>Expanded:</strong></p>
 <pre><code>group relative flex items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200 font-medium
 </code></pre>
 <ul>
@@ -107,36 +109,39 @@
 <ul>
 <li>Same but <code>justify-center p-2.5</code>, label hidden, wrapped in <code>&lt;Tooltip&gt;</code></li>
 </ul>
-<h3 id="section-labels">Section Labels</h3><pre><code>px-3 mb-2.5 text-[10px] font-bold uppercase tracking-[0.1em] text-sidebar-foreground/40
+<h3 id="section-labels">Section Labels</h3>
+<pre><code>px-3 mb-2.5 text-[10px] font-bold uppercase tracking-[0.1em] text-sidebar-foreground/40
 </code></pre>
 <ul>
 <li>First section: <code>mt-0</code>, subsequent: <code>mt-8</code></li>
 <li>Items within section: <code>space-y-1</code></li>
 </ul>
-<h3 id="user-menu-bottom">User Menu (Bottom)</h3><ul>
+<h3 id="user-menu-bottom">User Menu (Bottom)</h3>
+<ul>
 <li><strong>Avatar:</strong> <code>w-8 h-8 rounded-md bg-primary text-[11px] font-bold text-primary-foreground shadow-sm</code> — shows 2-letter initials</li>
 <li><strong>Name:</strong> <code>text-xs font-semibold truncate leading-tight</code></li>
 <li><strong>Role:</strong> <code>text-[10px] opacity-70 truncate font-medium</code></li>
 <li><strong>Dropdown:</strong> Settings, Theme toggle (Light/Dark/System cycle), Website link, Sign out</li>
 </ul>
-<h3 id="mobile-sidebar">Mobile Sidebar</h3><ul>
+<h3 id="mobile-sidebar">Mobile Sidebar</h3>
+<ul>
 <li>Uses shadcn <code>&lt;Sheet&gt;</code> component, <code>side=&quot;left&quot;</code>, <code>w-72</code></li>
 <li>Styling: <code>p-0 bg-sidebar border-sidebar-border/50</code></li>
 <li>Trigger: hamburger menu button in header, visible only <code>lg:hidden</code></li>
 </ul>
-<hr>
-
-<section class="he-section" id="3-header">
-  <div class="he-section__num">04 · 3. Header</div>
-  <h2 class="he-section__title">3. Header</h2><pre><code>sticky top-0 z-30 h-16 bg-background/80 backdrop-blur-md border-b border-border flex items-center justify-between px-4 lg:px-8
+<hr />
+<section class="he-section" id="3-header"><div class="he-section__num">04 · 3. Header</div><h2 class="he-section__title">3. Header</h2></section>
+<pre><code>sticky top-0 z-30 h-16 bg-background/80 backdrop-blur-md border-b border-border flex items-center justify-between px-4 lg:px-8
 </code></pre>
-<h3 id="left-side">Left Side</h3><pre><code>flex items-center gap-4 min-w-0 overflow-hidden
+<h3 id="left-side">Left Side</h3>
+<pre><code>flex items-center gap-4 min-w-0 overflow-hidden
 </code></pre>
 <ul>
 <li>Mobile menu button: <code>lg:hidden p-2 -ml-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors</code></li>
 <li><code>&lt;Breadcrumbs /&gt;</code> component (auto-generated from pathname)</li>
 </ul>
-<h3 id="right-side">Right Side</h3><pre><code>flex items-center gap-3 shrink-0
+<h3 id="right-side">Right Side</h3>
+<pre><code>flex items-center gap-3 shrink-0
 </code></pre>
 <p><strong>Date Display</strong> (hidden below 1100px):</p>
 <pre><code>hidden min-[1100px]:flex items-center gap-2.5 px-3 py-1.5 bg-muted/30 border border-border/50 rounded-xl mr-2
@@ -162,18 +167,18 @@
 <li>Item: <code>w-full p-4 border-b border-border/50 hover:bg-muted/30 flex items-start gap-4</code> — unread: <code>bg-primary/5</code></li>
 <li>Notification icon: <code>w-9 h-9 rounded-xl flex items-center justify-center border border-current shrink-0</code></li>
 </ul>
-<h3 id="breadcrumbs">Breadcrumbs</h3><ul>
+<h3 id="breadcrumbs">Breadcrumbs</h3>
+<ul>
 <li>Auto-generated from URL pathname segments</li>
 <li>Separator: <code>ChevronRight w-4 h-4 text-muted-foreground/50</code></li>
 <li>Links: <code>flex items-center gap-1 hover:text-foreground transition-colors</code></li>
 <li>Current page: <code>font-medium text-foreground</code> (not a link)</li>
 <li>Hidden when only one segment (root)</li>
 </ul>
-<hr>
-
-<section class="he-section" id="4-page-patterns">
-  <div class="he-section__num">05 · 4. Page Patterns</div>
-  <h2 class="he-section__title">4. Page Patterns</h2><h3 id="4a-dashboard-page">4a. Dashboard Page</h3><p><strong>Page wrapper:</strong></p>
+<hr />
+<section class="he-section" id="4-page-patterns"><div class="he-section__num">05 · 4. Page Patterns</div><h2 class="he-section__title">4. Page Patterns</h2></section>
+<h3 id="4a-dashboard-page">4a. Dashboard Page</h3>
+<p><strong>Page wrapper:</strong></p>
 <pre><code>space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12
 </code></pre>
 <p><strong>Header section:</strong></p>
@@ -242,8 +247,9 @@
   &lt;p class=&quot;text-sm text-muted-foreground&quot;&gt;No items yet.&lt;/p&gt;
 &lt;/div&gt;
 </code></pre>
-<hr>
-<h3 id="4b-list-page">4b. List Page</h3><p><strong>Header:</strong></p>
+<hr />
+<h3 id="4b-list-page">4b. List Page</h3>
+<p><strong>Header:</strong></p>
 <pre><code class="language-html">&lt;div&gt;
   &lt;h1 class=&quot;text-2xl font-extrabold text-foreground tracking-tight&quot;&gt;Page Title&lt;/h1&gt;
   &lt;p class=&quot;text-muted-foreground text-sm mt-1&quot;&gt;You have X active items.&lt;/p&gt;
@@ -297,8 +303,9 @@
   &lt;/div&gt;
 &lt;/Link&gt;
 </code></pre>
-<hr>
-<h3 id="4c-detail-page">4c. Detail Page</h3><p><strong>Back button:</strong></p>
+<hr />
+<h3 id="4c-detail-page">4c. Detail Page</h3>
+<p><strong>Back button:</strong></p>
 <pre><code>inline-flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-widest hover:text-foreground transition-colors group
 </code></pre>
 <ul>
@@ -388,8 +395,9 @@
   &lt;/CardContent&gt;
 &lt;/Card&gt;
 </code></pre>
-<hr>
-<h3 id="4d-settings-page-tabbed-navigation">4d. Settings Page / Tabbed Navigation</h3><p><strong>Pill-Styled Tabs:</strong>
+<hr />
+<h3 id="4d-settings-page-tabbed-navigation">4d. Settings Page / Tabbed Navigation</h3>
+<p><strong>Pill-Styled Tabs:</strong>
 Use the following pattern for tabs in settings pages or wherever horizontal tab navigation is required. This ensures tabs are responsive and maintain a pill shape.</p>
 <pre><code class="language-tsx">&lt;Tabs defaultValue=&quot;general&quot; className=&quot;space-y-8&quot;&gt;
   &lt;TabsList className=&quot;inline-flex flex-wrap items-center gap-1 rounded-[2rem] bg-muted/50 p-1 h-auto w-auto max-w-full mb-6&quot;&gt;
@@ -411,11 +419,9 @@ Use the following pattern for tabs in settings pages or wherever horizontal tab 
   &lt;/TabsContent&gt;
 &lt;/Tabs&gt;
 </code></pre>
-<hr>
-
-<section class="he-section" id="5-status-color-system">
-  <div class="he-section__num">06 · 5. Status Color System</div>
-  <h2 class="he-section__title">5. Status Color System</h2><p>Create a shared utility (<code>lib/status-colors.ts</code>) with this pattern:</p>
+<hr />
+<section class="he-section" id="5-status-color-system"><div class="he-section__num">06 · 5. Status Color System</div><h2 class="he-section__title">5. Status Color System</h2></section>
+<p>Create a shared utility (<code>lib/status-colors.ts</code>) with this pattern:</p>
 <pre><code class="language-typescript">interface StatusStyle {
   bg: string;
   text: string;
@@ -441,162 +447,63 @@ const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
 <pre><code>text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${statusBadgeClasses(status)}
 </code></pre>
 <p><strong>Label function:</strong> Replaces underscores with spaces, title-cases.</p>
-<hr>
-
-<section class="he-section" id="6-typography-scale">
-  <div class="he-section__num">07 · 6. Typography Scale</div>
-  <h2 class="he-section__title">6. Typography Scale</h2><table>
+<hr />
+<section class="he-section" id="6-typography-scale"><div class="he-section__num">07 · 6. Typography Scale</div><h2 class="he-section__title">6. Typography Scale</h2></section>
+<table>
 <thead>
-<tr>
-<th>Element</th>
-<th>Classes</th>
-</tr>
+<tr><th>Element</th><th>Classes</th></tr>
 </thead>
-<tbody><tr>
-<td>Page title</td>
-<td><code>text-2xl font-extrabold text-foreground tracking-tight</code></td>
-</tr>
-<tr>
-<td>Page subtitle</td>
-<td><code>text-muted-foreground text-sm mt-1</code></td>
-</tr>
-<tr>
-<td>Card title</td>
-<td><code>text-base font-bold</code> or <code>text-sm font-bold</code></td>
-</tr>
-<tr>
-<td>Stat value</td>
-<td><code>text-2xl font-extrabold text-foreground tabular-nums</code></td>
-</tr>
-<tr>
-<td>Stat label</td>
-<td><code>text-xs text-muted-foreground font-medium</code></td>
-</tr>
-<tr>
-<td>Section label (sidebar)</td>
-<td><code>text-[10px] font-bold uppercase tracking-[0.1em] text-sidebar-foreground/40</code></td>
-</tr>
-<tr>
-<td>Status badge</td>
-<td><code>text-[10px] font-bold uppercase</code></td>
-</tr>
-<tr>
-<td>Timestamp</td>
-<td><code>text-xs text-muted-foreground whitespace-nowrap</code></td>
-</tr>
-<tr>
-<td>Secondary text</td>
-<td><code>text-xs text-muted-foreground</code></td>
-</tr>
-<tr>
-<td>Tiny label</td>
-<td><code>text-[10px] font-black uppercase tracking-widest text-muted-foreground</code></td>
-</tr>
-<tr>
-<td>Tiny timestamp</td>
-<td><code>text-[11px] text-muted-foreground</code></td>
-</tr>
-<tr>
-<td>Body text</td>
-<td><code>text-sm text-foreground/90 leading-relaxed</code></td>
-</tr>
-<tr>
-<td>Table header</td>
-<td><code>font-medium text-foreground</code> (inherited from TableHead)</td>
-</tr>
-<tr>
-<td>Table cell primary</td>
-<td><code>font-semibold text-foreground text-sm</code></td>
-</tr>
-<tr>
-<td>Table cell secondary</td>
-<td><code>text-xs text-muted-foreground line-clamp-1</code></td>
-</tr>
-</tbody></table>
-<hr>
-
-<section class="he-section" id="7-spacing-conventions">
-  <div class="he-section__num">08 · 7. Spacing Conventions</div>
-  <h2 class="he-section__title">7. Spacing Conventions</h2><table>
+<tbody>
+<tr><td>Page title</td><td><code>text-2xl font-extrabold text-foreground tracking-tight</code></td></tr>
+<tr><td>Page subtitle</td><td><code>text-muted-foreground text-sm mt-1</code></td></tr>
+<tr><td>Card title</td><td><code>text-base font-bold</code> or <code>text-sm font-bold</code></td></tr>
+<tr><td>Stat value</td><td><code>text-2xl font-extrabold text-foreground tabular-nums</code></td></tr>
+<tr><td>Stat label</td><td><code>text-xs text-muted-foreground font-medium</code></td></tr>
+<tr><td>Section label (sidebar)</td><td><code>text-[10px] font-bold uppercase tracking-[0.1em] text-sidebar-foreground/40</code></td></tr>
+<tr><td>Status badge</td><td><code>text-[10px] font-bold uppercase</code></td></tr>
+<tr><td>Timestamp</td><td><code>text-xs text-muted-foreground whitespace-nowrap</code></td></tr>
+<tr><td>Secondary text</td><td><code>text-xs text-muted-foreground</code></td></tr>
+<tr><td>Tiny label</td><td><code>text-[10px] font-black uppercase tracking-widest text-muted-foreground</code></td></tr>
+<tr><td>Tiny timestamp</td><td><code>text-[11px] text-muted-foreground</code></td></tr>
+<tr><td>Body text</td><td><code>text-sm text-foreground/90 leading-relaxed</code></td></tr>
+<tr><td>Table header</td><td><code>font-medium text-foreground</code> (inherited from TableHead)</td></tr>
+<tr><td>Table cell primary</td><td><code>font-semibold text-foreground text-sm</code></td></tr>
+<tr><td>Table cell secondary</td><td><code>text-xs text-muted-foreground line-clamp-1</code></td></tr>
+</tbody>
+</table>
+<hr />
+<section class="he-section" id="7-spacing-conventions"><div class="he-section__num">08 · 7. Spacing Conventions</div><h2 class="he-section__title">7. Spacing Conventions</h2></section>
+<table>
 <thead>
-<tr>
-<th>Context</th>
-<th>Value</th>
-</tr>
+<tr><th>Context</th><th>Value</th></tr>
 </thead>
-<tbody><tr>
-<td>Page wrapper</td>
-<td><code>space-y-8 pb-12</code> (dashboard) or <code>space-y-6 pb-12</code> (detail/list)</td>
-</tr>
-<tr>
-<td>Main content padding</td>
-<td><code>p-4 lg:px-6 lg:py-8</code></td>
-</tr>
-<tr>
-<td>Card padding</td>
-<td><code>p-6</code> (default) or <code>p-5</code> (stat cards)</td>
-</tr>
-<tr>
-<td>Card header to content</td>
-<td><code>pt-4</code> on CardContent when CardHeader has <code>pb-0</code></td>
-</tr>
-<tr>
-<td>Stat card icon container</td>
-<td><code>w-11 h-11 rounded-xl</code></td>
-</tr>
-<tr>
-<td>Quick action icon</td>
-<td><code>w-10 h-10 rounded-lg</code></td>
-</tr>
-<tr>
-<td>Grid gaps</td>
-<td><code>gap-3</code> (tight), <code>gap-4</code> (default), <code>gap-6</code> (spacious sections)</td>
-</tr>
-<tr>
-<td>Mobile card spacing</td>
-<td><code>space-y-3</code></td>
-</tr>
-<tr>
-<td>Section gap (sidebar)</td>
-<td><code>mt-8</code> between sections, <code>space-y-1</code> between items</td>
-</tr>
-<tr>
-<td>Header height</td>
-<td><code>h-16</code> (both header and sidebar header)</td>
-</tr>
-</tbody></table>
-<hr>
-
-<section class="he-section" id="8-responsive-patterns">
-  <div class="he-section__num">09 · 8. Responsive Patterns</div>
-  <h2 class="he-section__title">8. Responsive Patterns</h2><table>
+<tbody>
+<tr><td>Page wrapper</td><td><code>space-y-8 pb-12</code> (dashboard) or <code>space-y-6 pb-12</code> (detail/list)</td></tr>
+<tr><td>Main content padding</td><td><code>p-4 lg:px-6 lg:py-8</code></td></tr>
+<tr><td>Card padding</td><td><code>p-6</code> (default) or <code>p-5</code> (stat cards)</td></tr>
+<tr><td>Card header to content</td><td><code>pt-4</code> on CardContent when CardHeader has <code>pb-0</code></td></tr>
+<tr><td>Stat card icon container</td><td><code>w-11 h-11 rounded-xl</code></td></tr>
+<tr><td>Quick action icon</td><td><code>w-10 h-10 rounded-lg</code></td></tr>
+<tr><td>Grid gaps</td><td><code>gap-3</code> (tight), <code>gap-4</code> (default), <code>gap-6</code> (spacious sections)</td></tr>
+<tr><td>Mobile card spacing</td><td><code>space-y-3</code></td></tr>
+<tr><td>Section gap (sidebar)</td><td><code>mt-8</code> between sections, <code>space-y-1</code> between items</td></tr>
+<tr><td>Header height</td><td><code>h-16</code> (both header and sidebar header)</td></tr>
+</tbody>
+</table>
+<hr />
+<section class="he-section" id="8-responsive-patterns"><div class="he-section__num">09 · 8. Responsive Patterns</div><h2 class="he-section__title">8. Responsive Patterns</h2></section>
+<table>
 <thead>
-<tr>
-<th>Breakpoint</th>
-<th>Usage</th>
-</tr>
+<tr><th>Breakpoint</th><th>Usage</th></tr>
 </thead>
-<tbody><tr>
-<td>Default (mobile)</td>
-<td>Single column, card-based layouts, <code>p-4</code> padding</td>
-</tr>
-<tr>
-<td><code>sm:</code> (640px)</td>
-<td>Minor layout adjustments, inline buttons</td>
-</tr>
-<tr>
-<td><code>md:</code> (768px)</td>
-<td><strong>Table/card swap point</strong> — <code>hidden md:block</code> for tables, <code>md:hidden</code> for cards</td>
-</tr>
-<tr>
-<td><code>lg:</code> (1024px)</td>
-<td><strong>Sidebar visible</strong> — <code>hidden lg:flex</code>, multi-column grids</td>
-</tr>
-<tr>
-<td><code>min-[1100px]:</code></td>
-<td>Date display in header becomes visible</td>
-</tr>
-</tbody></table>
+<tbody>
+<tr><td>Default (mobile)</td><td>Single column, card-based layouts, <code>p-4</code> padding</td></tr>
+<tr><td><code>sm:</code> (640px)</td><td>Minor layout adjustments, inline buttons</td></tr>
+<tr><td><code>md:</code> (768px)</td><td><strong>Table/card swap point</strong> — <code>hidden md:block</code> for tables, <code>md:hidden</code> for cards</td></tr>
+<tr><td><code>lg:</code> (1024px)</td><td><strong>Sidebar visible</strong> — <code>hidden lg:flex</code>, multi-column grids</td></tr>
+<tr><td><code>min-[1100px]:</code></td><td>Date display in header becomes visible</td></tr>
+</tbody>
+</table>
 <p><strong>Grid scaling:</strong></p>
 <ul>
 <li>Mobile: <code>grid-cols-1</code> or <code>grid-cols-2</code></li>
@@ -610,63 +517,28 @@ const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
 <li><strong>Text Overflow Control:</strong> Apply <code>min-w-0</code> to flex parents and <code>truncate</code> or <code>line-clamp-1</code> to text elements to prevent them from blowing out mobile layout widths. Use <code>whitespace-normal</code> explicitly if multiline is required (e.g., long tab names).</li>
 <li><strong>Component Density:</strong> Use responsive padding like <code>p-3 sm:p-5</code> or <code>p-4 sm:p-6</code> to keep cards and forms compact on small viewports. Reduce stat card icon sizes via <code>w-10 h-10 sm:w-12 sm:h-12</code>.</li>
 </ul>
-<hr>
-
-<section class="he-section" id="9-animations-transitions">
-  <div class="he-section__num">10 · 9. Animations &amp; Transitions</div>
-  <h2 class="he-section__title">9. Animations &amp; Transitions</h2><table>
+<hr />
+<section class="he-section" id="9-animations-amp-transitions"><div class="he-section__num">10 · 9. Animations &amp;amp; Transitions</div><h2 class="he-section__title">9. Animations &amp; Transitions</h2></section>
+<table>
 <thead>
-<tr>
-<th>Element</th>
-<th>Animation</th>
-</tr>
+<tr><th>Element</th><th>Animation</th></tr>
 </thead>
-<tbody><tr>
-<td>Page entry</td>
-<td><code>animate-in fade-in slide-in-from-bottom-4 duration-500</code></td>
-</tr>
-<tr>
-<td>Loading skeleton</td>
-<td><code>animate-in fade-in duration-300</code></td>
-</tr>
-<tr>
-<td>Sidebar collapse</td>
-<td><code>transition-all duration-300 ease-in-out</code></td>
-</tr>
-<tr>
-<td>Hover states</td>
-<td><code>transition-colors</code> or <code>transition-all</code></td>
-</tr>
-<tr>
-<td>Back button arrow</td>
-<td><code>transition-transform group-hover:-translate-x-1</code></td>
-</tr>
-<tr>
-<td>Button press</td>
-<td><code>active:translate-y-px</code> (via shadcn Button)</td>
-</tr>
-<tr>
-<td>Notification dot</td>
-<td><code>animate-pulse</code> with <code>border-2 border-background</code></td>
-</tr>
-<tr>
-<td>In-progress indicator</td>
-<td>Dual-span ping: outer <code>animate-ping opacity-75</code>, inner static</td>
-</tr>
-<tr>
-<td>Loading spinner</td>
-<td><code>border-2 border-primary/20 border-t-primary rounded-full animate-spin shadow-sm</code></td>
-</tr>
-<tr>
-<td>Card hover</td>
-<td><code>hover:border-primary/30 transition-colors</code></td>
-</tr>
-</tbody></table>
-<hr>
-
-<section class="he-section" id="10-loading-states">
-  <div class="he-section__num">11 · 10. Loading States</div>
-  <h2 class="he-section__title">10. Loading States</h2><p><strong>Skeleton pattern for dashboards:</strong></p>
+<tbody>
+<tr><td>Page entry</td><td><code>animate-in fade-in slide-in-from-bottom-4 duration-500</code></td></tr>
+<tr><td>Loading skeleton</td><td><code>animate-in fade-in duration-300</code></td></tr>
+<tr><td>Sidebar collapse</td><td><code>transition-all duration-300 ease-in-out</code></td></tr>
+<tr><td>Hover states</td><td><code>transition-colors</code> or <code>transition-all</code></td></tr>
+<tr><td>Back button arrow</td><td><code>transition-transform group-hover:-translate-x-1</code></td></tr>
+<tr><td>Button press</td><td><code>active:translate-y-px</code> (via shadcn Button)</td></tr>
+<tr><td>Notification dot</td><td><code>animate-pulse</code> with <code>border-2 border-background</code></td></tr>
+<tr><td>In-progress indicator</td><td>Dual-span ping: outer <code>animate-ping opacity-75</code>, inner static</td></tr>
+<tr><td>Loading spinner</td><td><code>border-2 border-primary/20 border-t-primary rounded-full animate-spin shadow-sm</code></td></tr>
+<tr><td>Card hover</td><td><code>hover:border-primary/30 transition-colors</code></td></tr>
+</tbody>
+</table>
+<hr />
+<section class="he-section" id="10-loading-states"><div class="he-section__num">11 · 10. Loading States</div><h2 class="he-section__title">10. Loading States</h2></section>
+<p><strong>Skeleton pattern for dashboards:</strong></p>
 <pre><code class="language-html">&lt;div class=&quot;space-y-8 animate-in fade-in duration-300&quot;&gt;
   &lt;!-- Header skeleton --&gt;
   &lt;div class=&quot;space-y-2&quot;&gt;
@@ -688,21 +560,17 @@ const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
   &lt;div class=&quot;w-8 h-8 border-2 border-primary/20 border-t-primary rounded-full animate-spin shadow-sm&quot; /&gt;
 &lt;/div&gt;
 </code></pre>
-<hr>
-
-<section class="he-section" id="11-access-denied-pattern">
-  <div class="he-section__num">12 · 11. Access Denied Pattern</div>
-  <h2 class="he-section__title">11. Access Denied Pattern</h2><pre><code class="language-html">&lt;Card class=&quot;p-12 text-center rounded-3xl animate-in fade-in duration-500&quot;&gt;
+<hr />
+<section class="he-section" id="11-access-denied-pattern"><div class="he-section__num">12 · 11. Access Denied Pattern</div><h2 class="he-section__title">11. Access Denied Pattern</h2></section>
+<pre><code class="language-html">&lt;Card class=&quot;p-12 text-center rounded-3xl animate-in fade-in duration-500&quot;&gt;
   &lt;ShieldCheck class=&quot;w-12 h-12 text-destructive mx-auto mb-4 opacity-50&quot; /&gt;
   &lt;h3 class=&quot;text-xl font-bold text-foreground&quot;&gt;Access Denied&lt;/h3&gt;
   &lt;p class=&quot;text-muted-foreground mt-2&quot;&gt;You do not have the required permissions.&lt;/p&gt;
 &lt;/Card&gt;
 </code></pre>
-<hr>
-
-<section class="he-section" id="12-portal-config-structure">
-  <div class="he-section__num">13 · 12. Portal Config Structure</div>
-  <h2 class="he-section__title">12. Portal Config Structure</h2><p>Each portal (admin, client, technician, etc.) is defined with:</p>
+<hr />
+<section class="he-section" id="12-portal-config-structure"><div class="he-section__num">13 · 12. Portal Config Structure</div><h2 class="he-section__title">12. Portal Config Structure</h2></section>
+<p>Each portal (admin, client, technician, etc.) is defined with:</p>
 <pre><code class="language-typescript">interface PortalConfig {
   portalName: string;
   portalSlug: string;          // Used for localStorage keys, route detection
@@ -719,11 +587,9 @@ const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
 }
 </code></pre>
 <p>Portal layout files (<code>app/(portal)/layout.tsx</code>) wrap children in <code>&lt;PortalShell config={portalConfig}&gt;</code>.</p>
-<hr>
-
-<section class="he-section" id="13-css-custom-properties-to-define">
-  <div class="he-section__num">14 · 13. CSS Custom Properties to Define</div>
-  <h2 class="he-section__title">13. CSS Custom Properties to Define</h2><p>Your <code>globals.css</code> should define these semantic tokens (values are project-specific):</p>
+<hr />
+<section class="he-section" id="13-css-custom-properties-to-define"><div class="he-section__num">14 · 13. CSS Custom Properties to Define</div><h2 class="he-section__title">13. CSS Custom Properties to Define</h2></section>
+<p>Your <code>globals.css</code> should define these semantic tokens (values are project-specific):</p>
 <pre><code class="language-css">:root {
   --background: /* light bg */;
   --foreground: /* dark text */;
@@ -751,17 +617,16 @@ const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
   /* Override all above for dark mode */
 }
 </code></pre>
-<h3 id="required-custom-utilities">Required Custom Utilities</h3><pre><code class="language-css">@utility no-scrollbar {
+<h3 id="required-custom-utilities">Required Custom Utilities</h3>
+<pre><code class="language-css">@utility no-scrollbar {
   &amp;::-webkit-scrollbar { display: none; }
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 </code></pre>
-<hr>
-
-<section class="he-section" id="14-key-design-principles">
-  <div class="he-section__num">15 · 14. Key Design Principles</div>
-  <h2 class="he-section__title">14. Key Design Principles</h2><ol>
+<hr />
+<section class="he-section" id="14-key-design-principles"><div class="he-section__num">15 · 14. Key Design Principles</div><h2 class="he-section__title">14. Key Design Principles</h2></section>
+<ol>
 <li><strong>No max-width constraints</strong> on portal pages — content fills available width</li>
 <li><strong>Every table has a mobile card equivalent</strong> — swap at <code>md:</code> breakpoint</li>
 <li><strong>Consistent stat card pattern</strong> — colored icon container + label + bold number</li>
@@ -820,7 +685,7 @@ const STATUS_MAP: Record&lt;string, StatusStyle&gt; = {
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

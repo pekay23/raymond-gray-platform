@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raymond Gray Portal — Implementation Status &amp; Handoff · Raymond Gray Platform</title>
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="he-shell he-shell--wide">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="./index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="./index.html">Index</a>
+    <a href="./architecture/index.html">Architecture</a>
+    <a href="./guides/index.html">Guides</a>
+    <a href="./plans/index.html">Plans</a>
+    <a href="./audits/index.html">Audits</a>
+  </div>
+</nav>
+<div class="he-layout">
+<main class="he-main">
+<header>
+  <p class="he-eyebrow">Docs</p>
+  <h1 class="he-title">Raymond Gray Portal — Implementation Status &amp; Handoff</h1>
+  <p class="he-deck">_Last updated: 2026-05-28.</p>
+</header>
+<section class="he-section" id="back-nav-recommended-follow-ups-2026-05-28-session-2"><div class="he-section__num">01 · Back-nav + recommended follow-ups (2026-05-28, session 2)</div><h2 class="he-section__title">Back-nav + recommended follow-ups (2026-05-28, session 2)</h2></section>
+<ul>
+<li><strong>Back navigation on all portal sub-pages</strong> — <code>PortalHeader</code> now renders an automatic back button on any non-root page (derived from the portal's nav config; root/dashboard pages don't get one), so every <code>new</code>/<code>[id]</code>/detail page can return. <code>router.back()</code>. Also fixed the latent <code>PageHeader.backHref</code> (it was accepted but never rendered).</li>
+<li><strong>Edge-swipe-to-go-back</strong> — new <code>EdgeSwipeBack</code> (mounted in <code>PortalShell</code>): a left-edge (&lt;28px) rightward swipe triggers <code>router.back()</code>, for touch + standalone-PWA where the browser gesture is unavailable.</li>
+<li><strong>Dialog a11y warnings cleared</strong> — added <code>aria-describedby={undefined}</code> (Radix-sanctioned opt-out for self-describing form dialogs) to all 11 admin <code>DialogContent</code>s (companies, companies/[id], equipment, inventory, shifts, tasks, users, PublishedIdCardsTable).</li>
+<li><strong>Pagination (client-side)</strong> — new <code>usePagination</code> hook + <code>Pagination</code> component (clamps during render, no setState-in-effect). Applied to <code>companies</code>, <code>equipment</code>, <code>inquiries</code>, <code>inventory</code>. <code>users</code> and <code>vehicle-bookings</code> already had pagination. Caps rendered DOM rows (mobile perf); server-side payload reduction remains the documented upgrade in <code>PAGINATION_PLAN.md</code>.</li>
+<li><strong>DB</strong>: <code>prisma db push</code> ran clean — already in sync (notification index present).</li>
+<li>Note: page-level <strong>status badges</strong> for domain statuses (company <code>ACTIVE/PROSPECT</code>, equipment <code>OPERATIONAL/DOWN</code>) were left as inline maps — they're not in the central <code>status-colors.ts</code> <code>STATUS_MAP</code>; routing them through the helper would require extending it (cosmetic, deferred).</li>
+</ul>
+<section class="he-section" id="mobile-responsive-brand-a11y-pass-2026-05-28"><div class="he-section__num">02 · Mobile / responsive + brand + a11y pass (2026-05-28)</div><h2 class="he-section__title">Mobile / responsive + brand + a11y pass (2026-05-28)</h2></section>
+<p>Worked over the whole <code>(portal)</code> after another agent's feature commit (<code>fd96a6a</code>). All gates green after.</p>
+<p><strong>Mobile ergonomics (systemic — affects every portal page)</strong></p>
+<ul>
+<li>New thumb-zone <strong>bottom nav</strong> (<code>MobileBottomNav</code>, wired into <code>PortalShell</code>): 4 primary destinations + &quot;More&quot; (opens the drawer). Mobile/tablet only; desktop keeps the sidebar.</li>
+<li><strong>44px touch targets</strong> via a single <code>@media (pointer: coarse)</code> rule in <code>globals.css</code> scoped to <code>.rg-portal</code> (lifts the <code>Button</code> primitive + form controls on touch devices only; desktop stays compact).</li>
+<li><strong>Safe-area insets</strong> on the sticky header + bottom nav (<code>env(safe-area-inset-*)</code>); <code>&lt;main&gt;</code> gets <code>pb-24</code> on mobile so the bar never covers content.</li>
+<li><code>PageHeader</code> action row now wraps on narrow screens.</li>
+</ul>
+<p><strong>Nav cleanup (2026-05-28, follow-up)</strong></p>
+<ul>
+<li>Removed the redundant top-left hamburger on mobile — the bottom-nav <strong>&quot;More&quot; is now the single drawer trigger</strong>.</li>
+<li>Breadcrumbs are <strong>desktop-only</strong>; the mobile header shows the portal name for context.</li>
+</ul>
+<p><strong>Responsive list pages</strong> — added the <code>hidden md:block</code> table + <code>md:hidden</code> card pattern to <code>admin/companies</code>, <code>equipment</code>, <code>inquiries</code>, <code>inventory</code>, <code>updates</code> (per-row <code>ConfirmModal</code>s consolidated to one shared modal). <code>admin/users</code>, <code>admin/vehicle-bookings</code>, <code>admin/discovery</code> already had mobile views. Detail pages (<code>client/requests/[id]</code>, <code>technician/jobs/[id]</code>, <code>vehicle-jobs/[id]</code>) use 2-col label/value tables — already mobile-friendly, left as-is.</p>
+<p><strong>Security</strong></p>
+<ul>
+<li>TOTP secret <strong>encrypted at rest</strong> (AES-256-GCM, key derived from <code>NEXTAUTH_SECRET</code>; legacy plaintext passes through via an <code>enc:v1:</code> prefix so existing 2FA users keep working). Decrypt wired into setup/verify/login-verify/disable + <code>completeTwoFactorLogin</code>.</li>
+<li><strong>Disable now re-verifies identity</strong> — <code>/api/auth/totp/disable</code> requires a valid current code; <code>TotpSecurityCard</code> prompts for it.</li>
+<li>Bonus: stop-impersonation redirect fixed (homepage → <code>/admin/dashboard</code>).</li>
+</ul>
+<p><strong>Brand tokens</strong> — decorative off-brand colors mapped to semantic tokens: impersonation banner (<code>accent</code>), offline/sync chips (<code>warning</code>/<code>info</code>), security cards, tech/inquiry type badges, updates CTA + publish state, <code>ServiceDashboard</code> success metrics, <code>LiveMap</code> markers (<code>primary</code>/<code>info</code>/<code>destructive</code>), <code>technician-monitor</code>, <code>FiscalControls</code>, <code>AssignTech</code>, <code>StatusToggle</code>. <strong>Preserved by design:</strong> the multi-hue <code>status-colors.ts</code> palette and <code>ServiceDashboard</code>'s per-service-area <code>accentMap</code> (wayfinding + recharts hex).</p>
+<p><strong>A11y</strong> — <code>aria-label</code>s added to icon-only buttons across companies/discovery/technician-monitor/updates/passkeys; <code>MobileSheet</code> got a <code>SheetDescription</code> (clears a Radix dialog warning).</p>
+<p><strong>Logo</strong> — sidebar <code>&lt;img&gt;</code> → <code>next/image</code> with <code>priority</code> and intrinsic ratios; rendered size unchanged.</p>
+<p><strong>Perf</strong> — added composite <code>Notification @@index([userId, createdAt])</code> for the notification-center query. <strong>Run <code>bunx prisma db push</code> to apply.</strong> Remaining <code>/api/notifications</code> latency (~1.7s in dev) is dev→remote-Supabase round-trips (<code>auth()</code> profile lookup + query), not the query itself.</p>
+<p><strong>Still open (documented, not done)</strong></p>
+<ul>
+<li><strong>Pagination</strong> for heavy admin tables — full design in <code>docs/plans/PAGINATION_PLAN.md</code> (not implemented; tables currently load all rows + client-filter).</li>
+<li><strong>Admin form-dialog descriptions</strong> — <code>companies</code>, <code>companies/[id]</code>, <code>equipment</code>, <code>inventory</code>, <code>shifts</code>, <code>tasks</code>, <code>users</code>, <code>PublishedIdCardsTable</code> dialogs still emit the dev-only <code>aria-describedby</code> warning when opened (add a <code>DialogDescription</code> to each).</li>
+<li>Page-level status colors (e.g. <code>client/requests/[id]</code>, <code>billing</code>, <code>hse</code>) could adopt <code>statusBadgeClasses()</code> for consistency.</li>
+<li><code>prisma db push</code> pending for the new index.</li>
+</ul>
+<section class="he-section" id="independent-audit-amp-corrections-2026-05-27"><div class="he-section__num">03 · ⚠ Independent audit &amp;amp; corrections (2026-05-27)</div><h2 class="he-section__title">⚠ Independent audit &amp; corrections (2026-05-27)</h2></section>
+<p>A full audit found the tree was <strong>NOT green</strong> as the snapshot further below claimed — <code>bun run build</code>, <code>bunx tsc --noEmit</code>, and <code>bun run test</code> were all FAILING. Fixed (all three now pass):</p>
+<p><strong>Build / types / tests (were broken)</strong></p>
+<ul>
+<li>7 invalid lucide-react icons — this install rejects <code>Scan</code>, <code>QrCode</code>, <code>Building2</code>, <code>Banknote</code>, <code>Pencil</code>, <code>CloudOff</code>, <code>RefreshCw</code> (tsc is the oracle, regardless of what the <code>.d.ts</code> appears to export). Replaced with valid <code>Grid</code> / <code>Building</code> / <code>Save</code> / <code>Edit2</code> / <code>AlertCircle</code> / <code>RefreshCcw</code> in <code>admin/equipment</code>, <code>portal/equipment/scan</code>, <code>admin/invoices/[id]</code>, <code>admin/settings</code>, <code>admin/tasks</code>, <code>components/portal/PageHeader</code>.</li>
+<li><code>api/admin/settings/finance/route.ts</code> imported <code>getSession</code> (not exported) → <code>auth</code>.</li>
+<li><code>src/lib/rate-limit.ts</code>'s <code>import &quot;server-only&quot;</code> broke the entire vitest suite → installed <code>server-only</code> + aliased it to <code>tests/stubs/server-only.ts</code> in <code>vitest.config.ts</code>.</li>
+</ul>
+<p><strong>Security (critical)</strong></p>
+<ul>
+<li><strong>2FA was bypassable.</strong> <code>authenticate()</code> ran <code>signInWithPassword</code> (sets the live session) then returned <code>requiresTwoFactor</code> WITHOUT signing out — anyone with the password was already authenticated; the TOTP prompt was cosmetic. Fixed: <code>authenticate()</code> now <code>signOut()</code>s when 2FA is required; <code>completeTwoFactorLogin(email, password, token)</code> re-establishes the session ONLY after verifying the code (sign-in page passes the password).</li>
+<li><strong><code>/portal/*</code> was publicly exposed</strong> — <code>/portal/equipment/[id]</code> is a server page querying equipment/company/task data with no auth, and <code>/portal</code> wasn't in the middleware matcher. Fixed: added <code>/portal</code> to <code>ROUTE_ROLES</code> (any approved role), the matcher, and <code>safePrefixes</code>.</li>
+<li><strong>Passkey login 404'd</strong> (redirected to nonexistent <code>/portal/dashboard</code>) → <code>passkey/login-verify</code> now returns a role-based <code>redirectTo</code>; sign-in page uses it.</li>
+<li>Aligned <code>signin/actions.ts</code> role routing with middleware (<code>SUPER_ADMIN</code>→/admin, <code>STAFF</code>→/staff).</li>
+</ul>
+<p><strong>Verified correct — no change needed:</strong> impersonation (<code>auth()</code> only honors <code>impersonate_id</code> when the <em>real</em> user is <code>SUPER_ADMIN</code>), TOTP enable/verify/disable (auth-gated, code validated before enabling), passkey WebAuthn (atomic challenge consumption, user-binding, <code>requireUserVerification</code>, counter update, magic-link→<code>verifyOtp</code> session), invoices route (<code>requireRole(&quot;ADMIN&quot;)</code>), RLS (all 26 public tables enabled), Prisma schema in sync with Supabase.</p>
+<p><strong>Lint — now fixed (2026-05-28)</strong></p>
+<ul>
+<li>Root cause of the crash was the <code>brace-expansion: ^5.0.6</code> entry in <code>package.json</code> <code>overrides</code> (named-export-vs-callable-default conflict with <code>minimatch@3</code>'s <code>expand</code>). Removed it + reinstalled → lint runs.</li>
+<li>Cleared the 17 real errors: <code>no-explicit-any</code> fixed properly (catch blocks → <code>unknown</code> + <code>instanceof Error</code> narrowing; <code>SectionCard</code> dropped <code>| any</code>; <code>equipment/scan</code> scanner typed as <code>Html5QrcodeScanner</code>; invoice page got an <code>InvoiceData</code> interface; <code>IdCardGenerator.digitalCard</code> typed as Prisma <code>DigitalIdCard</code>; users-sort vars → <code>unknown</code>); <code>useNetworkStatus</code> rewritten with <code>useSyncExternalStore</code> (kills the set-state-in-effect cascade, SSR-safe); <code>IdCardGenerator</code>'s prop-sync effect got a scoped <code>eslint-disable</code> with rationale; <code>qr-scanner</code> <code>handleVerification</code> moved above its effect via <code>useCallback</code>; <code>useOfflineQueue</code> <code>intervalId</code> → <code>const</code>. Generated <code>public/sw.js</code> added to ESLint ignores.</li>
+<li>Two more lucide icons that fail tsc here surfaced during the build gate and were swapped: <code>Pencil</code>→<code>Edit2</code> (<code>PublishedIdCardsTable</code>), <code>Banknote</code>→<code>Receipt</code> (<code>client/reports</code>). (<code>Banknote</code> specifically is rejected by this install's type resolution even though it appears in the <code>.d.ts</code>.)</li>
+<li>25 warnings remain (mostly <code>no-unused-vars</code> / unused-expression in the generated SW) — non-blocking.</li>
+</ul>
+<p><strong>Throwaway root scripts — deleted (2026-05-28)</strong></p>
+<ul>
+<li>Removed untracked junk that broke tsc/lint and was never part of the app: <code>scratch_query.ts</code> + <code>scratch_query.js</code> (one-off DB query probes), <code>update.js</code> (a one-off codemod that had already rewritten the technician jobs pages), and <strong><code>gemma_api.py</code></strong> (the throwaway that hardcoded a live Google API key <code>AIzaSyA-…</code> + invalid model <code>gemma-4-26b-a4b-it</code>). The file is gone from the working tree; it was never committed so it is not in git history — but <strong>rotate that key anyway</strong> since it was exposed locally.</li>
+</ul>
+<p><strong>Still open — needs your action (not fixed)</strong></p>
+<ul>
+<li>Minor hardening (optional): TOTP secret stored plaintext; <code>totp/disable</code> doesn't re-verify identity.</li>
+</ul>
+<hr />
+<section class="he-section" id="0-continuation-snapshot-2026-05-24"><div class="he-section__num">04 · 0. Continuation snapshot (2026-05-24)</div><h2 class="he-section__title">0. Continuation snapshot (2026-05-24)</h2></section>
+<p>Work completed in this continuation (2026-05-26):</p>
+<ul>
+<li><strong>TOTP 2FA</strong> implemented across all three portals. Users can enable 2FA in Settings via QR code scan with Google Authenticator/Authy. Sign-in flow updated: after password validation, users with 2FA enabled are prompted for a 6-digit code. Files created: <code>src/lib/totp.ts</code>, <code>src/components/portal/TotpSecurityCard.tsx</code>, 5 API routes under <code>src/app/api/auth/totp/</code>. Files modified: <code>src/app/signin/actions.ts</code>, <code>src/app/signin/page.tsx</code>, all three portal settings pages, <code>prisma/schema.prisma</code> (added <code>twoFactorSecret</code> + <code>twoFactorEnabled</code> fields). Dependencies: <code>otplib</code>, <code>qrcode</code>, <code>@types/qrcode</code>.</li>
+<li><strong>Gemma API script</strong> created at <code>gemma_api.py</code> using the <code>google-genai</code> SDK v2.6.0. Calls <code>gemma-4-26b-a4b-it</code> via Google AI Studio API key. Note: the old <code>google-generativeai</code> package is deprecated and <code>gemma-7b-it</code> is no longer available.</li>
+<li><strong>Docs and CLAUDE.md updated</strong> to reflect all recent changes.</li>
+</ul>
+<p>Previous continuation (2026-05-24):</p>
+<ul>
+<li>Phase 5 portal shell/nav is complete: admin IA was restructured into Overview / Work / Companies-Facilities / People &amp; Techs / Fleet / Reports / Settings; technician/client navs were trimmed; header/sidebar chrome was calmed; command palette was added with <code>Ctrl/Cmd+K</code>; notifications center was upgraded; <code>/api/admin/universal-search</code> now covers inquiries, vehicle bookings, users, companies, equipment, and tasks.</li>
+<li>Admin Users edit flow now exposes company/base-facility assignment. Files touched: <code>src/app/(portal)/admin/users/page.tsx</code>, <code>src/app/api/admin/users/route.ts</code>, <code>src/lib/validations/users.ts</code>.</li>
+<li>Technician portal now surfaces assigned FM <code>Task</code>s on <code>/technician/jobs</code> and the technician dashboard. Added <code>src/components/portal/TechnicianTaskActions.tsx</code> and <code>PATCH /api/technician/tasks/[id]/status</code>.</li>
+<li>Legacy inquiry and vehicle booking admin PATCH routes now publish realtime <code>job:status</code> events.</li>
+<li>Quality audit follow-up: admin user role/status changes now sync back to Supabase Auth <code>app_metadata</code>; middleware now blocks non-<code>APPROVED</code> users from portal routes; deleting an app user now revokes the linked Supabase Auth account; several icon-only controls gained accessible labels.</li>
+</ul>
+<p>Verification state:</p>
+<ul>
+<li><strong>2026-05-26:</strong> <code>bun run build</code> compiles with zero TypeScript errors. TOTP API routes confirmed in the build manifest: <code>/api/auth/totp/setup</code>, <code>/api/auth/totp/verify</code>, <code>/api/auth/totp/disable</code>, <code>/api/auth/totp/login-challenge</code>, <code>/api/auth/totp/login-verify</code>.</li>
+<li>Phase 5 had <code>bunx tsc --noEmit</code> and <code>bun run build</code> green.</li>
+<li>During this continuation, <code>bunx tsc --noEmit</code> initially found two issues: missing <code>taskStatusActions</code> on service jobs and missing Lucide <code>PauseCircle</code>. Both were patched.</li>
+<li>Latest rerun after the quality audit fixes: <code>bunx tsc --noEmit</code>, <code>bun run test</code>, and <code>bun run build</code> all exited cleanly on 2026-05-24.</li>
+<li>The dependency-resolution crash that blocked <code>bun run lint</code> is fixed by removing <code>package-lock.json</code>, standardizing on Bun, reinstalling from <code>bun.lock</code>, and pinning ESLint to the compatible 9.x major. <code>bun run lint</code> now runs and reports real source findings rather than missing modules.</li>
+</ul>
+<p>Phase 6 prep:</p>
+<ul>
+<li>Supabase docs were checked before RLS planning. Current guidance: use <code>TO authenticated</code> plus ownership predicates, prefer <code>(select auth.uid())</code> inside policies, do not authorize from user-editable metadata, and storage upsert needs <code>INSERT</code> + <code>SELECT</code> + <code>UPDATE</code> policies.</li>
+<li><code>supabase migration new phase6_hardening</code> was attempted but the Supabase CLI is not installed/available (<code>supabase</code> command not recognized). No Phase 6 migration/schema/RLS files were intentionally created yet.</li>
+<li>Suggested next RLS approach: create a non-exposed helper schema, for example <code>private</code>, with narrowly scoped auth helper functions based on <code>User.authId</code>, then write role/company/assignment policies without recursive <code>User</code> table policy checks.</li>
+</ul>
+<p>This document is for <strong>other agents/devs to pick up remaining work</strong> and for a <strong>later implementation review</strong>. Read the &quot;Gotchas&quot; section before writing any code — several non-obvious constraints will bite you otherwise.</p>
+<hr />
+<section class="he-section" id="1-how-to-run-amp-verify"><div class="he-section__num">05 · 1. How to run &amp;amp; verify</div><h2 class="he-section__title">1. How to run &amp; verify</h2></section>
+<pre><code class="language-bash">bun run dev              # localhost:3000
+bun run build            # prod build (also the real type-check for app code)
+bunx tsc --noEmit        # type-check INCLUDING tests/ (build excludes tests)
+bun run test             # vitest
+bunx prisma generate     # REQUIRED after any schema change (db push does NOT auto-generate in Prisma 7)
+bunx prisma db push      # apply schema to Supabase (add --accept-data-loss for new unique constraints)
+</code></pre>
+<p>One-off scripts (kept in <code>prisma/</code> as a record of the migration — idempotent, safe to re-run):</p>
+<ul>
+<li><code>bun prisma/migrate-to-supabase.ts</code> — copied Neon → Supabase data (already done).</li>
+<li><code>bun prisma/import-auth-users.ts</code> — created Supabase Auth users from <code>User</code> rows, importing bcrypt hashes.</li>
+<li><code>bun prisma/enable-rls.ts</code> — enables RLS on all tables. <strong>Add any NEW table here and re-run.</strong></li>
+<li><code>bun prisma/seed-fm.ts</code> — sample companies/facilities/equipment/skills/tasks.</li>
+<li><code>bun prisma/seed.ts</code> — base users (passwords all <code>123</code>) + news.</li>
+</ul>
+<p>Test logins (password <code>123</code>): <code>admin@raymondgray.com</code>, <code>tech@raymondgray.com</code>, <code>client@raymondgray.com</code>.</p>
+<hr />
+<section class="he-section" id="2-architecture-current-truth-supersedes-older-docs"><div class="he-section__num">06 · 2. Architecture (current truth — supersedes older docs)</div><h2 class="he-section__title">2. Architecture (current truth — supersedes older docs)</h2></section>
+<p><strong>All-in on Supabase.</strong> Neon is retained only as backup (<code>NEON_DATABASE_URL</code>).</p>
+<ul>
+<li><strong>DB:</strong> Supabase Postgres via Prisma using <strong><code>@prisma/adapter-pg</code></strong> (NOT the Neon adapter). See <code>src/lib/prisma.ts</code> — it strips <code>sslmode</code> and sets <code>ssl: { rejectUnauthorized: false }</code> because Supabase's pooler cert isn't CA-trusted. <code>DATABASE_URL</code> = Supabase <strong>session pooler</strong> (<code>...pooler.supabase.com:5432?sslmode=require</code>).</li>
+<li><strong>Auth:</strong> <strong>Supabase Auth replaced NextAuth.</strong> <code>src/lib/auth.ts</code> exports <code>auth()</code> (React-cached) returning a <strong>NextAuth-shaped session</strong> (<code>session.user.{id(cuid), authId, role, status, name, email, emailVerified}</code>) so the ~53 existing <code>auth()</code> consumers were untouched. It <strong>auto-provisions</strong> a <code>CLIENT</code> profile for new OAuth/first-time users and links existing emails. <code>User.authId</code> (UUID) ↔ <code>auth.users.id</code>; role/status are mirrored to JWT <code>app_metadata.{role,status}</code>. Admin/service client: <code>src/lib/supabase/admin.ts</code>.</li>
+<li><strong>Middleware:</strong> <code>middleware.ts</code> (repo root) reads the Supabase session + gates by <code>app_metadata.role</code> and <code>app_metadata.status === &quot;APPROVED&quot;</code>.</li>
+<li><strong>Auth flows:</strong> signin (<code>src/app/signin/actions.ts</code>), signup (<code>src/app/api/auth/signup/route.ts</code>), forgot/reset (<code>src/app/auth/forgot-password</code>, <code>.../reset-password</code>), and <code>src/app/auth/callback/route.ts</code> (code exchange for confirm/recovery/OAuth). Old token routes removed.</li>
+<li><strong>Realtime (free):</strong> <code>src/lib/realtime/events.ts</code> = <code>CHANNELS</code> + <code>publishEvent()</code> (serverless REST broadcast). <code>src/hooks/useRealtimeChannel.ts</code> (broadcast), <code>src/hooks/usePresence.ts</code> (presence). Supabase clients: <code>src/utils/supabase/{server,client,middleware}.ts</code>.</li>
+<li><strong>Storage:</strong> <code>src/lib/supabase/storage.ts</code> (<code>uploadToBucket</code>). Buckets must be created in the dashboard: <code>avatars</code>, <code>company-logos</code>, <code>equipment-docs</code>, <code>job-photos</code>.</li>
+<li><strong>Brand:</strong> Gotham self-hosted (<code>src/app/fonts/Gotham-*.woff2</code>, wired in <code>src/app/layout.tsx</code>). Palette/tokens in <code>src/app/globals.css</code> (single source of truth): teal <code>#025575</code>, coral <code>#C95B55</code>, navy <code>#1B314C</code>, slate <code>#5F7081</code>, silver <code>#D1D4D8</code>. <strong>Two themes only</strong> (light/dark), toggle in <code>src/components/portal/ThemeToggle.tsx</code>.</li>
+<li><strong>Portal primitives:</strong> <code>src/components/portal/{KpiCard,PageHeader,SectionCard}.tsx</code>. Reuse these for any new portal page.</li>
+<li><strong>API conventions:</strong> <code>requireRole(&quot;ADMIN&quot;)</code> / <code>requireAuth()</code> + <code>apiError()</code> from <code>src/lib/api-helpers.ts</code>; or the inline <code>auth()</code> guard. Dynamic route params are async: <code>{ params }: { params: Promise&lt;{ id: string }&gt; }</code>.</li>
+</ul>
+<hr />
+<section class="he-section" id="3-gotchas-read-before-coding"><div class="he-section__num">07 · 3. ⚠ Gotchas (READ BEFORE CODING)</div><h2 class="he-section__title">3. ⚠ Gotchas (READ BEFORE CODING)</h2></section>
+<ol>
+<li><strong>lucide-react (this version) is missing many icons.</strong> Confirmed <strong>NOT exported:</strong> <code>Building2</code>, <code>Package</code>, <code>CalendarClock</code>, <code>Tags</code>, <code>Send</code>, <code>Boxes</code>. Use <code>Building</code>, <code>HardDrive</code>, <code>Calendar</code>, <code>Tag</code>, etc. When in doubt, reuse an icon already imported elsewhere, or <code>bunx tsc --noEmit</code> will catch it.</li>
+<li><strong>Gotham has no 600 weight.</strong> Avoid <code>font-semibold</code> for brand-critical text — use <code>font-bold</code> (700), <code>font-medium</code> (500), or <code>font-normal</code> (400).</li>
+<li><strong>Prisma 7 <code>db push</code> does not generate the client.</strong> Always run <code>bunx prisma generate</code> after, or you'll get &quot;Unknown argument&quot; runtime errors.</li>
+<li><strong><code>tsc</code> vs <code>build</code> scope:</strong> <code>bunx tsc --noEmit</code> checks <code>tests/</code> too and can surface stale <code>.next/types</code> errors after route deletions (run <code>bun run build</code> to regenerate). <code>bun run build</code> type-checks app code only.</li>
+<li><strong>Tested API routes must keep return type <code>Promise&lt;NextResponse&gt;</code>.</strong> <code>tests/api/auth-guards.test.ts</code> calls handlers directly; using <code>requireRole</code> on a <em>tested</em> route changed inference and broke the test, so <code>src/app/api/admin/technicians/route.ts</code> deliberately uses the inline <code>auth()</code> guard. Keep tested routes on the inline pattern (or update the test).</li>
+<li><strong>RLS is deny-by-default on every table; Prisma (postgres owner) bypasses it.</strong> The browser does NOT read app tables via supabase-js yet (only auth/realtime/storage), so no granular policies exist. Before adding any client-direct <code>supabase.from('table')</code> read, add policies. <strong>New table → add it to <code>prisma/enable-rls.ts</code> and re-run.</strong></li>
+<li><strong>Don't reintroduce the multi-preset theme system.</strong> Two themes only. <code>src/app/api/admin/settings/theme/route.ts</code> + <code>src/lib/theme-defaults.ts</code> are dead and slated for removal (Phase 6).</li>
+<li><strong>Companies are optional.</strong> Not every client is a company — individuals (one-off service) have <code>User.companyId = null</code>. <code>Task.companyId</code>, <code>Equipment.companyId</code> are all nullable. Keep company assignment optional in any new UI.</li>
+<li><strong>Env:</strong> <code>.env</code> has <code>DATABASE_URL</code> (Supabase), <code>NEON_DATABASE_URL</code>, <code>SUPABASE_*</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>. <code>.env.local</code> has <code>NEXT_PUBLIC_SUPABASE_URL</code> + <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>. Scripts that need the public URL must load BOTH files (<code>dotenv</code> only loads <code>.env</code> by default — see the seed scripts).</li>
+<li><strong>Vercel Hobby Plan Limits:</strong> Vercel Hobby accounts limit cron jobs to running once per day (e.g., <code>0 0 * * *</code>). Using a more frequent expression (like <code>*/15 * * * *</code>) in <code>vercel.json</code> will cause Vercel deployments to be completely rejected. If more frequent crons are needed, use an external service (GitHub Actions/cron-job.org) or upgrade to Vercel Pro.</li>
+</ol>
+<hr />
+<section class="he-section" id="4-done-verified"><div class="he-section__num">08 · 4. DONE (verified)</div><h2 class="he-section__title">4. DONE (verified)</h2></section>
+<ul>
+<li><strong>Foundation:</strong> light/dark brand theme + toggle; primitives; admin/technician/client dashboards rebuilt on brand.</li>
+<li><strong>Supabase migration:</strong> DB moved (data preserved); Auth swapped (8 users, OAuth provisioning, signin/signup/forgot/reset/callback); RLS baseline on all 20 tables.</li>
+<li><strong>Phase 1 (compliance):</strong> <code>/privacy</code> + <code>/terms</code> pages, linked from footer + signin, in sitemap. OAuth profile auto-provisioning. Email strategy = Resend (see §6).</li>
+<li><strong>Phase 2 (brand):</strong> Gotham self-hosted; palette regenerated; no Avenir/Lato/old-coral left.</li>
+<li><strong>Phase 3 (accounts backbone):</strong> <code>Company</code>/<code>Facility</code>/<code>Equipment</code> models; APIs <code>src/app/api/admin/{companies,facilities,equipment}</code>; admin <strong>Companies list</strong> (<code>/admin/companies</code>) + <strong>Company profile</strong> (<code>/admin/companies/[id]</code>, add facility/equipment) + <strong>Asset register</strong> (<code>/admin/equipment</code>); client <strong>My Facilities</strong> rebuilt (real data for corporate, service-activity for individuals).</li>
+<li><strong>Phase 4 (operations):</strong> <code>Task</code>/<code>Skill</code>/<code>Shift</code> models; APIs <code>src/app/api/admin/{tasks,skills,shifts}</code> + <code>technicians/[id]</code> (skill/station tagging); <strong>Work Orders board</strong> (<code>/admin/tasks</code>, create + inline assign/status + <strong>live broadcast refetch</strong>); <strong>Skill Categories</strong> (<code>/admin/skills</code>, CRUD + tap-to-tag technicians); <strong>Shift Rota</strong> (<code>/admin/shifts</code>); <strong>technician live location</strong> (<code>TechLocationShare</code> on tech dashboard → <code>LiveTechnicians</code> panel on <code>/admin/technician-monitor</code> via Supabase Presence).</li>
+<li>Nav updated (<code>src/components/portal/portal-config.ts</code> → &quot;Clients &amp; Operations&quot; section).</li>
+<li><strong>Phase 5 (portal IA + shell):</strong> admin IA restructured into Overview / Work / Companies-Facilities / People &amp; Techs / Fleet / Reports / Settings; technician/client navs trimmed; command palette added; notifications center upgraded; universal search broadened.</li>
+<li><strong>Phase 3/4 continuation fixes:</strong> admin Users edit flow now assigns company/base facility; technician dashboard/jobs now surface assigned FM <code>Task</code>s with status updates; legacy inquiry and vehicle-booking status changes publish realtime <code>job:status</code> events.</li>
+</ul>
+<hr />
+<section class="he-section" id="5-left-to-do-actionable"><div class="he-section__num">09 · 5. LEFT TO DO (actionable)</div><h2 class="he-section__title">5. LEFT TO DO (actionable)</h2></section>
+<h3 id="a-ownerdashboard-actions-not-code-for-the-project-owner">A. Owner/dashboard actions (NOT code — for the project owner)</h3>
+<ul>
+<li>Supabase → <strong>Auth → SMTP = Resend</strong> (<code>smtp.resend.com:465</code>, user <code>resend</code>, pass = Resend API key, from <code>no-reply@raymond-gray.org</code>); verify <code>raymond-gray.org</code> in Resend (SPF/DKIM/DMARC).</li>
+<li>Supabase → <strong>Auth → URL config</strong> redirect allowlist must include <code>/auth/callback</code> (owner said done).</li>
+<li>Supabase → <strong>Google provider</strong> + the sign-in/up buttons (owner is doing this; backend provisioning is ready).</li>
+<li>Supabase → create <strong>Storage buckets</strong>: <code>avatars</code>, <code>company-logos</code>, <code>equipment-docs</code>, <code>job-photos</code> (+ policies).</li>
+<li>Legal review of <code>/privacy</code> + <code>/terms</code> copy.</li>
+</ul>
+<h3 id="b-phase-34-polish-remaining-code-apis-already-exist-ui-gaps">B. Phase 3/4 polish (remaining code — APIs already exist, UI gaps)</h3>
+<ul>
+<li><strong>Edit</strong> flows: Company PATCH UI, Facility/Equipment PATCH UI (only create+delete are wired in the UI; <code>PATCH /api/admin/{companies,facilities,equipment}/[id]</code> all exist).</li>
+<li><strong>Task detail / checklist / comments:</strong> <code>Task.checklist</code> (Json) exists but isn't surfaced; no comments model yet.</li>
+<li><strong>Dispatch filters:</strong> the Work Orders board doesn't yet filter technicians by skill/availability/proximity (data is all there: <code>technicians</code> API returns <code>skills</code> + active counts; <code>usePresence</code> gives live location).</li>
+<li><strong>Distance-to-site / ETA:</strong> <code>LiveTechnicians</code> lists coordinates only. Wire presence into the Leaflet <code>LiveMap</code> and compute haversine distance to the assigned task's facility (<code>Facility.latitude/longitude</code>).</li>
+<li><strong>Storage uploads:</strong> wire <code>uploadToBucket</code> into company-logo and equipment-doc/photo forms + avatar upload (replaces the old &quot;image URL&quot; text fields).</li>
+</ul>
+<h3 id="c-phase-5-portal-nav-ia-shell-chrome-done">C. Phase 5 — Portal nav IA + shell chrome (DONE)</h3>
+<ul>
+<li>Completed in this continuation. Keep any future shell changes aligned with <code>src/components/portal/{PortalShell,PortalSidebar,PortalHeader,portal-config}.tsx</code>.</li>
+</ul>
+<h3 id="d-phase-6-hardening-next">D. Phase 6 — Hardening (NEXT)</h3>
+<ul>
+<li><strong>Granular RLS policies</strong> per role (admin all; client = own company via <code>User.authId</code>; technician = assigned) — required before any client-direct supabase-js reads.</li>
+<li><strong><code>SiteSetting</code> model</strong> + admin UI to edit public phone numbers / which emails show on the marketing site.</li>
+<li>Reports/exports; <strong>PPM</strong> (planned preventive maintenance) schedules on equipment (fields hinted in <code>Equipment</code>); branded email templates.</li>
+<li>Verify forgot-password/reset/email-confirm end-to-end once SMTP + redirect URLs are live.</li>
+<li><strong>Dead-code cleanup:</strong> remove <code>/api/admin/settings/theme</code> route + <code>src/lib/theme-defaults.ts</code>; drop legacy <code>User.specialty</code> (superseded by <code>skills</code>); remove leftover <code>src/lib/auth.config.ts</code> + <code>src/types/next-auth.d.ts</code>; uninstall unused <code>next-auth</code>, <code>@auth/prisma-adapter</code>, <code>@prisma/adapter-neon</code>, and <code>@neondatabase/serverless</code>.</li>
+</ul>
+<p>Phase 6 RLS notes:</p>
+<ul>
+<li>Supabase CLI is not installed here (<code>supabase</code> command not recognized), so no migration file has been created/applied yet.</li>
+<li>No current <code>supabase.from('app_table')</code> reads were found in <code>src/</code>; browser Supabase usage is currently auth/realtime/storage only.</li>
+<li>Use a non-exposed helper schema such as <code>private</code> for auth helper functions, grant execute narrowly, and write policies with <code>TO authenticated</code> plus row ownership predicates.</li>
+</ul>
+<h3 id="e-brand-finalisation-phase-2-leftover-waiting-on-assets">E. Brand finalisation (Phase 2 leftover — waiting on assets)</h3>
+<ul>
+<li>Favicon/app-icon → <strong>RG monogram</strong>; header + signin <strong>logo lockups</strong>. Assets in <code>public/images/logos/</code> (owner said &quot;more will be added&quot; — expect horizontal, monogram, reversed).</li>
+</ul>
+<hr />
+<section class="he-section" id="6-email-strategy-decided"><div class="he-section__num">10 · 6. Email strategy (decided)</div><h2 class="he-section__title">6. Email strategy (decided)</h2></section>
+<p>Resend for ALL automated mail: Supabase Auth SMTP = Resend (auth emails) + app transactional via Resend API (<code>src/lib/email.ts</code>). cPanel/Namecheap = human mailboxes + inbound MX only (not transactional). One verified sending domain.</p>
+<hr />
+<section class="he-section" id="7-key-file-map"><div class="he-section__num">11 · 7. Key file map</div><h2 class="he-section__title">7. Key file map</h2></section>
+<ul>
+<li>Tokens/fonts: <code>src/app/globals.css</code>, <code>src/app/layout.tsx</code>, <code>src/app/fonts/</code></li>
+<li>Auth: <code>src/lib/auth.ts</code>, <code>src/lib/supabase/admin.ts</code>, <code>src/utils/supabase/*</code>, <code>middleware.ts</code>, <code>src/app/signin/actions.ts</code>, <code>src/app/auth/*</code></li>
+<li>Realtime/storage: <code>src/lib/realtime/events.ts</code>, <code>src/hooks/{useRealtimeChannel,usePresence}.ts</code>, <code>src/lib/supabase/storage.ts</code></li>
+<li>Portal primitives + nav: <code>src/components/portal/{KpiCard,PageHeader,SectionCard,PortalShell,PortalSidebar,PortalHeader,ThemeToggle,TechLocationShare,portal-config}.tsx</code></li>
+<li>FM APIs: <code>src/app/api/admin/{companies,facilities,equipment,tasks,skills,shifts,technicians}/**</code></li>
+<li>FM validations: <code>src/lib/validations/fm.ts</code></li>
+<li>FM admin pages: <code>src/app/(portal)/admin/{companies,companies/[id],equipment,tasks,skills,shifts}/page.tsx</code></li>
+<li>Live admin panel: <code>src/components/admin/LiveTechnicians.tsx</code></li>
+<li>Schema: <code>prisma/schema.prisma</code>; migration/seed scripts in <code>prisma/</code></li>
+</ul>
+<hr />
+<section class="he-section" id="8-review-notes-for-the-later-implementation-review"><div class="he-section__num">12 · 8. Review notes (for the later implementation review)</div><h2 class="he-section__title">8. Review notes (for the later implementation review)</h2></section>
+<ul>
+<li>Verify <strong>RLS</strong> is actually sufficient once client-direct reads land (currently server-only Prisma masks the absence of granular policies).</li>
+<li><code>auth()</code> provisioning does a write-on-read for brand-new users — check the race guard + that it doesn't run for existing users (it returns early when <code>authId</code> is set).</li>
+<li>Realtime <code>publishEvent</code> currently broadcasts with the publishable/anon key — fine for internal ops, but review whether channels should be access-controlled.</li>
+<li>Confirm <strong>Gotham licensing</strong> for public web use (commercial font; Montserrat is the approved free fallback if needed).</li>
+<li>The <strong>inline-auth vs requireRole</strong> inconsistency (gotcha #5) — consider standardising once the test is updated.</li>
+<li>Spot-check contrast (navy/teal/coral on light + dark) and the <code>font-(family-name:--portal-display)</code> KpiCard number rendering.</li>
+</ul>
+
+</main>
+
+<aside class="he-toc" aria-label="On this page">
+  <p class="he-toc__label">On this page</p>
+  <ul>
+    <li class="he-toc__l2"><a href="#back-nav-recommended-follow-ups-2026-05-28-session-2">Back-nav + recommended follow-ups (2026-05-28, session 2)</a></li>
+    <li class="he-toc__l2"><a href="#mobile-responsive-brand-a11y-pass-2026-05-28">Mobile / responsive + brand + a11y pass (2026-05-28)</a></li>
+    <li class="he-toc__l2"><a href="#independent-audit-corrections-2026-05-27">⚠ Independent audit &amp; corrections (2026-05-27)</a></li>
+    <li class="he-toc__l2"><a href="#0-continuation-snapshot-2026-05-24">0. Continuation snapshot (2026-05-24)</a></li>
+    <li class="he-toc__l2"><a href="#1-how-to-run-verify">1. How to run &amp; verify</a></li>
+    <li class="he-toc__l2"><a href="#2-architecture-current-truth-supersedes-older-docs">2. Architecture (current truth — supersedes older docs)</a></li>
+    <li class="he-toc__l2"><a href="#3-gotchas-read-before-coding">3. ⚠ Gotchas (READ BEFORE CODING)</a></li>
+    <li class="he-toc__l2"><a href="#4-done-verified">4. DONE (verified)</a></li>
+    <li class="he-toc__l2"><a href="#5-left-to-do-actionable">5. LEFT TO DO (actionable)</a></li>
+    <li class="he-toc__l3"><a href="#a-ownerdashboard-actions-not-code-for-the-project-owner">A. Owner/dashboard actions (NOT code — for the project owner)</a></li>
+    <li class="he-toc__l3"><a href="#b-phase-34-polish-remaining-code-apis-already-exist-ui-gaps">B. Phase 3/4 polish (remaining code — APIs already exist, UI gaps)</a></li>
+    <li class="he-toc__l3"><a href="#c-phase-5-portal-nav-ia-shell-chrome-done">C. Phase 5 — Portal nav IA + shell chrome (DONE)</a></li>
+    <li class="he-toc__l3"><a href="#d-phase-6-hardening-next">D. Phase 6 — Hardening (NEXT)</a></li>
+    <li class="he-toc__l3"><a href="#e-brand-finalisation-phase-2-leftover-waiting-on-assets">E. Brand finalisation (Phase 2 leftover — waiting on assets)</a></li>
+    <li class="he-toc__l2"><a href="#6-email-strategy-decided">6. Email strategy (decided)</a></li>
+    <li class="he-toc__l2"><a href="#7-key-file-map">7. Key file map</a></li>
+    <li class="he-toc__l2"><a href="#8-review-notes-for-the-later-implementation-review">8. Review notes (for the later implementation review)</a></li>
+  </ul>
+</aside>
+</div>
+<footer class="he-foot">
+  Source · <a href="..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>

@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,7 +27,8 @@
   <h1 class="he-title">Code Quality Standards</h1>
   <p class="he-deck">This document defines the quality bars for all code contributions to the Raymond Gray Platform.</p>
 </header>
-<h3 id="2-hardcoded-values">2. Hardcoded Values</h3><ul>
+<h3 id="2-hardcoded-values">2. Hardcoded Values</h3>
+<ul>
 <li><strong>Never</strong> hardcode secret keys or API endpoints. Use <code>.env</code>.</li>
 <li>Move business logic constants (e.g., tax rates, service fees, status arrays) to a <code>src/lib/constants.ts</code> or a database-backed <code>SystemSettings</code> table.</li>
 </ul>
@@ -54,7 +55,7 @@
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,27 +27,25 @@
   <h1 class="he-title">Development Guidelines</h1>
   <p class="he-deck">This document outlines the rules for maintaining and expanding the Raymond Gray Platform.</p>
 </header>
-
-<section class="he-section" id="architecture-scoping">
-  <div class="he-section__num">01 · Architecture &amp; Scoping</div>
-  <h2 class="he-section__title">Architecture &amp; Scoping</h2><p>The platform has two UI environments.</p>
-<h3 id="1-marketing-site-rg-public">1. Marketing Site (<code>.rg-public</code>)</h3><ul>
+<section class="he-section" id="architecture-amp-scoping"><div class="he-section__num">01 · Architecture &amp;amp; Scoping</div><h2 class="he-section__title">Architecture &amp; Scoping</h2></section>
+<p>The platform has two UI environments.</p>
+<h3 id="1-marketing-site-rg-public">1. Marketing Site (<code>.rg-public</code>)</h3>
+<ul>
 <li><strong>Scope</strong>: Public landing pages, service pages, about, contact, legal pages, and discovery.</li>
 <li><strong>Location</strong>: <code>src/app/(marketing)</code>.</li>
 <li><strong>Rule</strong>: Use <code>SectionShell</code>, <code>DisplayHeading</code>, <code>Reveal</code>, <code>TopNav</code>, and existing public components.</li>
 <li><strong>Brand</strong>: Follow the Gotham-based Raymond Gray tokens in <code>src/app/globals.css</code>.</li>
 </ul>
-<h3 id="2-portals-rg-portal">2. Portals (<code>.rg-portal</code>)</h3><ul>
+<h3 id="2-portals-rg-portal">2. Portals (<code>.rg-portal</code>)</h3>
+<ul>
 <li><strong>Scope</strong>: Admin, Client, and Technician dashboards.</li>
 <li><strong>Location</strong>: <code>src/app/(portal)</code>.</li>
 <li><strong>Rule</strong>: Use <code>PortalShell</code>, <code>PageHeader</code>, <code>SectionCard</code>, and <code>KpiCard</code>.</li>
 <li><strong>Navigation</strong>: Update <code>src/components/portal/portal-config.ts</code> instead of hardcoding nav in pages.</li>
 </ul>
 <p>Do not apply <code>.rg-public</code> utility assumptions inside portal components.</p>
-
-<section class="he-section" id="data-auth">
-  <div class="he-section__num">02 · Data &amp; Auth</div>
-  <h2 class="he-section__title">Data &amp; Auth</h2><ul>
+<section class="he-section" id="data-amp-auth"><div class="he-section__num">02 · Data &amp;amp; Auth</div><h2 class="he-section__title">Data &amp; Auth</h2></section>
+<ul>
 <li>Supabase Auth is the session source.</li>
 <li>Use <code>auth()</code> from <code>src/lib/auth.ts</code> for app session checks.</li>
 <li>Route handlers should use <code>requireAuth()</code>, <code>requireRole()</code>, and <code>apiError()</code> from <code>src/lib/api-helpers.ts</code> unless a tested route deliberately uses the inline <code>auth()</code> pattern.</li>
@@ -55,38 +53,35 @@
 <li>Browser Supabase usage is currently auth, realtime, and storage only.</li>
 <li>Do not add client-direct <code>supabase.from(...)</code> table reads until granular RLS policies exist.</li>
 </ul>
-
-<section class="he-section" id="performance-best-practices">
-  <div class="he-section__num">03 · Performance Best Practices</div>
-  <h2 class="he-section__title">Performance Best Practices</h2><h3 id="concurrent-data-fetching">Concurrent Data Fetching</h3><p>Avoid waterfalls when independent queries can run together.</p>
+<section class="he-section" id="performance-best-practices"><div class="he-section__num">03 · Performance Best Practices</div><h2 class="he-section__title">Performance Best Practices</h2></section>
+<h3 id="concurrent-data-fetching">Concurrent Data Fetching</h3>
+<p>Avoid waterfalls when independent queries can run together.</p>
 <pre><code class="language-typescript">const [user, tasks] = await Promise.all([
   db.user.findUnique({ where: { id } }),
   db.task.findMany({ where: { assigneeId: id } }),
 ]);
 </code></pre>
-<h3 id="granular-field-selection">Granular Field Selection</h3><p>Use <code>select</code> for lists and analytics.</p>
+<h3 id="granular-field-selection">Granular Field Selection</h3>
+<p>Use <code>select</code> for lists and analytics.</p>
 <pre><code class="language-typescript">const users = await db.user.findMany({
   select: { id: true, name: true, role: true, status: true },
 });
 </code></pre>
-<h3 id="client-component-optimization">Client Component Optimization</h3><ul>
+<h3 id="client-component-optimization">Client Component Optimization</h3>
+<ul>
 <li>Keep <code>&quot;use client&quot;</code> components small and near the leaves.</li>
 <li>Use dynamic imports for heavy browser-only widgets such as maps, editors, and charts.</li>
 </ul>
-
-<section class="he-section" id="ui-motion-standards">
-  <div class="he-section__num">04 · UI &amp; Motion Standards</div>
-  <h2 class="he-section__title">UI &amp; Motion Standards</h2><ul>
+<section class="he-section" id="ui-amp-motion-standards"><div class="he-section__num">04 · UI &amp;amp; Motion Standards</div><h2 class="he-section__title">UI &amp; Motion Standards</h2></section>
+<ul>
 <li>Use <code>DisplayHeading</code> for marketing display titles.</li>
 <li>Keep LCP-critical images outside <code>Reveal</code>.</li>
 <li>Portal animation should be quiet and functional.</li>
 <li>Use lucide icons that are already available in this project version; some expected lucide exports are missing.</li>
 <li>Use 400, 500, or 700 font weights for Gotham; avoid assuming 600 exists.</li>
 </ul>
-
-<section class="he-section" id="tooling-commands">
-  <div class="he-section__num">05 · Tooling &amp; Commands</div>
-  <h2 class="he-section__title">Tooling &amp; Commands</h2><pre><code class="language-bash">bun run dev
+<section class="he-section" id="tooling-amp-commands"><div class="he-section__num">05 · Tooling &amp;amp; Commands</div><h2 class="he-section__title">Tooling &amp; Commands</h2></section>
+<pre><code class="language-bash">bun run dev
 bunx tsc --noEmit
 bun run test
 bun run lint
@@ -98,10 +93,8 @@ bunx prisma db push
 bunx prisma generate
 </code></pre>
 <p>Prisma 7 does not regenerate the client after <code>db push</code>.</p>
-
-<section class="he-section" id="documentation-first">
-  <div class="he-section__num">06 · Documentation First</div>
-  <h2 class="he-section__title">Documentation First</h2><p>If you add a core feature or change a configuration pattern:</p>
+<section class="he-section" id="documentation-first"><div class="he-section__num">06 · Documentation First</div><h2 class="he-section__title">Documentation First</h2></section>
+<p>If you add a core feature or change a configuration pattern:</p>
 <ol>
 <li>Update the relevant source Markdown under <code>docs/</code>.</li>
 <li>Rebuild generated docs with <code>bun run docs:html</code>.</li>
@@ -128,7 +121,7 @@ bunx prisma generate
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

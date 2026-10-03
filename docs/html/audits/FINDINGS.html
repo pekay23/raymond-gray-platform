@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,14 +27,10 @@
   <h1 class="he-title">Findings: Raymond Gray Platform Remodel</h1>
   
 </header>
-
-<section class="he-section" id="project-overview">
-  <div class="he-section__num">01 · Project Overview</div>
-  <h2 class="he-section__title">Project Overview</h2><p>Modernization of the Raymond Gray platform by integrating design handoff assets into the Next.js/Tailwind v4 system while preserving the PortalShell functional integrity.</p>
-
-<section class="he-section" id="current-state">
-  <div class="he-section__num">02 · Current State</div>
-  <h2 class="he-section__title">Current State</h2><ul>
+<section class="he-section" id="project-overview"><div class="he-section__num">01 · Project Overview</div><h2 class="he-section__title">Project Overview</h2></section>
+<p>Modernization of the Raymond Gray platform by integrating design handoff assets into the Next.js/Tailwind v4 system while preserving the PortalShell functional integrity.</p>
+<section class="he-section" id="current-state"><div class="he-section__num">02 · Current State</div><h2 class="he-section__title">Current State</h2></section>
+<ul>
 <li><strong>Infrastructure</strong>: Successfully standardized package management on <code>bun</code>.</li>
 <li><strong>Database</strong>: Supabase Postgres via Prisma 7 and <code>@prisma/adapter-pg</code>; Neon is retained only as a backup/archive URL.</li>
 <li><strong>Auth</strong>: Supabase Auth has replaced NextAuth as the session source. The local <code>auth()</code> helper preserves the old session shape for app code.</li>
@@ -42,18 +38,14 @@
 <li><strong>Assets</strong>: Optimized WebP assets live in <code>/public/images/</code>; logo lockups are being collected under <code>/public/images/logos/</code>.</li>
 <li><strong>Portals</strong>: Admin, Client, and Technician portals share <code>PortalShell</code>, with Phase 5 IA/navigation completed.</li>
 </ul>
-
-<section class="he-section" id="architecture">
-  <div class="he-section__num">03 · Architecture</div>
-  <h2 class="he-section__title">Architecture</h2><ul>
+<section class="he-section" id="architecture"><div class="he-section__num">03 · Architecture</div><h2 class="he-section__title">Architecture</h2></section>
+<ul>
 <li><strong>Marketing/Public</strong>: Modernized editorial site using the Raymond Gray brand palette, self-hosted Gotham, and scroll-aware TopNav labels.</li>
 <li><strong>Portal Shell</strong>: Shared shell, sidebar, header, command palette, notifications, and role-aware navigation are now the operating baseline.</li>
 <li><strong>Design Tokens</strong>: <code>src/app/globals.css</code> is the source of truth for live tokens. Historical handoff token files are reference material only.</li>
 </ul>
-
-<section class="he-section" id="identified-technical-debtrisks">
-  <div class="he-section__num">04 · Identified Technical Debt/Risks</div>
-  <h2 class="he-section__title">Identified Technical Debt/Risks</h2><ul>
+<section class="he-section" id="identified-technical-debtrisks"><div class="he-section__num">04 · Identified Technical Debt/Risks</div><h2 class="he-section__title">Identified Technical Debt/Risks</h2></section>
+<ul>
 <li><strong>RLS</strong>: Granular Supabase RLS policies are still Phase 6 work and must be completed before browser table reads are added.</li>
 <li><strong>Storage</strong>: Company logos, equipment docs/photos, job photos, and avatars need upload UI wiring and bucket policies.</li>
 <li><strong>Dead code</strong>: Legacy theme preset routes, NextAuth leftovers, Neon adapter packages, and <code>User.specialty</code> should be removed during Phase 6 cleanup.</li>
@@ -73,7 +65,7 @@
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

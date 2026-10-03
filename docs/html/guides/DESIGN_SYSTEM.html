@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,84 +27,45 @@
   <h1 class="he-title">Design System</h1>
   <p class="he-deck">This document defines the live visual rules for Raymond Gray marketing and portal surfaces.</p>
 </header>
-
-<section class="he-section" id="typography">
-  <div class="he-section__num">01 · Typography</div>
-  <h2 class="he-section__title">Typography</h2><h3 id="font-stack">Font Stack</h3><ul>
+<section class="he-section" id="typography"><div class="he-section__num">01 · Typography</div><h2 class="he-section__title">Typography</h2></section>
+<h3 id="font-stack">Font Stack</h3>
+<ul>
 <li><strong>Brand/UI</strong>: Gotham, self-hosted in <code>src/app/fonts/</code>.</li>
 <li><strong>Display</strong>: <code>var(--portal-display)</code> where portal primitives need display numerals/headings.</li>
 <li><strong>Body</strong>: <code>var(--portal-body)</code> for application UI and most marketing text.</li>
 <li><strong>Fallback</strong>: Montserrat if Gotham cannot be used publicly.</li>
 </ul>
 <p>Gotham has no local 600 weight. Prefer 400, 500, or 700; avoid <code>font-semibold</code> for brand-critical text.</p>
-<h3 id="display-heading-scale">Display Heading Scale</h3><table>
-<thead>
-<tr>
-<th>Class</th>
-<th>Usage</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>rg-display-xl</code></td>
-<td>Page hero headings</td>
-</tr>
-<tr>
-<td><code>rg-display-lg</code></td>
-<td>Section headings</td>
-</tr>
-<tr>
-<td><code>rg-display-md</code></td>
-<td>Sub-section headings</td>
-</tr>
-<tr>
-<td><code>rg-display-sm</code></td>
-<td>Card headings</td>
-</tr>
-</tbody></table>
-<p>Use <code>&lt;DisplayHeading&gt;</code> for display-sized marketing text instead of ad-hoc inline font sizes.</p>
-
-<section class="he-section" id="color-system">
-  <div class="he-section__num">02 · Color System</div>
-  <h2 class="he-section__title">Color System</h2><p><code>src/app/globals.css</code> is the source of truth.</p>
+<h3 id="display-heading-scale">Display Heading Scale</h3>
 <table>
 <thead>
-<tr>
-<th>Role</th>
-<th>Value</th>
-<th>Usage</th>
-</tr>
+<tr><th>Class</th><th>Usage</th></tr>
 </thead>
-<tbody><tr>
-<td>Teal</td>
-<td><code>#025575</code></td>
-<td>Primary brand, links, focus, key actions</td>
-</tr>
-<tr>
-<td>Coral</td>
-<td><code>#C95B55</code></td>
-<td>Warm accent and selected CTA emphasis</td>
-</tr>
-<tr>
-<td>Navy</td>
-<td><code>#1B314C</code></td>
-<td>Deep backgrounds and strong text</td>
-</tr>
-<tr>
-<td>Slate</td>
-<td><code>#5F7081</code></td>
-<td>Secondary text and muted UI</td>
-</tr>
-<tr>
-<td>Silver</td>
-<td><code>#D1D4D8</code></td>
-<td>Borders and quiet surfaces</td>
-</tr>
-</tbody></table>
+<tbody>
+<tr><td><code>rg-display-xl</code></td><td>Page hero headings</td></tr>
+<tr><td><code>rg-display-lg</code></td><td>Section headings</td></tr>
+<tr><td><code>rg-display-md</code></td><td>Sub-section headings</td></tr>
+<tr><td><code>rg-display-sm</code></td><td>Card headings</td></tr>
+</tbody>
+</table>
+<p>Use <code>&lt;DisplayHeading&gt;</code> for display-sized marketing text instead of ad-hoc inline font sizes.</p>
+<section class="he-section" id="color-system"><div class="he-section__num">02 · Color System</div><h2 class="he-section__title">Color System</h2></section>
+<p><code>src/app/globals.css</code> is the source of truth.</p>
+<table>
+<thead>
+<tr><th>Role</th><th>Value</th><th>Usage</th></tr>
+</thead>
+<tbody>
+<tr><td>Teal</td><td><code>#025575</code></td><td>Primary brand, links, focus, key actions</td></tr>
+<tr><td>Coral</td><td><code>#C95B55</code></td><td>Warm accent and selected CTA emphasis</td></tr>
+<tr><td>Navy</td><td><code>#1B314C</code></td><td>Deep backgrounds and strong text</td></tr>
+<tr><td>Slate</td><td><code>#5F7081</code></td><td>Secondary text and muted UI</td></tr>
+<tr><td>Silver</td><td><code>#D1D4D8</code></td><td>Borders and quiet surfaces</td></tr>
+</tbody>
+</table>
 <p>The app supports only light and dark themes. Do not restore the old multi-preset theme system.</p>
-
-<section class="he-section" id="marketing-section-structure">
-  <div class="he-section__num">03 · Marketing Section Structure</div>
-  <h2 class="he-section__title">Marketing Section Structure</h2><p>Hero sections should use a real image or video signal, with text layered over the media when appropriate:</p>
+<section class="he-section" id="marketing-section-structure"><div class="he-section__num">03 · Marketing Section Structure</div><h2 class="he-section__title">Marketing Section Structure</h2></section>
+<p>Hero sections should use a real image or video signal, with text layered over the media when appropriate:</p>
 <pre><code class="language-tsx">&lt;section className=&quot;rg-page-hero&quot; data-screen-label=&quot;Section Name&quot;&gt;
   &lt;div className=&quot;rg-hero-media&quot; aria-hidden=&quot;true&quot;&gt;
     &lt;Image src=&quot;/images/...&quot; alt=&quot;&quot; fill priority sizes=&quot;100vw&quot; className=&quot;object-cover&quot; /&gt;
@@ -124,10 +85,8 @@
   &lt;/div&gt;
 &lt;/SectionShell&gt;
 </code></pre>
-
-<section class="he-section" id="portal-structure">
-  <div class="he-section__num">04 · Portal Structure</div>
-  <h2 class="he-section__title">Portal Structure</h2><p>Portal pages should prefer:</p>
+<section class="he-section" id="portal-structure"><div class="he-section__num">04 · Portal Structure</div><h2 class="he-section__title">Portal Structure</h2></section>
+<p>Portal pages should prefer:</p>
 <ul>
 <li><code>PageHeader</code> for page title and supporting copy.</li>
 <li><code>KpiCard</code> for stats.</li>
@@ -135,38 +94,21 @@
 <li><code>PortalShell</code>, <code>PortalSidebar</code>, <code>PortalHeader</code>, and <code>portal-config</code> for shell changes.</li>
 </ul>
 <p>Portal UI should be calm, dense, and operational. Avoid marketing-style hero layouts inside the portal.</p>
-
-<section class="he-section" id="buttons">
-  <div class="he-section__num">05 · Buttons</div>
-  <h2 class="he-section__title">Buttons</h2><table>
+<section class="he-section" id="buttons"><div class="he-section__num">05 · Buttons</div><h2 class="he-section__title">Buttons</h2></section>
+<table>
 <thead>
-<tr>
-<th>Class</th>
-<th>Description</th>
-</tr>
+<tr><th>Class</th><th>Description</th></tr>
 </thead>
-<tbody><tr>
-<td><code>rg-btn</code></td>
-<td>Base public button</td>
-</tr>
-<tr>
-<td><code>rg-btn-filled</code></td>
-<td>Dark/brand filled button</td>
-</tr>
-<tr>
-<td><code>rg-btn-outline</code></td>
-<td>Border button</td>
-</tr>
-<tr>
-<td><code>rg-btn-light</code></td>
-<td>Button for dark backgrounds</td>
-</tr>
-</tbody></table>
+<tbody>
+<tr><td><code>rg-btn</code></td><td>Base public button</td></tr>
+<tr><td><code>rg-btn-filled</code></td><td>Dark/brand filled button</td></tr>
+<tr><td><code>rg-btn-outline</code></td><td>Border button</td></tr>
+<tr><td><code>rg-btn-light</code></td><td>Button for dark backgrounds</td></tr>
+</tbody>
+</table>
 <p>Filled button text must remain visible. Keep the existing <code>rg-btn-filled</code> color safeguards in <code>globals.css</code>.</p>
-
-<section class="he-section" id="important-rules">
-  <div class="he-section__num">06 · Important Rules</div>
-  <h2 class="he-section__title">Important Rules</h2><ol>
+<section class="he-section" id="important-rules"><div class="he-section__num">06 · Important Rules</div><h2 class="he-section__title">Important Rules</h2></section>
+<ol>
 <li>No visible section eyebrow labels on marketing pages; use <code>data-screen-label</code> for TopNav only.</li>
 <li>No inline font sizes on display headings.</li>
 <li>Use <code>.webp</code> assets with <code>next/image</code>, <code>fill</code>, and <code>sizes</code> where images are layout media.</li>
@@ -191,7 +133,7 @@
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

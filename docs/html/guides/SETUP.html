@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,27 +27,21 @@
   <h1 class="he-title">Setup Guide</h1>
   <p class="he-deck">This project is standardized on Bun.</p>
 </header>
-
-<section class="he-section" id="prerequisites">
-  <div class="he-section__num">01 · Prerequisites</div>
-  <h2 class="he-section__title">Prerequisites</h2><ul>
+<section class="he-section" id="prerequisites"><div class="he-section__num">01 · Prerequisites</div><h2 class="he-section__title">Prerequisites</h2></section>
+<ul>
 <li>Node.js &gt;= 20.0.0</li>
 <li>Bun &gt;= 1.3 (<code>package.json</code> currently pins <code>bun@1.3.14</code>)</li>
 <li>Supabase project with Postgres, Auth, Realtime, and Storage enabled</li>
 <li>Supabase CLI, optional for Phase 6 migrations and RLS work</li>
 </ul>
-
-<section class="he-section" id="installation">
-  <div class="he-section__num">02 · Installation</div>
-  <h2 class="he-section__title">Installation</h2><pre><code class="language-bash">git clone &lt;repo-url&gt;
+<section class="he-section" id="installation"><div class="he-section__num">02 · Installation</div><h2 class="he-section__title">Installation</h2></section>
+<pre><code class="language-bash">git clone &lt;repo-url&gt;
 cd raymond-gray-platform
 bun install
 </code></pre>
 <p>This project is standardized on Bun. Do not add or regenerate <code>package-lock.json</code>.</p>
-
-<section class="he-section" id="environment-configuration">
-  <div class="he-section__num">03 · Environment Configuration</div>
-  <h2 class="he-section__title">Environment Configuration</h2><pre><code class="language-bash">cp .env.example .env
+<section class="he-section" id="environment-configuration"><div class="he-section__num">03 · Environment Configuration</div><h2 class="he-section__title">Environment Configuration</h2></section>
+<pre><code class="language-bash">cp .env.example .env
 # Edit .env with your Supabase, auth, and email values.
 </code></pre>
 <p>Create <code>.env.local</code> for public Supabase browser values if they are not already present:</p>
@@ -55,67 +49,35 @@ bun install
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=&quot;&lt;publishable-key&gt;&quot;
 </code></pre>
 <p>Scripts that need public Supabase values may need both <code>.env</code> and <code>.env.local</code>.</p>
-<h3 id="required-environment-variables">Required Environment Variables</h3><table>
+<h3 id="required-environment-variables">Required Environment Variables</h3>
+<table>
 <thead>
-<tr>
-<th>Variable</th>
-<th>Description</th>
-</tr>
+<tr><th>Variable</th><th>Description</th></tr>
 </thead>
-<tbody><tr>
-<td><code>DATABASE_URL</code></td>
-<td>Supabase Postgres session pooler URL, including <code>sslmode=require</code></td>
-</tr>
-<tr>
-<td><code>NEXT_PUBLIC_SUPABASE_URL</code></td>
-<td>Supabase project URL used by browser and server Supabase clients</td>
-</tr>
-<tr>
-<td><code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code></td>
-<td>Supabase publishable key used by browser and server Supabase clients</td>
-</tr>
-<tr>
-<td><code>SUPABASE_SERVICE_ROLE_KEY</code></td>
-<td>Server-only Supabase service role key for admin Auth operations</td>
-</tr>
-</tbody></table>
-<h3 id="recommended-environment-variables">Recommended Environment Variables</h3><table>
+<tbody>
+<tr><td><code>DATABASE_URL</code></td><td>Supabase Postgres session pooler URL, including <code>sslmode=require</code></td></tr>
+<tr><td><code>NEXT_PUBLIC_SUPABASE_URL</code></td><td>Supabase project URL used by browser and server Supabase clients</td></tr>
+<tr><td><code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code></td><td>Supabase publishable key used by browser and server Supabase clients</td></tr>
+<tr><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>Server-only Supabase service role key for admin Auth operations</td></tr>
+</tbody>
+</table>
+<h3 id="recommended-environment-variables">Recommended Environment Variables</h3>
+<table>
 <thead>
-<tr>
-<th>Variable</th>
-<th>Description</th>
-</tr>
+<tr><th>Variable</th><th>Description</th></tr>
 </thead>
-<tbody><tr>
-<td><code>AUTH_URL</code></td>
-<td>Canonical app URL used by auth flows, for example <code>http://localhost:3000</code></td>
-</tr>
-<tr>
-<td><code>NEXTAUTH_SECRET</code></td>
-<td>Legacy-compatible session secret still checked by env validation</td>
-</tr>
-<tr>
-<td><code>RESEND_API_KEY</code></td>
-<td>Resend API key for app transactional email</td>
-</tr>
-<tr>
-<td><code>EMAIL_FROM</code></td>
-<td>Default sender address, for example <code>Raymond Gray &lt;no-reply@raymond-gray.org&gt;</code></td>
-</tr>
-<tr>
-<td><code>NEON_DATABASE_URL</code></td>
-<td>Optional backup Neon database URL, retained only as a fallback/archive reference</td>
-</tr>
-<tr>
-<td><code>REDIS_URL</code></td>
-<td>Optional Redis URL for production rate limiting</td>
-</tr>
-</tbody></table>
+<tbody>
+<tr><td><code>AUTH_URL</code></td><td>Canonical app URL used by auth flows, for example <code>http://localhost:3000</code></td></tr>
+<tr><td><code>NEXTAUTH_SECRET</code></td><td>Legacy-compatible session secret still checked by env validation</td></tr>
+<tr><td><code>RESEND_API_KEY</code></td><td>Resend API key for app transactional email</td></tr>
+<tr><td><code>EMAIL_FROM</code></td><td>Default sender address, for example <code>Raymond Gray &lt;no-reply@raymond-gray.org&gt;</code></td></tr>
+<tr><td><code>NEON_DATABASE_URL</code></td><td>Optional backup Neon database URL, retained only as a fallback/archive reference</td></tr>
+<tr><td><code>REDIS_URL</code></td><td>Optional Redis URL for production rate limiting</td></tr>
+</tbody>
+</table>
 <p>Never expose <code>SUPABASE_SERVICE_ROLE_KEY</code> through a <code>NEXT_PUBLIC_</code> variable.</p>
-
-<section class="he-section" id="supabase-setup">
-  <div class="he-section__num">04 · Supabase Setup</div>
-  <h2 class="he-section__title">Supabase Setup</h2><ol>
+<section class="he-section" id="supabase-setup"><div class="he-section__num">04 · Supabase Setup</div><h2 class="he-section__title">Supabase Setup</h2></section>
+<ol>
 <li>In Supabase Auth, configure SMTP through Resend and verify the sending domain.</li>
 <li>Add <code>/auth/callback</code> to the Supabase redirect allowlist for local and production URLs.</li>
 <li>Enable the Google provider if OAuth sign-in is needed.</li>
@@ -123,10 +85,8 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=&quot;&lt;publishable-key&gt;&quot;
 <li>Keep RLS enabled for app tables. Before adding any client-direct <code>supabase.from(...)</code> reads, add role-appropriate policies.</li>
 </ol>
 <p>Supabase projects may not expose newly created tables to the Data and GraphQL APIs automatically. If a table should be reachable through browser Supabase clients, confirm the Data API settings, grants, and RLS policies together.</p>
-
-<section class="he-section" id="database-setup">
-  <div class="he-section__num">05 · Database Setup</div>
-  <h2 class="he-section__title">Database Setup</h2><pre><code class="language-bash">bunx prisma generate
+<section class="he-section" id="database-setup"><div class="he-section__num">05 · Database Setup</div><h2 class="he-section__title">Database Setup</h2></section>
+<pre><code class="language-bash">bunx prisma generate
 bunx prisma db push
 bun prisma/seed.ts
 </code></pre>
@@ -140,10 +100,8 @@ bun prisma/seed.ts
 <li><code>bun prisma/seed.ts</code> seeds base users and news.</li>
 </ul>
 <p>Test logins use password <code>123</code>: <code>admin@raymondgray.com</code>, <code>tech@raymondgray.com</code>, and <code>client@raymondgray.com</code>.</p>
-
-<section class="he-section" id="development">
-  <div class="he-section__num">06 · Development</div>
-  <h2 class="he-section__title">Development</h2><pre><code class="language-bash">bun run dev        # http://localhost:3000
+<section class="he-section" id="development"><div class="he-section__num">06 · Development</div><h2 class="he-section__title">Development</h2></section>
+<pre><code class="language-bash">bun run dev        # http://localhost:3000
 bunx tsc --noEmit  # type-check app and tests
 bun run test       # Vitest
 bun run lint       # ESLint
@@ -153,10 +111,8 @@ bun run build      # Prisma generate + production build
 <pre><code class="language-bash">bunx prisma generate
 bunx prisma db push
 </code></pre>
-
-<section class="he-section" id="production">
-  <div class="he-section__num">07 · Production</div>
-  <h2 class="he-section__title">Production</h2><pre><code class="language-bash">bun run build
+<section class="he-section" id="production"><div class="he-section__num">07 · Production</div><h2 class="he-section__title">Production</h2></section>
+<pre><code class="language-bash">bun run build
 bun start
 </code></pre>
 <p>Before production release, verify Supabase SMTP, redirect URLs, Storage bucket policies, and password reset/email confirmation flows end to end.</p>
@@ -179,7 +135,7 @@ bun start
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

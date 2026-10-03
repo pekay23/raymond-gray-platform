@@ -14,10 +14,10 @@
   <a class="he-nav__brand" href="../index.html">Raymond Gray Platform <small>docs</small></a>
   <div class="he-nav__links">
     <a href="../index.html">Index</a>
-    <a href="../architecture/system-overview.html">Architecture</a>
-    <a href="../guides/setup.html">Guides</a>
-    <a href="../audits/2026-05-20-comprehensive.html">Audits</a>
-    <a href="../plans/future-plans.html">Plans</a>
+    <a href="../architecture/index.html">Architecture</a>
+    <a href="../guides/index.html">Guides</a>
+    <a href="../plans/index.html">Plans</a>
+    <a href="../audits/index.html">Audits</a>
   </div>
 </nav>
 <div class="he-layout">
@@ -27,10 +27,8 @@
   <h1 class="he-title">System Architecture</h1>
   <p class="he-deck">Neon remains only as a backup/archive connection through <code>NEON_DATABASE_URL</code>.</p>
 </header>
-
-<section class="he-section" id="technical-stack">
-  <div class="he-section__num">01 · Technical Stack</div>
-  <h2 class="he-section__title">Technical Stack</h2><ul>
+<section class="he-section" id="technical-stack"><div class="he-section__num">01 · Technical Stack</div><h2 class="he-section__title">Technical Stack</h2></section>
+<ul>
 <li><strong>Framework</strong>: Next.js 16 App Router</li>
 <li><strong>Language</strong>: TypeScript strict mode</li>
 <li><strong>Database</strong>: Supabase Postgres via Prisma 7 and <code>@prisma/adapter-pg</code></li>
@@ -42,10 +40,8 @@
 <li><strong>Hosting</strong>: Vercel</li>
 </ul>
 <p>Neon remains only as a backup/archive connection through <code>NEON_DATABASE_URL</code>.</p>
-
-<section class="he-section" id="route-architecture">
-  <div class="he-section__num">02 · Route Architecture</div>
-  <h2 class="he-section__title">Route Architecture</h2><pre><code class="language-text">app/(marketing)/           -&gt; Public marketing website
+<section class="he-section" id="route-architecture"><div class="he-section__num">02 · Route Architecture</div><h2 class="he-section__title">Route Architecture</h2></section>
+<pre><code class="language-text">app/(marketing)/           -&gt; Public marketing website
   page.tsx                 -&gt; Homepage
   about/                   -&gt; About
   contact/                 -&gt; Contact
@@ -92,107 +88,57 @@ app/(portal)/              -&gt; Authenticated portals
 
 app/api/                   -&gt; Route handlers for forms, admin APIs, auth, realtime-driven updates
 </code></pre>
-
-<section class="he-section" id="key-design-decisions">
-  <div class="he-section__num">03 · Key Design Decisions</div>
-  <h2 class="he-section__title">Key Design Decisions</h2><h3 id="1-supabase-first-platform">1. Supabase-First Platform</h3><p>The app now uses Supabase for Postgres, Auth, Realtime, and Storage. Server-side application reads and writes still go through Prisma. Browser Supabase usage is currently limited to auth, realtime, and storage; do not add direct <code>supabase.from(...)</code> table reads until granular RLS policies exist.</p>
-<h3 id="2-compatibility-auth-helper">2. Compatibility Auth Helper</h3><p><code>src/lib/auth.ts</code> wraps Supabase Auth and returns a NextAuth-shaped session so existing <code>auth()</code> consumers did not need a broad rewrite. The app profile <code>User.authId</code> links to <code>auth.users.id</code>, and role/status are mirrored into Supabase Auth <code>app_metadata</code> for middleware gating.</p>
-<h3 id="3-portal-shell-and-ia">3. Portal Shell and IA</h3><p>Portal layout is centralized in <code>src/components/portal/{PortalShell,PortalSidebar,PortalHeader,portal-config}.tsx</code>. Admin navigation is organized into Overview, Work, Companies-Facilities, People &amp; Techs, Fleet, Reports, and Settings. Client and technician navigation are intentionally slimmer.</p>
-<h3 id="4-marketing-site-as-editorial-experience">4. Marketing Site as Editorial Experience</h3><p>The marketing site uses full-width editorial sections, high-quality WebP images, and scroll-driven TopNav labels sourced from <code>data-screen-label</code>.</p>
-<h3 id="5-sectionshell-pattern">5. SectionShell Pattern</h3><p>Marketing sections use <code>&lt;SectionShell&gt;</code> for consistent padding, background, and width. It passes through HTML attributes, including <code>data-screen-label</code>, for TopNav integration.</p>
-<h3 id="6-css-variable-scoping">6. CSS Variable Scoping</h3><p>Public marketing variables are scoped to <code>.rg-public</code>. TopNav sits outside that scope and intentionally uses inline styles for layout-critical values.</p>
-<h3 id="7-brand-tokens">7. Brand Tokens</h3><p>The live brand system uses self-hosted Gotham fonts and the Raymond Gray palette in <code>src/app/globals.css</code>: teal <code>#025575</code>, coral <code>#C95B55</code>, navy <code>#1B314C</code>, slate <code>#5F7081</code>, and silver <code>#D1D4D8</code>. There are only two app themes: light and dark.</p>
-
-<section class="he-section" id="component-architecture">
-  <div class="he-section__num">04 · Component Architecture</div>
-  <h2 class="he-section__title">Component Architecture</h2><h3 id="public-components-srccomponentspublic">Public Components (<code>src/components/public/</code>)</h3><table>
+<section class="he-section" id="key-design-decisions"><div class="he-section__num">03 · Key Design Decisions</div><h2 class="he-section__title">Key Design Decisions</h2></section>
+<h3 id="1-supabase-first-platform">1. Supabase-First Platform</h3>
+<p>The app now uses Supabase for Postgres, Auth, Realtime, and Storage. Server-side application reads and writes still go through Prisma. Browser Supabase usage is currently limited to auth, realtime, and storage; do not add direct <code>supabase.from(...)</code> table reads until granular RLS policies exist.</p>
+<h3 id="2-compatibility-auth-helper">2. Compatibility Auth Helper</h3>
+<p><code>src/lib/auth.ts</code> wraps Supabase Auth and returns a NextAuth-shaped session so existing <code>auth()</code> consumers did not need a broad rewrite. The app profile <code>User.authId</code> links to <code>auth.users.id</code>, and role/status are mirrored into Supabase Auth <code>app_metadata</code> for middleware gating.</p>
+<h3 id="3-portal-shell-and-ia">3. Portal Shell and IA</h3>
+<p>Portal layout is centralized in <code>src/components/portal/{PortalShell,PortalSidebar,PortalHeader,portal-config}.tsx</code>. Admin navigation is organized into Overview, Work, Companies-Facilities, People &amp; Techs, Fleet, Reports, and Settings. Client and technician navigation are intentionally slimmer.</p>
+<h3 id="4-marketing-site-as-editorial-experience">4. Marketing Site as Editorial Experience</h3>
+<p>The marketing site uses full-width editorial sections, high-quality WebP images, and scroll-driven TopNav labels sourced from <code>data-screen-label</code>.</p>
+<h3 id="5-sectionshell-pattern">5. SectionShell Pattern</h3>
+<p>Marketing sections use <code>&lt;SectionShell&gt;</code> for consistent padding, background, and width. It passes through HTML attributes, including <code>data-screen-label</code>, for TopNav integration.</p>
+<h3 id="6-css-variable-scoping">6. CSS Variable Scoping</h3>
+<p>Public marketing variables are scoped to <code>.rg-public</code>. TopNav sits outside that scope and intentionally uses inline styles for layout-critical values.</p>
+<h3 id="7-brand-tokens">7. Brand Tokens</h3>
+<p>The live brand system uses self-hosted Gotham fonts and the Raymond Gray palette in <code>src/app/globals.css</code>: teal <code>#025575</code>, coral <code>#C95B55</code>, navy <code>#1B314C</code>, slate <code>#5F7081</code>, and silver <code>#D1D4D8</code>. There are only two app themes: light and dark.</p>
+<section class="he-section" id="component-architecture"><div class="he-section__num">04 · Component Architecture</div><h2 class="he-section__title">Component Architecture</h2></section>
+<h3 id="public-components-srccomponentspublic">Public Components (<code>src/components/public/</code>)</h3>
+<table>
 <thead>
-<tr>
-<th>Component</th>
-<th>Purpose</th>
-</tr>
+<tr><th>Component</th><th>Purpose</th></tr>
 </thead>
-<tbody><tr>
-<td><code>TopNav</code></td>
-<td>Scroll-driven navigation header with section tracking</td>
-</tr>
-<tr>
-<td><code>OverlayMenu</code></td>
-<td>Public mobile/overlay navigation</td>
-</tr>
-<tr>
-<td><code>SectionShell</code></td>
-<td>Consistent marketing section wrapper</td>
-</tr>
-<tr>
-<td><code>DisplayHeading</code></td>
-<td>Display-sized headings</td>
-</tr>
-<tr>
-<td><code>MotionTabs</code></td>
-<td>Animated pill-style navigation tabs</td>
-</tr>
-<tr>
-<td><code>Reveal</code></td>
-<td>Intersection Observer-based reveal animation wrapper</td>
-</tr>
-</tbody></table>
-<h3 id="portal-components-srccomponentsportal">Portal Components (<code>src/components/portal/</code>)</h3><table>
+<tbody>
+<tr><td><code>TopNav</code></td><td>Scroll-driven navigation header with section tracking</td></tr>
+<tr><td><code>OverlayMenu</code></td><td>Public mobile/overlay navigation</td></tr>
+<tr><td><code>SectionShell</code></td><td>Consistent marketing section wrapper</td></tr>
+<tr><td><code>DisplayHeading</code></td><td>Display-sized headings</td></tr>
+<tr><td><code>MotionTabs</code></td><td>Animated pill-style navigation tabs</td></tr>
+<tr><td><code>Reveal</code></td><td>Intersection Observer-based reveal animation wrapper</td></tr>
+</tbody>
+</table>
+<h3 id="portal-components-srccomponentsportal">Portal Components (<code>src/components/portal/</code>)</h3>
+<table>
 <thead>
-<tr>
-<th>Component</th>
-<th>Purpose</th>
-</tr>
+<tr><th>Component</th><th>Purpose</th></tr>
 </thead>
-<tbody><tr>
-<td><code>PortalShell</code></td>
-<td>Shared portal frame</td>
-</tr>
-<tr>
-<td><code>PortalSidebar</code></td>
-<td>Role-aware sidebar navigation</td>
-</tr>
-<tr>
-<td><code>PortalHeader</code></td>
-<td>Header, search, notifications, command palette</td>
-</tr>
-<tr>
-<td><code>KpiCard</code></td>
-<td>Reusable portal KPI card</td>
-</tr>
-<tr>
-<td><code>PageHeader</code></td>
-<td>Standard portal page heading</td>
-</tr>
-<tr>
-<td><code>SectionCard</code></td>
-<td>Standard portal content wrapper</td>
-</tr>
-<tr>
-<td><code>ThemeToggle</code></td>
-<td>Light/dark theme toggle</td>
-</tr>
-<tr>
-<td><code>TechLocationShare</code></td>
-<td>Technician presence publisher</td>
-</tr>
-<tr>
-<td><code>TechnicianTaskActions</code></td>
-<td>Technician FM task status controls</td>
-</tr>
-<tr>
-<td><code>PasskeySecurityCard</code></td>
-<td>WebAuthn passkey registration and management</td>
-</tr>
-<tr>
-<td><code>TotpSecurityCard</code></td>
-<td>TOTP 2FA setup with QR code, code verification, and enable/disable</td>
-</tr>
-</tbody></table>
-
-<section class="he-section" id="database">
-  <div class="he-section__num">05 · Database</div>
-  <h2 class="he-section__title">Database</h2><ul>
+<tbody>
+<tr><td><code>PortalShell</code></td><td>Shared portal frame</td></tr>
+<tr><td><code>PortalSidebar</code></td><td>Role-aware sidebar navigation</td></tr>
+<tr><td><code>PortalHeader</code></td><td>Header, search, notifications, command palette</td></tr>
+<tr><td><code>KpiCard</code></td><td>Reusable portal KPI card</td></tr>
+<tr><td><code>PageHeader</code></td><td>Standard portal page heading</td></tr>
+<tr><td><code>SectionCard</code></td><td>Standard portal content wrapper</td></tr>
+<tr><td><code>ThemeToggle</code></td><td>Light/dark theme toggle</td></tr>
+<tr><td><code>TechLocationShare</code></td><td>Technician presence publisher</td></tr>
+<tr><td><code>TechnicianTaskActions</code></td><td>Technician FM task status controls</td></tr>
+<tr><td><code>PasskeySecurityCard</code></td><td>WebAuthn passkey registration and management</td></tr>
+<tr><td><code>TotpSecurityCard</code></td><td>TOTP 2FA setup with QR code, code verification, and enable/disable</td></tr>
+</tbody>
+</table>
+<section class="he-section" id="database"><div class="he-section__num">05 · Database</div><h2 class="he-section__title">Database</h2></section>
+<ul>
 <li><strong>ORM</strong>: Prisma 7 with PostgreSQL</li>
 <li><strong>Adapter</strong>: <code>@prisma/adapter-pg</code></li>
 <li><strong>Schema</strong>: <code>prisma/schema.prisma</code></li>
@@ -200,10 +146,8 @@ app/api/                   -&gt; Route handlers for forms, admin APIs, auth, rea
 <li><strong>Push</strong>: <code>bunx prisma db push</code></li>
 </ul>
 <p>Prisma 7 does not regenerate the client after <code>db push</code>; run <code>bunx prisma generate</code> after every schema change.</p>
-
-<section class="he-section" id="security-notes">
-  <div class="he-section__num">06 · Security Notes</div>
-  <h2 class="he-section__title">Security Notes</h2><ul>
+<section class="he-section" id="security-notes"><div class="he-section__num">06 · Security Notes</div><h2 class="he-section__title">Security Notes</h2></section>
+<ul>
 <li>Middleware gates portal routes with the Supabase session plus <code>app_metadata.role</code> and <code>app_metadata.status === &quot;APPROVED&quot;</code>.</li>
 <li><strong>Two-factor authentication (TOTP)</strong> is available across all portals. Users enable 2FA in Settings via QR code scan. <code>User.twoFactorSecret</code> + <code>User.twoFactorEnabled</code> in Prisma schema. API routes under <code>/api/auth/totp/</code> (setup, verify, disable, login-challenge, login-verify). Sign-in flow: password → TOTP code prompt if 2FA is enabled. TOTP utility in <code>src/lib/totp.ts</code> (HMAC-SHA1, base32 decode).</li>
 <li><strong>Passkeys (WebAuthn)</strong> provide passwordless/biometric authentication via <code>PasskeySecurityCard</code> and <code>/api/auth/passkey/*</code> routes.</li>
@@ -236,7 +180,7 @@ app/api/                   -&gt; Route handlers for forms, admin APIs, auth, rea
 </aside>
 </div>
 <footer class="he-foot">
-  Source · <a href="../../">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+  Source · <a href="../..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
 </footer>
 </div>
 </body>

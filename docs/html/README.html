@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raymond Gray Platform Documentation · Raymond Gray Platform</title>
+<link rel="stylesheet" href="design-tokens.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="he-shell">
+
+<nav class="he-nav">
+  <a class="he-nav__brand" href="./index.html">Raymond Gray Platform <small>docs</small></a>
+  <div class="he-nav__links">
+    <a href="./index.html">Index</a>
+    <a href="./architecture/index.html">Architecture</a>
+    <a href="./guides/index.html">Guides</a>
+    <a href="./plans/index.html">Plans</a>
+    <a href="./audits/index.html">Audits</a>
+  </div>
+</nav>
+
+<main>
+<header>
+  <p class="he-eyebrow">Docs</p>
+  <h1 class="he-title">Raymond Gray Platform Documentation</h1>
+  <p class="he-deck">This folder contains the living documentation for the Raymond Gray Integrated Facilities &amp; Engineering platform.</p>
+</header>
+<section class="he-section" id="quick-links"><div class="he-section__num">01 · Quick Links</div><h2 class="he-section__title">Quick Links</h2></section>
+<table>
+<thead>
+<tr><th>Document</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="./HANDOFF.html">HANDOFF.md</a></td><td>Current implementation status and continuation notes</td></tr>
+<tr><td><a href="./guides/SETUP.html">guides/SETUP.md</a></td><td>Install, configure, and run the project</td></tr>
+<tr><td><a href="./architecture/ARCHITECTURE.html">architecture/ARCHITECTURE.md</a></td><td>System overview, routes, auth, data, and design decisions</td></tr>
+<tr><td><a href="./architecture/INFRASTRUCTURE.html">architecture/INFRASTRUCTURE.md</a></td><td>Deployment, Supabase, Prisma, storage, and environment reference</td></tr>
+<tr><td><a href="./guides/DESIGN_SYSTEM.html">guides/DESIGN_SYSTEM.md</a></td><td>Current design system rules</td></tr>
+<tr><td><a href="./guides/DEVELOPMENT-GUIDELINES.html">guides/DEVELOPMENT-GUIDELINES.md</a></td><td>Engineering and documentation workflow</td></tr>
+<tr><td><a href="./KNOWN_ISSUES.html">KNOWN_ISSUES.md</a></td><td>Active issues, workarounds, and patterns to avoid</td></tr>
+<tr><td><a href="./CHANGELOG.html">CHANGELOG.md</a></td><td>Version history and notable changes</td></tr>
+<tr><td><a href="./plans/FUTURE_PLANS.html">plans/FUTURE_PLANS.md</a></td><td>Roadmap and remaining product work</td></tr>
+</tbody>
+</table>
+<section class="he-section" id="for-ai-agents"><div class="he-section__num">02 · For AI Agents</div><h2 class="he-section__title">For AI Agents</h2></section>
+<p>Before writing code:</p>
+<ol>
+<li>Read <code>HANDOFF.md</code> for the latest implementation status.</li>
+<li>Read <code>architecture/ARCHITECTURE.md</code> and <code>architecture/INFRASTRUCTURE.md</code>.</li>
+<li>Read <code>KNOWN_ISSUES.md</code> to avoid reintroducing old problems.</li>
+<li>Read <code>guides/DESIGN_SYSTEM.md</code> before touching UI.</li>
+</ol>
+<p>Generated browsable docs live in <code>docs/html/</code> and can be rebuilt with:</p>
+<pre><code class="language-bash">bun run docs:html
+</code></pre>
+
+</main>
+
+
+<footer class="he-foot">
+  Source · <a href="..">browse the markdown</a> · rebuild with <code>bun run docs:html</code>
+</footer>
+</div>
+</body>
+</html>
