@@ -110,6 +110,19 @@ jobs:
 
       - name: Build application
         run: bun run build
+        env:
+          # Provide dummy values for required env vars to allow build to complete
+          # Actual secrets are only needed at runtime, not build time
+          DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
+          SUPABASE_SESSION_URL: ${{ secrets.SUPABASE_SESSION_URL || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
+          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET || 'dummy-secret-for-build-only' }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://dummy.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'dummy-anon-key' }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY || 'dummy' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || 'dummy' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || 'dummy' }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY || 'dummy' }}
+          NEXT_PUBLIC_SITE_URL: ${{ env.NEXT_PUBLIC_SITE_URL }}
 
   deploy-preview:
     name: Deploy Preview
@@ -137,6 +150,15 @@ jobs:
       - name: Build with Vercel
         run: vercel build --token=${{ secrets.VERCEL_TOKEN }} --scope=${{ secrets.VERCEL_ORG_ID }}
         env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
+          SUPABASE_SESSION_URL: ${{ secrets.SUPABASE_SESSION_URL || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
+          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET || 'dummy-secret-for-build-only' }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://dummy.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'dummy-anon-key' }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY || 'dummy' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || 'dummy' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || 'dummy' }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY || 'dummy' }}
           NEXT_PUBLIC_SITE_URL: ${{ env.NEXT_PUBLIC_SITE_URL }}
 
       - name: Deploy to Vercel Preview
@@ -181,6 +203,15 @@ jobs:
       - name: Build with Vercel
         run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }} --scope=${{ secrets.VERCEL_ORG_ID }}
         env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
+          SUPABASE_SESSION_URL: ${{ secrets.SUPABASE_SESSION_URL || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
+          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET || 'dummy-secret-for-build-only' }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://dummy.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'dummy-anon-key' }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY || 'dummy' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || 'dummy' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || 'dummy' }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY || 'dummy' }}
           NEXT_PUBLIC_SITE_URL: ${{ env.NEXT_PUBLIC_SITE_URL }}
 
       - name: Deploy to Vercel Production
