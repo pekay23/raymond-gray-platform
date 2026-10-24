@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/api-helpers";
+import type { Prisma } from "@/generated/prisma/client";
 
 export async function GET(req: NextRequest) {
   const authRes = await requireRole("ADMIN");
@@ -14,7 +15,7 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(url.searchParams.get("limit") || "25", 10);
     const skip = (page - 1) * limit;
 
-    const where: any = {};
+    const where: Prisma.UniversalRequestWhereInput = {};
     if (status !== "ALL") {
       where.status = status;
     }
@@ -39,8 +40,8 @@ export async function GET(req: NextRequest) {
     ]);
 
     return NextResponse.json({ data, total, page, limit });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Fetch Universal Requests Error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Internal server error" }, { status: 500 });
   }
 }

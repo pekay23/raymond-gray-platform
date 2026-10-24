@@ -22,7 +22,7 @@ export interface UniversalRequestData {
   customerEmail: string | null;
   customerPhone: string | null;
   status: string;
-  payload: Record<string, any>;
+  payload: Record<string, unknown>;
   createdAt: string;
 }
 

@@ -1,0 +1,11 @@
+[install]
+linker = "hoisted"
+saveTextLockfile = true
+dev = true
+peer = true
+
+[install.cache]
+dir = "~/.bun/install/cache"
+
+[run]
+bun = true

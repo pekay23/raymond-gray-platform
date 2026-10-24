@@ -225,7 +225,7 @@ export interface UniversalNotification {
   customerName: string;
   customerEmail?: string | null;
   customerPhone?: string | null;
-  payload: any;
+  payload: unknown;
 }
 
 /**

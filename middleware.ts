@@ -33,7 +33,7 @@ export default nextAuthAuth((req) => {
   const isAuthPage = nextUrl.pathname === "/signin";
   const isLoggedIn = !!req.auth;
   const userRole = req.auth?.user?.role as Role | undefined;
-  const userStatus = (req.auth?.user as any)?.status as string | undefined;
+  const userStatus = req.auth?.user?.status as string | undefined;
 
   const isProtectedRoute = safePrefixes.some((prefix) => nextUrl.pathname.startsWith(prefix));
 
