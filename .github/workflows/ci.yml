@@ -19,6 +19,7 @@ env:
   OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
   OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
   RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+  NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'https://raymond-gray-platform-pekay23s-projects.vercel.app' }}
   # Vercel deployment
   VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -109,36 +110,6 @@ jobs:
 
       - name: Build application
         run: bun run build
-        env:
-          # Provide dummy values for required env vars to allow build to complete
-          # Actual secrets are only needed at runtime, not build time
-          DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
-          SUPABASE_SESSION_URL: ${{ secrets.SUPABASE_SESSION_URL || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
-          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET || 'dummy-secret-for-build-only' }}
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://dummy.supabase.co' }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'dummy-anon-key' }}
-          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY || 'dummy' }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || 'dummy' }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || 'dummy' }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY || 'dummy' }}
-          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'https://raymond-gray-platform-pekay23s-projects.vercel.app' }}
-
-      - name: Verify build output
-        run: ls -la .next
-
-      - name: Upload Next.js build output
-        uses: actions/upload-artifact@v4
-        with:
-          name: nextjs-build
-          path: .next
-          retention-days: 1
-
-      - name: Upload public assets
-        uses: actions/upload-artifact@v4
-        with:
-          name: public-assets
-          path: public
-          retention-days: 1
 
   deploy-preview:
     name: Deploy Preview
@@ -154,23 +125,19 @@ jobs:
         with:
           bun-version: latest
 
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: bunx prisma generate
+
       - name: Install Vercel CLI
         run: bun add -g vercel@latest
 
-      - name: Download Next.js build output
-        uses: actions/download-artifact@v4
-        with:
-          name: nextjs-build
-          path: .next
-
-      - name: Download public assets
-        uses: actions/download-artifact@v4
-        with:
-          name: public-assets
-          path: public
-
-      - name: Generate Vercel build output
+      - name: Build with Vercel
         run: vercel build --token=${{ secrets.VERCEL_TOKEN }} --scope=${{ secrets.VERCEL_ORG_ID }}
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ env.NEXT_PUBLIC_SITE_URL }}
 
       - name: Deploy to Vercel Preview
         run: |
@@ -202,23 +169,19 @@ jobs:
         with:
           bun-version: latest
 
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: bunx prisma generate
+
       - name: Install Vercel CLI
         run: bun add -g vercel@latest
 
-      - name: Download Next.js build output
-        uses: actions/download-artifact@v4
-        with:
-          name: nextjs-build
-          path: .next
-
-      - name: Download public assets
-        uses: actions/download-artifact@v4
-        with:
-          name: public-assets
-          path: public
-
-      - name: Generate Vercel build output
+      - name: Build with Vercel
         run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }} --scope=${{ secrets.VERCEL_ORG_ID }}
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ env.NEXT_PUBLIC_SITE_URL }}
 
       - name: Deploy to Vercel Production
         run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }} --scope=${{ secrets.VERCEL_ORG_ID }} --project=${{ secrets.VERCEL_PROJECT_ID }}
