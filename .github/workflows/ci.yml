@@ -123,13 +123,18 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY || 'dummy' }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'https://raymond-gray-platform-pekay23s-projects.vercel.app' }}
 
-      - name: Upload build artifacts
+      - name: Upload Next.js build output
         uses: actions/upload-artifact@v4
         with:
-          name: build-output
-          path: |
-            .next
-            public
+          name: nextjs-build
+          path: .next
+          retention-days: 1
+
+      - name: Upload public assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-assets
+          path: public
           retention-days: 1
 
   deploy-preview:
@@ -149,11 +154,20 @@ jobs:
       - name: Install Vercel CLI
         run: bun add -g vercel@latest
 
-      - name: Download build artifacts
+      - name: Download Next.js build output
         uses: actions/download-artifact@v4
         with:
-          name: build-output
-          path: .
+          name: nextjs-build
+          path: .next
+
+      - name: Download public assets
+        uses: actions/download-artifact@v4
+        with:
+          name: public-assets
+          path: public
+
+      - name: Generate Vercel build output
+        run: vercel build --token=${{ secrets.VERCEL_TOKEN }} --scope=${{ secrets.VERCEL_ORG_ID }}
 
       - name: Deploy to Vercel Preview
         run: |
@@ -188,11 +202,20 @@ jobs:
       - name: Install Vercel CLI
         run: bun add -g vercel@latest
 
-      - name: Download build artifacts
+      - name: Download Next.js build output
         uses: actions/download-artifact@v4
         with:
-          name: build-output
-          path: .
+          name: nextjs-build
+          path: .next
+
+      - name: Download public assets
+        uses: actions/download-artifact@v4
+        with:
+          name: public-assets
+          path: public
+
+      - name: Generate Vercel build output
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }} --scope=${{ secrets.VERCEL_ORG_ID }}
 
       - name: Deploy to Vercel Production
         run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }} --scope=${{ secrets.VERCEL_ORG_ID }} --project=${{ secrets.VERCEL_PROJECT_ID }}
