@@ -2,6 +2,8 @@ import { nextAuthAuth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 import type { Role } from "@/lib/types";
 
+export const runtime = "nodejs";
+
 const ROUTE_ROLES: Record<string, Role[]> = {
   "/admin": ["ADMIN", "SUPER_ADMIN"],
   "/staff": ["STAFF", "ADMIN", "SUPER_ADMIN"],
