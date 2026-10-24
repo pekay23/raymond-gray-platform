@@ -123,6 +123,9 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY || 'dummy' }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL || 'https://raymond-gray-platform-pekay23s-projects.vercel.app' }}
 
+      - name: Verify build output
+        run: ls -la .next
+
       - name: Upload Next.js build output
         uses: actions/upload-artifact@v4
         with:
