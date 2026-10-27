@@ -1,5 +1,7 @@
 # Raymond Gray Portal — Implementation Status & Handoff
 
+> This is a dated handoff snapshot. Its test results and completion claims are not current verification; rerun the relevant checks for the revision you are using.
+
 _Last updated: 2026-05-28. **Gates now ALL GREEN: `bunx tsc --noEmit` 0 errors · `bun run lint` 0 errors (25 warnings) · `bun run test` 7/7 · `bun run build` green.** See the audit section directly below — the older snapshot's "all green / lint fixed / 2FA done" claims were inaccurate at the time and have since been genuinely resolved._
 
 ## Back-nav + recommended follow-ups (2026-05-28, session 2)

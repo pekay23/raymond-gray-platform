@@ -49,7 +49,7 @@ All financial or status-critical operations (e.g., Invoice generation, Assignmen
 - **Logic Hooks**: Encapsulate complex state or data fetching in custom hooks (e.g., `usePortalInquiries`).
 
 ### 2. Standardized Status Colors
-Use the `STATUS_MAP` defined in `lib/status-colors.ts` (as described in `PORTAL-UI-SYSTEM.md`) for all badges and indicators. Do not use ad-hoc color classes.
+Use the `STATUS_MAP` defined in `src/lib/status-colors.ts` (as described in `PORTAL-UI-SYSTEM.md`) for all badges and indicators. Do not use ad-hoc color classes.
 
 ---
 

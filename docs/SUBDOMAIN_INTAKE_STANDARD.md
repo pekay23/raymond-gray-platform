@@ -69,7 +69,7 @@ for validation, honeypot, and timing checks; the proxy is a thin shaping/relay.
    ```
 2. **Validation** — `src/lib/validations/<resource>.ts` (zod create + update
    schemas, including `honeypot` + `formLoadedAt`).
-3. **Ref generator** — `src/lib/<resource>-ref.ts` (mirror `lib/support-ref.ts`,
+3. **Ref generator** — `src/lib/<resource>-ref.ts` (mirror `src/lib/support-ref.ts`,
    pick a unique `RGX-` prefix).
 4. **Email** — add `send<Resource>Notification` in `src/lib/email.ts`.
 5. **API**:

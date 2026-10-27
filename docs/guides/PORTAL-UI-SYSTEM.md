@@ -449,7 +449,7 @@ Use the following pattern for tabs in settings pages or wherever horizontal tab 
 
 ## 5. Status Color System
 
-Create a shared utility (`lib/status-colors.ts`) with this pattern:
+Create a shared utility (`src/lib/status-colors.ts`) with this pattern:
 
 ```typescript
 interface StatusStyle {

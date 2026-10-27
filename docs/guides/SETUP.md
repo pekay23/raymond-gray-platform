@@ -1,8 +1,8 @@
 # Setup Guide
 
 ## Prerequisites
-- Node.js >= 20.0.0
-- Bun >= 1.3 (`package.json` currently pins `bun@1.3.14`)
+- Node.js >= 20.9.0 (the installed Next.js requirement)
+- Bun 1.4.3 (the version declared in `package.json`)
 - Supabase project with Postgres, Auth, Realtime, and Storage enabled
 - Supabase CLI, optional for Phase 6 migrations and RLS work
 
@@ -75,7 +75,7 @@ One-off migration and seed scripts are kept in `prisma/`:
 - `bun prisma/seed-fm.ts` seeds facilities-management sample data.
 - `bun prisma/seed.ts` seeds base users and news.
 
-Test logins use password `123`: `admin@raymondgray.com`, `tech@raymondgray.com`, and `client@raymondgray.com`.
+Review the seed scripts before running them. Use unique credentials for development accounts and never reuse seeded credentials in a shared environment.
 
 ## Development
 ```bash
