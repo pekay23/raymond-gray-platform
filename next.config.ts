@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   allowedDevOrigins: ["192.168.8.173", "192.168.100.218", "192.168.8.202", "192.168.8.48", "192.168.8.77"],
   images: {
     remotePatterns: [
