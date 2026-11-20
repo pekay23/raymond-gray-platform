@@ -1,6 +1,6 @@
 "use client";
 
-import { authenticate, completeTwoFactorLogin, authenticatePasskey } from "./actions";
+import { authenticate, completeTwoFactorLogin, authenticatePasskey, signInWithSharedAuth } from "./actions";
 import { useState, Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -25,12 +25,20 @@ function SignInForm() {
 
   const callbackUrl = searchParams.get("callbackUrl");
   const registered = searchParams.get("registered");
+  const authError = searchParams.get("error");
 
   useEffect(() => {
     if (registered) {
       toast.success("Account created! Please sign in.");
     }
   }, [registered]);
+
+  const authErrorMessage = authError === "account_not_linked"
+    ? "This central account is not linked to a Raymond Gray portal account yet. Sign in with your current portal credentials, then link the account."
+    : authError === "shared_auth_unavailable"
+      ? "Shared sign-in is temporarily unavailable. Use your current portal sign-in while this is resolved."
+      : "";
+  const visibleError = error || authErrorMessage;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,14 +113,14 @@ function SignInForm() {
 
   return (
     <div className="w-full max-w-md">
-      {error && (
+      {visibleError && (
         <motion.div 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="bg-rg-destructive/5 text-rg-destructive p-4 mb-6 flex items-center gap-3 text-sm font-mono uppercase tracking-tight border border-rg-destructive/10"
         >
           <AlertCircle className="w-4 h-4 shrink-0" />
-          {error}
+          {visibleError}
         </motion.div>
       )}
 
@@ -225,6 +233,16 @@ function SignInForm() {
             {isLoading ? <Loader2 className="animate-spin w-5 h-5" /> : "Sign In"} <span>→</span>
           </button>
 
+          <form action={signInWithSharedAuth}>
+            <input type="hidden" name="callbackUrl" value={callbackUrl || ""} />
+            <button
+              type="submit"
+              className="rg-btn w-full justify-center h-[48px] bg-rg-bg-2 border border-rg-line hover:border-rg-accent text-rg-ink transition-colors"
+            >
+              Continue with Raymond Gray Auth
+            </button>
+          </form>
+
           <div className="relative flex items-center justify-center">
             <div className="absolute border-t border-rg-line w-full"></div>
             <span className="bg-rg-bg px-4 text-rg-ink-mute font-mono text-[10px] uppercase tracking-widest relative z-10">Or</span>
@@ -248,6 +266,9 @@ function SignInForm() {
           <Link href="/auth/signup" className="text-rg-ink font-bold hover:text-rg-accent transition-colors">
             Create one
           </Link>
+        </p>
+        <p className="text-xs text-rg-ink-mute">
+          Existing portal account? <Link href="/auth/link" className="text-rg-ink font-medium hover:text-rg-accent">Link your Raymond Gray Auth account</Link>
         </p>
         <p className="text-[10px] font-mono tracking-widest uppercase text-rg-ink-mute">
           <Link href="/privacy" className="hover:text-rg-accent transition-colors">Privacy</Link>

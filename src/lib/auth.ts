@@ -2,6 +2,12 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { prisma } from "@/lib/prisma";
 import type { Role } from "@/lib/types";
+import {
+  SHARED_AUTH_LINK_COOKIE,
+  SHARED_AUTH_PROVIDER_ID,
+  hasSharedAuthConfig,
+  verifySharedAuthLinkIntent,
+} from "@/lib/shared-auth-link";
 
 export interface AppSession {
   user: {
@@ -58,10 +64,118 @@ export const { handlers, auth: nextAuthAuth, signIn, signOut } = NextAuth({
         return null;
       },
     }),
+    ...(hasSharedAuthConfig() ? [{
+      id: SHARED_AUTH_PROVIDER_ID,
+      name: "Raymond Gray Auth",
+      type: "oidc" as const,
+      issuer: process.env.OIDC_ISSUER!,
+      clientId: process.env.OIDC_CLIENT_ID!,
+      clientSecret: process.env.OIDC_CLIENT_SECRET!,
+      checks: ["pkce", "state"] as ("pkce" | "state")[],
+    }] : []),
   ],
   callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
+    async signIn({ account }) {
+      if (account?.provider !== SHARED_AUTH_PROVIDER_ID) return true;
+      if (!account.providerAccountId) return false;
+
+      const linkedAccount = await prisma.account.findUnique({
+        where: {
+          provider_providerAccountId: {
+            provider: SHARED_AUTH_PROVIDER_ID,
+            providerAccountId: account.providerAccountId,
+          },
+        },
+        include: { user: { select: { status: true } } },
+      });
+      if (linkedAccount) {
+        return linkedAccount.user.status === "APPROVED";
+      }
+
+      const cookieStore = await cookies();
+      const intentToken = cookieStore.get(SHARED_AUTH_LINK_COOKIE)?.value;
+      const intent = intentToken && process.env.NEXTAUTH_SECRET
+        ? verifySharedAuthLinkIntent(intentToken, process.env.NEXTAUTH_SECRET)
+        : null;
+      const currentSession = await nextAuthAuth();
+      const localUserId = currentSession?.user?.id;
+
+      if (!intent || !localUserId || intent.userId !== localUserId || cookieStore.get("impersonate_id")) {
+        cookieStore.delete(SHARED_AUTH_LINK_COOKIE);
+        return new URL("/signin?error=account_not_linked", process.env.NEXTAUTH_URL || "https://raymond-gray.org").toString();
+      }
+
+      const localUser = await prisma.user.findUnique({
+        where: { id: localUserId },
+        select: { id: true, status: true },
+      });
+      if (!localUser || localUser.status !== "APPROVED") {
+        cookieStore.delete(SHARED_AUTH_LINK_COOKIE);
+        return new URL("/signin?error=account_not_linked", process.env.NEXTAUTH_URL || "https://raymond-gray.org").toString();
+      }
+
+      try {
+        await prisma.$transaction(async (tx) => {
+          const existingExternalIdentity = await tx.account.findUnique({
+            where: {
+              provider_providerAccountId: {
+                provider: SHARED_AUTH_PROVIDER_ID,
+                providerAccountId: account.providerAccountId,
+              },
+            },
+            select: { userId: true },
+          });
+          if (existingExternalIdentity) {
+            if (existingExternalIdentity.userId !== localUserId) throw new Error("Shared identity is already linked");
+            return;
+          }
+
+          const existingUserIdentity = await tx.account.findFirst({
+            where: { provider: SHARED_AUTH_PROVIDER_ID, userId: localUserId },
+            select: { id: true },
+          });
+          if (existingUserIdentity) throw new Error("Platform account already has a shared identity");
+
+          await tx.account.create({
+            data: {
+              userId: localUserId,
+              type: "oidc",
+              provider: SHARED_AUTH_PROVIDER_ID,
+              providerAccountId: account.providerAccountId,
+            },
+          });
+        });
+      } catch {
+        cookieStore.delete(SHARED_AUTH_LINK_COOKIE);
+        return new URL("/signin?error=account_not_linked", process.env.NEXTAUTH_URL || "https://raymond-gray.org").toString();
+      }
+
+      cookieStore.delete(SHARED_AUTH_LINK_COOKIE);
+      return new URL("/auth/link/complete", process.env.NEXTAUTH_URL || "https://raymond-gray.org").toString();
+    },
+    async jwt({ token, user, account }) {
+      if (account?.provider === SHARED_AUTH_PROVIDER_ID && account.providerAccountId) {
+        const linkedAccount = await prisma.account.findUnique({
+          where: {
+            provider_providerAccountId: {
+              provider: SHARED_AUTH_PROVIDER_ID,
+              providerAccountId: account.providerAccountId,
+            },
+          },
+          include: { user: true },
+        });
+        if (linkedAccount?.user.status === "APPROVED") {
+          const u = linkedAccount.user;
+          token.role = u.role;
+          token.status = u.status;
+          token.id = u.id;
+          token.displayId = u.displayId;
+          token.authId = u.authId ?? u.id;
+          token.isSystemAccount = u.isSystemAccount;
+          token.staffDepartment = u.staffDepartment;
+          token.emailVerified = u.emailVerified;
+        }
+      } else if (user) {
         const u = user as unknown as AppSession["user"];
         token.role = u.role;
         token.status = u.status;

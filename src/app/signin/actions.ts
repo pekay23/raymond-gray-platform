@@ -2,9 +2,16 @@
 
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
-import { signIn } from "@/lib/auth";
+import { nextAuthAuth, signIn } from "@/lib/auth";
 import { AuthError } from "next-auth";
 import crypto from "crypto";
+import { redirect } from "next/navigation";
+import {
+  SHARED_AUTH_LINK_COOKIE,
+  SHARED_AUTH_PROVIDER_ID,
+  hasSharedAuthConfig,
+  issueSharedAuthLinkIntent,
+} from "@/lib/shared-auth-link";
 
 async function generateLoginToken(userId: string) {
   const token = crypto.randomBytes(32).toString("hex");
@@ -25,8 +32,67 @@ function destinationForRole(role: string | null | undefined, callbackUrl?: strin
   if (role === "ADMIN" || role === "SUPER_ADMIN") rolePath = "/admin";
   else if (role === "STAFF") rolePath = "/staff";
   else if (role === "TECHNICIAN") rolePath = "/technician";
+  if (callbackUrl === "/auth/link") return callbackUrl;
   if (callbackUrl && callbackUrl.startsWith(rolePath)) return callbackUrl;
   return `${rolePath}/dashboard`;
+}
+
+function safeCallbackPath(value: FormDataEntryValue | null) {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) return "/";
+  try {
+    const parsed = new URL(value, "https://raymond-gray.org");
+    if (parsed.origin !== "https://raymond-gray.org") return "/";
+    return `${parsed.pathname}${parsed.search}`;
+  } catch {
+    return "/";
+  }
+}
+
+export async function signInWithSharedAuth(formData: FormData) {
+  if (!hasSharedAuthConfig()) redirect("/signin?error=shared_auth_unavailable");
+  await signIn(SHARED_AUTH_PROVIDER_ID, {
+    redirectTo: safeCallbackPath(formData.get("callbackUrl")),
+  });
+}
+
+export async function linkSharedAuthAccount() {
+  if (!hasSharedAuthConfig() || !process.env.NEXTAUTH_SECRET) {
+    redirect("/auth/link?error=shared_auth_unavailable");
+  }
+
+  const session = await nextAuthAuth();
+  if (!session?.user?.id || session.user.status !== "APPROVED") {
+    redirect("/signin?callbackUrl=%2Fauth%2Flink");
+  }
+
+  const cookieStore = await cookies();
+  if (cookieStore.get("impersonate_id")) {
+    redirect("/auth/link?error=impersonation");
+  }
+
+  const existingLink = await prisma.account.findFirst({
+    where: { provider: SHARED_AUTH_PROVIDER_ID, userId: session.user.id },
+    select: { id: true },
+  });
+  if (existingLink) redirect("/auth/link?linked=1");
+
+  cookieStore.set(
+    SHARED_AUTH_LINK_COOKIE,
+    issueSharedAuthLinkIntent(session.user.id, process.env.NEXTAUTH_SECRET),
+    {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 10 * 60,
+    }
+  );
+
+  await signIn(SHARED_AUTH_PROVIDER_ID, {
+    redirectTo: "/auth/link/complete",
+  }, {
+    prompt: "login",
+  });
 }
 
 export async function authenticate(
