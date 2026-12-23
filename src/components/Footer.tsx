@@ -7,7 +7,7 @@ const footerLinks = [
       { href: "https://vehicleservices.raymond-gray.org/", label: "Vehicle Repairs" },
       { href: "/services#engineering", label: "Engineering" },
       { href: "/services/engineering", label: "Technical Services" },
-      { href: "/services/ifm", label: "Facility Management" },
+      { href: "https://ifm.raymond-gray.org/", label: "Facility Management" },
       { href: "https://remotesupport.raymond-gray.org/", label: "Remote Support Services" },
     ],
   },

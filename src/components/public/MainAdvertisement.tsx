@@ -72,7 +72,7 @@ export function MainAdvertisement({ catalog = false }: { catalog?: boolean }) {
         <div><p className={styles.kicker}><span /> RAYMOND GRAY GROUP</p><h2 id="divisions-heading">Explore our divisions.</h2><p>Specialist services and support, all from Raymond Gray.</p></div>
         <nav aria-label="Raymond Gray divisions">
           <a href={VEHICLE_URL}>Vehicle Services <span aria-hidden="true">↗</span></a>
-          <Link href="/services/ifm">Integrated Facility Management <span aria-hidden="true">→</span></Link>
+          <a href="https://ifm.raymond-gray.org/">Integrated Facility Management <span aria-hidden="true">↗</span></a>
           <a href={REMOTE_URL}>Remote Support Services <span aria-hidden="true">↗</span></a>
         </nav>
       </section>

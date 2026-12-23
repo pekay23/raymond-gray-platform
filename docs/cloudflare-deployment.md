@@ -14,8 +14,10 @@ of required secrets. It uploads a new version without altering live triggers,
 validates its runtime bindings, promotes that exact version, and checks public
 marketing, archive, service pages, sign-in, and the anonymous dashboard guard.
 A genuine regression can roll back to the previous verified version; HTTP
-403 from a hosted CI checker is reported for independent verification instead
-of blindly rolling back. No Vercel deployment or build integration remains.
+403 from a hosted CI checker is surfaced as an explicit independent-public-smoke
+warning, with exact deployed version/commit, required binding types and built
+marketing image hashes independently verified by the deployment script. An
+inconclusive public smoke is never represented as a passed public test. No Vercel deployment or build integration remains.
 
 GitHub Actions secret: `CLOUDFLARE_API_TOKEN`. Nonsecret variables:
 `CLOUDFLARE_ACCOUNT_ID` and `RG_PRODUCTION_SUPABASE_PUBLISHABLE_KEY`.
@@ -47,9 +49,10 @@ customer data, middleware or runtime secrets. Its allowed local routes are
 `/` and `/services/`; other service/contact links point to the main site.
 GitHub may deploy it to the direct-upload Pages project `raymond-gray-ifm`
 when the nonsecret variable `RG_IFM_PAGES_ENABLED=1`. The intended IFM
-custom domain is `ifm.raymond-gray.org`; attach only after Pages deployment
-verification. Keep the main site's current working IFM route until the
-actual custom domain is verified.
+custom domain is `ifm.raymond-gray.org`. The Pages domain was attached only
+after verified Pages deployment and HTTPS/asset/route checks; the main-site
+IFM division links now target that verified domain. Existing main-app IFM
+archive and service routes remain available.
 
 ## Cross-repository integration gate
 The standard `bun run test` runs Vitest and all self-contained Cloudflare
