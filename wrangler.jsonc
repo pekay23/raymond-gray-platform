@@ -1,0 +1,67 @@
+{
+  "name": "raymond-gray-platform-staging",
+  "account_id": "b92155512e8604bae644ef0e55f94749",
+  "main": ".open-next/staging.ts",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "RG_RUNTIME": "cloudflare",
+    "DATABASE_URL": "postgresql://synthetic:synthetic@127.0.0.1:19999/synthetic?sslmode=require",
+    "SECONDARY_DATABASE_URL": "",
+    "AUTH_URL": "https://raymond-gray-platform-staging.mazisiparkes.workers.dev",
+    "NEXTAUTH_URL": "https://raymond-gray-platform-staging.mazisiparkes.workers.dev",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://example.invalid",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "synthetic-build-only",
+    "OIDC_ISSUER": "https://example.invalid",
+    "OIDC_CLIENT_ID": "synthetic",
+    "OIDC_CLIENT_SECRET": "synthetic",
+    "SUPER_ADMIN_EMAIL": "",
+    "BUILD_FOR_CLOUDFLARE": "1",
+    "NEXT_PUBLIC_RG_STAGE_NO_SW": "1"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "base_dir": ".open-next",
+  "find_additional_modules": true,
+  "minify": true,
+  "upload_source_maps": false,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": [
+        "./lazy-server/handler.mjs",
+        "lazy-server/handler.mjs"
+      ],
+      "fallthrough": false
+    },
+    {
+      "type": "CompiledWasm",
+      "globs": [
+        "lazy-server/*.wasm"
+      ],
+      "fallthrough": false
+    },
+    {
+      "type": "Text",
+      "globs": [
+        "lazy-server/__no_text_modules__"
+      ],
+      "fallthrough": false
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}

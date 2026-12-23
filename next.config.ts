@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@prisma/client", "@prisma/adapter-pg", "pg"],
   experimental: {
     agentUpgrade: "security",
   },
@@ -25,6 +26,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/staff/dashboard", destination: "/staff", permanent: false },
       {
         source: '/services/vehicle-repairs/:path*',
         destination: 'https://vehicleservices.raymond-gray.org/:path*',
@@ -52,11 +54,11 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://va.vercel-scripts.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' data: https://fonts.gstatic.com",
               "img-src 'self' data: blob: https://i0.wp.com https://images.unsplash.com https://media.gettyimages.com https://www.transparenttextures.com https://*.basemaps.cartocdn.com https://cartodb-basemaps-a.global.ssl.fastly.net https://cartodb-basemaps-b.global.ssl.fastly.net https://cartodb-basemaps-c.global.ssl.fastly.net https://cartodb-basemaps-d.global.ssl.fastly.net https://unpkg.com",
-              "connect-src 'self' https://cdn.jsdelivr.net https://va.vercel-scripts.com https://vitals.vercel-insights.com https://photon.komoot.io https://*.basemaps.cartocdn.com https://cartodb-basemaps-a.global.ssl.fastly.net https://cartodb-basemaps-b.global.ssl.fastly.net https://cartodb-basemaps-c.global.ssl.fastly.net https://cartodb-basemaps-d.global.ssl.fastly.net",
+              "connect-src 'self' https://cdn.jsdelivr.net https://photon.komoot.io https://*.basemaps.cartocdn.com https://cartodb-basemaps-a.global.ssl.fastly.net https://cartodb-basemaps-b.global.ssl.fastly.net https://cartodb-basemaps-c.global.ssl.fastly.net https://cartodb-basemaps-d.global.ssl.fastly.net",
               "frame-src 'none'",
               "frame-ancestors 'none'",
               "worker-src 'self' blob:",

@@ -4,12 +4,11 @@ const footerLinks = [
   {
     title: "Services",
     links: [
-      { href: "/services/ifm", label: "Integrated Facility Management" },
+      { href: "https://vehicleservices.raymond-gray.org/", label: "Vehicle Repairs" },
+      { href: "/services#engineering", label: "Engineering" },
       { href: "/services/engineering", label: "Technical Services" },
-      { href: "/services/workplace", label: "Workplace Support" },
-      { href: "/services/hospitality", label: "Hospitality & Housekeeping" },
-      { href: "/services/residential", label: "Residential Facility Management" },
-      { href: "/services/specialist", label: "Specialist & Bespoke" },
+      { href: "/services/ifm", label: "Facility Management" },
+      { href: "https://remotesupport.raymond-gray.org/", label: "Remote Support Services" },
     ],
   },
   {
@@ -21,6 +20,7 @@ const footerLinks = [
       { href: "/portfolio", label: "Portfolio" },
       { href: "/updates", label: "Updates" },
       { href: "/faqs", label: "FAQs" },
+      { href: "/ifm-archive", label: "IFM site archive" },
       { href: "/contact", label: "Contact" },
     ],
   },
@@ -56,7 +56,7 @@ export function Footer() {
           </div>
           <p className="rg-foot-big">The difference is in the <em>detail</em>.</p>
           <p className="rg-body">
-            Integrated facility management, technical engineering, hospitality, and bespoke estate support for Ghana and beyond.
+            Vehicle repairs and maintenance, industrial engineering and technical services in Ghana.
           </p>
         </div>
 

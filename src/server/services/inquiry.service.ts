@@ -1,5 +1,5 @@
 import { inquiryRepository } from "../data/inquiry.repository";
-import type { Inquiry } from "@/generated/prisma/client";
+import type { Inquiry } from "@prisma/client";
 
 /**
  * Result type for service operations

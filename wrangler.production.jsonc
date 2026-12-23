@@ -1,0 +1,111 @@
+{
+  "name": "raymond-gray-platform",
+  "account_id": "b92155512e8604bae644ef0e55f94749",
+  "main": ".open-next/production.ts",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "RG_RUNTIME": "cloudflare",
+    "BUILD_FOR_CLOUDFLARE": "1",
+    "RG_PROD_RELEASE_STATE": "live",
+    "AUTH_TRUST_HOST": "true",
+    "AUTH_URL": "https://www.raymond-gray.org",
+    "NEXTAUTH_URL": "https://www.raymond-gray.org",
+    "NEXT_PUBLIC_SITE_URL": "https://www.raymond-gray.org",
+    "NEXT_PUBLIC_APP_URL": "https://www.raymond-gray.org",
+    "NEXT_PUBLIC_DOMAIN": "www.raymond-gray.org",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://xtvnduxnnrydafxlxmur.supabase.co",
+    "OIDC_ISSUER": "https://auth.raymond-gray.org/api/auth",
+    "SUPER_ADMIN_EMAIL": "",
+    "SECONDARY_DATABASE_URL": "",
+    "RG_PLATFORM_DB_MODE": "hyperdrive",
+    "RG_PLATFORM_HYPERDRIVE_ORIGIN": "db.xtvnduxnnrydafxlxmur.supabase.co:5432/postgres",
+    "RG_PLATFORM_AUTH_SERVICE": "production"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "base_dir": ".open-next",
+  "find_additional_modules": true,
+  "minify": true,
+  "upload_source_maps": false,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": [
+        "./lazy-server/handler.mjs",
+        "lazy-server/handler.mjs"
+      ],
+      "fallthrough": false
+    },
+    {
+      "type": "CompiledWasm",
+      "globs": [
+        "lazy-server/*.wasm"
+      ],
+      "fallthrough": false
+    },
+    {
+      "type": "Text",
+      "globs": [
+        "lazy-server/__no_text_modules__"
+      ],
+      "fallthrough": false
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "triggers": {
+    "crons": [
+      "0 0 * * *"
+    ]
+  },
+  "services": [
+    {
+      "binding": "AUTH_PRODUCTION",
+      "service": "raymond-gray-auth"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "PLATFORM_DB",
+      "id": "c461374a65e54edaa690a4ed3d4e8f9d"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "www.raymond-gray.org",
+      "custom_domain": true
+    },
+    {
+      "pattern": "raymond-gray.org",
+      "custom_domain": true
+    }
+  ],
+  "keep_vars": true,
+  "secrets": {
+    "required": [
+      "CRON_SECRET",
+      "IOT_WEBHOOK_SECRET",
+      "NEXTAUTH_SECRET",
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+      "OIDC_CLIENT_ID",
+      "OIDC_CLIENT_SECRET",
+      "PREFLIGHT_TOKEN",
+      "RESEND_API_KEY",
+      "WEBHOOK_SECRET"
+    ]
+  }
+}

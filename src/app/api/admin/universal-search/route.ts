@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { HIDDEN_ROLES } from "@/lib/types";
-import { Role } from "@/generated/prisma";
+import { Role } from "@prisma/client";
 
 export async function GET(req: Request) {
   const session = await auth();

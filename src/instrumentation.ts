@@ -1,4 +1,5 @@
 export async function register() {
+  if (process.env.RG_RUNTIME === "cloudflare" || typeof (globalThis as {WebSocketPair?: unknown}).WebSocketPair !== "undefined") return; // Operator provisioning is explicit, never isolate startup.
   if (process.env.NEXT_RUNTIME === "nodejs") {
     const superAdminEmail = process.env.SUPER_ADMIN_EMAIL;
     if (superAdminEmail) {

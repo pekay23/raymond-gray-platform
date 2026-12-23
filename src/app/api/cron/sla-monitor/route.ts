@@ -1,16 +1,13 @@
 import { NextResponse } from "next/server";
+import { isCronAuthorized } from "@/lib/cron-authorization";
 import { prisma } from "@/lib/prisma";
 import { notifyUser } from "@/lib/notify";
 import { getSLAStatus, generateSLANotificationContent } from "@/lib/sla";
 
 export async function GET(request: Request) {
   try {
-    // 1. Verify cron secret if provided in headers (standard for Vercel Cron)
-    const authHeader = request.headers.get("authorization");
-    if (
-      process.env.CRON_SECRET &&
-      authHeader !== `Bearer ${process.env.CRON_SECRET}`
-    ) {
+    // Fail closed even if a Worker/Vercel secret has not been configured.
+    if (!isCronAuthorized(request.headers.get("authorization"), process.env.CRON_SECRET)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

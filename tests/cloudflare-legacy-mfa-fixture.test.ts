@@ -1,0 +1,21 @@
+import {test,expect,mock} from "bun:test";
+import bcrypt from "bcryptjs";
+import {createHmac} from "node:crypto";
+const password="only synthetic password",base32="JBSWY3DPEHPK3PXP",key=Buffer.from("Hello!\xde\xad\xbe\xef","latin1");
+const hash=await bcrypt.hash(password,4);
+const c=Buffer.alloc(8);c.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const h=createHmac("sha1",key).update(c).digest(),off=h[h.length-1]&15,code=(h.readUInt32BE(off)&0x7fffffff)%1000000;const otp=String(code).padStart(6,"0");
+const user={id:"synthetic",role:"CLIENT",password:hash,status:"APPROVED",twoFactorEnabled:true,twoFactorSecret:base32};
+let minted=0,signedIn=0;
+mock.module("@/lib/prisma",()=>({prisma:{user:{findUnique:async()=>user},passkeyChallenge:{create:async()=>{minted++}}}}));
+mock.module("@/lib/auth",()=>({nextAuthAuth:async()=>null,signIn:async()=>{signedIn++}}));
+mock.module("next/headers",()=>({cookies:async()=>({delete(){}})}));
+test("second step requires correct real password + real TOTP + approved status",async()=>{
+ const {verifyToken}=await import("@/lib/totp");expect(verifyToken(otp,base32)).toBe(true);
+ const {completeTwoFactorLogin,authenticate}=await import("../src/app/signin/actions");
+ expect((await authenticate("fixture@example.test",password))?.requiresTwoFactor).toBe(true);
+ expect((await completeTwoFactorLogin("fixture@example.test","wrong",otp))?.error).toBeTruthy();expect(minted).toBe(0);expect(signedIn).toBe(0);
+ user.status="PENDING";expect((await completeTwoFactorLogin("fixture@example.test",password,otp))?.error).toBeTruthy();expect(minted).toBe(0);
+ user.status="SUSPENDED";expect((await completeTwoFactorLogin("fixture@example.test",password,otp))?.error).toBeTruthy();expect(minted).toBe(0);
+ user.status="APPROVED";expect((await completeTwoFactorLogin("fixture@example.test",password,"not-a-valid-code"))?.error).toBeTruthy();expect(minted).toBe(0);
+ expect(await completeTwoFactorLogin("fixture@example.test",password,otp)).toBeUndefined();expect(minted).toBe(1);expect(signedIn).toBe(1);
+});

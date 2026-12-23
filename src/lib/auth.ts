@@ -1,4 +1,5 @@
-import NextAuth from "next-auth";
+import NextAuth, { customFetch } from "next-auth";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import Credentials from "next-auth/providers/credentials";
 import { prisma } from "@/lib/prisma";
 import type { Role } from "@/lib/types";
@@ -25,6 +26,20 @@ export interface AppSession {
     originalAdminId?: string;
   };
 }
+
+const stagedIdentityFetch: typeof fetch = async (input,init) => {
+  const req = new Request(input,init),url=new URL(req.url);
+  const issuer="https://raymond-gray-auth-staging.mazisiparkes.workers.dev";
+  const {env}=getCloudflareContext();
+  const bindings=env as unknown as {AUTH_IDENTITY?:{fetch(r:Request):Promise<Response>};AUTH_PRODUCTION?:{fetch(r:Request):Promise<Response>};OIDC_AUTH_STAGE_GATE_TOKEN?:string};
+  if(process.env.RG_PLATFORM_AUTH_SERVICE==="production"){
+    if(process.env.RG_PLATFORM_FIXTURE_SCHEMA||process.env.OIDC_ISSUER!=="https://auth.raymond-gray.org/api/auth"||url.origin!=="https://auth.raymond-gray.org"||!url.pathname.startsWith("/api/auth/")||!bindings.AUTH_PRODUCTION||bindings.OIDC_AUTH_STAGE_GATE_TOKEN)throw Error("Canonical production identity binding rejected request");
+    return bindings.AUTH_PRODUCTION.fetch(new Request(req,{redirect:"manual"}));
+  }
+  if(process.env.RG_PLATFORM_FIXTURE_SCHEMA!=="cloudflare_migration_fixture" || process.env.OIDC_ISSUER!==issuer+"/api/auth" || url.origin!==issuer || !url.pathname.startsWith("/api/auth/") || !bindings.AUTH_IDENTITY || !bindings.OIDC_AUTH_STAGE_GATE_TOKEN) throw new Error("Isolated identity binding guard rejected request");
+  const headers=new Headers(req.headers);headers.set("x-rg-staging-token",bindings.OIDC_AUTH_STAGE_GATE_TOKEN);
+  return bindings.AUTH_IDENTITY.fetch(new Request(req,{headers,redirect:"manual"}));
+};
 
 export const { handlers, auth: nextAuthAuth, signIn, signOut } = NextAuth({
   providers: [
@@ -71,7 +86,8 @@ export const { handlers, auth: nextAuthAuth, signIn, signOut } = NextAuth({
       issuer: process.env.OIDC_ISSUER!,
       clientId: process.env.OIDC_CLIENT_ID!,
       clientSecret: process.env.OIDC_CLIENT_SECRET!,
-      checks: ["pkce", "state"] as ("pkce" | "state")[],
+      checks: ["pkce", "state", "nonce"] as ("pkce" | "state" | "nonce")[],
+      ...((process.env.RG_PLATFORM_FIXTURE_SCHEMA||process.env.RG_PLATFORM_AUTH_SERVICE==="production") ? {[customFetch]:stagedIdentityFetch} : {}),
     }] : []),
   ],
   callbacks: {
@@ -172,7 +188,7 @@ export const { handlers, auth: nextAuthAuth, signIn, signOut } = NextAuth({
           token.displayId = u.displayId;
           token.authId = u.authId ?? u.id;
           token.isSystemAccount = u.isSystemAccount;
-          token.staffDepartment = u.staffDepartment;
+          token.staffDepartment = u.staffDepartment ?? null;
           token.emailVerified = u.emailVerified;
         }
       } else if (user) {
@@ -183,7 +199,7 @@ export const { handlers, auth: nextAuthAuth, signIn, signOut } = NextAuth({
         token.displayId = u.displayId;
         token.authId = u.authId;
         token.isSystemAccount = u.isSystemAccount;
-        token.staffDepartment = u.staffDepartment;
+        token.staffDepartment = u.staffDepartment ?? null;
         token.emailVerified = u.emailVerified;
       }
       return token;

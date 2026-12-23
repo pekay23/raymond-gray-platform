@@ -1,6 +1,6 @@
 import { prisma } from '../src/lib/prisma';
 import { hash } from 'bcryptjs';
-import { Role, Prisma } from '../src/generated/prisma';
+import { Role, Prisma } from '@prisma/client';
 import { generateUserDisplayId } from '../src/lib/user-id';
 
 async function main() {

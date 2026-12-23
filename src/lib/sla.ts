@@ -1,4 +1,4 @@
-import { TaskPriority, TaskStatus } from "@/generated/prisma/client";
+import { TaskPriority, TaskStatus } from "@prisma/client";
 
 export type SLAStatus = "ON_TRACK" | "AT_RISK" | "BREACHED" | "COMPLETED";
 

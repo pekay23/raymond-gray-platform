@@ -1,0 +1,7 @@
+// Read-only exact same verified Supabase project; derive direct host and base role from existing pooler connection.
+import {Client} from 'pg';import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';import {lookup} from 'node:dns/promises';
+const u=new URL(process.env.DATABASE_URL);assert.equal(u.hostname,'aws-0-eu-west-3.pooler.supabase.com');assert.equal(u.username,'postgres.xtvnduxnnrydafxlxmur');assert.equal(u.pathname,'/postgres');
+u.hostname='db.xtvnduxnnrydafxlxmur.supabase.co';u.username='postgres';u.port='5432';u.searchParams.delete('sslmode');
+const addresses=await lookup(u.hostname,{all:true}).catch(()=>[]);console.log('Verified exact direct endpoint DNS address families',addresses.map(a=>a.family));
+const c=new Client({connectionString:u.href,ssl:{rejectUnauthorized:true,ca:readFileSync(new URL('../cloudflare/supabase-production-root-ca.crt',import.meta.url),'utf8')},connectionTimeoutMillis:10000,query_timeout:10000});
+try{await c.connect();await c.query('BEGIN READ ONLY');const r=(await c.query('select current_user as role,current_database() as database,current_schema() as schema')).rows[0];await c.query('ROLLBACK');console.log('Exact direct endpoint existing app credentials and verified CA/hostname scope',r,c.connection.stream.authorized===true)}catch(e){console.log('Direct connectivity not verified',e.code??e.name)}finally{await c.end().catch(()=>{})}

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireStaffCapability, apiError } from "@/lib/api-helpers";
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@prisma/client";
 
 /**
  * Dispatch board data: approved technicians with their skills, current on-site

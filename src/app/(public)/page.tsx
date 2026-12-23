@@ -1,29 +1,20 @@
-import { HeroSection } from "@/components/public/HeroSection";
-import { ServiceStripSection } from "@/components/public/ServiceStripSection";
-import { FoundationsSection } from "@/components/public/FoundationsSection";
-import { ApproachSection } from "@/components/public/ApproachSection";
-import { QuoteSlabSection } from "@/components/public/QuoteSlabSection";
-import { CommitmentsSection } from "@/components/public/CommitmentsSection";
-import { MissionVisionSection } from "@/components/public/MissionVisionSection";
-import { UpdatesSection } from "@/components/public/UpdatesSection";
-import { FinalCtaSection } from "@/components/public/FinalCtaSection";
+export const dynamic = "force-dynamic"; // Preserve the verified Cloudflare production marketing route rendering mode.
+import type { Metadata } from "next";
+import { MainAdvertisement } from "@/components/public/MainAdvertisement";
 import { WhatsAppCTA } from "@/components/public";
 
-export default function Home() {
-  return (
-    <main id="main-content" className="relative">
-      <HeroSection />
-      <ServiceStripSection />
-      <FoundationsSection />
-      <ApproachSection />
-      <QuoteSlabSection />
-      <CommitmentsSection />
-      <MissionVisionSection />
-      <UpdatesSection />
-      <FinalCtaSection />
+export const metadata: Metadata = {
+  title: { absolute: "Raymond Gray | Vehicle Repairs, Engineering & Technical Services" },
+  description: "Vehicle repairs and maintenance, engineering services and technical support in Ghana. Find the right service and discuss your requirements with Raymond Gray.",
+  openGraph: {
+    title: "Raymond Gray | Vehicle Repairs, Engineering & Technical Services",
+    description: "Vehicle repairs, engineering and technical services in Ghana.",
+    url: "https://www.raymond-gray.org/",
+    images: ["/images/heros/automotive.webp"],
+  },
+  twitter: { card: "summary_large_image", title: "Raymond Gray | Vehicle Repairs, Engineering & Technical Services", description: "Vehicle repairs, engineering and technical services in Ghana.", images: ["/images/heros/automotive.webp"] },
+};
 
-      {/* Floating WhatsApp CTA — critical for Ghana/Africa market */}
-      <WhatsAppCTA />
-    </main>
-  );
+export default function Home() {
+  return <main><MainAdvertisement /><WhatsAppCTA /></main>;
 }

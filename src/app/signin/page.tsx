@@ -177,6 +177,7 @@ function SignInForm() {
           </button>
         </form>
       ) : (
+        <div className="flex flex-col gap-4 sm:gap-8">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-8">
           <div className="flex flex-col gap-2">
             <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Email Address</label>
@@ -233,6 +234,8 @@ function SignInForm() {
             {isLoading ? <Loader2 className="animate-spin w-5 h-5" /> : "Sign In"} <span>→</span>
           </button>
 
+        </form>
+
           <form action={signInWithSharedAuth}>
             <input type="hidden" name="callbackUrl" value={callbackUrl || ""} />
             <button
@@ -257,7 +260,7 @@ function SignInForm() {
             <KeyRound className="w-5 h-5 mr-2" />
             Sign in with Passkey
           </button>
-        </form>
+        </div>
       )}
 
       <div className="mt-6 pt-6 border-t border-rg-line flex flex-col gap-2 text-center">

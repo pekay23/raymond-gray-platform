@@ -1,0 +1,65 @@
+name: Cloudflare CI and Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: raymond-gray-platform-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      WRANGLER_SEND_METRICS: "false"
+      DATABASE_URL: postgresql://synthetic:synthetic@127.0.0.1:19999/synthetic
+      SECONDARY_DATABASE_URL: ""
+      NEXTAUTH_SECRET: synthetic-build-only-secret-not-a-real-secret
+      AUTH_SECRET: synthetic-build-only-secret-not-a-real-secret
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Generate Prisma client
+        run: bunx prisma generate
+      - name: Type check
+        run: bunx tsc --noEmit
+      - name: ESLint
+        run: bun run lint
+      - name: Test
+        run: bun run test
+      - name: Build Cloudflare production artifact with synthetic credentials
+        env:
+          RG_PRODUCTION_SUPABASE_PUBLISHABLE_KEY: ${{ vars.RG_PRODUCTION_SUPABASE_PUBLISHABLE_KEY }}
+        run: node scripts/build-cloudflare-marketing-stage.mjs --production-build
+      - name: Build static-only IFM Pages artifact
+        run: node scripts/build-ifm-static.mjs
+      - name: Deploy standalone IFM Pages marketing site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.RG_IFM_PAGES_ENABLED == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: ./node_modules/.bin/wrangler pages deploy dist/ifm-static --project-name raymond-gray-ifm --branch main --commit-hash "$GITHUB_SHA"
+
+      - name: Deploy and verify exact production Worker version
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/deploy-platform-cloudflare.mjs

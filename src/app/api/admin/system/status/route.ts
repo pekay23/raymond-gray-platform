@@ -30,10 +30,10 @@ export async function GET() {
     try {
       // Quick health check to Supabase
       const sbPingStart = Date.now();
-      const sbRes = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/`, { 
-        method: "HEAD", 
+      const sbRes = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, {
+        method: "GET",
         headers: {
-          apikey: process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || ""
+          apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || ""
         },
         signal: AbortSignal.timeout(2000) 
       });
@@ -60,7 +60,7 @@ export async function GET() {
     await prisma.$queryRaw`SELECT 1`;
     dbLatencyMs = Date.now() - dbPingStart;
     dbStatus = "Connected";
-    dbHost = "Neon PostgreSQL";
+    dbHost = process.env.DATABASE_URL?.includes(".supabase.com") ? "Supabase PostgreSQL" : "PostgreSQL";
   } catch (error) {
     console.error("Database connection check failed:", error);
     dbStatus = "Error";
@@ -85,7 +85,7 @@ export async function GET() {
   // Additional System Metrics
   const memoryUsage = process.memoryUsage().heapUsed;
   const memoryMB = Math.round(memoryUsage / 1024 / 1024);
-  const region = process.env.VERCEL_REGION || "Local";
+  const region = process.env.RG_RUNTIME === "cloudflare" ? "Cloudflare" : "Local";
   const nodeVersion = process.version;
   const envStatus = process.env.NODE_ENV === "production" ? "Production" : "Development";
 

@@ -12,19 +12,18 @@ interface OverlayMenuProps {
 const NAV_LINKS = [
   { href: "/", label: "Home", num: "01" },
   { href: "/services", label: "Services", num: "02" },
-  { href: "/industries", label: "Industries", num: "03" },
+  { href: "/#divisions-heading", label: "Divisions", num: "03" },
   { href: "/about", label: "About", num: "04" },
   { href: "/updates", label: "Updates", num: "05" },
   { href: "/contact", label: "Contact", num: "06" },
 ];
 
 const SERVICE_LINKS = [
-  { href: "/services/ifm", label: "Integrated Facility Management" },
+  { href: "https://vehicleservices.raymond-gray.org/", label: "Vehicle Repairs" },
+  { href: "/services#engineering", label: "Engineering" },
   { href: "/services/engineering", label: "Technical Services" },
-  { href: "/services/workplace", label: "Workplace Support" },
-  { href: "/services/hospitality", label: "Hospitality & Housekeeping" },
-  { href: "/services/residential", label: "Residential Facility Management" },
-  { href: "/services/specialist", label: "Specialist & Bespoke" },
+  { href: "/services/ifm", label: "Integrated Facility Management" },
+  { href: "https://remotesupport.raymond-gray.org/", label: "Remote Support Services" },
 ];
 
 export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => {

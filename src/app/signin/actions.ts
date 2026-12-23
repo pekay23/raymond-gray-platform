@@ -95,6 +95,28 @@ export async function linkSharedAuthAccount() {
   });
 }
 
+async function verifyPassword(hash: string, password: string): Promise<boolean> {
+  let isValid=false;
+  try {
+    if (hash.startsWith("$argon2")) {
+      if (process.env.RG_RUNTIME === "cloudflare") {
+        const { verifyCloudflareLegacyArgon2 } = await import("@/lib/cloudflare-legacy-argon2");
+        isValid = await verifyCloudflareLegacyArgon2(hash, password);
+      } else {
+        const argon2 = await import("argon2");
+        isValid = await argon2.verify(hash, password);
+      }
+    } else {
+      const bcrypt = await import("bcryptjs");
+      isValid = await bcrypt.compare(password, hash);
+    }
+  } catch {
+    return false;
+  }
+
+  return isValid;
+}
+
 export async function authenticate(
   email: string,
   password: string,
@@ -109,19 +131,7 @@ export async function authenticate(
     return { error: "Invalid credentials. Please try again." };
   }
 
-  let isValid = false;
-  try {
-    if (user.password.startsWith("$argon2")) {
-      const argon2 = await import("argon2");
-      isValid = await argon2.verify(user.password, password);
-    } else {
-      const bcrypt = await import("bcryptjs");
-      isValid = await bcrypt.compare(password, user.password);
-    }
-  } catch {
-    return { error: "Invalid credentials. Please try again." };
-  }
-
+  const isValid=await verifyPassword(user.password,password);
   if (!isValid) return { error: "Invalid credentials. Please try again." };
 
   if (user.status !== "APPROVED") {
@@ -157,12 +167,14 @@ export async function completeTwoFactorLogin(
 ): Promise<{ error: string } | undefined> {
   const user = await prisma.user.findUnique({
     where: { email },
-    select: { id: true, twoFactorEnabled: true, twoFactorSecret: true, role: true },
+    select: { id: true, twoFactorEnabled: true, twoFactorSecret: true, role: true, password: true, status: true },
   });
 
   if (!user || !user.twoFactorEnabled || !user.twoFactorSecret) {
     return { error: "Two-factor authentication is not enabled for this account." };
   }
+
+  if (!user.password || user.status !== "APPROVED" || !(await verifyPassword(user.password,password))) return { error: "Invalid credentials. Please try again." };
 
   const { verifyToken, decryptSecret } = await import("@/lib/totp");
   if (!verifyToken(token.trim(), decryptSecret(user.twoFactorSecret))) {

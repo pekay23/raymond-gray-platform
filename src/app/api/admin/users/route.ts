@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { Prisma, Role } from "@/generated/prisma";
-import { supabaseAdmin } from "@/lib/supabase/admin";
+import { Prisma, Role } from "@prisma/client";
 import { hash } from "bcryptjs";
 import { adminUserCreateSchema, adminUserUpdateSchema } from "@/lib/validations/users";
 import { generateUserDisplayId } from "@/lib/user-id";

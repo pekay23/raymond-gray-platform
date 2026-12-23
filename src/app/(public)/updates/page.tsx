@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic"; // Live updates read request-scoped PostgreSQL, never build-time production data.
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";

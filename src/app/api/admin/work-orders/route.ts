@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireStaffCapability, apiError } from "@/lib/api-helpers";
 import { propertyIdFromRequest } from "@/lib/property-filter";
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@prisma/client";
 
 const WO_INCLUDE = {
   facility: { select: { id: true, name: true } },

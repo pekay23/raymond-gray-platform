@@ -9,7 +9,7 @@
  * Idempotent: uses createMany({ skipDuplicates: true }), so re-running is safe.
  */
 import "dotenv/config";
-import { PrismaClient } from "../src/generated/prisma/client";
+import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 const neonUrl = process.env.NEON_DATABASE_URL;

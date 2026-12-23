@@ -19,7 +19,7 @@ const recommendedEnvVars = [
 ] as const;
 
 export function validateEnv() {
-  const missing = requiredEnvVars.filter((key) => !process.env[key]);
+  const missing = requiredEnvVars.filter((key) => !process.env[key] && !(key==="DATABASE_URL" && process.env.RG_RUNTIME==="cloudflare" && process.env.RG_PLATFORM_DB_MODE==="hyperdrive"));
   const warnings = recommendedEnvVars.filter((key) => !process.env[key]);
 
   if (warnings.length > 0) {

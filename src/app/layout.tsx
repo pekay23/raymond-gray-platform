@@ -6,8 +6,6 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next";
 // Registers /sw.js. In the old webpack-wrapper setup `withSerwistInit` injected this
 // automatically; Serwist configurator mode requires it explicitly.
 import { SerwistProvider } from "@serwist/next/react";
@@ -113,6 +111,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const content = <Providers>{children}<Toaster position="top-center" richColors /></Providers>;
   return (
     <html
       lang="en"
@@ -126,14 +125,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <SerwistProvider swUrl="/sw.js" disable={process.env.NODE_ENV === "development"}>
-          <Providers>
-            {children}
-            <Toaster position="top-center" richColors />
-            <SpeedInsights />
-            <Analytics />
-          </Providers>
-        </SerwistProvider>
+        {process.env.NEXT_PUBLIC_RG_STAGE_NO_SW === "1" ? content : <SerwistProvider swUrl="/sw.js" disable={process.env.NODE_ENV === "development"}>{content}</SerwistProvider>}
         <BackToTop />
         <script
           type="application/ld+json"

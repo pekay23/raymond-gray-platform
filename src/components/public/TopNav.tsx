@@ -13,6 +13,7 @@ export const TopNav: React.FC = () => {
   const [isHidden, setIsHidden] = useState(false);
   const [currentSection, setCurrentSection] = useState("");
   const pathname = usePathname();
+  const isAdvertisementPage = pathname === "/" || pathname === "/services";
   const isLegalPage = pathname === '/privacy' || pathname === '/terms';
 
   const handleScroll = useCallback(() => {
@@ -126,9 +127,18 @@ export const TopNav: React.FC = () => {
           )}
         </Link>
 
+        {isAdvertisementPage && !isMenuOpen && (
+          <nav aria-label="Primary services" className="hidden xl:flex items-center gap-6 2xl:gap-8" style={{ pointerEvents: 'auto', marginLeft: 'auto', marginRight: '40px', fontSize: '12px', fontWeight: 500 }}>
+            <a href="https://vehicleservices.raymond-gray.org/" className="hover:underline underline-offset-4">Vehicle Repairs</a>
+            <Link href="/#engineering" className="hover:underline underline-offset-4">Engineering</Link>
+            <Link href="/services/engineering" className="hover:underline underline-offset-4">Technical Services</Link>
+            <Link href="/#divisions-heading" className="hover:underline underline-offset-4">Divisions</Link>
+          </nav>
+        )}
+
         {/* Section Title — handoff: mono 10px, tracking 0.15em, accent color — Hidden on mobile to prevent wordmark collision */}
         <div
-          className="hidden md:block"
+          className={isAdvertisementPage ? "hidden" : "hidden md:block"}
           style={{
             position: 'absolute',
             left: '50%',
@@ -146,7 +156,7 @@ export const TopNav: React.FC = () => {
           {currentSection}
         </div>
 
-        <div className="rg-nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '32px', marginLeft: 'auto', pointerEvents: 'auto' }}>
+        <div className={`rg-nav-actions ${isAdvertisementPage ? "ml-auto xl:ml-0" : ""}`} style={{ display: 'flex', alignItems: 'center', gap: '32px', marginLeft: isAdvertisementPage ? undefined : 'auto', pointerEvents: 'auto' }}>
           {/* Portal login link - visible on desktop, hidden on mobile (handled by Tailwind) */}
           <Link
             href="/signin"

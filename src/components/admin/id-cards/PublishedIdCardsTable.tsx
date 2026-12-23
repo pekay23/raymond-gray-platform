@@ -18,7 +18,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Loader2, Eye, Edit2 } from "lucide-react";
-import { DigitalIdCard } from "@/generated/prisma/client";
+import { DigitalIdCard } from "@prisma/client";
 import { ThreeDCard } from "@/components/ui/3d-card";
 import { FlipCard } from "@/components/ui/flip-card";
 import { IdCardFront } from "./IdCardFront";

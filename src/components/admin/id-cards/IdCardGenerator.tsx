@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
-import type { DigitalIdCard } from "@/generated/prisma/client";
+import type { DigitalIdCard } from "@prisma/client";
 import { useUpload } from "@/hooks/useUpload";
 import { IdCardFront, type IdCardData } from "./IdCardFront";
 import { IdCardBack } from "./IdCardBack";

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRealtimeChannel } from "@/hooks/useRealtimeChannel";
 import { CHANNELS } from "@/lib/realtime/events";
 import { getSLAStatus, formatSLARemainingTime, getSLAStyle } from "@/lib/sla";
-import { TaskPriority, TaskStatus } from "@/generated/prisma/client";
+import { TaskPriority, TaskStatus } from "@prisma/client";
 import { PageHeader } from "@/components/portal/PageHeader";
 import { KpiCard } from "@/components/portal/KpiCard";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";

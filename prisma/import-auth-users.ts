@@ -10,7 +10,7 @@ import { config } from "dotenv";
 config(); // .env (DATABASE_URL, service key)
 config({ path: ".env.local", override: false }); // .env.local (NEXT_PUBLIC_SUPABASE_URL)
 import { createClient } from "@supabase/supabase-js";
-import { PrismaClient } from "../src/generated/prisma/client";
+import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import type { Inquiry, User } from "@/generated/prisma/client";
-import { Prisma } from "@/generated/prisma/client";
+import type { Inquiry, User } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 
 /**
  * Inquiry Repository
