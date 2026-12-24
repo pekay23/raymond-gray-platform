@@ -75,21 +75,6 @@ export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => 
           />
         </Link>
         <div className="rg-nav-actions">
-          <Link
-            href="/signin"
-            onClick={onClose}
-            className="rg-nav-login"
-            style={{
-              color: 'inherit',
-              fontFamily: 'var(--rg-mono)',
-              fontSize: '11px',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              fontWeight: 500,
-            }}
-          >
-            Portal
-          </Link>
           <button
             onClick={onClose}
             className="rg-overlay-close"

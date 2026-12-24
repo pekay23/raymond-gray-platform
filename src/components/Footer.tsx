@@ -20,16 +20,7 @@ const footerLinks = [
       { href: "/portfolio", label: "Portfolio" },
       { href: "/updates", label: "Updates" },
       { href: "/faqs", label: "FAQs" },
-      { href: "/ifm-archive", label: "IFM site archive" },
       { href: "/contact", label: "Contact" },
-    ],
-  },
-  {
-    title: "Portals",
-    links: [
-      { href: "/client/dashboard", label: "Client Portal" },
-      { href: "/technician/dashboard", label: "Technician Access" },
-      { href: "/admin/dashboard", label: "Admin Dashboard" },
     ],
   },
 ];

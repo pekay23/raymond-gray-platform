@@ -157,23 +157,6 @@ export const TopNav: React.FC = () => {
         </div>
 
         <div className={`rg-nav-actions ${isAdvertisementPage ? "ml-auto xl:ml-0" : ""}`} style={{ display: 'flex', alignItems: 'center', gap: '32px', marginLeft: isAdvertisementPage ? undefined : 'auto', pointerEvents: 'auto' }}>
-          {/* Portal login link - visible on desktop, hidden on mobile (handled by Tailwind) */}
-          <Link
-            href="/signin"
-            className="rg-nav-login inline-block"
-            style={{
-              color: 'inherit',
-              fontFamily: 'var(--rg-mono)',
-              fontSize: '11px',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              fontWeight: 500,
-              transition: 'color 400ms',
-            }}
-          >
-            Portal
-          </Link>
-
           {/* Menu button — handoff: mono 11px, tracking 0.12em, gap 12px */}
           <button
             onClick={() => setIsMenuOpen(true)}

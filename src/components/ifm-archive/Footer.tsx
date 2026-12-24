@@ -17,20 +17,12 @@ const footerLinks = [
     links: [
       { href: "/", label: "Raymond Gray main site" },
       { href: "/about", label: "About" },
-      { href: "/ifm-archive/services", label: "All Services" },
+      { href: "/services", label: "All Services" },
       { href: "/industries", label: "Industries We Serve" },
       { href: "/portfolio", label: "Portfolio" },
       { href: "/updates", label: "Updates" },
       { href: "/faqs", label: "FAQs" },
       { href: "/contact", label: "Contact" },
-    ],
-  },
-  {
-    title: "Portals",
-    links: [
-      { href: "/client/dashboard", label: "Client Portal" },
-      { href: "/technician/dashboard", label: "Technician Access" },
-      { href: "/admin/dashboard", label: "Admin Dashboard" },
     ],
   },
 ];
