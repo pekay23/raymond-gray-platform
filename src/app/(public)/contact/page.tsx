@@ -189,9 +189,15 @@ export default function ContactPage() {
                     <label className="font-mono text-[10px] tracking-widest uppercase text-rg-ink-mute">Interested in...</label>
                     <select name="serviceType" value={formData.serviceType} onChange={handleChange} className="border-b border-rg-line pb-2 focus:border-rg-accent outline-none transition-colors appearance-none bg-transparent">
                       <option>Integrated Facility Management</option>
-                      <option>Technical & Engineering</option>
-                      <option>Workplace Experience</option>
-                      <option>Hospitality & Housekeeping</option>
+                      <option>Vehicle Services — servicing and repair</option>
+                      <option>Vehicle Services — roadside assistance and recovery</option>
+                      <option>Vehicle Services — diagnostics</option>
+                      <option>Vehicle Services — EV or hybrid insurance assessment</option>
+                      <option>Technical Engineering Services</option>
+                      <option>Workplace Experience and Support</option>
+                      <option>Hospitality and Housekeeping</option>
+                      <option>Remote Support Services</option>
+                      <option>Residential and Estate Operations</option>
                       <option>Build My Home For Me®</option>
                       <option>Other / General Enquiry</option>
                     </select>
