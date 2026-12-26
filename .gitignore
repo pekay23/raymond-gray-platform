@@ -73,3 +73,6 @@ certificates
 
 # Generated static IFM Pages output
 /dist/ifm-static/
+
+# Disposable synthetic local stage verification config
+.wrangler-marketing-stage-local-*.jsonc

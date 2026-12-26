@@ -13,6 +13,7 @@ const globalForPrisma = global as unknown as {
 
 // Primary DB is Neon Postgres
 function buildAdapter() {
+  if (process.env.RG_STAGE_RELEASE_MODE === "marketing-readonly") throw new Error("Database access disabled in protected marketing-only stage");
   if(isCloudflareRuntime() && process.env.RG_PLATFORM_DB_MODE==="hyperdrive") {
     if(process.env.RG_PLATFORM_FIXTURE_SCHEMA || process.env.DATABASE_URL || process.env.SECONDARY_DATABASE_URL || process.env.RG_PLATFORM_HYPERDRIVE_ORIGIN!=="db.xtvnduxnnrydafxlxmur.supabase.co:5432/postgres")throw new Error("Wrong production Hyperdrive scope");
     const {env}=getCloudflareContext();
