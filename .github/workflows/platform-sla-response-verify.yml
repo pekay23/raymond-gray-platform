@@ -1,0 +1,71 @@
+name: Platform SLA scheduled response verification
+on:
+  push:
+    branches: ["codex/platform-sla-response-cleanup-review"]
+permissions:
+  contents: read
+jobs:
+  verify-sla-local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      WRANGLER_SEND_METRICS: "false"
+      DATABASE_URL: postgresql://synthetic:synthetic@127.0.0.1:19999/synthetic
+      SECONDARY_DATABASE_URL: ""
+      AUTH_SECRET: synthetic-build-only-secret-not-a-real-secret
+      NEXTAUTH_SECRET: synthetic-build-only-secret-not-a-real-secret
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bunx prisma generate
+      - run: bunx tsc --noEmit
+      - run: bun run lint
+      - run: bun run test
+      - name: Verify real SLA route using an empty synthetic local database
+        run: |
+          set -euo pipefail
+          bunx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > "$RUNNER_TEMP/sla-fixture-schema.sql"
+          RG_FIXTURE_AUTH_PACKAGE="$PWD/package.json" RG_FIXTURE_SCHEMA_SQL="$RUNNER_TEMP/sla-fixture-schema.sql" bun test tests/cloudflare-cron-fixture.test.ts
+      - name: Build and exercise synthetic native scheduled Workerd fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          config=.wrangler-sla-local.json
+          cat > "$config" <<'JSON'
+          {"name":"local-synthetic-sla-response","main":"tests/cloudflare-sla-scheduled-response.fixture.ts","compatibility_date":"2026-12-01","compatibility_flags":["nodejs_compat"],"workers_dev":false,"preview_urls":false,"triggers":{"crons":[]}}
+          JSON
+          ./node_modules/.bin/wrangler deploy --dry-run --config "$config" --outdir "$RUNNER_TEMP/sla-fixture-bundle"
+          ./node_modules/.bin/wrangler dev --config "$config" --local --test-scheduled --ip 127.0.0.1 --port 3797 > "$RUNNER_TEMP/sla-fixture.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rm -f "$config"' EXIT
+          for i in {1..30}; do
+            if curl --silent --fail --max-time 1 http://127.0.0.1:3797/ >/dev/null; then break; fi
+            sleep 1
+          done
+          for kind in success failure oversize read-error stalled; do
+            curl --silent --show-error --fail --max-time 15 "http://127.0.0.1:3797/__scheduled?cron=$kind" >/dev/null
+            value=$(curl --silent --show-error --fail --max-time 3 http://127.0.0.1:3797/)
+            desired=failed
+            if [ "$kind" = success ]; then desired=success; fi
+            printf '%s' "$value" | jq -e --arg desired "$desired" '.calls==1 and .closed==1 and .outcome==$desired'
+          done
+      - name: Build synthetic app and verify production wrapper bundles locally
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/build-cloudflare-marketing-stage.mjs
+          config=.wrangler-sla-app-local.json
+          trap 'rm -f "$config"' EXIT
+          cat > "$config" <<'JSON'
+          {"name":"local-synthetic-sla-app","main":".open-next/production.ts","compatibility_date":"2026-12-01","compatibility_flags":["nodejs_compat"],"workers_dev":false,"preview_urls":false,"triggers":{"crons":[]},"minify":true}
+          JSON
+          ./node_modules/.bin/wrangler deploy --dry-run --config "$config" --outdir "$RUNNER_TEMP/sla-app-bundle"
