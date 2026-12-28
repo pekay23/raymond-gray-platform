@@ -11,6 +11,7 @@ const fixtures=integration?[
   "tests/cloudflare-legacy-mfa-fixture.test.ts",
   "tests/cloudflare-proxy-authjs-fixture.test.ts",
   "src/lib/cloudflare-request-scope.test.ts",
+  "tests/cloudflare-sla-scheduled-response-fixture.test.ts",
 ];
 if(integration)for(const name of ["RG_FIXTURE_AUTH_PACKAGE","RG_FIXTURE_SCHEMA_SQL","RG_FIXTURE_VEHICLE_REPO","RG_FIXTURE_REMOTE_REPO"]){
   if(!process.env[name])throw Error("Explicit synthetic integration fixture path required: "+name);
