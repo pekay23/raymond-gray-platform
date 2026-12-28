@@ -1,8 +1,36 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- isolated synthetic fixture mocks use partial runtime adapters; production code remains typed. */
-// Actual Auth.js JWT verification/session callback plus Next proxy, synthetic tokens only.
-import {test,expect,mock} from 'bun:test';import {NextRequest} from 'next/server';import {encode} from 'next-auth/jwt';
-const secret='synthetic-platform-proxy-fixture-secret-never-use-in-production-123456789';const origin='https://fixture.invalid',cookieName='__Secure-authjs.session-token';
-mock.module('@/lib/prisma',()=>({prisma:new Proxy({},{get(){throw new Error('Unexpected database access during proxy-only fixture')}})}));
-process.env.AUTH_SECRET=secret;process.env.NEXTAUTH_SECRET=secret;process.env.AUTH_URL=origin;process.env.NEXTAUTH_URL=origin;delete process.env.OIDC_ISSUER;delete process.env.OIDC_CLIENT_ID;delete process.env.OIDC_CLIENT_SECRET;
-const jwt=async(role?:string,status='APPROVED',maxAge=3600)=>encode({secret,salt:cookieName,token:{id:'synthetic-user',name:'Synthetic',email:'fixture@example.test',role,status,sub:'synthetic-user'},maxAge});
-test('real Auth.js signed JWT proxy enforces role parity and fails closed',async()=>{const {proxy}=await import('../proxy');const run=async(path:string,token?:string)=>{const r=await proxy(new NextRequest(origin+path,{headers:token?{cookie:`${cookieName}=${token}`}:{}}),{} as any);return {status:r.status,location:r.headers.get('location'),next:r.headers.get('x-middleware-next')}};const assertRedirect=(r:any,path:string)=>{expect(r.status).toBe(307);expect(new URL(r.location).pathname+new URL(r.location).search).toBe(path)};assertRedirect(await run('/admin/dashboard'),'/signin?next=%2Fadmin%2Fdashboard');assertRedirect(await run('/client/dashboard',await jwt('CLIENT','PENDING')),'/signin?error=pending_approval');assertRedirect(await run('/admin/dashboard',await jwt('CLIENT')),'/client/dashboard');assertRedirect(await run('/admin/dashboard',await jwt('TECHNICIAN')),'/technician/dashboard');assertRedirect(await run('/admin/dashboard',await jwt('STAFF')),'/staff/dashboard');assertRedirect(await run('/portal',await jwt(undefined)),'/signin?error=invalid_role');assertRedirect(await run('/portal',await jwt('UNKNOWN')),'/signin?error=invalid_role');for(const [role,path] of [['CLIENT','/client/dashboard'],['STAFF','/staff/dashboard'],['TECHNICIAN','/technician/dashboard'],['ADMIN','/admin/dashboard'],['SUPER_ADMIN','/admin/dashboard']]){const t=await jwt(role);assertRedirect(await run('/signin',t),path);const allowed=await run(path,t);expect(allowed.status).toBe(200);expect(allowed.next).toBe('1');}assertRedirect(await run('/portal',(await jwt('CLIENT'))+'broken'),'/signin?next=%2Fportal');assertRedirect(await run('/portal',await jwt('CLIENT','APPROVED',-60)),'/signin?next=%2Fportal');},{timeout:15000});
+// Synthetic sessions must never reopen the archived platform portal.
+import { test, expect, mock } from "bun:test";
+import { NextRequest } from "next/server";
+import { encode } from "next-auth/jwt";
+
+const secret = "synthetic-platform-proxy-fixture-secret-never-use-in-production-123456789";
+const origin = "https://fixture.invalid", cookieName = "__Secure-authjs.session-token";
+mock.module("@/lib/prisma", () => ({ prisma: new Proxy({}, { get() { throw new Error("Unexpected database access"); } }) }));
+process.env.AUTH_SECRET = secret;
+process.env.NEXTAUTH_SECRET = secret;
+process.env.AUTH_URL = origin;
+process.env.NEXTAUTH_URL = origin;
+delete process.env.OIDC_ISSUER;
+delete process.env.OIDC_CLIENT_ID;
+delete process.env.OIDC_CLIENT_SECRET;
+
+test("archived portal redirects all sessions to VMMS and rejects legacy writes", async () => {
+  const { proxy } = await import("../src/proxy");
+  for (const role of [undefined, "CLIENT", "STAFF", "TECHNICIAN", "ADMIN", "SUPER_ADMIN"]) {
+    const token = role ? await encode({ secret, salt: cookieName, token: { sub: "synthetic-user", role, status: "APPROVED" } }) : undefined;
+    for (const path of ["/signin", "/auth/signup", "/auth/reset-password", "/portal", "/admin/dashboard", "/staff/dashboard", "/technician/dashboard", "/client/dashboard"]) {
+      const request = new NextRequest(origin + path, { headers: token ? { cookie: cookieName + "=" + token } : {} });
+      const response = await proxy(request, {} as never);
+      expect(response.status).toBe(307);
+      expect(response.headers.get("location")).toBe("https://vmms.raymond-gray.org/");
+    }
+  }
+  const write = await proxy(new NextRequest(origin + "/admin/vehicle-bookings", { method: "POST" }), {} as never);
+  expect(write.status).toBe(405);
+  const api = await proxy(new NextRequest(origin + "/api/admin/vehicle-bookings", { method: "PATCH" }), {} as never);
+  expect(api.status).toBe(410);
+  const inquiry = await proxy(new NextRequest(origin + "/inquiries/123"), {} as never);
+  expect(inquiry.status).toBe(410);
+  const session = await proxy(new NextRequest(origin + "/api/auth/session"), {} as never);
+  expect(session.status).toBe(410);
+}, { timeout: 15000 });

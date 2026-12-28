@@ -77,7 +77,7 @@ export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => 
         </Link>
         <div className="rg-nav-actions">
           <Link
-            href="/signin"
+            href="https://vmms.raymond-gray.org/"
             onClick={onClose}
             className="rg-nav-login"
             style={{
@@ -89,7 +89,7 @@ export const OverlayMenu: React.FC<OverlayMenuProps> = ({ isOpen, onClose }) => 
               fontWeight: 500,
             }}
           >
-            Portal
+            VMMS Portal
           </Link>
           <button
             onClick={onClose}
