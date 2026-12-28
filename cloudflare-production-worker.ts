@@ -3,6 +3,7 @@
 import handler from "./.open-next/worker.js";
 import { withCloudflareRequestScope } from "./src/lib/cloudflare-request-scope";
 import { cloudflareRoleGate } from "./src/lib/cloudflare-route-role-gate";
+import { completeSLAScheduledResponse } from "./src/lib/cloudflare-sla-scheduled-response";
 type Env=Record<string,unknown>&{AUTH_SECRET?:string;NEXTAUTH_SECRET?:string;DATABASE_URL?:string;CRON_SECRET?:string;WEBHOOK_SECRET?:string;IOT_WEBHOOK_SECRET?:string;ASSETS:{fetch(request:Request):Promise<Response>}};
 type Context={waitUntil(promise:Promise<unknown>):void};
 const host="www.raymond-gray.org",origin="https://"+host;
@@ -45,6 +46,7 @@ export default {
  async scheduled(controller:{cron:string},env:Env,ctx:Context) {
   if(controller.cron!=="0 0 * * *"||!safeProduction(env)||!fullyReady(env)||!env.CRON_SECRET)throw new Error("Cloudflare SLA schedule disabled or invalid");
   const request=new Request(origin+"/api/cron/sla-monitor",{headers:{authorization:"Bearer "+env.CRON_SECRET}});
-  const response=await app(request,env,ctx);if(!response.ok)throw new Error("SLA scheduled handler failed");
+  const response=await app(request,env,ctx);
+  await completeSLAScheduledResponse(response);
  }
 };
