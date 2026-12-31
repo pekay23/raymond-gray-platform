@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/staff/dashboard", destination: "/staff", permanent: false },
       {
         source: '/services/vehicle-repairs/:path*',
         destination: 'https://vehicleservices.raymond-gray.org/:path*',

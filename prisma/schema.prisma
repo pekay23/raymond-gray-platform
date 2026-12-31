@@ -329,10 +329,6 @@ model VehicleBooking {
   jobId         String   @unique  // Auto-generated: "RGV-00001"
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
-  clientRequestId String? @unique
-  requestDigest String?
-  reportedFacts Json?
-  transfer VehicleBookingTransfer?
 
   // Customer
   fullName      String
@@ -373,51 +369,6 @@ model VehicleBooking {
   @@index([technicianId])
   @@index([jobId])
   @@index([createdAt])
-}
-
-model VehicleBookingTransfer {
-  id String @id @default(cuid())
-  bookingId String @unique
-  booking VehicleBooking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
-  deliveryId String @unique @default(uuid())
-  payload Json
-  state String @default("PENDING")
-  attempts Int @default(0)
-  replayCount Int @default(0)
-  lastAttemptAt DateTime?
-  nextAttemptAt DateTime @default(now())
-  leaseUntil DateTime?
-  leaseToken String?
-  vmmsRequestId String?
-  lastError String?
-  deliveredAt DateTime?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  @@index([state, nextAttemptAt])
-}
-
-model VehicleBookingReviewAccess {
-  id String @id @default(cuid())
-  siteId String
-  keyId String
-  createdAt DateTime @default(now())
-}
-
-model VehicleBookingRateLimit {
-  key String @id
-  count Int
-  expiresAt DateTime
-  @@index([expiresAt])
-}
-
-model VehicleBookingReconciliation {
-  id String @id @default(cuid())
-  bookingId String
-  operatorId String
-  action String
-  evidenceReference String
-  createdAt DateTime @default(now())
-  @@index([bookingId, createdAt])
 }
 
 model InventoryItem {

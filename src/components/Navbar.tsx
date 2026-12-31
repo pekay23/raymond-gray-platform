@@ -27,8 +27,8 @@ export function Navbar() {
           Raymond <span>Gray</span>
         </Link>
         <div className="rg-nav-actions">
-          <Link href="https://vmms.raymond-gray.org/" className="rg-nav-login">
-            VMMS Portal
+          <Link href="/signin" className="rg-nav-login">
+            Portal
           </Link>
           <button
             type="button"
@@ -57,8 +57,8 @@ export function Navbar() {
                 Raymond <span>Gray</span>
               </Link>
               <div className="rg-nav-actions">
-                <Link href="https://vmms.raymond-gray.org/" className="rg-nav-login" onClick={() => setIsOpen(false)}>
-                  VMMS Portal
+                <Link href="/signin" className="rg-nav-login" onClick={() => setIsOpen(false)}>
+                  Portal
                 </Link>
                 <button type="button" className="rg-overlay-close" onClick={() => setIsOpen(false)}>
                   <span>Close</span>

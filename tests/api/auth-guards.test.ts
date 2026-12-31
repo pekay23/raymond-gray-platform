@@ -28,7 +28,7 @@ beforeEach(() => {
 describe('Auth Guards — Unauthenticated requests return 401', () => {
     it('POST /api/technician/complete-job → 401', async () => {
         const { POST } = await import(
-            '../../archive/legacy-platform/app/api/technician/complete-job/route'
+            '@/app/api/technician/complete-job/route'
         );
         const req = new Request('http://localhost/api/technician/complete-job', {
             method: 'POST',
@@ -45,7 +45,7 @@ describe('Auth Guards — Unauthenticated requests return 401', () => {
 
     it('PATCH /api/admin/inquiries/[id]/assign → 401', async () => {
         const { PATCH } = await import(
-            '../../archive/legacy-platform/app/api/admin/inquiries/[id]/assign/route'
+            '@/app/api/admin/inquiries/[id]/assign/route'
         );
         const req = new Request('http://localhost/api/admin/inquiries/123/assign', {
             method: 'PATCH',
@@ -61,7 +61,7 @@ describe('Auth Guards — Unauthenticated requests return 401', () => {
     });
 
     it('GET /api/admin/technicians → 401', async () => {
-        const { GET } = await import('../../archive/legacy-platform/app/api/admin/technicians/route');
+        const { GET } = await import('@/app/api/admin/technicians/route');
 
         const res = await GET();
         expect(res.status).toBe(401);
@@ -71,7 +71,7 @@ describe('Auth Guards — Unauthenticated requests return 401', () => {
     });
 
     it('POST /api/confirm-arrival → 401', async () => {
-        const { POST } = await import('../../archive/legacy-platform/app/api/confirm-arrival/route');
+        const { POST } = await import('@/app/api/confirm-arrival/route');
         const req = new Request('http://localhost/api/confirm-arrival', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

@@ -149,7 +149,7 @@ export const TopNav: React.FC = () => {
         <div className="rg-nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '32px', marginLeft: 'auto', pointerEvents: 'auto' }}>
           {/* Portal login link - visible on desktop, hidden on mobile (handled by Tailwind) */}
           <Link
-            href="https://vmms.raymond-gray.org/"
+            href="/signin"
             className="rg-nav-login inline-block"
             style={{
               color: 'inherit',
@@ -161,7 +161,7 @@ export const TopNav: React.FC = () => {
               transition: 'color 400ms',
             }}
           >
-            VMMS Portal
+            Portal
           </Link>
 
           {/* Menu button — handoff: mono 11px, tracking 0.12em, gap 12px */}
