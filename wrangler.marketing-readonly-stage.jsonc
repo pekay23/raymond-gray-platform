@@ -1,0 +1,93 @@
+{
+  "name": "raymond-gray-platform-staging",
+  "account_id": "b92155512e8604bae644ef0e55f94749",
+  "main": ".open-next/marketing-readonly-stage.ts",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "RG_RUNTIME": "cloudflare",
+    "SECONDARY_DATABASE_URL": "",
+    "AUTH_URL": "https://raymond-gray-platform-staging.mazisiparkes.workers.dev",
+    "NEXTAUTH_URL": "https://raymond-gray-platform-staging.mazisiparkes.workers.dev",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://example.invalid",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "synthetic-build-only",
+    "OIDC_ISSUER": "https://raymond-gray-auth-staging.mazisiparkes.workers.dev/api/auth",
+    "OIDC_CLIENT_ID": "cloudflare-platform-fixture",
+    "SUPER_ADMIN_EMAIL": "",
+    "RG_PLATFORM_FIXTURE_SCHEMA": "cloudflare_migration_fixture",
+    "AUTH_TRUST_HOST": "true",
+    "BUILD_FOR_CLOUDFLARE": "1",
+    "RG_STAGE_RELEASE_MODE": "marketing-readonly",
+    "NEXT_PUBLIC_RG_STAGE_NO_SW": "1",
+    "NEXT_PUBLIC_SITE_URL": "https://raymond-gray-platform-staging.mazisiparkes.workers.dev",
+    "NEXT_PUBLIC_APP_URL": "https://raymond-gray-platform-staging.mazisiparkes.workers.dev",
+    "NEXT_PUBLIC_DOMAIN": "raymond-gray-platform-staging.mazisiparkes.workers.dev"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "base_dir": ".open-next",
+  "find_additional_modules": true,
+  "minify": true,
+  "upload_source_maps": false,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": [
+        "./lazy-server/handler.mjs",
+        "lazy-server/handler.mjs"
+      ],
+      "fallthrough": false
+    },
+    {
+      "type": "CompiledWasm",
+      "globs": [
+        "lazy-server/*.wasm"
+      ],
+      "fallthrough": false
+    },
+    {
+      "type": "Text",
+      "globs": [
+        "lazy-server/__no_text_modules__"
+      ],
+      "fallthrough": false
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "compatibility_flags": [
+    "nodejs_compat",
+    "nodejs_compat_do_not_populate_process_env",
+    "disallow_importable_env"
+  ],
+  "services": [
+    {
+      "binding": "AUTH_IDENTITY",
+      "service": "raymond-gray-auth-staging"
+    }
+  ],
+  "keep_vars": true,
+  "secrets": {
+    "required": [
+      "AUTH_SECRET",
+      "NEXTAUTH_SECRET",
+      "DATABASE_URL",
+      "OIDC_CLIENT_SECRET",
+      "OIDC_AUTH_STAGE_GATE_TOKEN",
+      "STAGING_ACCESS_TOKEN"
+    ]
+  },
+  "triggers": {
+    "crons": []
+  }
+}

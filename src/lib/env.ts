@@ -19,7 +19,9 @@ const recommendedEnvVars = [
 ] as const;
 
 export function validateEnv() {
-  const missing = requiredEnvVars.filter((key) => !process.env[key] && !(key==="DATABASE_URL" && process.env.RG_RUNTIME==="cloudflare" && process.env.RG_PLATFORM_DB_MODE==="hyperdrive"));
+  // Deliberate marketing-only stage receives no database or provider credentials.
+  const marketingReadonly = process.env.RG_RUNTIME === "cloudflare" && process.env.RG_STAGE_RELEASE_MODE === "marketing-readonly";
+  const missing = requiredEnvVars.filter((key) => !process.env[key] && !(key==="DATABASE_URL" && (marketingReadonly || (process.env.RG_RUNTIME==="cloudflare" && process.env.RG_PLATFORM_DB_MODE==="hyperdrive"))));
   const warnings = recommendedEnvVars.filter((key) => !process.env[key]);
 
   if (warnings.length > 0) {
