@@ -91,7 +91,7 @@ export const adminConfig: PortalConfig = {
       // See docs/SUBDOMAIN_INTAKE_STANDARD.md.
       label: "Subdomain Intake",
       items: [
-        { href: "https://vmms.raymond-gray.org/?audience=staff", label: "Vehicle Operations", icon: Car },
+        { href: "/admin/vehicle-bookings", label: "Vehicle Bookings", icon: Car },
         { href: "/admin/support-requests", label: "Support Requests", icon: MessageCircle },
         { href: "/admin/universal-requests", label: "Universal Requests", icon: FileText },
       ],
@@ -188,7 +188,7 @@ export const technicianConfig: PortalConfig = {
         { href: "/technician/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true },
         { href: "/technician/messages", label: "Messages", icon: MessageSquare },
         { href: "/technician/jobs", label: "Work Orders", icon: CheckSquare },
-        { href: "https://vmms.raymond-gray.org/?audience=staff", label: "Vehicle Jobs", icon: Car },
+        { href: "/technician/vehicle-jobs", label: "Vehicle Jobs", icon: Car },
         { href: "/technician/pm", label: "PM Tasks", icon: Calendar },
         { href: "/technician/hse", label: "Safety Form", icon: HardHat },
         { href: "/technician/discovery", label: "Discovery Form", icon: FileText },

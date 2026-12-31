@@ -1,11 +1,3 @@
-# Current platform portal boundary
-
-The platform portal is archived at the request boundary. Public portal links lead to the VMMS subdomain. Legacy portal routes redirect to VMMS and legacy APIs are denied. The corporate public site and public vehicle booking, tracking and pricing remain available.
-
-Vehicle operations, vehicle HR and vehicle client billing belong to VMMS. Estate operations remain reserved for a future dedicated system. The legacy source and records are retained. The owner confirmed a fresh start with no current production data. No historical transfer is required. See [Legacy portal archive](LEGACY_PORTAL_ARCHIVE.md) for the optional archive process and fresh setup guidance.
-
-The changes are local. No production migration, data transfer, deployment or push has been performed. Review release configuration and legacy API consumers before activation.
-
 # Raymond Gray Portal — Implementation Status & Handoff
 
 > This is a dated handoff snapshot. Its test results and completion claims are not current verification; rerun the relevant checks for the revision you are using.

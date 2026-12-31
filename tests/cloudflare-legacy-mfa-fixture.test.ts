@@ -11,7 +11,7 @@ mock.module("@/lib/auth",()=>({nextAuthAuth:async()=>null,signIn:async()=>{signe
 mock.module("next/headers",()=>({cookies:async()=>({delete(){}})}));
 test("second step requires correct real password + real TOTP + approved status",async()=>{
  const {verifyToken}=await import("@/lib/totp");expect(verifyToken(otp,base32)).toBe(true);
- const {completeTwoFactorLogin,authenticate}=await import("../archive/legacy-platform/app/signin/actions");
+ const {completeTwoFactorLogin,authenticate}=await import("../src/app/signin/actions");
  expect((await authenticate("fixture@example.test",password))?.requiresTwoFactor).toBe(true);
  expect((await completeTwoFactorLogin("fixture@example.test","wrong",otp))?.error).toBeTruthy();expect(minted).toBe(0);expect(signedIn).toBe(0);
  user.status="PENDING";expect((await completeTwoFactorLogin("fixture@example.test",password,otp))?.error).toBeTruthy();expect(minted).toBe(0);
