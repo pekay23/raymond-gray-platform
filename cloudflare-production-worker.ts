@@ -2,8 +2,6 @@
 // Production activation requires complete credentials and explicit release mode.
 import handler from "./.open-next/worker.js";
 import { withCloudflareRequestScope } from "./src/lib/cloudflare-request-scope";
-import { cloudflareRoleGate } from "./src/lib/cloudflare-route-role-gate";
-import { completeSLAScheduledResponse } from "./src/lib/cloudflare-sla-scheduled-response";
 type Env=Record<string,unknown>&{AUTH_SECRET?:string;NEXTAUTH_SECRET?:string;DATABASE_URL?:string;CRON_SECRET?:string;WEBHOOK_SECRET?:string;IOT_WEBHOOK_SECRET?:string;ASSETS:{fetch(request:Request):Promise<Response>}};
 type Context={waitUntil(promise:Promise<unknown>):void};
 const host="www.raymond-gray.org",origin="https://"+host;
@@ -31,22 +29,31 @@ export default {
   const url=new URL(request.url);try{if(!safeProduction(env)||url.protocol!=="https:")return fail();}catch{return fail();}
   if(url.hostname==="raymond-gray.org"){const redirect=new URL(request.url);redirect.hostname=host;return Response.redirect(redirect,307);}
   if(url.hostname!==host)return fail(404);
+  // The legacy portal is archived. Keep public entry links pointing at VMMS.
+  if(/^\/(?:inquiries|ifm-archive)(?:\/|$)/.test(url.pathname))return fail(410);
+  if(/^\/(?:signin|auth|admin|staff|technician|client|portal)(?:\/|$)/.test(url.pathname)) {
+   if(!["GET","HEAD"].includes(request.method))return fail(405);
+   return Response.redirect("https://vmms.raymond-gray.org/",307);
+  }
+  if(url.pathname.startsWith("/api/") && !["/api/vehicle-bookings","/api/vehicle-bookings/track","/api/vehicle-bookings/pricing","/api/support-services","/api/contact","/api/public-discovery","/api/migration-preflight-internal","/api/internal/vehicle-booking-transfers/review"].includes(url.pathname))return fail(404);
   if(url.pathname==="/api/migration-preflight-internal"&&env.RG_PROD_RELEASE_STATE!=="private-preflight")return fail(404);
   if(!fullyReady(env)){
    if(env.RG_PROD_RELEASE_STATE!=="private-preflight"||!["GET","HEAD"].includes(request.method)||request.headers.has("cookie")||request.headers.has("authorization"))return fail();
    if(url.pathname==="/sw.js"||request.headers.get("service-worker")==="script")return fail(404);
-   if(url.pathname.startsWith("/api/")&&!["/api/auth/session","/api/migration-preflight-internal","/api/vehicle-bookings","/api/support-services"].includes(url.pathname))return fail(405);
+   if(url.pathname.startsWith("/api/")&&!["/api/migration-preflight-internal","/api/vehicle-bookings","/api/support-services","/api/vehicle-bookings/pricing","/api/vehicle-bookings/track"].includes(url.pathname))return fail(405);
    if(/^\/(?:admin|staff|technician|client|portal|auth)(?:\/|$)/.test(url.pathname))return fail(404);
   }
   // Never accept legacy public cron URLs; native scheduler alone invokes handler below.
   if(url.pathname==="/api/cron/sla-monitor")return fail(404);
-  const gated=await cloudflareRoleGate(request,env.NEXTAUTH_SECRET);if(gated)return gated;
   return app(request,env,ctx)
  },
  async scheduled(controller:{cron:string},env:Env,ctx:Context) {
-  if(controller.cron!=="0 0 * * *"||!safeProduction(env)||!fullyReady(env)||!env.CRON_SECRET)throw new Error("Cloudflare SLA schedule disabled or invalid");
-  const request=new Request(origin+"/api/cron/sla-monitor",{headers:{authorization:"Bearer "+env.CRON_SECRET}});
-  const response=await app(request,env,ctx);
-  await completeSLAScheduledResponse(response);
+  if(!safeProduction(env)||!fullyReady(env)||!env.CRON_SECRET)throw new Error("Cloudflare schedule disabled or invalid");
+  if(controller.cron==="* * * * *") {
+   const request=new Request(origin+"/api/cron/vehicle-booking-delivery",{headers:{authorization:"Bearer "+env.CRON_SECRET}});
+   const response=await app(request,env,ctx);if(!response.ok)throw new Error("Vehicle booking delivery failed");
+   return;
+  }
+  throw new Error("Cloudflare schedule disabled or invalid");
  }
 };

@@ -41,6 +41,9 @@ function buildAdapter() {
   }
   u.searchParams.delete("sslmode");
   u.searchParams.delete("channel_binding");
+  if (u.hostname === "127.0.0.1" || u.hostname === "localhost") {
+    return new PrismaPg({ connectionString: u.toString(), ssl: false });
+  }
   return new PrismaPg({ connectionString: u.toString(), ssl: { rejectUnauthorized: false } });
 }
 

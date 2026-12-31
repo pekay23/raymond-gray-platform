@@ -7,7 +7,7 @@ mock.module('@/lib/env',()=>({}));let pushes=0;mock.module('@/lib/push',()=>({se
 test('real synthetic SLA route fails closed and creates exactly intended local notifications, no repeated notification',async()=>{
 const db=await PGlite.create(),sock=new PGLiteSocketServer({db,host:'127.0.0.1',port});let prisma:any;try{
  await db.exec(await readFile(process.env.RG_FIXTURE_SCHEMA_SQL!,'utf8'));await sock.start();process.env.DATABASE_URL=fixtureDb;delete process.env.SECONDARY_DATABASE_URL;delete process.env.RG_RUNTIME;delete process.env.RG_PLATFORM_DB_MODE;
- prisma=(await import('../src/lib/prisma')).prisma;const {GET}=await import('../src/app/api/cron/sla-monitor/route');
+ prisma=(await import('../src/lib/prisma')).prisma;const {GET}=await import('../archive/legacy-platform/app/api/cron/sla-monitor/route');
  const req=(s?:string)=>new Request('https://fixture.invalid/api/cron/sla-monitor',{headers:s?{authorization:'Bearer '+s}:{}});
  await prisma.user.createMany({data:[{id:'tech',role:'TECHNICIAN',status:'APPROVED'},{id:'admin',role:'ADMIN',status:'APPROVED'}]});
  await prisma.task.createMany({data:[{id:'breached',ref:'RG-FIXTURE-001',title:'Synthetic overdue',priority:'URGENT',status:'OPEN',assigneeId:'tech',createdAt:new Date(Date.now()-3*3600000)},{id:'ontrack',ref:'RG-FIXTURE-002',title:'Synthetic new task',priority:'LOW',status:'OPEN',createdAt:new Date()}]});
