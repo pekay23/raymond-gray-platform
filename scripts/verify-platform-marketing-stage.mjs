@@ -59,12 +59,15 @@ try {
    await check(p,404,{headers:tokenHeaders});
  }
  for(const p of ["/admin/dashboard","/client/dashboard","/signin","/api/auth/session","/sw.js","/secret-vault","/images/unknown-private.png","/_next/static/foo.js.map","/_next/image?url=%2Fimages%2Funknown-private.png&w=640&q=75"]){await check(p,404,{headers:tokenHeaders});}
- for(const [p,head] of [["/","Vehicle repairs."],["/services","Find the right"],["/services/engineering","silent, reliable heartbeat"],["/services/ifm","entire facility"],["/contact","Start with an assessment"],["/ifm-archive","Building maintenance"],["/ifm-archive/services","A service catalogue"]]){
+ for(const [p,head] of [["/","Vehicle repairs."],["/services","Find the right"],["/services/engineering","silent, reliable heartbeat"],["/services/ifm","entire facility"],["/contact","Start with an assessment"]]){
   const r=await check(p,200,{headers:{...tokenHeaders,authorization:"synthetic-denied",cookie:"synthetic=denied","x-forwarded-host":"example.invalid"}});
   const raw=await r.text();
   if(!raw.toLowerCase().replace(/<[^>]*>/g," ").replace(/\s+/g," ").includes(head.toLowerCase())||raw.includes(gate)||raw.includes("synthetic-denied"))throw Error("Unexpected protected rendering on "+p);
   if(p==="/"){const chunk=raw.match(/\/_next\/static\/[^"\s<]+\.js/);if(!chunk)throw Error("No real static chunk found");await check(chunk[0],404);await check(chunk[0],200,{headers:tokenHeaders});}
  }
+ await check("/inquiries/example",410,{headers:tokenHeaders});
+ await check("/ifm-archive",410,{headers:tokenHeaders});
+ await check("/ifm-archive/services",410,{headers:tokenHeaders});
  await check("/images/heros/automotive.webp",200,{headers:tokenHeaders});
  const r=await check("/services/vehicle-repairs",308,{headers:tokenHeaders});
  if(r.headers.get("location")!=="https://vehicleservices.raymond-gray.org/")throw Error("Unexpected vehicle redirect");

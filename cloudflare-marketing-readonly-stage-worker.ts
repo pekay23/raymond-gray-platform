@@ -21,7 +21,7 @@ const pages = new Set([
   "/", "/services", "/services/engineering", "/services/ifm",
   "/services/workplace", "/services/hospitality", "/services/residential",
   "/services/specialist", "/about", "/industries", "/contact", "/privacy",
-  "/terms", "/ifm-archive", "/ifm-archive/services",
+  "/terms",
 ]);
 const staticChunk = /^\/_next\/static\/[A-Za-z0-9_./-]+\.(?:js|css|woff2?|ttf|webp|png|svg|jpg|jpeg|avif|ico)$/i;
 const assetPaths = new Set<string>(STAGE_MARKETING_ASSETS);
@@ -75,6 +75,7 @@ export default { async fetch(request: Request, env: Env, ctx: Context) {
   const pathname = safePath(url.pathname);
   if (!pathname) return deny();
   if (!["GET", "HEAD"].includes(request.method)) return deny(405);
+  if (/^\/(?:inquiries|ifm-archive)(?:\/|$)/i.test(pathname)) return deny(410);
   if (pathname === "/sw.js" || request.headers.get("service-worker") === "script") return deny();
   if (/^\/(?:api|admin|client|staff|technician|portal|auth|signin|sign-in)(?:\/|$)/i.test(pathname)) return deny();
   // Explicit legacy vehicle marketing redirect; never call the target.

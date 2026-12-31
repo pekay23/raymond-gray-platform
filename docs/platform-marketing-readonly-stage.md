@@ -33,7 +33,8 @@ Responses are private/no-store/noindex, cookies stripped, CSP self-only
 connections/images/fonts/scripts/styles, no workers, frames or form actions.
 External division links remain navigation links; the worker never follows
 them. Vehicle repairs legacy path returns 308 to the vehicle homepage.
-IFM archive and existing Technical Services route are preserved.
+The existing Technical Services route remains available. Legacy inquiry and
+IFM-archive paths return 410 in line with the platform archive boundary.
 
 ## Verification (no cloud credentials and no publish)
 Run frozen lockfile install, typecheck, lint and tests on a clean exact checkout.
@@ -47,14 +48,11 @@ public key. Actual desktop/mobile browser verification is a separate release
 review gate, with token injection scoped strictly to loopback and other requests
 blocked.
 
-Verified locally in the isolated exact-source scratch: frozen lockfile install,
-fresh OpenNext build + final Workerd dry-run, pure URL policy tests, 35 automated
-local Workerd HTTP boundary checks; additional fresh desktop/mobile browser
-verification on homepage, service catalogue, Technical Services, IFM service,
-contact, IFM archive/home/catalogue (each 200, all visible images decoded, zero
-JS errors/horizontal overflow/SW/external requests). Wrong Host/absent and wrong
-token denied; API contact/booking/support POST 405 before application; portals,
-sign-in, SW and unknown assets 404; vehicle redirect 308 exact target.
+On the combined revision, TypeScript, tests, lint, OpenNext build, and the local
+Workerd checks passed. The Workerd verifier completed 36 checks for protected
+marketing routes and assets, 410 responses on legacy inquiry and IFM-archive
+paths, API and portal rejection, and the vehicle redirect. Browser verification
+for the combined revision remains a separate release review gate.
 
 ## Future release approval and rollback
 Before a live stage version upload, get explicit approval that marketing-readonly
